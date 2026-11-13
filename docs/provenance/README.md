@@ -15,5 +15,6 @@ A missing row is not evidence that an action or relationship never existed. Terr
 - [Election outcomes and chamber control](elections.md)
 - [Federal measures and actions](federal-bills.md)
 - [State coverage](states.md)
+- [State executive roles](state-executive.md) and [state court source inventory](state-judiciary.md)
 
 Per-row URLs and machine-readable manifests accompany the normalized datasets. The manifests record exact fetched inputs, timestamps or dates, and checksums where available. Use the README for reference scope and the manifest for reproducibility.

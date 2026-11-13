@@ -52,3 +52,7 @@ One directory for each of the 50 states. Directory and committee coverage is not
 - [West Virginia](wv/README.md)
 - [Wisconsin](wi/README.md)
 - [Wyoming](wy/README.md)
+
+## Three-branch coverage
+
+The [state executive tranche](../../data/state-executive/people.csv) and [official court-source inventory](../../data/state-judiciary/state_inventory.csv) extend the state layer beyond legislatures. Court names are currently verified for three states only. These are not complete state-level executive or judicial rosters. See [source limitations](../../docs/provenance/README.md).

@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "source": "https://www.naag.org/find-my-ag/",
+      "cached_file": "ags.html",
+      "sha256": "48a8e0c350f2446821a1e3da9c30a0bca8b8c20d62461298e35d0714901fcd30",
+      "observed_at": "2026-11-13T12:08:25.244463+00:00"
+    },
+    {
+      "source": "https://www.nass.org/memberships/secretaries-statelieutenant-governors",
+      "cached_file": "nass.html",
+      "sha256": "bbaebf3cab12421430622d9ec9d8b051875fb6c9fc0b26a7f4df0629baabb3c2",
+      "observed_at": "2026-11-13T12:08:25.244463+00:00"
+    },
+    {
+      "source": "https://nast.org/find-your-state-treasurer/",
+      "cached_file": "treasurers.html",
+      "sha256": "d713fda0ac4058a2d2f62da6cfa5a9568e94344716d62e72171365307475af9a",
+      "observed_at": "2026-11-13T12:08:25.244463+00:00"
+    },
+    {
+      "source": "https://www.gov.ca.gov/about/cabinet/",
+      "cached_file": "ca-cabinet.html",
+      "sha256": "94e1dfbac5b1dab8f83dee9b2c9f15b57c307d152ca001a47c8f9c0f3808b364",
+      "observed_at": "2026-11-13T12:08:25.244463+00:00"
+    }
+  ],
+  "people_rows": 130,
+  "states_with_people": 50,
+  "role_counts": {
+    "Attorney General": 55,
+    "Acting Attorney General": 1,
+    "Secretary of State - Elected": 34,
+    "Lt. Governor - Elected": 6,
+    "Secretary of State - Appointed": 8,
+    "Secretary of State - Legislature": 3,
+    "Interim Secretary of State - Appointed": 1,
+    "Sec. of the Commonwealth - Elected": 1,
+    "Acting Secretary of State - Appointed": 1,
+    "Sec. of the Commonwealth - Appointed": 1,
+    "Secretary": 12,
+    "Executive Director": 1,
+    "Director": 4,
+    "Adjutant General": 1,
+    "Chief Service Officer": 1
+  },
+  "office_nodes": 180,
+  "edges": 130,
+  "scope": "All50-state AG roster; NASS published SOS/LG roster; California official cabinet pilot; treasury-office URL inventory only. Not complete state executive trees.",
+  "identity": "Source-scoped public identifiers; do not merge with Open States or other namespaces by names alone.",
+  "snapshot": "Observed roster, not legal term-start/end attestation. Election winners may differ from serving roster; source discrepancies need review.",
+  "known_gaps": [
+    "Cabinet and subordinate-agency trees for49 states",
+    "Treasurers/auditors/controllers person roster",
+    "Staff and appointments evidence",
+    "Association roster independent state-office confirmation"
+  ],
+  "errors": [
+    {
+      "url": "https://www.naag.org/attorneys-general/whos-my-ag/",
+      "status": 404,
+      "resolved_by": "https://www.naag.org/find-my-ag/"
+    },
+    {
+      "url": "https://nast.org/state-treasurer-directory/",
+      "status": 404,
+      "resolved_by": "https://nast.org/find-your-state-treasurer/"
+    }
+  ]
+}

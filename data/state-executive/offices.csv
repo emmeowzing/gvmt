@@ -1,0 +1,181 @@
+office_id,state,name,source_url,linked_url
+state-executive-office:alabama:office-of-the-attorney-general,Alabama,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/steve-marshall/
+state-executive-office:alaska:office-of-the-attorney-general,Alaska,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/cori-mills/
+state-executive-office:american-samoa:office-of-the-attorney-general,American Samoa,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/gwen-tauiliili-langkilde/
+state-executive-office:arizona:office-of-the-attorney-general,Arizona,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/kris-mayes/
+state-executive-office:arkansas:office-of-the-attorney-general,Arkansas,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/tim-griffin/
+state-executive-office:california:office-of-the-attorney-general,California,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/rob-bonta/
+state-executive-office:colorado:office-of-the-attorney-general,Colorado,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/phil-weiser/
+state-executive-office:connecticut:office-of-the-attorney-general,Connecticut,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/william-tong/
+state-executive-office:delaware:office-of-the-attorney-general,Delaware,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/kathy-jennings/
+state-executive-office:district-of-columbia:office-of-the-attorney-general,District of Columbia,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/brian-schwalb/
+state-executive-office:florida:office-of-the-attorney-general,Florida,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/james-uthmeier/
+state-executive-office:georgia:office-of-the-attorney-general,Georgia,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/chris-carr/
+state-executive-office:guam:office-of-the-attorney-general,Guam,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/douglas-moylan/
+state-executive-office:hawaii:office-of-the-attorney-general,Hawaii,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/anne-lopez/
+state-executive-office:idaho:office-of-the-attorney-general,Idaho,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/raul-labrador/
+state-executive-office:illinois:office-of-the-attorney-general,Illinois,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/kwame-raoul/
+state-executive-office:indiana:office-of-the-attorney-general,Indiana,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/todd-rokita/
+state-executive-office:iowa:office-of-the-attorney-general,Iowa,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/brenna-bird/
+state-executive-office:kansas:office-of-the-attorney-general,Kansas,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/kris-kobach/
+state-executive-office:kentucky:office-of-the-attorney-general,Kentucky,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/russell-coleman/
+state-executive-office:louisiana:office-of-the-attorney-general,Louisiana,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/liz-murrill/
+state-executive-office:maine:office-of-the-attorney-general,Maine,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/aaron-frey/
+state-executive-office:maryland:office-of-the-attorney-general,Maryland,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/anthony-brown/
+state-executive-office:massachusetts:office-of-the-attorney-general,Massachusetts,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/andrea-campbell/
+state-executive-office:michigan:office-of-the-attorney-general,Michigan,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/dana-nessel/
+state-executive-office:minnesota:office-of-the-attorney-general,Minnesota,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/keith-ellison/
+state-executive-office:mississippi:office-of-the-attorney-general,Mississippi,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/lynn-fitch/
+state-executive-office:missouri:office-of-the-attorney-general,Missouri,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/catherine-hanaway/
+state-executive-office:montana:office-of-the-attorney-general,Montana,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/austin-knudsen/
+state-executive-office:nebraska:office-of-the-attorney-general,Nebraska,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/mike-hilgers/
+state-executive-office:nevada:office-of-the-attorney-general,Nevada,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/aaron-ford/
+state-executive-office:new-hampshire:office-of-the-attorney-general,New Hampshire,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/john-formella/
+state-executive-office:new-jersey:office-of-the-attorney-general,New Jersey,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/jennifer-davenport/
+state-executive-office:new-mexico:office-of-the-attorney-general,New Mexico,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/raul-torrez/
+state-executive-office:new-york:office-of-the-attorney-general,New York,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/letitia-james/
+state-executive-office:north-carolina:office-of-the-attorney-general,North Carolina,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/jeff-jackson/
+state-executive-office:north-dakota:office-of-the-attorney-general,North Dakota,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/drew-wrigley/
+state-executive-office:northern-mariana-islands:office-of-the-attorney-general,Northern Mariana Islands,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/edward-manibusan/
+state-executive-office:ohio:office-of-the-attorney-general,Ohio,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/andy-wilson/
+state-executive-office:oklahoma:office-of-the-attorney-general,Oklahoma,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/gentner-drummond/
+state-executive-office:oregon:office-of-the-attorney-general,Oregon,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/dan-rayfield/
+state-executive-office:pennsylvania:office-of-the-attorney-general,Pennsylvania,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/dave-sunday/
+state-executive-office:puerto-rico:office-of-the-attorney-general,Puerto Rico,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/lourdes-lynnette-gomez-torres/
+state-executive-office:rhode-island:office-of-the-attorney-general,Rhode Island,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/peter-neronha/
+state-executive-office:south-carolina:office-of-the-attorney-general,South Carolina,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/alan-wilson/
+state-executive-office:south-dakota:office-of-the-attorney-general,South Dakota,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/marty-jackley/
+state-executive-office:tennessee:office-of-the-attorney-general,Tennessee,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/jonathan-skrmetti/
+state-executive-office:texas:office-of-the-attorney-general,Texas,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/ken-paxton/
+state-executive-office:u-s-virgin-islands:office-of-the-attorney-general,U.S. Virgin Islands,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/gordon-c-rhea/
+state-executive-office:utah:office-of-the-attorney-general,Utah,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/derek-brown/
+state-executive-office:vermont:office-of-the-attorney-general,Vermont,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/charity-clark/
+state-executive-office:virginia:office-of-the-attorney-general,Virginia,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/jay-jones/
+state-executive-office:washington:office-of-the-attorney-general,Washington,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/nick-brown/
+state-executive-office:west-virginia:office-of-the-attorney-general,West Virginia,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/j-b-mccuskey/
+state-executive-office:wisconsin:office-of-the-attorney-general,Wisconsin,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/josh-kaul/
+state-executive-office:wyoming:office-of-the-attorney-general,Wyoming,Office of the Attorney General,https://www.naag.org/find-my-ag/,https://www.naag.org/attorney-general/keith-g-kautz/
+state-executive-office:alabama:secretary-of-state,Alabama,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.alabama.gov/index.php/sos-office/biography
+state-executive-office:alaska:lt-governor,Alaska,Lt. Governor,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://ltgov.alaska.gov/meet-lt-governor-nancy-dahlstrom/
+state-executive-office:american-samoa:lt-governor,American Samoa,Lt. Governor,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.americansamoa.gov/lieutenantgovernorpulu
+state-executive-office:arizona:secretary-of-state,Arizona,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://azsos.gov/about-office/about-secretary
+state-executive-office:arkansas:secretary-of-state,Arkansas,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.arkansas.gov/about-the-office/coles-biography/
+state-executive-office:california:secretary-of-state,California,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.ca.gov/administration/about
+state-executive-office:colorado:secretary-of-state,Colorado,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.state.co.us/pubs/info_center/biography.html
+state-executive-office:connecticut:secretary-of-state,Connecticut,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://portal.ct.gov/SOTS/Capitol/About-Stephanie-Thomas/The-Biography-of-Stephanie-Thomas
+state-executive-office:delaware:secretary-of-state,Delaware,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.delaware.gov/charuni-patibanda-sanchez/
+state-executive-office:dist-of-columbia:secretary-of-state,Dist. of Columbia,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://os.dc.gov/biography/kimberly-bassett-sec
+state-executive-office:florida:secretary-of-state,Florida,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://dos.fl.gov/about-the-department/about-the-secretary/
+state-executive-office:georgia:secretary-of-state,Georgia,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.ga.gov/page/about-secretary-raffensperger
+state-executive-office:guam:lt-governor,Guam,Lt. Governor,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://governor.guam.gov/about-the-lieutenant-governor/
+state-executive-office:hawaii:lt-governor,Hawaii,Lt. Governor,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://ltgov.hawaii.gov/lg-luke/
+state-executive-office:idaho:secretary-of-state,Idaho,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,http://www.sos.idaho.gov/
+state-executive-office:illinois:secretary-of-state,Illinois,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.ilsos.gov/home.html
+state-executive-office:indiana:secretary-of-state,Indiana,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.in.gov/sos/about-sos/about-the-secretary/
+state-executive-office:iowa:secretary-of-state,Iowa,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.iowa.gov/AboutTheSecretary.html
+state-executive-office:kansas:secretary-of-state,Kansas,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.ks.gov/about-the-office/schwab-biography.html
+state-executive-office:kentucky:secretary-of-state,Kentucky,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.ky.gov/sos-office/Pages/Biography.aspx
+state-executive-office:louisiana:secretary-of-state,Louisiana,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.la.gov/OurOffice/LearnAboutNancyLandry/Pages/default.aspx
+state-executive-office:maine:secretary-of-state,Maine,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.maine.gov/sos/about/bio.html
+state-executive-office:maryland:interim-secretary-of-state,Maryland,Interim Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.maryland.gov/Pages/SectBio.aspx
+state-executive-office:massachusetts:sec-of-the-commonwealth,Massachusetts,Sec. of the Commonwealth,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sec.state.ma.us/
+state-executive-office:michigan:secretary-of-state,Michigan,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.michigan.gov/sos/resources/the-secretary-of-state
+state-executive-office:minnesota:secretary-of-state,Minnesota,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.mn.gov/about-the-office/about-the-office/about-steve-simon/
+state-executive-office:mississippi:secretary-of-state,Mississippi,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.ms.gov/about-us/biography
+state-executive-office:missouri:secretary-of-state,Missouri,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,http://www.sos.mo.gov/
+state-executive-office:montana:secretary-of-state,Montana,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sosmt.gov
+state-executive-office:nebraska:secretary-of-state,Nebraska,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.nebraska.gov/secretary-state-robert-evnen
+state-executive-office:nevada:secretary-of-state,Nevada,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.nvsos.gov/sos/sos-information/office-facts/about-francisco-v-aguilar
+state-executive-office:new-hampshire:secretary-of-state,New Hampshire,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.nh.gov/
+state-executive-office:new-jersey:acting-secretary-of-state,New Jersey,Acting Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.nj.gov/state/sos-about.shtml
+state-executive-office:new-mexico:secretary-of-state,New Mexico,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.nm.gov/about-the-office/about-the-secretary/
+state-executive-office:new-york:secretary-of-state,New York,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://dos.ny.gov/about-our-executive-team
+state-executive-office:north-carolina:secretary-of-state,North Carolina,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sosnc.gov/about/about_the_secretary
+state-executive-office:north-dakota:secretary-of-state,North Dakota,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.nd.gov/about-office
+state-executive-office:ohio:secretary-of-state,Ohio,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.ohiosos.gov/secretary-office/biography/
+state-executive-office:oklahoma:secretary-of-state,Oklahoma,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.ok.gov/home/bio.aspx
+state-executive-office:oregon:secretary-of-state,Oregon,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.oregon.gov/Pages/meet-the-secretary.aspx
+state-executive-office:pennsylvania:secretary-of-state,Pennsylvania,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.dos.pa.gov/about-us/Pages/Secretary-of-the-Commonwealth.aspx
+state-executive-office:puerto-rico:secretary-of-state,Puerto Rico,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,http://estado.pr.gov/
+state-executive-office:rhode-island:secretary-of-state,Rhode Island,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.ri.gov/about-us
+state-executive-office:south-carolina:secretary-of-state,South Carolina,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.sc.gov/about-us/secretarys-biography
+state-executive-office:south-dakota:secretary-of-state,South Dakota,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sdsos.gov/default.aspx
+state-executive-office:tennessee:secretary-of-state,Tennessee,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,http://sos.tn.gov/node/5497
+state-executive-office:texas:secretary-of-state,Texas,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.state.tx.us/about/sosbio.shtml
+state-executive-office:utah:lt-governor,Utah,Lt. Governor,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://ltgovernor.utah.gov/about-lt-governor-deidre-m-henderson/
+state-executive-office:vermont:secretary-of-state,Vermont,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.vermont.gov/secretary-s-desk/secretary-copeland-hanzas/
+state-executive-office:virgin-islands:lt-governor,Virgin Islands,Lt. Governor,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://ltg.gov.vi/about-us/
+state-executive-office:virginia:sec-of-the-commonwealth,Virginia,Sec. of the Commonwealth,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.commonwealth.virginia.gov/about-us/
+state-executive-office:washington:secretary-of-state,Washington,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://www.sos.wa.gov/office/secretary-of-state-steve-hobbs.aspx
+state-executive-office:west-virginia:secretary-of-state,West Virginia,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.wv.gov/about/Pages/KWBio.aspx
+state-executive-office:wisconsin:secretary-of-state,Wisconsin,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.wi.gov
+state-executive-office:wyoming:secretary-of-state,Wyoming,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,https://sos.wyo.gov/AboutUs/AboutSecretary.aspx
+state-executive-office:california:california-business-and-consumer-services-agency,California,California Business and Consumer Services Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-department-of-corrections-and-rehabilitation,California,California Department of Corrections and Rehabilitation,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-state-board-of-education,California,California State Board of Education,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-environmental-protection-agency,California,California Environmental Protection Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-department-of-finance,California,California Department of Finance,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-department-of-food-and-agriculture,California,California Department of Food and Agriculture,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-government-operations-agency,California,California Government Operations Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-governor-s-office-of-business-and-economic-development,California,California Governor’s Office of Business and Economic Development,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-governor-s-office-of-emergency-services,California,California Governor’s Office of Emergency Services,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-governor-s-office-of-planning-and-research,California,California Governor’s Office of Planning and Research,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-governor-s-office-of-tribal-affairs,California,California Governor’s Office of Tribal Affairs,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-health-and-human-services-agency,California,California Health and Human Services Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-housing-and-homelessness-agency,California,California Housing and Homelessness Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-labor-and-workforce-development-agency,California,California Labor and Workforce Development Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-military-department,California,California Military Department,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-natural-resources-agency,California,California Natural Resources Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-state-transportation-agency,California,California State Transportation Agency,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-department-of-veterans-affairs,California,California Department of Veterans Affairs,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:california:california-volunteers,California,California Volunteers,https://www.gov.ca.gov/about/cabinet/,https://www.gov.ca.gov/about/cabinet/
+state-executive-office:alabama:treasury-directory-target,Alabama,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://treasury.alabama.gov/
+state-executive-office:alaska:treasury-directory-target,Alaska,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://treasury.dor.alaska.gov/
+state-executive-office:arizona:treasury-directory-target,Arizona,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://aztreasury.gov/
+state-executive-office:arkansas:treasury-directory-target,Arkansas,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.artreasury.gov/
+state-executive-office:california:treasury-directory-target,California,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.treasurer.ca.gov/
+state-executive-office:colorado:treasury-directory-target,Colorado,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.colorado.gov/treasury
+state-executive-office:connecticut:treasury-directory-target,Connecticut,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://portal.ct.gov/ott
+state-executive-office:delaware:treasury-directory-target,Delaware,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://treasurer.delaware.gov/
+state-executive-office:florida:treasury-directory-target,Florida,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.myfloridacfo.com/
+state-executive-office:georgia:treasury-directory-target,Georgia,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://ost.georgia.gov/
+state-executive-office:hawaii:treasury-directory-target,Hawaii,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://hawaii.gov/budget
+state-executive-office:idaho:treasury-directory-target,Idaho,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://sto.idaho.gov/default.aspx
+state-executive-office:illinois:treasury-directory-target,Illinois,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://illinoistreasurer.gov/
+state-executive-office:indiana:treasury-directory-target,Indiana,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.state.in.us/tos/
+state-executive-office:iowa:treasury-directory-target,Iowa,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.iowatreasurer.gov/
+state-executive-office:kansas:treasury-directory-target,Kansas,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://kansascash.ks.gov/index.html
+state-executive-office:kentucky:treasury-directory-target,Kentucky,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://treasury.ky.gov/Pages/index.aspx
+state-executive-office:louisiana:treasury-directory-target,Louisiana,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.treasury.la.gov/
+state-executive-office:maine:treasury-directory-target,Maine,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.maine.gov/treasurer/
+state-executive-office:maryland:treasury-directory-target,Maryland,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.treasurer.state.md.us/
+state-executive-office:massachusetts:treasury-directory-target,Massachusetts,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.masstreasury.org/
+state-executive-office:michigan:treasury-directory-target,Michigan,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.michigan.gov/treasury
+state-executive-office:minnesota:treasury-directory-target,Minnesota,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://mn.gov/mmb/
+state-executive-office:mississippi:treasury-directory-target,Mississippi,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.treasurerlynnfitch.com/Pages/default.aspx
+state-executive-office:missouri:treasury-directory-target,Missouri,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.treasurer.mo.gov/
+state-executive-office:montana:treasury-directory-target,Montana,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://doa.mt.gov/
+state-executive-office:nebraska:treasury-directory-target,Nebraska,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://treasurer.nebraska.gov/
+state-executive-office:nevada:treasury-directory-target,Nevada,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.nevadatreasurer.gov/
+state-executive-office:new-hampshire:treasury-directory-target,New Hampshire,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.nh.gov/treasury/
+state-executive-office:new-jersey:treasury-directory-target,New Jersey,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.state.nj.us/treasury/tohome.shtml
+state-executive-office:new-mexico:treasury-directory-target,New Mexico,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.nmsto.gov/
+state-executive-office:new-york:treasury-directory-target,New York,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.tax.ny.gov/treasury/
+state-executive-office:north-carolina:treasury-directory-target,North Carolina,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.nctreasurer.com/
+state-executive-office:north-dakota:treasury-directory-target,North Dakota,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.treasurer.nd.gov/
+state-executive-office:ohio:treasury-directory-target,Ohio,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.tos.ohio.gov/
+state-executive-office:oklahoma:treasury-directory-target,Oklahoma,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.ok.gov/treasurer/
+state-executive-office:oregon:treasury-directory-target,Oregon,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.oregon.gov/treasury/Pages/index.aspx
+state-executive-office:pennsylvania:treasury-directory-target,Pennsylvania,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.patreasury.gov/
+state-executive-office:rhode-island:treasury-directory-target,Rhode Island,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.treasury.ri.gov/
+state-executive-office:south-carolina:treasury-directory-target,South Carolina,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.treasurer.sc.gov/
+state-executive-office:south-dakota:treasury-directory-target,South Dakota,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,http://www.sdtreasurer.gov/
+state-executive-office:tennessee:treasury-directory-target,Tennessee,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://treasury.tn.gov/
+state-executive-office:texas:treasury-directory-target,Texas,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://comptroller.texas.gov/
+state-executive-office:utah:treasury-directory-target,Utah,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://treasurer.utah.gov/
+state-executive-office:vermont:treasury-directory-target,Vermont,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.vermonttreasurer.gov/
+state-executive-office:virginia:treasury-directory-target,Virginia,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.trs.virginia.gov/
+state-executive-office:washington:treasury-directory-target,Washington,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.tre.wa.gov/
+state-executive-office:west-virginia:treasury-directory-target,West Virginia,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://www.wvtreasury.com/
+state-executive-office:wisconsin:treasury-directory-target,Wisconsin,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://statetreasurer.wi.gov/Pages/Home.aspx
+state-executive-office:wyoming:treasury-directory-target,Wyoming,Treasury-related office (directory label; officer not verified),https://nast.org/find-your-state-treasurer/,https://statetreasurer.wyo.gov/
