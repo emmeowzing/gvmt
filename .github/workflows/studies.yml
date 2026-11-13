@@ -1,0 +1,59 @@
+name: Render studies from pinned data
+on:
+  push:
+    branches: [master, main]
+    paths: ['scripts/**', 'data/**', 'requirements.txt', '.github/workflows/studies.yml']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or ref to preview; empty uses selected branch
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: gvmt-studies-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: ${{ github.event_name == 'push' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Download the repository-pinned snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r tag digest < data/snapshot.lock
+          [[ "$tag" =~ ^data-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          gh release download "$tag" --pattern gvmt-snapshot.tar.gz --dir "$RUNNER_TEMP"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/gvmt-snapshot.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gvmt-snapshot.tar.gz" -C "$RUNNER_TEMP"
+      - run: python scripts/pipeline.py render --snapshot "$RUNNER_TEMP/snapshot" --work "$RUNNER_TEMP/gvmt-render"
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/matplotlib
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-studies
+          path: studies/
+      - name: Commit changed studies only on a default branch push
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add studies/
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh studies from verified data snapshot"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
