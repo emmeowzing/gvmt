@@ -1,0 +1,13 @@
+{
+  "matched_rows": 13,
+  "gaps": [
+    {
+      "election_year": 2024,
+      "chamber": "Senate",
+      "reason": "No matched verified regular-election outcome"
+    }
+  ],
+  "predictive_test": "not_executed",
+  "reason": "Too few independent cycles for credible historical prediction; control/cohort confounding and real-time vintage limitations remain. A four-cycle initial rolling window would leave two Senate tests (2012\u20132022), three House tests (2012\u20132024), fewer per presidential stratum.",
+  "signed_cross_cycle_inference": false
+}
