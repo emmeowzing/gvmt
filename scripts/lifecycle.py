@@ -71,7 +71,8 @@ def main():
  buckets=sorted(annual);counts=np.array([[len(annual[b][s]) for s in STAGES] for b in buckets]);matrix=np.array([[transitions[(x,y)] for y in STAGES] for x in STAGES])
  plt.rcParams.update({'font.family':'serif','font.serif':['EB Garamond','Garamond','DejaVu Serif'],'font.size':10})
  fig,(ax,bx)=plt.subplots(1,2,figsize=(19,max(9,len(buckets)*.42+3)),gridspec_kw={'width_ratios':[1.05,1.2]})
- fig.suptitle('Bill lifecycle across Congresses\nWhere do measures advance, return, or stop in the observed action record?',fontsize=21,y=.99)
+ fig.suptitle('Bill lifecycle across Congresses',fontsize=22,y=.99)
+ fig.text(.5,.965,'Where do measures advance, return, or stop in the observed action record?',ha='center',va='top',fontsize=13)
  im=ax.imshow(np.log1p(counts),aspect='auto',cmap='Blues');ax.set(xticks=range(len(STAGES)),xticklabels=STAGES,yticks=range(len(buckets)),yticklabels=buckets,title='Distinct bills reaching each stage, by Congress / year / session');ax.tick_params(axis='x',rotation=65)
  for i in range(len(buckets)):
   for j in range(len(STAGES)):
@@ -80,7 +81,7 @@ def main():
  for i in range(len(STAGES)):
   for j in range(len(STAGES)):
    if matrix[i,j]:bx.text(j,i,str(matrix[i,j]),ha='center',va='center',fontsize=8,color='white' if np.log1p(matrix[i,j])>im2.norm.vmax*.65 else 'black')
- fig.text(.5,.025,'Colors use log(1 + count); numbers are raw counts. Same-day ordering and multi-stage date boundaries are excluded from transitions.\nAction-event DAGs advance strictly in time; repeated stage labels can form projected loops without implying a causal cycle. No action ≠ rejection.',ha='center',fontsize=11)
+ fig.text(.5,.025,'Colors use $\\log(1+n)$; cell labels show raw counts. Same-day ordering and multi-stage date boundaries are excluded from transitions.\nAction-event DAGs advance strictly in time; repeated stage labels can form projected loops without implying a causal cycle. No action ≠ rejection.',ha='center',fontsize=11)
  fig.subplots_adjust(left=.06,right=.98,top=.91,bottom=.14,wspace=.45);fig.savefig(a.output/'bill-lifecycle.png',dpi=180,bbox_inches='tight');plt.close(fig)
  reach={x:{y for y in STAGES if transitions[(x,y)]>0} for x in STAGES}
  for k in STAGES:

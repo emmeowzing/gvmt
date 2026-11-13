@@ -26,6 +26,52 @@ def disagreement(value,party,ds,dn,rs,rn,minimum=5):
 def write(p,rows):
  if not rows:return
  with p.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+def render_history(out, drifts, comparison):
+ """All qualifying ranked officials, ordered by drift within chamber; no sample."""
+ import matplotlib.pyplot as plt
+ import numpy as np
+ from matplotlib.backends.backend_pdf import PdfPages
+ from matplotlib.ticker import MaxNLocator
+ groups={ch:sorted([x for x in drifts if x['chamber']==ch and x['absolute_change']!='' and x['rank']!=''],key=lambda x:(-float(x['absolute_change']),x['person_id'])) for ch in ['House','Senate']}
+ lookup=defaultdict(dict)
+ for r in comparison:lookup[(r['person_id'],r['chamber'])][int(r['congress'])]=r
+ index=[];page_dir=out/'history-pages';page_dir.mkdir(exist_ok=True)
+ with PdfPages(out/'actual_vs_party_history_all.pdf') as pdf:
+  for ch,group in groups.items():
+   for start in range(0,len(group),12):
+    page=start//12+1;filename=f'{ch.lower()}-{page:02d}.png';fig,axes=plt.subplots(4,3,figsize=(18,16),squeeze=False)
+    fig.suptitle(f'Actual voting versus empirical party-side reference | {ch} | page {page}',fontsize=20,y=.98)
+    fig.text(.5,.95,'How has each member aligned compared with their contemporaneous party peers over observed history?',ha='center',fontsize=12)
+    for offset,ax in enumerate(axes.flat):
+     if start+offset>=len(group):ax.set_visible(False);continue
+     person=group[start+offset];rr=lookup[(person['person_id'],ch)];xx=list(range(min(rr),max(rr)+1))
+     def values(key):return [float(rr[c][key]) if c in rr and rr[c][key]!='' else float('nan') for c in xx]
+     ax.plot(xx,values('actual_alignment'),marker='o',ms=3,lw=1.5,label=r'Actual $A_t$');ax.plot(xx,values('empirical_own_caucus_reference'),marker='.',ls='--',lw=1.3,label=r'Own-party peers $P_t$')
+     switched=str(person['party_code_change_observed']).lower()=='true'
+     ax.set(ylim=(-1.05,1.05),title=f"{start+offset+1}. {person['name']}"+(' *' if switched else ''),xlabel='Congress',ylabel=r'Alignment ($-1$ R / $+1$ D)')
+     ax.xaxis.set_major_locator(MaxNLocator(integer=True,nbins=6));ax.grid(alpha=.15);ax.axhline(0,color='.7',lw=.7);ax.legend(fontsize=8)
+     index.append(dict(chamber=ch,display_order=start+offset+1,rank=person['rank'],person_id=person['person_id'],name=person['name'],absolute_change=person['absolute_change'],prior_n_scored=person['prior_n_scored'],latest_n_scored=person['latest_n_scored'],party_code_change_observed=person['party_code_change_observed'],page=page,panel=offset+1,file='history-pages/'+filename))
+    fig.subplots_adjust(top=.89,bottom=.10,hspace=.65,wspace=.28)
+    fig.text(.5,.035,'All qualifying ranked officials; descending absolute prior-career/latest change within chamber, person-ID tiebreak.\n* Source party-code change observed. Gaps mean unavailable evidence, not zero. Reference behavior is descriptive, not an obligation.\nParty switches may move the reference; these rankings do not establish ideological change.',ha='center',fontsize=10)
+    fig.savefig(page_dir/filename,dpi=140);pdf.savefig(fig);plt.close(fig)
+ write(out/'actual_vs_party_history_index.csv',index)
+ # Compact all-member overview; the indexed pages provide every name and exact order.
+ fig,axes=plt.subplots(1,4,figsize=(18,14));fig.suptitle('All ranked officials: historical actual and party-reference alignment',fontsize=20,y=.98)
+ fig.text(.5,.945,'How does actual voting compare with contemporary party peers across every qualifying official?',ha='center',fontsize=12)
+ for j,(ch,group) in enumerate(groups.items()):
+  years=sorted({c for p in group for c in lookup[(p['person_id'],ch)]});xx=list(range(min(years),max(years)+1))
+  for k,(key,label) in enumerate([('actual_alignment',r'Actual $A_t$'),('empirical_own_caucus_reference',r'Party reference $P_t$')]):
+   ax=axes[j*2+k];matrix=np.full((len(group),len(xx)),np.nan)
+   for row,p in enumerate(group):
+    for col,c in enumerate(xx):
+     value=lookup[(p['person_id'],ch)].get(c,{}).get(key,'')
+     if value!='':matrix[row,col]=float(value)
+   cmap=plt.get_cmap('coolwarm_r').copy();cmap.set_bad('#dddddd')
+   im=ax.imshow(matrix,aspect='auto',interpolation='none',cmap=cmap,vmin=-1,vmax=1,extent=[xx[0]-.5,xx[-1]+.5,len(group)+.5,.5]);ax.set(title=ch+' | '+label,xlabel='Congress',ylabel='Ordered official (see page index)');ax.xaxis.set_major_locator(MaxNLocator(integer=True,nbins=6))
+ fig.subplots_adjust(top=.89,bottom=.15,wspace=.35,right=.89);cb=fig.colorbar(im,cax=fig.add_axes([.92,.20,.015,.60]));cb.set_label(r'Alignment: $-1$ Republican / $+1$ Democratic')
+ fig.text(.5,.045,'All '+str(len(index))+' qualifying ranked officials. Rows ordered by descending absolute drift within chamber; same order in each paired panel.\nGray = unavailable. Every name, rank, sample count and page is in actual_vs_party_history_index.csv.\nSee the complete labeled history-pages or PDF. Party changes and changing agendas are not proof of ideological change.',ha='center',fontsize=10)
+ fig.savefig(out/'actual_vs_party_history.png',dpi=180);plt.close(fig)
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--votes',type=Path,required=True);p.add_argument('--roster',type=Path,required=True);p.add_argument('--terms',type=Path,required=True);p.add_argument('--alignment',type=Path,required=True,help='career_alignment.py alignment_by_congress_chamber.csv');p.add_argument('--out',type=Path,default=Path('drift-study'));p.add_argument('--min-caucus-votes',type=int,default=5);p.add_argument('--min-member-votes',type=int,default=30);a=p.parse_args();assert a.min_caucus_votes>0 and a.min_member_votes>0;a.out.mkdir(parents=True,exist_ok=True)
  roster={r['bioguide_id']:r for r in read(a.roster) if r.get('bioguide_id')};targets={'bioguide:'+x for x in roster};mapping={};relevant=set()
@@ -93,12 +139,6 @@ def main():
     count=x.get('eligible_disputed_votes',x.get('latest_n_scored'));ax.annotate(r' $n='+str(count)+'$',(x[metric],i),xytext=(3,0),textcoords='offset points',va='center',fontsize=8)
    ax.margins(x=.23)
   fig.subplots_adjust(left=.15,right=.94,wspace=.65,top=.85,bottom=.19);fig.text(.5,.08,'* Multiple source party codes observed across career; not automatically ideological drift.\n$n$ = eligible latest votes. Minimum 30 per scored period by default. Rankings describe recorded votes, not motives or loyalty.',ha='center',fontsize=10);fig.savefig(a.out/fn,dpi=180);plt.close(fig)
- selected=[]
- for ch in ['House','Senate']:selected+=sorted([x for x in drifts if x['chamber']==ch and x['absolute_change']!='' and x['rank']!=''],key=lambda x:(-x['absolute_change'],x['person_id']))[:3]
- fig,axes=plt.subplots(2,3,figsize=(18,10),squeeze=False);fig.suptitle('Actual voting versus empirical party-side reference',fontsize=20,y=.98);fig.text(.5,.93,'How has each member aligned compared with their contemporaneous party peers over observed history?',ha='center',fontsize=12)
- for ax,person in zip(axes.flat,selected):
-  rr=[x for x in comparison if x['person_id']==person['person_id'] and x['chamber']==person['chamber'] ];xx=[x['congress'] for x in rr]
-  ax.plot(xx,[x['actual_alignment'] if x['actual_alignment']!='' else float('nan') for x in rr],marker='o',lw=1.8,label=r'Actual voting $A_t$');ax.plot(xx,[x['empirical_own_caucus_reference'] if x['empirical_own_caucus_reference']!='' else float('nan') for x in rr],marker='.',ls='--',lw=1.5,label=r'Empirical own-party peers $P_t$');ax.set(ylim=(-1.05,1.05),title=person['name']+' | '+person['chamber'],xlabel='Congress',ylabel=r'Alignment: Republican ($-1$) / Democratic ($+1$)');ax.axhline(0,color='.7',lw=.7);ax.grid(alpha=.15);ax.legend(fontsize=8)
- fig.subplots_adjust(top=.84,bottom=.18,hspace=.55,wspace=.28);fig.text(.5,.07,'Examples: three largest measured prior-career/latest differences per chamber, not a representative sample.\nBoth lines use the same eligible actual votes; own ballot excluded from reference. A reference is descriptive, not an obligation.\nNon-D/R or insufficient-sample periods are unavailable. Party switches can move the reference; this is not proof of ideological change.',ha='center',fontsize=10);fig.savefig(a.out/'actual_vs_party_history.png',dpi=180);plt.close(fig)
+ render_history(a.out,drifts,comparison)
  print(json.dumps({k:meta[k] for k in ['roster','disagreement_ranked','longitudinal_ranked']}))
 if __name__=='__main__':main()

@@ -67,6 +67,12 @@ def render(snapshot,out,work,congress,session):
  if congress is None or selected==119:args+=['--current-roster',snapshot/'federal'/'congress_current.csv']
  if session:args+=['--session',session]
  run('build_studies.py',*args)
+ pattern_args=['--data',snapshot,'--out',out/'congresses']
+ if congress:pattern_args+=['--congress',congress]
+ run('build_congress_patterns.py',*pattern_args)
+ run('verify_congress_patterns.py',*pattern_args)
+ rendered=out/'congresses'/f'congress-{selected:03}.png'
+ if rendered.exists():shutil.copy2(rendered,out/'federal'/'rollcall_patterns.png')
  run('render_states.py','--data',snapshot/'states','--out',out/'states')
  action_files=sorted((snapshot/'bills').glob('*/actions.csv.gz'))
  if not action_files:raise SystemExit('Missing lifecycle action tables')

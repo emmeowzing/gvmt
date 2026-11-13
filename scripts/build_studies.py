@@ -23,7 +23,8 @@ def read(p):
     if not p.exists():return []
     with p.open(newline='',encoding='utf-8') as f:return list(csv.DictReader(f))
 def title(fig,heading,question):
-    fig.suptitle(heading+'\n'+question,fontsize=20,y=.98)
+    fig.suptitle(heading,fontsize=22,y=.986)
+    fig.text(.5,.945,question,ha='center',va='top',fontsize=13)
 def save(fig,name,foot):
     fig.text(.5,.014,foot,ha='center',fontsize=10)
     fig.savefig(OUT/(name+'.png'),dpi=190,bbox_inches='tight');plt.close(fig)
@@ -91,7 +92,7 @@ def vote_studies():
             mask=valid&np.isfinite(X[i]);n=int(mask.sum());s=float(np.sum(X[i,mask]*delta[mask])/np.abs(delta[mask]).sum()) if n else np.nan
             score.append(s);ns.append(n);align[p]=s
             study.append(dict(person_id=p,name=members.get((p,ch),{}).get('name',p),chamber=ch,congress=latest,alignment=s if n else '',n_scored=n,n_actual_yea_nay=int(np.isfinite(X[i]).sum()),available_rollcalls=len(events)))
-        score=np.array(score);ns=np.array(ns);show=np.array([CURRENT is None or members.get((p,ch),{}).get('bioguide_id') in CURRENT for p in ids]);ax=axes[ci,1];ax.scatter(score[show],ns[show],c=score[show],cmap=CM,norm=NM,s=25,alpha=.6);ax.set(xlabel='Democratic-caucus alignment (+) / Republican-caucus alignment (−)',ylabel='Disputed actual Yea/Nay votes supporting score',title=ch+' | alignment and evidence count');ax.grid(alpha=.15);ax.set_xlim(-1.05,1.05)
+        score=np.array(score);ns=np.array(ns);show=np.array([CURRENT is None or members.get((p,ch),{}).get('bioguide_id') in CURRENT for p in ids]);ax=axes[ci,1];ax.scatter(score[show],ns[show],c=score[show],cmap=CM,norm=NM,s=25,alpha=.6);ax.set(xlabel=r'Caucus alignment $A$: Republican $-1$ to Democratic $+1$',ylabel=r'Disputed Yea/Nay ballots, $n$',title=ch+' | alignment and evidence count');ax.grid(alpha=.15);ax.set_xlim(-1.05,1.05)
         observed=np.sum(np.isfinite(X),axis=1);keep=show&(observed>=20)&(observed>=.5*len(events));ax=axes[ci,0]
         Z=X[keep];ks=[p for p,k in zip(ids,keep) if k]
         if len(ks)>=4:
@@ -100,7 +101,7 @@ def vote_studies():
                 k=min(3,len(np.unique(Z,axis=0)));km=KMeans(n_clusters=k,random_state=42,n_init=20).fit(Z);pca=PCA(n_components=2,svd_solver='full');Y=pca.fit_transform(Z)
                 for c in range(k):
                     mask=km.labels_==c;ax.scatter(Y[mask,0],Y[mask,1],s=22,alpha=.65,label=f'Cluster {c+1}: {mask.sum()}')
-                ax.set(xlabel=f'PC1: {pca.explained_variance_ratio_[0]:.1%} variance',ylabel=f'PC2: {pca.explained_variance_ratio_[1]:.1%} variance',title=ch+' | standardized-vote K-means');ax.legend(fontsize=9);ax.grid(alpha=.15)
+                ax.set(xlabel=f'$PC_1$: {pca.explained_variance_ratio_[0]:.1%} variance',ylabel=f'$PC_2$: {pca.explained_variance_ratio_[1]:.1%} variance',title=ch+' | standardized-vote K-means');ax.legend(fontsize=9);ax.grid(alpha=.15)
                 write(f'{ch.lower()}_clusters.csv',[{'person_id':p,'cluster':int(c)+1,'pc1':float(y[0]),'pc2':float(y[1])} for p,c,y in zip(ks,km.labels_,Y)],['person_id','cluster','pc1','pc2'])
         else:ax.text(.5,.5,'Insufficient data for clustering',ha='center',transform=ax.transAxes)
         manifest[ch]={'people':len(ids),'events':len(events),'date_min':min(dates.values()),'date_max':max(dates.values()),'displayed_current_members':int(show.sum()),'cluster_included':len(ks),'cluster_excluded':int(show.sum())-len(ks),'outside_display_cohort':len(ids)-int(show.sum()),'disputed_events':int(valid.sum())}
