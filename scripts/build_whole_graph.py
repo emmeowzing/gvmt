@@ -1,16 +1,20 @@
 """Full collected directed multigraph, with count-exact aggregate visualization."""
-import csv,gzip,io,json,hashlib,re,math
+import argparse,csv,gzip,io,json,hashlib,re,math
 from pathlib import Path
 from collections import Counter
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
-ROOT=Path('/tmp/gvmt-work');OUT=ROOT/'whole-graph';OUT.mkdir(exist_ok=True)
+ap=argparse.ArgumentParser(description=__doc__)
+ap.add_argument('--root','--snapshot',dest='root',type=Path,default=Path('data'),help='Normalized input snapshot directory (default: ./data)')
+ap.add_argument('--out',type=Path,default=Path('studies/whole-graph'),help='Output directory (default: ./studies/whole-graph)')
+a=ap.parse_args();ROOT=a.root;OUT=a.out;OUT.mkdir(parents=True,exist_ok=True)
 inputs=[];nodes={};counts=Counter();parts=[];aliases={}
 def read(p):
- inputs.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
- with p.open() as f:yield from csv.DictReader(f)
+ if not p.exists() and p.with_suffix(p.suffix+'.gz').exists():p=p.with_suffix(p.suffix+'.gz')
+ inputs.append({'path':str(p.relative_to(ROOT)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+ with (gzip.open(p,'rt',encoding='utf8',newline='') if p.suffix=='.gz' else p.open(encoding='utf8',newline='')) as f:yield from csv.DictReader(f)
 def canon(x):return aliases.get(x,x)
 def node(i,t,label='',source=''):
  i=canon(i)
@@ -31,13 +35,13 @@ class Edges:
 for r in read(ROOT/'federal/people_current_default.csv'):
  if r.get('lis_id'):aliases['senate-lis:'+r['lis_id']]=r['person_id']
 # Specific authoritative-ID namespaces remain distinct; never merge names.
-for p in [ROOT/'federal/judiciary_people_history.csv',ROOT/'federal/people_current_default.csv',ROOT/'federal/executive_scotus_current.csv',ROOT/'project/data/federal/people.csv',ROOT/'project/data/federal/roster-people-official.csv',ROOT/'project/data/federal/roster-people-executive.csv']:
+for p in [ROOT/'federal/judiciary_people_history.csv',ROOT/'federal/people_current_default.csv',ROOT/'federal/executive_scotus_current.csv',ROOT/'federal/people.csv',ROOT/'federal/roster-people-official.csv',ROOT/'federal/roster-people-executive.csv']:
  for r in read(p):node(r['person_id'],'Federal/other public person',r.get('name',''),r.get('source_url',''))
-for r in read(ROOT/'states/data/state_people.csv'):node(r['person_id'],'State public person',r['name'],r['source_url'])
-for r in read(ROOT/'states/data/state_organizations.csv'):node(r['organization_id'],'State committee',r['name'],r['source_url'])
+for r in read(ROOT/'states/state_people.csv'):node(r['person_id'],'State public person',r['name'],r['source_url'])
+for r in read(ROOT/'states/state_organizations.csv'):node(r['organization_id'],'State committee',r['name'],r['source_url'])
 for r in read(ROOT/'federal/federal_service_history.csv'):node(r['person_id'],'Federal/other public person')
 for c in range(108,120):
- d=ROOT/'bills' if c==119 else ROOT/'bills'/str(c)
+ d=ROOT/'bills'/str(c)
  for r in read(d/'people.csv'):node(r['person_id'],'Federal/other public person',r['name'],r['source_url'])
  for r in read(d/'bills.csv'):
   assert re.fullmatch(r'\d+-(HR|S|HRES|SRES|HJRES|SJRES|HCONRES|SCONRES)-\d+',r['bill_id'])
@@ -53,16 +57,16 @@ for c in range(108,120):
    node(t,'Federal measure');e.add(s,t,'related_measure:'+r['relation'],url=r.get('source_url',''),row=str(i),attributes={'identified_by':r['identified_by']})
  e.close()
 e=Edges('state-committees')
-for i,r in enumerate(read(ROOT/'states/data/state_relationships.csv'),2):e.add(r['source_id'],r['target_id'],r['relation'],r['observed_at'],url=r['source_url'],row=str(i))
+for i,r in enumerate(read(ROOT/'states/state_relationships.csv'),2):e.add(r['source_id'],r['target_id'],r['relation'],r['observed_at'],url=r['source_url'],row=str(i))
 e.close();e=Edges('documented-actors-and-staff')
 for name in ['relationships.csv','roster-relationships-office.csv']:
- for i,r in enumerate(read(ROOT/'project/data/federal'/name),2):
+ for i,r in enumerate(read(ROOT/'federal'/name),2):
   if r['relation'] in ['sponsored','cosponsored']:continue
   e.add(r['source_id'],r['target_id'],r['relation'],r['event_date'],url=r['source_url'],row=name+':'+str(i))
 e.close();e=Edges('documented-service')
 for i,r in enumerate(read(ROOT/'federal/federal_service_history.csv'),2):
  org='organization:'+r['organization'];node(org,'Public organization',r['organization']);e.add(r['person_id'],org,'served_in',r['start'],r['end'],r['source_url'],str(i))
-for i,r in enumerate(read(ROOT/'states/data/state_roles.csv'),2):
+for i,r in enumerate(read(ROOT/'states/state_roles.csv'),2):
  org=r['jurisdiction']+':'+r['role_type'];node(org,'State chamber/office',org);e.add(r['person_id'],org,'recorded_state_role',r['start_date'],r['end_date'],r['source_url'],str(i))
 # Roster-only public roles remain sourced snapshot relations, not assertions of endorsement.
 seen=set()
@@ -70,7 +74,7 @@ for name in ['people_current_default.csv','executive_scotus_current.csv']:
  for i,r in enumerate(read(ROOT/'federal'/name),2):
   org='organization:'+r['organization'];node(org,'Public organization',r['organization']);key=(canon(r['person_id']),org)
   if key not in seen:e.add(key[0],org,'roster_role',r.get('as_of',''),url=r['source_url'],row=name+':'+str(i));seen.add(key)
-for i,r in enumerate(read(ROOT/'project/data/federal/roster-people-executive.csv'),2):
+for i,r in enumerate(read(ROOT/'federal/roster-people-executive.csv'),2):
  org='organization:'+r['organization']+':'+r['jurisdiction'];node(org,'Public organization',r['organization']+' '+r['jurisdiction']);e.add(r['person_id'],org,'executive_roster_role',r['as_of'],url=r['source_url'],row=str(i))
 e.close()
 raw,txt,w=writer(OUT/'nodes.csv.gz',['node_id','node_type','label','source_url'])

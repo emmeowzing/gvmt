@@ -1,11 +1,14 @@
-import json,csv,math
+import argparse,json,csv,math
 from collections import Counter
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
-OUT=Path(__file__).parent
+ap=argparse.ArgumentParser(description='Render exact aggregated flows from a whole-graph snapshot.')
+ap.add_argument('--snapshot','--root',dest='snapshot',type=Path,default=Path('studies/whole-graph'))
+ap.add_argument('--out',type=Path,help='Figure output directory; defaults to snapshot directory')
+a=ap.parse_args();OUT=a.snapshot;FIGOUT=a.out or OUT;FIGOUT.mkdir(parents=True,exist_ok=True)
 manifest=json.loads((OUT/"manifest.json").read_text())
 nodes=range(manifest["nodes"])
 counts=Counter()
@@ -29,5 +32,5 @@ for (s,t),n in sorted(agg.items()):
 for t,(x,y) in pos.items():
  ax.scatter([x],[y],s=950,c='#dce8f1',edgecolors='#345068',zorder=4);ax.text(x*1.18 if abs(x)>.9 else x*1.24,y*1.24,t.replace('Federal/other public person','Federal/public person').replace('State chamber/office','State chamber / office')+'\n'+f'{manifest["node_types"][t]:,} nodes',ha=('left' if x>.9 else 'right' if x<-.9 else 'center'),va='center',fontsize=10)
 fig.text(.5,.07,f'{len(nodes):,} nodes · {sum(counts.values()):,} directed multiedges · no sampling\nArrows aggregate endpoint types; labels are exact edge counts. Widths use log₁₀(1 + count).\nFull typed edges, dates and source references remain in compressed partitions. Records span historical periods, not one simultaneous network.',ha='center',fontsize=11)
-fig.savefig(OUT/'whole-directed-graph.png',dpi=170,bbox_inches='tight');plt.close(fig)
+fig.savefig(FIGOUT/'whole-directed-graph.png',dpi=170,bbox_inches='tight');plt.close(fig)
 print(json.dumps({k:manifest[k] for k in ['nodes','edges','node_types']},indent=2))

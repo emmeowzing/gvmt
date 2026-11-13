@@ -1,0 +1,110 @@
+[
+  {
+    "congress": 108,
+    "measures": 10667,
+    "scored": 10664,
+    "unscored": 3,
+    "bipartisan_measures": 5093,
+    "single_major_party_person": 3047,
+    "median_balance": 0.07692307692307693
+  },
+  {
+    "congress": 109,
+    "measures": 13068,
+    "scored": 13057,
+    "unscored": 11,
+    "bipartisan_measures": 5438,
+    "single_major_party_person": 4537,
+    "median_balance": 0.0
+  },
+  {
+    "congress": 110,
+    "measures": 14038,
+    "scored": 14022,
+    "unscored": 16,
+    "bipartisan_measures": 6571,
+    "single_major_party_person": 4073,
+    "median_balance": 0.3793103448275862
+  },
+  {
+    "congress": 111,
+    "measures": 13675,
+    "scored": 13651,
+    "unscored": 24,
+    "bipartisan_measures": 5764,
+    "single_major_party_person": 3864,
+    "median_balance": 0.6470588235294118
+  },
+  {
+    "congress": 112,
+    "measures": 12299,
+    "scored": 12269,
+    "unscored": 30,
+    "bipartisan_measures": 4211,
+    "single_major_party_person": 4487,
+    "median_balance": 0.3333333333333333
+  },
+  {
+    "congress": 113,
+    "measures": 10636,
+    "scored": 10607,
+    "unscored": 29,
+    "bipartisan_measures": 4477,
+    "single_major_party_person": 2532,
+    "median_balance": 0.25301204819277107
+  },
+  {
+    "congress": 114,
+    "measures": 12063,
+    "scored": 12043,
+    "unscored": 20,
+    "bipartisan_measures": 5256,
+    "single_major_party_person": 2736,
+    "median_balance": 0.0
+  },
+  {
+    "congress": 115,
+    "measures": 13555,
+    "scored": 13544,
+    "unscored": 11,
+    "bipartisan_measures": 6274,
+    "single_major_party_person": 2807,
+    "median_balance": 0.0
+  },
+  {
+    "congress": 116,
+    "measures": 16601,
+    "scored": 16571,
+    "unscored": 30,
+    "bipartisan_measures": 7455,
+    "single_major_party_person": 3109,
+    "median_balance": 0.3333333333333333
+  },
+  {
+    "congress": 117,
+    "measures": 17817,
+    "scored": 17804,
+    "unscored": 13,
+    "bipartisan_measures": 7135,
+    "single_major_party_person": 3534,
+    "median_balance": 0.2
+  },
+  {
+    "congress": 118,
+    "measures": 19315,
+    "scored": 19298,
+    "unscored": 17,
+    "bipartisan_measures": 7833,
+    "single_major_party_person": 3744,
+    "median_balance": 0.0
+  },
+  {
+    "congress": 119,
+    "measures": 19927,
+    "scored": 19900,
+    "unscored": 27,
+    "bipartisan_measures": 8043,
+    "single_major_party_person": 4328,
+    "median_balance": 0.0
+  }
+]
