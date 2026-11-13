@@ -21,7 +21,7 @@ def main():
  assert set(coverage)==set(STATES)
  org={r['organization_id']:r for r in orgs}; sizes=defaultdict(Counter)
  for r in links:sizes[r['state']][r['target_id']]+=1
- plt.rcParams.update({'font.family':'serif','font.serif':['EB Garamond','Garamond','DejaVu Serif']})
+ plt.rcParams.update({'svg.fonttype':'none','svg.hashsalt':'gvmt-states-v1','font.family':'serif','font.serif':['EB Garamond','Garamond','DejaVu Serif']})
  a.out.mkdir(parents=True,exist_ok=True)
  index=['# State studies','','One directory for each of the 50 states. Directory and committee coverage is not state bill or vote coverage.','']
  for state,name in sorted(STATES.items(),key=lambda x:x[1]):
