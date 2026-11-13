@@ -59,7 +59,9 @@ def prepare_transactions(rows):
         if kind=='organization_receipt' and amount>=0:net=amount;gross=amount;refund=Decimal(0)
         elif kind=='organization_refund' and amount<=0:net=amount;gross=Decimal(0);refund=-amount
         else:bad.append({'transaction_id':r.get('transaction_id',''),'reason':'unsupported_type_or_sign'});continue
-        good.append(dict(r,date=dt,net=net,gross=gross,refund=refund))
+        try:published=day(r['filing_received_date']) if r.get('filing_received_date') else None
+        except ValueError:bad.append({'transaction_id':r.get('transaction_id',''),'reason':'invalid_filing_date'});continue
+        good.append(dict(r,date=dt,published=published,net=net,gross=gross,refund=refund))
     return good,bad
 
 def join(transactions,candidate_links,committee_links,votes,organizations,knowledge_mode="public"):
@@ -97,7 +99,7 @@ def join(transactions,candidate_links,committee_links,votes,organizations,knowle
         candidates={c for c,links in by_candidate.items() if any(b['bioguide_id']==v['bioguide_id'] and contains(b,vd) for b in links)}
         if not candidates:excluded['no_valid_candidate_identity_at_vote']+=1;continue
         for org in sorted(orgs):
-            included=[r for r in timelines[v['bioguide_id'],org] if r['date']<vd and (knowledge_mode=='hindsight' or (r.get('filing_received_date') and day(r['filing_received_date'])<vd)) and r['candidate_id'] in candidates and any(b['bioguide_id']==v['bioguide_id'] and contains(b,vd) for b in by_candidate[r['candidate_id']])]
+            included=[r for r in timelines[v['bioguide_id'],org] if r['date']<vd and (knowledge_mode=='hindsight' or (r['published'] is not None and r['published']<vd)) and r['candidate_id'] in candidates and any(b['bioguide_id']==v['bioguide_id'] and contains(b,vd) for b in by_candidate[r['candidate_id']])]
             gross=sum((r['gross'] for r in included),Decimal(0));refund=sum((r['refund'] for r in included),Decimal(0));net=gross-refund
             out.append(dict(knowledge_mode=knowledge_mode,event_id=v['event_id'],vote_date=v['vote_date'],chamber=v['chamber'],bioguide_id=v['bioguide_id'],candidate_ids=';'.join(sorted(candidates)),organization_id=org,party_code=v.get('party_code','unknown') or 'unknown',choice='Yea' if str(v['cast_code'])=='1' else 'Nay',gross_observed_receipts=str(gross),observed_refunds=str(refund),net_observed_amount=str(net),matched_transactions=len(included),observed_exposure='observed_receipt' if gross>0 else 'no_matched_observed_receipt',last_transaction_date=max((r['transaction_date'] for r in included),default=''),transaction_source_urls=';'.join(sorted({r['source_url'] for r in included})),vote_source_url=v.get('source_url','')))
     summaries=[];groups=defaultdict(list);cohort=Counter()
@@ -118,6 +120,8 @@ def normalize_votes(votes_dir,congress):
         out.append(dict(event_id=r['event_id'],bioguide_id=t.get('bioguide_id',''),chamber=r['chamber'],cast_code=r['cast_code'],vote_date=r['date'],party_code=party,source_url=e.get('source_url','')))
     return out
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--finance',type=Path,required=True);p.add_argument('--votes',type=Path,required=True);p.add_argument('--congress',type=int,required=True);p.add_argument('--organizations',nargs='+',required=True);p.add_argument('--knowledge-mode',choices=['public','hindsight'],default='public');p.add_argument('--out',type=Path,default=Path(__file__).resolve().parent/'output');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-    result,summary,audit=join(read(a.finance/'transactions.csv'),read(a.finance/'candidate_links.csv'),read(a.finance/'committee_links.csv'),normalize_votes(a.votes,a.congress),a.organizations,a.knowledge_mode)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--finance',type=Path,required=True);p.add_argument('--votes',type=Path,required=True);p.add_argument('--congress',type=int,required=True);p.add_argument('--organizations',nargs='+',required=True);p.add_argument('--vote-start',help='Inclusive ISO date');p.add_argument('--vote-end',help='Exclusive ISO date');p.add_argument('--knowledge-mode',choices=['public','hindsight'],default='public');p.add_argument('--out',type=Path,default=Path(__file__).resolve().parent/'output');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    votes=normalize_votes(a.votes,a.congress)
+    votes=[v for v in votes if (not a.vote_start or day(v['vote_date'])>=day(a.vote_start)) and (not a.vote_end or day(v['vote_date'])<day(a.vote_end))]
+    result,summary,audit=join(read(a.finance/'transactions.csv'),read(a.finance/'candidate_links.csv'),read(a.finance/'committee_links.csv'),votes,a.organizations,a.knowledge_mode)
     write(a.out/'vote_exposures.csv',result);write(a.out/'rollcall_comparisons.csv',summary);audit['input_hashes']={name:hashlib.sha256((a.finance/name).read_bytes()).hexdigest() for name in ['transactions.csv','candidate_links.csv','committee_links.csv']};(a.out/'audit.json').write_text(json.dumps(audit,indent=2)+'\n');print(json.dumps({'joined_rows':len(result),'comparison_rows':len(summary),'mapped_transactions':audit['mapped_transaction_rows']}))

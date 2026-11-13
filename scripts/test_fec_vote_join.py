@@ -1,5 +1,7 @@
 import unittest
-from join_fec_votes import join,prepare_transactions
+from join_fec_votes import join,prepare_transactions,normalize_votes,write
+import tempfile,gzip,csv
+from pathlib import Path
 
 def bridge(**kwargs):return dict(valid_from='2023-01-01',valid_to='2025-01-01',match_method='official_exact_id',verification_status='verified',source_url='https://www.fec.gov/example',**kwargs)
 def tx(tid='T1',dt='2024-01-01',amount='100',**kw):
@@ -55,4 +57,14 @@ class TemporalTests(unittest.TestCase):
     def test_exact_transaction_bridge_not_generalized(self):
         self.m[0].update(valid_from='',valid_to='',validity_scope='exact_transaction',valid_transaction_id='T1')
         rows,_,_=self.runjoin([tx(),tx('T2')]);self.assertEqual(rows[0]['matched_transactions'],1)
+    def test_normalize_votes_decimal_party(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp);(d/'votes-by-congress').mkdir()
+            write(d/'member_terms.csv',[dict(person_id='icpsr:1',congress='118',chamber='House',bioguide_id='B1',party_code='100.0')])
+            write(d/'rollcalls.csv',[dict(event_id='R1',congress='118',source_url='https://voteview.com')])
+            with gzip.open(d/'votes-by-congress/congress-118.csv.gz','wt',newline='') as f:
+                w=csv.DictWriter(f,fieldnames=['person_id','event_id','chamber','cast_code','date']);w.writeheader();w.writerow(dict(person_id='icpsr:1',event_id='R1',chamber='House',cast_code='1',date='2023-02-01'))
+            rows=normalize_votes(d,118);self.assertEqual(rows[0]['party_code'],'100');self.assertEqual(rows[0]['bioguide_id'],'B1');self.assertNotIn('knowledge_mode',rows[0])
+    def test_invalid_publication_date(self):
+        rows,_,audit=self.runjoin([tx(filing_received_date='not-a-date')]);self.assertEqual(rows[0]['matched_transactions'],0)
 if __name__=='__main__':unittest.main()
