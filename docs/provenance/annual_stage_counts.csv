@@ -1,0 +1,443 @@
+congress_year_session,stage,distinct_bills
+108 / 2003 / S1,Introduced,7011
+108 / 2003 / S1,Committee/referral,6788
+108 / 2003 / S1,Floor/calendar,1149
+108 / 2003 / S1,House passage,675
+108 / 2003 / S1,Senate passage,595
+108 / 2003 / S1,Chamber return,70
+108 / 2003 / S1,Presented,198
+108 / 2003 / S1,Signed,198
+108 / 2003 / S1,Veto,0
+108 / 2003 / S1,Override passed,0
+108 / 2003 / S1,Override failed,0
+108 / 2003 / S1,Law,198
+108 / 2003 / S1,Other/unknown,2261
+108 / 2004 / S2,Introduced,3656
+108 / 2004 / S2,Committee/referral,3962
+108 / 2004 / S2,Floor/calendar,1278
+108 / 2004 / S2,House passage,749
+108 / 2004 / S2,Senate passage,664
+108 / 2004 / S2,Chamber return,69
+108 / 2004 / S2,Presented,306
+108 / 2004 / S2,Signed,306
+108 / 2004 / S2,Veto,0
+108 / 2004 / S2,Override passed,0
+108 / 2004 / S2,Override failed,0
+108 / 2004 / S2,Law,306
+108 / 2004 / S2,Other/unknown,1431
+109 / 2005 / S1,Introduced,8315
+109 / 2005 / S1,Committee/referral,7994
+109 / 2005 / S1,Floor/calendar,1212
+109 / 2005 / S1,House passage,718
+109 / 2005 / S1,Senate passage,625
+109 / 2005 / S1,Chamber return,39
+109 / 2005 / S1,Presented,161
+109 / 2005 / S1,Signed,161
+109 / 2005 / S1,Veto,0
+109 / 2005 / S1,Override passed,0
+109 / 2005 / S1,Override failed,0
+109 / 2005 / S1,Law,161
+109 / 2005 / S1,Other/unknown,2445
+109 / 2006 / S2,Introduced,4753
+109 / 2006 / S2,Committee/referral,5202
+109 / 2006 / S2,Floor/calendar,1221
+109 / 2006 / S2,House passage,739
+109 / 2006 / S2,Senate passage,635
+109 / 2006 / S2,Chamber return,63
+109 / 2006 / S2,Presented,310
+109 / 2006 / S2,Signed,309
+109 / 2006 / S2,Veto,1
+109 / 2006 / S2,Override passed,0
+109 / 2006 / S2,Override failed,1
+109 / 2006 / S2,Law,309
+109 / 2006 / S2,Other/unknown,1529
+109 / 2007 / unknown session,Introduced,0
+109 / 2007 / unknown session,Committee/referral,0
+109 / 2007 / unknown session,Floor/calendar,0
+109 / 2007 / unknown session,House passage,0
+109 / 2007 / unknown session,Senate passage,0
+109 / 2007 / unknown session,Chamber return,0
+109 / 2007 / unknown session,Presented,13
+109 / 2007 / unknown session,Signed,13
+109 / 2007 / unknown session,Veto,0
+109 / 2007 / unknown session,Override passed,0
+109 / 2007 / unknown session,Override failed,0
+109 / 2007 / unknown session,Law,13
+109 / 2007 / unknown session,Other/unknown,0
+110 / 2007 / S1,Introduced,9223
+110 / 2007 / S1,Committee/referral,8878
+110 / 2007 / S1,Floor/calendar,1656
+110 / 2007 / S1,House passage,1127
+110 / 2007 / S1,Senate passage,621
+110 / 2007 / S1,Chamber return,48
+110 / 2007 / S1,Presented,185
+110 / 2007 / S1,Signed,174
+110 / 2007 / S1,Veto,7
+110 / 2007 / S1,Override passed,1
+110 / 2007 / S1,Override failed,3
+110 / 2007 / S1,Law,175
+110 / 2007 / S1,Other/unknown,2630
+110 / 2008 / S2,Introduced,4815
+110 / 2008 / S2,Committee/referral,5430
+110 / 2008 / S2,Floor/calendar,1700
+110 / 2008 / S2,House passage,1004
+110 / 2008 / S2,Senate passage,590
+110 / 2008 / S2,Chamber return,71
+110 / 2008 / S2,Presented,282
+110 / 2008 / S2,Signed,282
+110 / 2008 / S2,Veto,4
+110 / 2008 / S2,Override passed,3
+110 / 2008 / S2,Override failed,2
+110 / 2008 / S2,Law,285
+110 / 2008 / S2,Other/unknown,1343
+110 / 2009 / unknown session,Introduced,0
+110 / 2009 / unknown session,Committee/referral,2
+110 / 2009 / unknown session,Floor/calendar,1
+110 / 2009 / unknown session,House passage,0
+110 / 2009 / unknown session,Senate passage,0
+110 / 2009 / unknown session,Chamber return,0
+110 / 2009 / unknown session,Presented,0
+110 / 2009 / unknown session,Signed,0
+110 / 2009 / unknown session,Veto,0
+110 / 2009 / unknown session,Override passed,0
+110 / 2009 / unknown session,Override failed,0
+110 / 2009 / unknown session,Law,0
+110 / 2009 / unknown session,Other/unknown,0
+111 / 2009 / S1,Introduced,9071
+111 / 2009 / S1,Committee/referral,8766
+111 / 2009 / S1,Floor/calendar,1272
+111 / 2009 / S1,House passage,970
+111 / 2009 / S1,Senate passage,478
+111 / 2009 / S1,Chamber return,33
+111 / 2009 / S1,Presented,126
+111 / 2009 / S1,Signed,125
+111 / 2009 / S1,Veto,1
+111 / 2009 / S1,Override passed,0
+111 / 2009 / S1,Override failed,0
+111 / 2009 / S1,Law,125
+111 / 2009 / S1,Other/unknown,1878
+111 / 2010 / S2,Introduced,4604
+111 / 2010 / S2,Committee/referral,5054
+111 / 2010 / S2,Floor/calendar,1471
+111 / 2010 / S2,House passage,922
+111 / 2010 / S2,Senate passage,569
+111 / 2010 / S2,Chamber return,77
+111 / 2010 / S2,Presented,261
+111 / 2010 / S2,Signed,223
+111 / 2010 / S2,Veto,1
+111 / 2010 / S2,Override passed,0
+111 / 2010 / S2,Override failed,2
+111 / 2010 / S2,Law,223
+111 / 2010 / S2,Other/unknown,1051
+111 / 2011 / unknown session,Introduced,0
+111 / 2011 / unknown session,Committee/referral,1
+111 / 2011 / unknown session,Floor/calendar,0
+111 / 2011 / unknown session,House passage,0
+111 / 2011 / unknown session,Senate passage,0
+111 / 2011 / unknown session,Chamber return,0
+111 / 2011 / unknown session,Presented,0
+111 / 2011 / unknown session,Signed,37
+111 / 2011 / unknown session,Veto,0
+111 / 2011 / unknown session,Override passed,0
+111 / 2011 / unknown session,Override failed,0
+111 / 2011 / unknown session,Law,37
+111 / 2011 / unknown session,Other/unknown,0
+112 / 2011 / S1,Introduced,6904
+112 / 2011 / S1,Committee/referral,6611
+112 / 2011 / S1,Floor/calendar,747
+112 / 2011 / S1,House passage,384
+112 / 2011 / S1,Senate passage,402
+112 / 2011 / S1,Chamber return,28
+112 / 2011 / S1,Presented,90
+112 / 2011 / S1,Signed,81
+112 / 2011 / S1,Veto,0
+112 / 2011 / S1,Override passed,0
+112 / 2011 / S1,Override failed,0
+112 / 2011 / S1,Law,81
+112 / 2011 / S1,Other/unknown,1247
+112 / 2012 / S2,Introduced,5386
+112 / 2012 / S2,Committee/referral,5778
+112 / 2012 / S2,Floor/calendar,922
+112 / 2012 / S2,House passage,465
+112 / 2012 / S2,Senate passage,466
+112 / 2012 / S2,Chamber return,32
+112 / 2012 / S2,Presented,164
+112 / 2012 / S2,Signed,158
+112 / 2012 / S2,Veto,0
+112 / 2012 / S2,Override passed,0
+112 / 2012 / S2,Override failed,0
+112 / 2012 / S2,Law,158
+112 / 2012 / S2,Other/unknown,537
+112 / 2013 / unknown session,Introduced,10
+112 / 2013 / unknown session,Committee/referral,26
+112 / 2013 / unknown session,Floor/calendar,29
+112 / 2013 / unknown session,House passage,12
+112 / 2013 / unknown session,Senate passage,12
+112 / 2013 / unknown session,Chamber return,11
+112 / 2013 / unknown session,Presented,30
+112 / 2013 / unknown session,Signed,45
+112 / 2013 / unknown session,Veto,0
+112 / 2013 / unknown session,Override passed,0
+112 / 2013 / unknown session,Override failed,0
+112 / 2013 / unknown session,Law,45
+112 / 2013 / unknown session,Other/unknown,11
+113 / 2013 / S1,Introduced,6699
+113 / 2013 / S1,Committee/referral,6422
+113 / 2013 / S1,Floor/calendar,714
+113 / 2013 / S1,House passage,366
+113 / 2013 / S1,Senate passage,356
+113 / 2013 / S1,Chamber return,19
+113 / 2013 / S1,Presented,72
+113 / 2013 / S1,Signed,72
+113 / 2013 / S1,Veto,0
+113 / 2013 / S1,Override passed,0
+113 / 2013 / S1,Override failed,0
+113 / 2013 / S1,Law,72
+113 / 2013 / S1,Other/unknown,864
+113 / 2014 / S2,Introduced,3932
+113 / 2014 / S2,Committee/referral,4372
+113 / 2014 / S2,Floor/calendar,1049
+113 / 2014 / S2,House passage,565
+113 / 2014 / S2,Senate passage,501
+113 / 2014 / S2,Chamber return,26
+113 / 2014 / S2,Presented,224
+113 / 2014 / S2,Signed,224
+113 / 2014 / S2,Veto,0
+113 / 2014 / S2,Override passed,0
+113 / 2014 / S2,Override failed,0
+113 / 2014 / S2,Law,224
+113 / 2014 / S2,Other/unknown,531
+113 / 2015 / unknown session,Introduced,6
+113 / 2015 / unknown session,Committee/referral,10
+113 / 2015 / unknown session,Floor/calendar,7
+113 / 2015 / unknown session,House passage,0
+113 / 2015 / unknown session,Senate passage,0
+113 / 2015 / unknown session,Chamber return,0
+113 / 2015 / unknown session,Presented,0
+113 / 2015 / unknown session,Signed,0
+113 / 2015 / unknown session,Veto,0
+113 / 2015 / unknown session,Override passed,0
+113 / 2015 / unknown session,Override failed,0
+113 / 2015 / unknown session,Law,0
+113 / 2015 / unknown session,Other/unknown,4
+114 / 2015 / S1,Introduced,7883
+114 / 2015 / S1,Committee/referral,7629
+114 / 2015 / S1,Floor/calendar,912
+114 / 2015 / S1,House passage,527
+114 / 2015 / S1,Senate passage,441
+114 / 2015 / S1,Chamber return,31
+114 / 2015 / S1,Presented,120
+114 / 2015 / S1,Signed,115
+114 / 2015 / S1,Veto,5
+114 / 2015 / S1,Override passed,0
+114 / 2015 / S1,Override failed,1
+114 / 2015 / S1,Law,115
+114 / 2015 / S1,Other/unknown,488
+114 / 2016 / S2,Introduced,4180
+114 / 2016 / S2,Committee/referral,4755
+114 / 2016 / S2,Floor/calendar,1198
+114 / 2016 / S2,House passage,659
+114 / 2016 / S2,Senate passage,485
+114 / 2016 / S2,Chamber return,54
+114 / 2016 / S2,Presented,218
+114 / 2016 / S2,Signed,211
+114 / 2016 / S2,Veto,5
+114 / 2016 / S2,Override passed,1
+114 / 2016 / S2,Override failed,2
+114 / 2016 / S2,Law,213
+114 / 2016 / S2,Other/unknown,346
+114 / 2017 / unknown session,Introduced,0
+114 / 2017 / unknown session,Committee/referral,1
+114 / 2017 / unknown session,Floor/calendar,1
+114 / 2017 / unknown session,House passage,0
+114 / 2017 / unknown session,Senate passage,0
+114 / 2017 / unknown session,Chamber return,0
+114 / 2017 / unknown session,Presented,0
+114 / 2017 / unknown session,Signed,1
+114 / 2017 / unknown session,Veto,0
+114 / 2017 / unknown session,Override passed,0
+114 / 2017 / unknown session,Override failed,0
+114 / 2017 / unknown session,Law,1
+114 / 2017 / unknown session,Other/unknown,0
+115 / 2017 / S1,Introduced,8329
+115 / 2017 / S1,Committee/referral,8122
+115 / 2017 / S1,Floor/calendar,1088
+115 / 2017 / S1,House passage,668
+115 / 2017 / S1,Senate passage,439
+115 / 2017 / S1,Chamber return,20
+115 / 2017 / S1,Presented,112
+115 / 2017 / S1,Signed,97
+115 / 2017 / S1,Veto,0
+115 / 2017 / S1,Override passed,0
+115 / 2017 / S1,Override failed,0
+115 / 2017 / S1,Law,97
+115 / 2017 / S1,Other/unknown,394
+115 / 2018 / S2,Introduced,5221
+115 / 2018 / S2,Committee/referral,5818
+115 / 2018 / S2,Floor/calendar,1502
+115 / 2018 / S2,House passage,816
+115 / 2018 / S2,Senate passage,642
+115 / 2018 / S2,Chamber return,47
+115 / 2018 / S2,Presented,315
+115 / 2018 / S2,Signed,314
+115 / 2018 / S2,Veto,0
+115 / 2018 / S2,Override passed,0
+115 / 2018 / S2,Override failed,0
+115 / 2018 / S2,Law,314
+115 / 2018 / S2,Other/unknown,334
+115 / 2019 / unknown session,Introduced,6
+115 / 2019 / unknown session,Committee/referral,14
+115 / 2019 / unknown session,Floor/calendar,6
+115 / 2019 / unknown session,House passage,0
+115 / 2019 / unknown session,Senate passage,0
+115 / 2019 / unknown session,Chamber return,0
+115 / 2019 / unknown session,Presented,16
+115 / 2019 / unknown session,Signed,32
+115 / 2019 / unknown session,Veto,0
+115 / 2019 / unknown session,Override passed,0
+115 / 2019 / unknown session,Override failed,0
+115 / 2019 / unknown session,Law,32
+115 / 2019 / unknown session,Other/unknown,0
+116 / 2019 / S1,Introduced,10168
+116 / 2019 / S1,Committee/referral,9882
+116 / 2019 / S1,Floor/calendar,1157
+116 / 2019 / S1,House passage,632
+116 / 2019 / S1,Senate passage,507
+116 / 2019 / S1,Chamber return,8
+116 / 2019 / S1,Presented,111
+116 / 2019 / S1,Signed,105
+116 / 2019 / S1,Veto,6
+116 / 2019 / S1,Override passed,0
+116 / 2019 / S1,Override failed,6
+116 / 2019 / S1,Law,105
+116 / 2019 / S1,Other/unknown,468
+116 / 2020 / S2,Introduced,6431
+116 / 2020 / S2,Committee/referral,6963
+116 / 2020 / S2,Floor/calendar,1076
+116 / 2020 / S2,House passage,559
+116 / 2020 / S2,Senate passage,506
+116 / 2020 / S2,Chamber return,20
+116 / 2020 / S2,Presented,223
+116 / 2020 / S2,Signed,177
+116 / 2020 / S2,Veto,3
+116 / 2020 / S2,Override passed,1
+116 / 2020 / S2,Override failed,2
+116 / 2020 / S2,Law,177
+116 / 2020 / S2,Other/unknown,266
+116 / 2021 / unknown session,Introduced,2
+116 / 2021 / unknown session,Committee/referral,4
+116 / 2021 / unknown session,Floor/calendar,8
+116 / 2021 / unknown session,House passage,0
+116 / 2021 / unknown session,Senate passage,5
+116 / 2021 / unknown session,Chamber return,0
+116 / 2021 / unknown session,Presented,19
+116 / 2021 / unknown session,Signed,61
+116 / 2021 / unknown session,Veto,1
+116 / 2021 / unknown session,Override passed,1
+116 / 2021 / unknown session,Override failed,0
+116 / 2021 / unknown session,Law,62
+116 / 2021 / unknown session,Other/unknown,0
+117 / 2021 / S1,Introduced,11303
+117 / 2021 / S1,Committee/referral,11012
+117 / 2021 / S1,Floor/calendar,818
+117 / 2021 / S1,House passage,506
+117 / 2021 / S1,Senate passage,423
+117 / 2021 / S1,Chamber return,4
+117 / 2021 / S1,Presented,81
+117 / 2021 / S1,Signed,81
+117 / 2021 / S1,Veto,0
+117 / 2021 / S1,Override passed,0
+117 / 2021 / S1,Override failed,0
+117 / 2021 / S1,Law,81
+117 / 2021 / S1,Other/unknown,354
+117 / 2022 / S2,Introduced,6510
+117 / 2022 / S2,Committee/referral,7432
+117 / 2022 / S2,Floor/calendar,1332
+117 / 2022 / S2,House passage,621
+117 / 2022 / S2,Senate passage,627
+117 / 2022 / S2,Chamber return,21
+117 / 2022 / S2,Presented,284
+117 / 2022 / S2,Signed,249
+117 / 2022 / S2,Veto,0
+117 / 2022 / S2,Override passed,0
+117 / 2022 / S2,Override failed,0
+117 / 2022 / S2,Law,249
+117 / 2022 / S2,Other/unknown,285
+117 / 2023 / unknown session,Introduced,5
+117 / 2023 / unknown session,Committee/referral,6
+117 / 2023 / unknown session,Floor/calendar,0
+117 / 2023 / unknown session,House passage,0
+117 / 2023 / unknown session,Senate passage,0
+117 / 2023 / unknown session,Chamber return,0
+117 / 2023 / unknown session,Presented,0
+117 / 2023 / unknown session,Signed,35
+117 / 2023 / unknown session,Veto,0
+117 / 2023 / unknown session,Override passed,0
+117 / 2023 / unknown session,Override failed,0
+117 / 2023 / unknown session,Law,35
+117 / 2023 / unknown session,Other/unknown,0
+118 / 2023 / S1,Introduced,12187
+118 / 2023 / S1,Committee/referral,11880
+118 / 2023 / S1,Floor/calendar,862
+118 / 2023 / S1,House passage,330
+118 / 2023 / S1,Senate passage,401
+118 / 2023 / S1,Chamber return,1
+118 / 2023 / S1,Presented,43
+118 / 2023 / S1,Signed,34
+118 / 2023 / S1,Veto,9
+118 / 2023 / S1,Override passed,0
+118 / 2023 / S1,Override failed,8
+118 / 2023 / S1,Law,34
+118 / 2023 / S1,Other/unknown,364
+118 / 2024 / S2,Introduced,7127
+118 / 2024 / S2,Committee/referral,8246
+118 / 2024 / S2,Floor/calendar,1471
+118 / 2024 / S2,House passage,665
+118 / 2024 / S2,Senate passage,628
+118 / 2024 / S2,Chamber return,10
+118 / 2024 / S2,Presented,244
+118 / 2024 / S2,Signed,175
+118 / 2024 / S2,Veto,4
+118 / 2024 / S2,Override passed,0
+118 / 2024 / S2,Override failed,4
+118 / 2024 / S2,Law,175
+118 / 2024 / S2,Other/unknown,247
+118 / 2025 / unknown session,Introduced,1
+118 / 2025 / unknown session,Committee/referral,2
+118 / 2025 / unknown session,Floor/calendar,3
+118 / 2025 / unknown session,House passage,0
+118 / 2025 / unknown session,Senate passage,0
+118 / 2025 / unknown session,Chamber return,0
+118 / 2025 / unknown session,Presented,0
+118 / 2025 / unknown session,Signed,65
+118 / 2025 / unknown session,Veto,0
+118 / 2025 / unknown session,Override passed,0
+118 / 2025 / unknown session,Override failed,0
+118 / 2025 / unknown session,Law,65
+118 / 2025 / unknown session,Other/unknown,0
+119 / 2025 / S1,Introduced,12305
+119 / 2025 / S1,Committee/referral,12056
+119 / 2025 / S1,Floor/calendar,1048
+119 / 2025 / S1,House passage,533
+119 / 2025 / S1,Senate passage,449
+119 / 2025 / S1,Chamber return,3
+119 / 2025 / S1,Presented,70
+119 / 2025 / S1,Signed,68
+119 / 2025 / S1,Veto,2
+119 / 2025 / S1,Override passed,0
+119 / 2025 / S1,Override failed,0
+119 / 2025 / S1,Law,68
+119 / 2025 / S1,Other/unknown,290
+119 / 2026 / S2,Introduced,7509
+119 / 2026 / S2,Committee/referral,8359
+119 / 2026 / S2,Floor/calendar,1156
+119 / 2026 / S2,House passage,484
+119 / 2026 / S2,Senate passage,389
+119 / 2026 / S2,Chamber return,4
+119 / 2026 / S2,Presented,76
+119 / 2026 / S2,Signed,74
+119 / 2026 / S2,Veto,0
+119 / 2026 / S2,Override passed,0
+119 / 2026 / S2,Override failed,2
+119 / 2026 / S2,Law,76
+119 / 2026 / S2,Other/unknown,168

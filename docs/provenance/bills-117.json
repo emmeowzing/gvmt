@@ -1,0 +1,145 @@
+{
+  "retrieved_at": "2026-11-13T10:32:52.901307+00:00",
+  "requested_congresses": "117",
+  "archives": [
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "local_file": "raw/BILLSTATUS-117-hr.zip",
+      "sha256": "658b2d280e4e7972c86bfd810ebff0c9bb61c115b242de8c8774034dea08de03",
+      "xml_records": 9698,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/s/BILLSTATUS-117-s.zip",
+      "local_file": "raw/BILLSTATUS-117-s.zip",
+      "sha256": "69561f19333de31afd2e288700757f3794ecffa35287b9fb86bb2d5d313a1294",
+      "xml_records": 5357,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hres/BILLSTATUS-117-hres.zip",
+      "local_file": "raw/BILLSTATUS-117-hres.zip",
+      "sha256": "2a915021d570e1de5592d5126be42ce3f02251a9252961c7ac98eb51d6796e72",
+      "xml_records": 1532,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/sres/BILLSTATUS-117-sres.zip",
+      "local_file": "raw/BILLSTATUS-117-sres.zip",
+      "sha256": "142052385a64f95bd08932bce3c467a9ccacc6d7fadc976e4a163b19ce9d2997",
+      "xml_records": 877,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hjres/BILLSTATUS-117-hjres.zip",
+      "local_file": "raw/BILLSTATUS-117-hjres.zip",
+      "sha256": "55855f0441d0e691691e5cd8f12b46375314ab4994e9744575f5e4eb343810f4",
+      "xml_records": 106,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/sjres/BILLSTATUS-117-sjres.zip",
+      "local_file": "raw/BILLSTATUS-117-sjres.zip",
+      "sha256": "857969d43fb4fa63f608bafbe43c297be05b65ffbb5f2c4d7180e7d2cb2f72a9",
+      "xml_records": 70,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hconres/BILLSTATUS-117-hconres.zip",
+      "local_file": "raw/BILLSTATUS-117-hconres.zip",
+      "sha256": "b2ffeb3405df10b506374abb213981ff171b66da8f0107eb44e121c6995e6e1c",
+      "xml_records": 125,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/sconres/BILLSTATUS-117-sconres.zip",
+      "local_file": "raw/BILLSTATUS-117-sconres.zip",
+      "sha256": "11af595b554ce90238f127319c2c0996706723df5fe126c6595b2d4c3bfb9223",
+      "xml_records": 52,
+      "error": ""
+    }
+  ],
+  "parse_errors": [],
+  "quarantined": [
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr10.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Speaker."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr11.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr12.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr13.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr14.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr15.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr16.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr17.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr2.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Speaker."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr20.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Minority Leader."
+    },
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+      "file": "BILLSTATUS-117hr9.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Reserved for the Speaker."
+    }
+  ],
+  "counts": {
+    "people": 555,
+    "bills": 17817,
+    "relationships": 232426,
+    "actions": 84050,
+    "related_bills": 17642
+  },
+  "limitations": [
+    "Current archive snapshot, not exhaustive historical Congress coverage.",
+    "Bill-mediated edges are not personal endorsements or evidence of private coordination.",
+    "Actions retain source text; no personal floor-mover edge inferred from unstructured text.",
+    "Cosponsorship withdrawal dates retained.",
+    "A member can have multiple chamber roles over time; person role is latest observed record, event retains source."
+  ]
+}

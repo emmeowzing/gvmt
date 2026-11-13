@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-11-13",
+  "citation": "Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet (2026). Voteview: Congressional Roll-Call Votes Database. https://voteview.com/",
+  "documentation": [
+    "https://voteview.com/articles/data_help_votes",
+    "https://voteview.com/articles/data_help_members",
+    "https://voteview.com/articles/data_help_rollcalls"
+  ],
+  "sources": [
+    {
+      "url": "https://voteview.com/static/data/out/members/HSall_members.csv",
+      "bytes": 6201455,
+      "sha256": "495aee958a00c83c6300548e5b197d9900e7230c8eb08358bcfe06d042191140"
+    },
+    {
+      "url": "https://voteview.com/static/data/out/rollcalls/HSall_rollcalls.csv",
+      "bytes": 29778797,
+      "sha256": "298007eec15253e17a683c495f1eddcf7d6885a6cd19bb39b55c1f6a10a1b693"
+    },
+    {
+      "url": "https://voteview.com/static/data/out/votes/HSall_votes.csv",
+      "bytes": 701951708,
+      "sha256": "458510df7ad34a5571f4cfdd8ff02e2f3c9dd376e695423f7fd48c68ed4c3023"
+    }
+  ],
+  "rollcalls": 113577,
+  "member_terms": 50935,
+  "unique_icpsr_ids": 12635,
+  "person_vote_rows": 26325153,
+  "cast_code_counts": {
+    "6": 8585042,
+    "9": 3208910,
+    "1": 14015618,
+    "2": 113246,
+    "8": 27054,
+    "5": 89469,
+    "7": 229538,
+    "3": 37823,
+    "4": 18453
+  },
+  "excluded_missing_or_future_event_rows": 0,
+  "excluded_nonlegislative_chamber_rows": 0,
+  "unmatched_member_rows": 79586,
+  "duplicate_term_rows": 0,
+  "excluded_future_or_undated_rollcalls": 0,
+  "date_min": "1789-05-16",
+  "date_max": "2026-11-11",
+  "congress_min": 1,
+  "congress_max": 119,
+  "limitations": [
+    "Third-party curated source, not a substitute for original-record validation.",
+    "Source rollnumber is not the House/Senate official roll number; use clerk_rollnumber/session for matching.",
+    "ICPSR IDs are not necessarily one-to-one with a human; crosswalk only with documented IDs.",
+    "Voice votes, quorum calls and vacated votes are not complete in this source.",
+    "Presidential positions are excluded: they are not congressional ballots.",
+    "Historical parties must not be projected onto modern D/R labels. Party codes 100 and 200 anchor modern alignment only."
+  ],
+  "unmatched_member_rows_explained": {
+    "presidential_position_not_legislative_ballot": 79586,
+    "unresolved": 0
+  },
+  "notes": "All 79,586 unmatched legislative-term rows correspond to documented President identities. They are preserved separately in excluded_source_positions.csv.gz, not counted as legislative ballots."
+}

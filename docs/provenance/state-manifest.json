@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/openstates/people",
+  "commit": "bcdda400007b22d92cc889ca946d44a4c9811a28",
+  "observed_at": "2026-11-13",
+  "states": 50,
+  "people": 19850,
+  "roles": 24595,
+  "committees": 2727,
+  "committee_edges": 33402,
+  "unresolved_edge_person_ids": [
+    "ocd-person/4c8ac73e-dca4-48ca-b50c-25d0d41425bc",
+    "ocd-person/9578948b-5af3-46fd-9567-8438c67fa148"
+  ],
+  "license": "CC0 per upstream README",
+  "limitations": [
+    "Snapshot categories reflect upstream curation, not independently checked current officeholding.",
+    "Term dates and party intervals are retained as supplied; blank is unknown, not ongoing proof.",
+    "Retired data is historical but not an exhaustive state history.",
+    "Committee membership is not endorsement, personal coordination, or co-sponsorship.",
+    "No bill or roll-call records included.",
+    "All 50 state directories processed; DC and territories are excluded from this state layer.",
+    "Staff and private family connections are not collected."
+  ]
+}

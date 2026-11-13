@@ -1,0 +1,77 @@
+{
+  "retrieved_at": "2026-11-13T10:28:05.195974+00:00",
+  "requested_congresses": "119",
+  "archives": [
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119-hr.zip",
+      "local_file": "raw/BILLSTATUS-119-hr.zip",
+      "sha256": "d65f94fe5fb86a6fa753c019210aca92eddcc94a947a6433e45b0f637b9d6974",
+      "xml_records": 11002,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119-s.zip",
+      "local_file": "raw/BILLSTATUS-119-s.zip",
+      "sha256": "1311ee21280608a32f36504194d69f5b17ddf4a446670489bace43a0f10bd318",
+      "xml_records": 5700,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hres/BILLSTATUS-119-hres.zip",
+      "local_file": "raw/BILLSTATUS-119-hres.zip",
+      "sha256": "a6f5867f8d968bb99ed05a62dcc6bdde19a7e08a4ba86f8b6e62f878776229d5",
+      "xml_records": 1658,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/sres/BILLSTATUS-119-sres.zip",
+      "local_file": "raw/BILLSTATUS-119-sres.zip",
+      "sha256": "3c57cdf52a274640900f1ca3f6ceb8c8866985941e6969e80953c6c973b6f147",
+      "xml_records": 958,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119-hjres.zip",
+      "local_file": "raw/BILLSTATUS-119-hjres.zip",
+      "sha256": "e996cb39f45463258000151861943dcf861bb6067920612e9854c85c3f4ba398",
+      "xml_records": 221,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/sjres/BILLSTATUS-119-sjres.zip",
+      "local_file": "raw/BILLSTATUS-119-sjres.zip",
+      "sha256": "8f98685609cb321bda36d34583812c4978c8c29048fff1e9e492e4988eda0a85",
+      "xml_records": 221,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119-hconres.zip",
+      "local_file": "raw/BILLSTATUS-119-hconres.zip",
+      "sha256": "3f1424bc49c81dcb6b1a65e9faffa2e51df1d87b4188a988d43d06a344575263",
+      "xml_records": 126,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/sconres/BILLSTATUS-119-sconres.zip",
+      "local_file": "raw/BILLSTATUS-119-sconres.zip",
+      "sha256": "4b878dc733b019cbf07eb98cc5348e37eac521b9d29527b80c345a650300b3d5",
+      "xml_records": 41,
+      "error": ""
+    }
+  ],
+  "parse_errors": [],
+  "counts": {
+    "people": 554,
+    "bills": 19927,
+    "relationships": 205771,
+    "actions": 81822,
+    "related_bills": 15062
+  },
+  "limitations": [
+    "Current archive snapshot, not exhaustive historical Congress coverage.",
+    "Bill-mediated edges are not personal endorsements or evidence of private coordination.",
+    "Actions retain source text; no personal floor-mover edge inferred from unstructured text.",
+    "Cosponsorship withdrawal dates retained.",
+    "A member can have multiple chamber roles over time; person role is latest observed record, event retains source."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "retrieved_at": "2026-11-13",
+  "scope": "Current official Congress roster plus president/SCOTUS; separate FJC 2026-10-23 ongoing-service snapshot",
+  "counts": {
+    "congress": 539,
+    "house": 439,
+    "senate": 100,
+    "executive_scotus": 10,
+    "fjc_ongoing_services": 1468,
+    "fjc_unique_people": 1461,
+    "fjc_active": 850,
+    "fjc_senior": 618
+  },
+  "exceptions": [
+    {
+      "type": "vacancy_or_unresolved",
+      "source": "house-current.xml",
+      "district": "FL20"
+    },
+    {
+      "type": "vacancy_or_unresolved",
+      "source": "house-current.xml",
+      "district": "TX23"
+    }
+  ],
+  "source_freshness_note": "https://www.fjc.gov/history/judges says updates paused; current through October 23, 2026",
+  "sha256": {
+    "house-current.xml": "84458803178118dd612e41ff119daf2976e59d9f96780d8c794eba52d717711d",
+    "senate-current.xml": "7f376988905d98db71ae8d0ceef40c984437e714cc898234d2e70d20f240cc50",
+    "fjc-service.csv": "50746c3143661d38ecf385906472617bf92b823c4d708960cb4fbee095b58777",
+    "fjc-judges.csv": "46093d0d1b376301bcc4a50d50873784808128796f1dc35e80c532a82f9f4a44",
+    "legislators-current.yaml": "fcd8e7f3b8b8286d99056a2be95907c7f6bce4d2dce069a074aa2f6970ecc717"
+  }
+}
