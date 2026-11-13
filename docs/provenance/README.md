@@ -13,6 +13,7 @@ A missing row is not evidence that an action or relationship never existed. Terr
 - [Supreme Court direction](supreme-court.md) and [official-opinion ruling pilot](../../studies/court-rulings/README.md) ([source manifest](../../data/court-rulings/manifest.json))
 - [Federal roll calls](federal-votes.md)
 - [Election outcomes and chamber control](elections.md)
+- [Campaign finance study and attribution method](../../studies/campaign-finance/README.md) ([source manifests and reviewed filing evidence](campaign-finance/))
 - [Federal measures and actions](federal-bills.md)
 - [State coverage](states.md)
 - [State executive roles](state-executive.md) and [state court source inventory](state-judiciary.md)

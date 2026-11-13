@@ -1,0 +1,2 @@
+transaction_id,committee_id,organization_id,organization_kind,transaction_date,filing_received_date,amount,transaction_type,amendment_key,revision,record_status,amendment_status,aggregation_status,source_url
+4020120231721955219,C00420935,C00550392,registered_committee,2023-01-26,2023-01-31,2500,organization_receipt,C00550392|TER|SB23.4253,0,active,verified_latest,verified_additive,https://api.open.fec.gov/v1/schedules/schedule_b/?api_key=DEMO_KEY&committee_id=C00550392&two_year_transaction_period=2024&per_page=100

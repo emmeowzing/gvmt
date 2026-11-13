@@ -1,0 +1,2 @@
+candidate_id,bioguide_id,valid_from,valid_to,match_method,verification_status,source_url
+H6CA22125,M001165,2023-01-03,2023-12-31,documented_exact_id,verified,https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-historical.yaml

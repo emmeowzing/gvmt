@@ -1,0 +1,19 @@
+{
+  "source_url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-historical.yaml",
+  "sha256": "ea7a1e35e7854418033b155420b522d3cefffc9763b67d7044cde45b8e49a355",
+  "record": {
+    "bioguide_id": "M001165",
+    "fec_candidate_ids": [
+      "H6CA22125"
+    ],
+    "icpsr": 20703,
+    "latest_recorded_term": {
+      "type": "rep",
+      "start": "2023-01-03",
+      "end": "2023-12-31",
+      "state": "CA",
+      "district": 20
+    }
+  },
+  "interpretation": "Documented exact ID bridge, not official FEC/Bioguide crosswalk. Latest recorded House term bounds only; committee association is separate exact-event evidence. Retrospective source verification, not historical source-vintage proof."
+}

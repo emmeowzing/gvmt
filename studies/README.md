@@ -4,6 +4,7 @@
 - [Whole directed graph](whole-graph/README.md): How do all documented connections flow between node types?
 - [All-source evidence graph](federal/all_source_evidence_graph.png): How does the available network change when historical roster records are included? This view uses the selected Congress's bill edges, not all historical bill edges at once.
 - [Federal roll-call clustering and alignment](federal/rollcall_patterns.png): Which voting patterns cluster together, and how much evidence supports each alignment score?
+- [Federal campaign finance](campaign-finance/README.md): Which disclosed contributions can be traced from committees to candidates and compared with later votes?
 - [Elections and congressional voting](elections/README.md): How do pre-election voting patterns relate to the next recorded seat outcomes?
 - [Congress-by-Congress roll-call patterns](congresses/INDEX.md): How did recorded vote patterns differ within each Congress?
 - [Current cross-party sponsorship](federal/current_cross_party_bridges.png): Who shares the most bill sponsorship memberships across party lines in this Congress?
