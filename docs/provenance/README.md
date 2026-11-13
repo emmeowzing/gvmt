@@ -23,3 +23,9 @@ Per-row URLs and machine-readable manifests accompany the normalized datasets. T
 - Oregon 2025R1: [official legislative snapshot source manifest](oregon-2025R1.json), [separate judiciary and executive directory sources](oregon-branch-sources.json), [scope and reproduction](../../studies/states/or/2025R1/README.md).
 
 - [Historical coverage since January 1 2000](../../studies/historical-coverage/README.md)
+
+- Oregon 2003 House: [bounded index-mediated journal evidence](oregon-2003-journal.json) and [adapter scope](../../studies/states/or/2003-journal/README.md). One passage sample and separate corrections; raw PDF unavailable, no complete-session coverage.
+
+- Oregon 2000 judiciary: [official archive index and capture methodology](oregon-court-index-2000.md), [raw response manifest](../../data/states/or/2000-court-index/manifest.json), and [study coverage](../../studies/states/or/2000-court-index/README.md). Indexed records are not individual judicial votes.
+
+- [Lower-court disposition study](../../studies/lower-court-rulings/README.md) and [official opinion PDF pins](../../data/lower-court-rulings/source_manifest.json): five source-checked state and federal appellate decisions, separate from recorded judge positions.

@@ -16,3 +16,7 @@ Source: pinned Open States People snapshot; source categories are not a live ros
 [2025 regular session workflow and voting study](2025R1/README.md)
 
 [2007 regular session workflow and voting study](2007R1/README.md)
+
+[2003 House journal vote evidence](2003-journal/README.md)
+
+[2000 Oregon Supreme Court and Court of Appeals archive index](2000-court-index/README.md)

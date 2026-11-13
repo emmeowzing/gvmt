@@ -1,0 +1,90 @@
+[
+  {
+    "path": "raw/p17027coll3-2000-1.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll3/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/1/0/0/json",
+    "sha256": "8d850593c9a3f0ed4019d34c2b70a32e71cd49f72925aa91cdefbda64eadf760",
+    "bytes": 22629,
+    "response_total": 128,
+    "response_records": 100,
+    "start": 1,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll3-2000-101.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll3/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/101/0/0/json",
+    "sha256": "c52230bbcaf544c3bbc1f6a7525129dab86a3a0cb03a91e043513e23df912da9",
+    "bytes": 6427,
+    "response_total": 128,
+    "response_records": 28,
+    "start": 101,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll5-2000-1.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll5/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/1/0/0/json",
+    "sha256": "f51c96baa40500ccb0a5c8aabea86b7c9b9c2feb36d77d6983f29e33df406b86",
+    "bytes": 21573,
+    "response_total": 590,
+    "response_records": 100,
+    "start": 1,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll5-2000-101.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll5/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/101/0/0/json",
+    "sha256": "c50ae7de5fdb43a248d18e1b25a3533fcfe282e3bc34ba04ae519001d5eed020",
+    "bytes": 21474,
+    "response_total": 590,
+    "response_records": 100,
+    "start": 101,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll5-2000-201.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll5/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/201/0/0/json",
+    "sha256": "406cf3eceecf51707189474ad4d73e917f346ab728cf20b9d727759a8a7f8ccc",
+    "bytes": 21394,
+    "response_total": 590,
+    "response_records": 100,
+    "start": 201,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll5-2000-301.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll5/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/301/0/0/json",
+    "sha256": "0cdb6dd6516adb103924661b7c5e43c0ac5650c701cbde32713b81bcbffa6f7a",
+    "bytes": 21541,
+    "response_total": 590,
+    "response_records": 100,
+    "start": 301,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll5-2000-401.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll5/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/401/0/0/json",
+    "sha256": "b3306667fa057268f0e4e5d3dc826ce20088a37b1b100b479efae1e5becf4bad",
+    "bytes": 21467,
+    "response_total": 590,
+    "response_records": 100,
+    "start": 401,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  },
+  {
+    "path": "raw/p17027coll5-2000-501.json",
+    "url": "https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmQuery/p17027coll5/dated^2000^all^and/title!dated!type!cita!relispt!judge/dated/100/501/0/0/json",
+    "sha256": "bdf03e62f34595a66755fa9dc3d1182c0b491219ddc227f1496fcf3b0dea28db",
+    "bytes": 19335,
+    "response_total": 590,
+    "response_records": 90,
+    "start": 501,
+    "capture_batch_completed_utc": "2026-11-13T15:19:13.288405+00:00",
+    "individual_response_retrieved_utc": null
+  }
+]

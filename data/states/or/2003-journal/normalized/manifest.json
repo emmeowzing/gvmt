@@ -1,0 +1,17 @@
+{
+  "source_url": "https://www.oregonlegislature.gov/chief-clerk/Documents/chiefclerk_2003_house_journal.pdf",
+  "source_pdf_sha256": null,
+  "reviewed_fixture_sha256": "d1ffa211095f12e6d47d7f5bcf1027dedcce263ffbb5cd7972532660c574e21b",
+  "evidence_level": "index_mediated_excerpt",
+  "roll_calls": 1,
+  "named_observations": 13,
+  "unnamed_yeas": 47,
+  "unapplied_correction_notices": 3,
+  "complete_session": false,
+  "complete_dated_roster": false,
+  "artifacts": {
+    "aggregate-votes.csv": "de8a774da4c4809d6ae77f4d9c03502f53d7261501cd580fa46ced810d435eca",
+    "named-observations.csv": "e87f7f280d2552cca2363e598575d36704bd66217037787c243a11eb275aea3b",
+    "unapplied-corrections.json": "1212ccbc0bc29676a0ffa95cb84025d149cc44dea1187b49a3b46a2b70120af4"
+  }
+}

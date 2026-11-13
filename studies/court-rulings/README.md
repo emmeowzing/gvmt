@@ -36,3 +36,5 @@ Court PDFs are official slip-opinion versions with revision notices. Hashes esta
 
 ## Limitations
 Purposefully selectedthree cases demonstrate law/agency-review joins and both6–3/7–2 coalitions; NOT a representative sample or evidence of ideological shift. Need a larger, documented sampling frame and issue-level legal coding before aggregate estimates. No causal inference about Congress, presidents, donors, staff or justices. Nonparticipation excluded from voting denominators; no judicial misconduct inference.
+
+For lower courts, see the separate [Oregon and federal appellate disposition study](../lower-court-rulings/README.md).

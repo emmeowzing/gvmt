@@ -1,0 +1,31 @@
+{
+  "year": 2000,
+  "mode": "network_capture",
+  "checked_utc": "2026-11-13T15:19:13.288405+00:00",
+  "collections": [
+    {
+      "collection": "p17027coll3",
+      "reported_index_matches": 128,
+      "captured_unique_records": 128,
+      "pages": 2,
+      "record_types": {
+        "Opinion": 104,
+        "Petitions for review": 24
+      },
+      "whole_court_year_completeness": "not_established"
+    },
+    {
+      "collection": "p17027coll5",
+      "reported_index_matches": 590,
+      "captured_unique_records": 590,
+      "pages": 6,
+      "record_types": {
+        "AWOP": 27,
+        "BANC": 12,
+        "Opinion": 551
+      },
+      "whole_court_year_completeness": "not_established"
+    }
+  ],
+  "no_vote_inference": true
+}
