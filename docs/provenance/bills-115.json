@@ -1,12 +1,12 @@
 {
-  "retrieved_at": "2026-11-13T10:31:32.130496+00:00",
+  "retrieved_at": "2026-11-13T11:39:55.848450+00:00",
   "requested_congresses": "115",
   "archives": [
     {
       "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/115/hr/BILLSTATUS-115-hr.zip",
       "local_file": "raw/BILLSTATUS-115-hr.zip",
       "sha256": "493b4a6974af962abde28ce49ce0a2f084e4cce8d63fac7acb241fe91c6a45f3",
-      "xml_records": 7394,
+      "xml_records": 7393,
       "error": ""
     },
     {
@@ -60,12 +60,20 @@
     }
   ],
   "parse_errors": [],
+  "quarantined": [
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/115/hr/BILLSTATUS-115-hr.zip",
+      "file": "BILLSTATUS-115hr3354.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "Interior and Environment, Agriculture and Rural Development, Commerce, Justice, Science, Financial Services and General Government, Homeland Security, Labor, Health and Human Services, Education, State and Foreign Operations, Transportation, Housing and Urban Development, Defense, Military Construction and Veterans Affairs, Legislative Branch, and Energy and Water Development Appropriations Act, 2018"
+    }
+  ],
   "counts": {
     "people": 558,
-    "bills": 13556,
-    "relationships": 182594,
-    "actions": 77662,
-    "related_bills": 14842
+    "bills": 13555,
+    "relationships": 182593,
+    "actions": 77303,
+    "related_bills": 14791
   },
   "limitations": [
     "Current archive snapshot, not exhaustive historical Congress coverage.",

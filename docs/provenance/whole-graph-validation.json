@@ -1,0 +1,7 @@
+{
+  "nodes": 1135506,
+  "edges": 3433605,
+  "all_endpoints_present": true,
+  "aggregate_equals_full_edges": true,
+  "partition_hashes_valid": true
+}

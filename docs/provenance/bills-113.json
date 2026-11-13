@@ -1,12 +1,12 @@
 {
-  "retrieved_at": "2026-11-13T10:31:05.711020+00:00",
+  "retrieved_at": "2026-11-13T11:39:54.652566+00:00",
   "requested_congresses": "113",
   "archives": [
     {
       "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hr/BILLSTATUS-113-hr.zip",
       "local_file": "raw/BILLSTATUS-113-hr.zip",
       "sha256": "0182b94de536510f06828eb33cdfda80d2cf4efb5d8345bc2799c1d63592bbc5",
-      "xml_records": 5885,
+      "xml_records": 5884,
       "error": ""
     },
     {
@@ -60,12 +60,20 @@
     }
   ],
   "parse_errors": [],
+  "quarantined": [
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hr/BILLSTATUS-113-hr.zip",
+      "file": "BILLSTATUS-113hr4200.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "SBIC Advisers Relief Act of 2014"
+    }
+  ],
   "counts": {
     "people": 552,
-    "bills": 10637,
-    "relationships": 152597,
-    "actions": 59963,
-    "related_bills": 11634
+    "bills": 10636,
+    "relationships": 152587,
+    "actions": 59947,
+    "related_bills": 11632
   },
   "limitations": [
     "Current archive snapshot, not exhaustive historical Congress coverage.",

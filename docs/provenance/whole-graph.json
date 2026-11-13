@@ -1,0 +1,425 @@
+{
+  "nodes": 1135506,
+  "edges": 3433605,
+  "node_types": {
+    "Federal/other public person": 5648,
+    "State public person": 19850,
+    "State committee": 2727,
+    "Federal measure": 173663,
+    "Bill action": 933200,
+    "Unresolved endpoint": 2,
+    "Public organization": 218,
+    "State chamber/office": 198
+  },
+  "partitions": [
+    {
+      "file": "edges-108.csv.gz",
+      "edges": 234806,
+      "bytes": 5362562,
+      "sha256": "8abe983de376ee87821bbd217afa1bb1fd3aebab57359c0e9fd257c15220e78c"
+    },
+    {
+      "file": "edges-109.csv.gz",
+      "edges": 259317,
+      "bytes": 5881334,
+      "sha256": "8e869ccd21874960af8aeada61cdfb2cbc12c26284f27298cd51eb869c49818e"
+    },
+    {
+      "file": "edges-110.csv.gz",
+      "edges": 313784,
+      "bytes": 7216424,
+      "sha256": "49061e2d1d03c7cd9644a0176e0209a4781f6c6fed2c704ce881ec13733551ce"
+    },
+    {
+      "file": "edges-111.csv.gz",
+      "edges": 284520,
+      "bytes": 6589472,
+      "sha256": "be74d76e9fb5bb74b9983e67ffe95137ec89b573897dfd68f0748e39b31b84d5"
+    },
+    {
+      "file": "edges-112.csv.gz",
+      "edges": 222001,
+      "bytes": 5037746,
+      "sha256": "7be1a6b010067ecf3dfafa7427501cc25bc7f3cc80cdaf11558cbcc7820ddba0"
+    },
+    {
+      "file": "edges-113.csv.gz",
+      "edges": 224166,
+      "bytes": 5174642,
+      "sha256": "3106f7396a2a4f0e73e8235c4efb1449860559d751f93e172ce4b503d9733646"
+    },
+    {
+      "file": "edges-114.csv.gz",
+      "edges": 253786,
+      "bytes": 5790236,
+      "sha256": "94145f6e82d78f50bd586e2a5f4e315cdf98d431a1180b37337a43d0bffb6a23"
+    },
+    {
+      "file": "edges-115.csv.gz",
+      "edges": 274687,
+      "bytes": 6263182,
+      "sha256": "62b20e66a0ae7556e5cb819e0ed83ad4b895fb02731b39a61a349905b30a920f"
+    },
+    {
+      "file": "edges-116.csv.gz",
+      "edges": 333746,
+      "bytes": 7732043,
+      "sha256": "1b73d09d2849d64ca9fbae618a532a79e9e0f41560f030fe2219490cf1e9c001"
+    },
+    {
+      "file": "edges-117.csv.gz",
+      "edges": 334118,
+      "bytes": 7703476,
+      "sha256": "54e7477aeb1dd8cd15e871634748119851bf57f4a712ef273753351a9f9bb724"
+    },
+    {
+      "file": "edges-118.csv.gz",
+      "edges": 329747,
+      "bytes": 7552938,
+      "sha256": "d07373b0b02c2b38ed6bb12a598f75e3767a05afff7749b705ea52cba77d06e8"
+    },
+    {
+      "file": "edges-119.csv.gz",
+      "edges": 302655,
+      "bytes": 6927447,
+      "sha256": "73a62b07eaf49d67cc961025304538755605daea806af38dce8e3abf520533ba"
+    },
+    {
+      "file": "edges-state-committees.csv.gz",
+      "edges": 33402,
+      "bytes": 1662978,
+      "sha256": "2494bee8a78ed2285225ffd8371e5edbbb101c06467cb5b1397867b5617020da"
+    },
+    {
+      "file": "edges-documented-actors-and-staff.csv.gz",
+      "edges": 106,
+      "bytes": 1830,
+      "sha256": "a82f53e883ef36f29dec011a9ec164e036a471b8f031a2310704c85633a51dc6"
+    },
+    {
+      "file": "edges-documented-service.csv.gz",
+      "edges": 32764,
+      "bytes": 1266041,
+      "sha256": "c42ca578bca2c1159abbdc4f66fe6f161eca1547bf68d0bca1d186ccc17bbbf7"
+    }
+  ],
+  "input_files": [
+    {
+      "path": "/tmp/gvmt-work/federal/people_current_default.csv",
+      "sha256": "528d5237e0c02655b9f7ef06a9236549a14388bccd4d564a2860fd2e585252ac"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/judiciary_people_history.csv",
+      "sha256": "9bf58ff55e61b764b2476381388e3806cadbd68b3e828488a0360a7a28e3f798"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/people_current_default.csv",
+      "sha256": "528d5237e0c02655b9f7ef06a9236549a14388bccd4d564a2860fd2e585252ac"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/executive_scotus_current.csv",
+      "sha256": "de1fab3d55d698fe53358cd35f9c0d528c156d80e78aa8b52085e297a63ef538"
+    },
+    {
+      "path": "/tmp/gvmt-work/project/data/federal/people.csv",
+      "sha256": "731e665120efa9ebab735897897e3ebb16d13b39e6587f6b6ba6def0d2820b4d"
+    },
+    {
+      "path": "/tmp/gvmt-work/project/data/federal/roster-people-official.csv",
+      "sha256": "89521d62dd971fe32e4b11c0bab65f15787ece1d1c74e92357b24c597c933ba9"
+    },
+    {
+      "path": "/tmp/gvmt-work/project/data/federal/roster-people-executive.csv",
+      "sha256": "3dae8b077fdf1331dc62cf578935d745b191b89a97ebd5feef02fc6240adbeaf"
+    },
+    {
+      "path": "/tmp/gvmt-work/states/data/state_people.csv",
+      "sha256": "1c4581956e1a6bc7d3f5f9f820a52202d36a1a62b1ba24fdcdd6b525534e8793"
+    },
+    {
+      "path": "/tmp/gvmt-work/states/data/state_organizations.csv",
+      "sha256": "344b40728216988225d5271c1f2196a2b6e7a2e4bcbd9ac5990729690b1f44a4"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/federal_service_history.csv",
+      "sha256": "c364ec5eeaca8b747277dc8d2aa74002aafb97307cffff0095ffa865e6be415c"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/108/people.csv",
+      "sha256": "267e84c51080d83fdbebf3283e8811c63cd276862322c48f0660db83b76af5d0"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/108/bills.csv",
+      "sha256": "927fe2e78115bff8908aaed69ac49def2891af688c9657c11b4341f721d11f4e"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/108/relationships.csv",
+      "sha256": "32d50f04c17160bc2eb33f6fd67fe236aa6d7b76441d0fcc41d0e6d3e8045933"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/108/actions.csv",
+      "sha256": "5bcbb9ac08a87352781ab49536280c112929d93e055663cafe6a9843ec20f446"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/108/related_bills.csv",
+      "sha256": "cabe7d20a4d412f65a78d9d65a130acdeedd05cf0124a7a079276cfc19076d1e"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/109/people.csv",
+      "sha256": "9c264655186422e264b344e03a0a40f0f4cb543302d861f5330e9b3ac8d6767e"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/109/bills.csv",
+      "sha256": "b1d7ca249592a895a69bc0d7bc3f16cce99da31026d582338d7d8634d160db5d"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/109/relationships.csv",
+      "sha256": "12d75b0d0215baee869ff207091e60220a6df4e4803539c4d14a5999f30747ab"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/109/actions.csv",
+      "sha256": "075706d177c1c79ca698523ee3b5c2aa098ffc1d773a7ba2d7c05a69ce2673f3"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/109/related_bills.csv",
+      "sha256": "180dd45a435e91d0d64b105fbfe5f9b3fb07ab9ef40b8cf0edbd1d4ab7feef6c"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/110/people.csv",
+      "sha256": "b4da721c3a661aaebf7156b7767d5010582449d9480a7685f4f3b64333b46e1d"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/110/bills.csv",
+      "sha256": "0c62f35efef7dc6f0b3fa5c25dfef1aa4d9268202c5e3b9be740fa2161b32817"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/110/relationships.csv",
+      "sha256": "92be977b0363ab20ff06e90bd4660d93ed38afd2bde73dcabe50590c34491dca"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/110/actions.csv",
+      "sha256": "e44d9bb7f35a4b9927fa045863e398e0308e2820542c3be204a10fbb124cdcd5"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/110/related_bills.csv",
+      "sha256": "4e8d4f1bf90a989ccf916b3f23b178331625998db71b5b5a25cfdcbf46975ea7"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/111/people.csv",
+      "sha256": "c492566f00ce4b15ed082febfc3763f532c8a66d52904c758d1ab973f19150c8"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/111/bills.csv",
+      "sha256": "8a0cbfa80968304e4750480bc05783167582148582f95c5e514f75323210e594"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/111/relationships.csv",
+      "sha256": "47ee70642a3e896970a341b96dc7a3d56baf90033f034118f5589d31dfde48ec"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/111/actions.csv",
+      "sha256": "5a8f40503923041eba0cf39e920430b5223e3cb58397f13d652f11567e065658"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/111/related_bills.csv",
+      "sha256": "85a51c1be96da14a0371d83959bcbcadcd8c78bcd4528d0e7b36ecce65a0ab34"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/112/people.csv",
+      "sha256": "d4fc234fc37763dcc16d2e822d67bd7459a0b42e8b0f55ae974c39bf3dba4340"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/112/bills.csv",
+      "sha256": "8da58db3d2bfe1058d01a4273a860cf7236099fcd88e2c0df466b9d3c4b9453e"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/112/relationships.csv",
+      "sha256": "7295f828025a41e4adb2106ce227e95bf3eb0afab16183705fedec6ed736ee9a"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/112/actions.csv",
+      "sha256": "b31446d6342ffb325fd428823853dcb8b29c40d3339bf52b643bc9993c70ad35"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/112/related_bills.csv",
+      "sha256": "9284e2b593f6950b81fcca4bf61c985d1f9f92babc93e8152dfc9a1814c48660"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/113/people.csv",
+      "sha256": "3d255d970c2595f87836323eb92e593ef6b6b894156a31476fb08d4da29236ff"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/113/bills.csv",
+      "sha256": "73b50ac26ec33ec60fa7073031fd1e3061fd612f8012a2e6f9a387a2d3289e48"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/113/relationships.csv",
+      "sha256": "916425601823d8ab6efdc912c4d1df3d3826e98e5c3577da20ea5b191d406dac"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/113/actions.csv",
+      "sha256": "aefa70820c874443299a541f7294e74511960c509d5d19690fd2020c8de27e80"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/113/related_bills.csv",
+      "sha256": "8e2bc7ba27eb32ff93a1effb226ccecb546bd366bf61c9964b486be74f8635eb"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/114/people.csv",
+      "sha256": "c7f97da43afd7b612421cd143fdf10f0cfd37e43358588dc42f860f325aa54a7"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/114/bills.csv",
+      "sha256": "1a871c5de40f89a9757d962a90dcaae3716222a6640274c1ef35e0cf58e8cfa4"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/114/relationships.csv",
+      "sha256": "06f5a0a018fdcc4ea7b9a5dd69be7c13f14e70883890b221144bf5301509c64d"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/114/actions.csv",
+      "sha256": "5e488da2969a966db97fb056d381c9f8d64778e58eb62a4fe63eb2e4718ca502"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/114/related_bills.csv",
+      "sha256": "649dd46fddcb641a8b60f993fa4a28d9976f4d07bceeafff2cf675cc02f0c063"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/115/people.csv",
+      "sha256": "5ba3ef647d931646ccd78225180a2b509899269b39383e8a4e6609e286f43bf2"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/115/bills.csv",
+      "sha256": "420033c97772813768581ead4f78172f1a3417a88bb7cd276c6af65d74b88dfa"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/115/relationships.csv",
+      "sha256": "d6ae4584ab61e4b760840c5256340524fdaea11b05b06df1b258b1b78d09b815"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/115/actions.csv",
+      "sha256": "88d6ba10107d44bd5022bd3736ec584955321b7e333072ba46e278fa1e349d59"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/115/related_bills.csv",
+      "sha256": "a077d4425f187707ae2045b5248b0b223c55da7bc23357cca7c610b76f83d742"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/116/people.csv",
+      "sha256": "7916d104238f0d1412fd66b9d4d473aed01292e491f5c592bb947df78d8f68de"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/116/bills.csv",
+      "sha256": "c0372fac5d9a8fbf3637c80acabc832f208870f8711dcf401fe3797f83517556"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/116/relationships.csv",
+      "sha256": "ba5a601d2b41350e4f8b7bed8f4ce70d471bda5179ae8a7ca5d17bf43cd333cc"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/116/actions.csv",
+      "sha256": "05e7c79805d4aa0c947eae0b4a80b157fb117797fddd2b808e689a61dba64df0"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/116/related_bills.csv",
+      "sha256": "3593244693916e67ef1616c7e4917a56e2121c939cf3f0f35e02bdb3c7ec5d0e"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/117/people.csv",
+      "sha256": "78e059d0b20f29716f82aab180e5f0e36c353e0b7518e3b1607993e7923158af"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/117/bills.csv",
+      "sha256": "4624cf443647badfd01bafebeccb0640dadfaedfd68b0d4c8a593f1b2bf0190d"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/117/relationships.csv",
+      "sha256": "a028130c6032a4505c38bf2e0117ff90edd77e7d4c48fc7fd06d562d6cd78547"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/117/actions.csv",
+      "sha256": "fa1fe822d510a4a29d4cc9024928b14996c4415b081302ceb226dfb45f05e504"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/117/related_bills.csv",
+      "sha256": "875fbe826e563813781d666e5c4c5f1c9d3952c7c80fd0841df8be7878cf6d49"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/118/people.csv",
+      "sha256": "deb483d832020c8818d9abba679ffb035bb026a7ebcc28db783968d5115a35fe"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/118/bills.csv",
+      "sha256": "a77e6e4c30a1e325c61ceb0f02c6ab000c88dcdc175d8a172b24776118476b5f"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/118/relationships.csv",
+      "sha256": "c43564f4dc85c9d28b23bcbab632e751f34fda68a67bea81a39023eef180e0bf"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/118/actions.csv",
+      "sha256": "fdecfc8108e2453d6ac670b43baf5deec6a7e0d729084466d5b874eec9131fef"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/118/related_bills.csv",
+      "sha256": "273deca922330f608ed8b5aac4103b301768971b7c8eb238d8fb3afdab0c318e"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/people.csv",
+      "sha256": "f76322eb533d74f2865593ac93bab64342560948e18bca9e0bfd1e0f5bdac2d9"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/bills.csv",
+      "sha256": "8b31c0ddc0c66be48cfc31c3ec82ff0a3d29d9f824f4c2a77e25da62549ffbd2"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/relationships.csv",
+      "sha256": "635c61d66a979bbf25f944a748ce21abe56f7e0176868cdbf10b8fcaec090b3c"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/actions.csv",
+      "sha256": "d6bc4d13f18be46b45f7ecae1b500d00a2100a700810e974bc83c923d6c55dbe"
+    },
+    {
+      "path": "/tmp/gvmt-work/bills/related_bills.csv",
+      "sha256": "6d3287c0bc135ee6984c82ed96c56d0c486c3f07ccee61dfc4cc257023a4ee45"
+    },
+    {
+      "path": "/tmp/gvmt-work/states/data/state_relationships.csv",
+      "sha256": "47b5b6c42b6475aabb56662b64bc5415b632c55306eab8f495a92f22950cc6f6"
+    },
+    {
+      "path": "/tmp/gvmt-work/project/data/federal/relationships.csv",
+      "sha256": "dfe721b5904baa4ae2fa4e551dcd795cc2a4dac965fd2986de654b9c5270f59f"
+    },
+    {
+      "path": "/tmp/gvmt-work/project/data/federal/roster-relationships-office.csv",
+      "sha256": "96b0af864adc44e954420b278a56f7bacd69d33b7fc00cbedb0fc91dcce1d8e6"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/federal_service_history.csv",
+      "sha256": "c364ec5eeaca8b747277dc8d2aa74002aafb97307cffff0095ffa865e6be415c"
+    },
+    {
+      "path": "/tmp/gvmt-work/states/data/state_roles.csv",
+      "sha256": "befd561aafdd611ac8fdc95a882fb10e93c0bd2ab87e7af7b117fa324a71e6a2"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/people_current_default.csv",
+      "sha256": "528d5237e0c02655b9f7ef06a9236549a14388bccd4d564a2860fd2e585252ac"
+    },
+    {
+      "path": "/tmp/gvmt-work/federal/executive_scotus_current.csv",
+      "sha256": "de1fab3d55d698fe53358cd35f9c0d528c156d80e78aa8b52085e297a63ef538"
+    },
+    {
+      "path": "/tmp/gvmt-work/project/data/federal/roster-people-executive.csv",
+      "sha256": "3dae8b077fdf1331dc62cf578935d745b191b89a97ebd5feef02fc6240adbeaf"
+    }
+  ],
+  "node_file_sha256": "d45235489cc24d085aaab80bc5963fe41398bd942ef21341321f06a2302d2ddf",
+  "sampled": false,
+  "scope": "All collected 108\u2013119 bill sponsorship, actions and related measures; all50-state committee membership and role records; sourced federal judicial service, staff and executive/current rosters. Not all government relationships. Vote similarity is not a directed relationship. Historical records are not all simultaneous. Unresolved endpoints retained as stubs. No name-based identity merges.",
+  "aggregation": "Every emitted multiedge counted exactly once by endpoint type and relation; no subsampling. Plot aggregates relation types for arrows; CSV preserves relation-specific counts.",
+  "action_semantics": "Bill\u2192recorded action does not assign an actor; only separately documented actors have person\u2192bill edges."
+}

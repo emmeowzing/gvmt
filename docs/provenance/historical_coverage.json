@@ -84,13 +84,13 @@
       "congress": 113,
       "status": "complete",
       "people": 552,
-      "bills": 10637,
-      "relationships": 152597,
-      "actions": 59963,
-      "related_bills": 11634,
+      "bills": 10636,
+      "relationships": 152587,
+      "actions": 59947,
+      "related_bills": 11632,
       "archives_ok": 8,
       "archives_requested": 8,
-      "coverage_sha256": "0cb198b5bf6d720d20b280600e1d58e39579f5b4f3161b4717ce871fb2d64ab9",
+      "coverage_sha256": "dbcc76f726385e8cdd902d6865098ac1b3145a909a29d750a040c5ca206a9865",
       "coverage_path": "113/coverage.json"
     },
     {
@@ -110,13 +110,13 @@
       "congress": 115,
       "status": "complete",
       "people": 558,
-      "bills": 13556,
-      "relationships": 182594,
-      "actions": 77662,
-      "related_bills": 14842,
+      "bills": 13555,
+      "relationships": 182593,
+      "actions": 77303,
+      "related_bills": 14791,
       "archives_ok": 8,
       "archives_requested": 8,
-      "coverage_sha256": "0ea642881437976ef66f680e1908fc6cda736715d002f1587b02c385d70efcbf",
+      "coverage_sha256": "5b1b74fae32ffb65efa89bec1813383032194cf27c9455b2ec7ae9bb2d961529",
       "coverage_path": "115/coverage.json"
     },
     {
@@ -173,11 +173,10 @@
     }
   ],
   "totals": {
-    "bills": 173663,
-    "relationships": 2281269,
-    "actions": 933575,
-    "related_bills": 152928
+    "bills": 173661,
+    "relationships": 2281258,
+    "actions": 933200,
+    "related_bills": 152875
   },
-  "note": "People count is per-Congress, not a deduplicated historic total. Completeness covers files in the requested official bulk archive snapshot only, not every political action or earlier Congress.",
-  "deduplicated_people": 1452
+  "note": "People count is per-Congress, not a deduplicated historic total. Completeness covers files in the requested official bulk archive snapshot only, not every political action or earlier Congress."
 }

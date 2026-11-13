@@ -5,3 +5,5 @@
 - [Congressional Record](https://www.govinfo.gov/app/collection/crec): selected floor actions independently traced in the pilot. Generic action descriptions are not used to infer an actor.
 
 Dates and Congress/session bins are explicit. A return between chambers or to an earlier stage is a loop in the aggregated stage graph, not a backwards-in-time event. If same-day order is unverified, it is not inferred. The latest Congress is incomplete by definition.
+
+The final normalized capture excludes reserved-number records with no valid measure identifier. Corrected totals: 173,661 measures, 2,281,258 sponsorship records, 933,200 action records, and 152,875 related-measure links. Earlier provisional counts included invalid placeholders.
