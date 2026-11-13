@@ -55,22 +55,31 @@ def render_history(out, drifts, comparison):
     fig.text(.5,.035,'All qualifying ranked officials; descending absolute prior-career/latest change within chamber, person-ID tiebreak.\n* Source party-code change observed. Gaps mean unavailable evidence, not zero. Reference behavior is descriptive, not an obligation.\nParty switches may move the reference; these rankings do not establish ideological change.',ha='center',fontsize=10)
     fig.savefig(page_dir/filename,dpi=140);pdf.savefig(fig);plt.close(fig)
  write(out/'actual_vs_party_history_index.csv',index)
- # Compact all-member overview; the indexed pages provide every name and exact order.
- fig,axes=plt.subplots(1,4,figsize=(18,14));fig.suptitle('All ranked officials: historical actual and party-reference alignment',fontsize=20,y=.98)
- fig.text(.5,.945,'How does actual voting compare with contemporary party peers across every qualifying official?',ha='center',fontsize=12)
+ render_history_overview(out,groups,lookup,index,comparison)
+
+def render_history_overview(out,groups,lookup,index,comparison):
+ """Shared full observed-cohort Congress axis; empty bins stay unavailable."""
+ import matplotlib.pyplot as plt
+ import numpy as np
+ years=[int(r['congress']) for r in comparison];xx=list(range(min(years),max(years)+1))
+ fig,axes=plt.subplots(2,2,figsize=(24,22),squeeze=False)
+ fig.suptitle('All ranked officials: historical actual and party-reference alignment',fontsize=24,y=.98)
+ fig.text(.5,.95,'How does actual voting compare with contemporary party peers across every observed Congress?',ha='center',fontsize=14)
  for j,(ch,group) in enumerate(groups.items()):
-  years=sorted({c for p in group for c in lookup[(p['person_id'],ch)]});xx=list(range(min(years),max(years)+1))
   for k,(key,label) in enumerate([('actual_alignment',r'Actual $A_t$'),('empirical_own_caucus_reference',r'Party reference $P_t$')]):
-   ax=axes[j*2+k];matrix=np.full((len(group),len(xx)),np.nan)
+   ax=axes[j,k];matrix=np.full((len(group),len(xx)),np.nan)
    for row,p in enumerate(group):
     for col,c in enumerate(xx):
      value=lookup[(p['person_id'],ch)].get(c,{}).get(key,'')
      if value!='':matrix[row,col]=float(value)
    cmap=plt.get_cmap('coolwarm_r').copy();cmap.set_bad('#dddddd')
-   im=ax.imshow(matrix,aspect='auto',interpolation='none',cmap=cmap,vmin=-1,vmax=1,extent=[xx[0]-.5,xx[-1]+.5,len(group)+.5,.5]);ax.set(title=ch+' | '+label,xlabel='Congress',ylabel='Ordered official (see page index)');ax.xaxis.set_major_locator(MaxNLocator(integer=True,nbins=6))
- fig.subplots_adjust(top=.89,bottom=.15,wspace=.35,right=.89);cb=fig.colorbar(im,cax=fig.add_axes([.92,.20,.015,.60]));cb.set_label(r'Alignment: $-1$ Republican / $+1$ Democratic')
- fig.text(.5,.045,'All '+str(len(index))+' qualifying ranked officials. Rows ordered by descending absolute drift within chamber; same order in each paired panel.\nGray = unavailable. Every name, rank, sample count and page is in actual_vs_party_history_index.csv.\nSee the complete labeled history-pages or PDF. Party changes and changing agendas are not proof of ideological change.',ha='center',fontsize=10)
- fig.savefig(out/'actual_vs_party_history.png',dpi=180);plt.close(fig)
+   im=ax.imshow(matrix,aspect='auto',interpolation='none',cmap=cmap,vmin=-1,vmax=1,extent=[xx[0]-.5,xx[-1]+.5,len(group)+.5,.5])
+   ax.set(title=ch+' | '+label,xlabel='Congress (all observed-cohort periods)',ylabel='Ordered official (see page index)')
+   ax.set_xticks(xx);ax.set_xticklabels([str(c) for c in xx],rotation=45,ha='right',fontsize=10)
+ fig.subplots_adjust(top=.91,bottom=.12,left=.07,wspace=.16,hspace=.19,right=.88)
+ cb=fig.colorbar(im,cax=fig.add_axes([.92,.21,.012,.60]));cb.set_label(r'Alignment: $-1$ Republican / $+1$ Democratic',fontsize=13)
+ fig.text(.5,.045,'All '+str(len(index))+' qualifying ranked officials, ordered by descending absolute drift within chamber; identical row order in paired panels.\nCommon chronological axis: Congresses '+str(xx[0])+'–'+str(xx[-1])+'. Every bin shown; gray = unavailable, never zero. Earlier Congresses lack current-cohort evidence.\nEvery name, sample count and page is in actual_vs_party_history_index.csv and the labeled pages/PDF.\nParty switches and changing agendas do not establish ideological change.',ha='center',fontsize=12)
+ fig.savefig(out/'actual_vs_party_history.png',dpi=180);fig.savefig(out/'actual_vs_party_history_overview.pdf');plt.close(fig)
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--votes',type=Path,required=True);p.add_argument('--roster',type=Path,required=True);p.add_argument('--terms',type=Path,required=True);p.add_argument('--alignment',type=Path,required=True,help='career_alignment.py alignment_by_congress_chamber.csv');p.add_argument('--out',type=Path,default=Path('drift-study'));p.add_argument('--min-caucus-votes',type=int,default=5);p.add_argument('--min-member-votes',type=int,default=30);a=p.parse_args();assert a.min_caucus_votes>0 and a.min_member_votes>0;a.out.mkdir(parents=True,exist_ok=True)
