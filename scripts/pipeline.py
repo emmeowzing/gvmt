@@ -77,6 +77,9 @@ def render(snapshot,out,work,congress,session):
  action_files=sorted((snapshot/'bills').glob('*/actions.csv.gz'))
  if not action_files:raise SystemExit('Missing lifecycle action tables')
  run('lifecycle.py','--actions',*action_files,'--end-date',m['as_of'],'--output',work/'lifecycle')
+ run('build_whole_graph.py','--snapshot',snapshot,'--out',work/'whole-graph')
+ run('verify_whole_graph.py','--snapshot',work/'whole-graph')
+ for n in ('whole-directed-graph.png','aggregate_flows.csv'):copy(work/'whole-graph'/n,out/'whole-graph')
  for n in ['bill-lifecycle.png','annual_stage_counts.csv','code_mapping_observed.csv']:copy(work/'lifecycle'/n,out/'legislative-lifecycle')
  run('career_alignment.py','--votes',snapshot/'votes'/'votes-by-congress','--terms',snapshot/'votes'/'member_terms.csv',
      '--roster',snapshot/'federal'/'congress_current.csv','--out',out/'federal')
