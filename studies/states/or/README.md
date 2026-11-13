@@ -12,3 +12,5 @@
 | Unresolved committee member IDs | 0 |
 
 Source: pinned Open States People snapshot; source categories are not a live roster guarantee. State bill histories, roll-call alignment, and K-means are **not collected** in this study. No blank value is imputed as zero.
+
+[2025 regular session workflow and voting study](2025R1/README.md)
