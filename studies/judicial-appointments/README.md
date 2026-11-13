@@ -15,3 +15,5 @@ Scope includes Supreme Court, district courts, courts of appeals, historical cir
 Only public professional-service fields are exported. No demographic biography fields, private relationships or inferred ideological labels are included.
 
 The 4,768 distinct source Seat ID strings are not asserted to be 4,768 enduring physical seat lineages. FJC strings are preserved without stripping suffixes or inventing successor-seat joins. A verified seat-lineage crosswalk is a separate future step.
+
+[Historical federal judicial service and opinion sources since 2000](history-2000/README.md)

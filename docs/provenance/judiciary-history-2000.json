@@ -1,0 +1,65 @@
+[
+  {
+    "path": "sources/federal-judicial-service.csv",
+    "url": "https://www.fjc.gov/sites/default/files/history/federal-judicial-service.csv",
+    "sha256": "50746c3143661d38ecf385906472617bf92b823c4d708960cb4fbee095b58777",
+    "bytes": 1639186,
+    "retrieved_or_verified_utc": "2026-11-13T14:17:47.902756+00:00"
+  },
+  {
+    "path": "sources/fjc-export.html",
+    "url": "https://www.fjc.gov/node/7436",
+    "sha256": "ea3c5a45bcd0d621c91cc553d724089ddc14874967af9d522364ee6de5ff0d7c",
+    "bytes": 55755,
+    "retrieved_or_verified_utc": "2026-11-13T14:17:51.908373+00:00"
+  },
+  {
+    "path": "sources/fjc-scope.html",
+    "url": "https://www.fjc.gov/history/judges/biographical-directory-article-iii-federal-judges-about-directory",
+    "sha256": "cf3496ef432a54dee07b2904cacd7e0c130742b138d80598dff7e5593b916d54",
+    "bytes": 58407,
+    "retrieved_or_verified_utc": "2026-11-13T14:17:56.576978+00:00"
+  },
+  {
+    "path": "sources/govinfo-coverage.html",
+    "url": "https://www.govinfo.gov/help/uscourts",
+    "sha256": "0465159c9a115174968fed882328ea912f63f4f1c237549b962c86437a01c054",
+    "bytes": 133676,
+    "retrieved_or_verified_utc": "2026-11-13T14:17:59.971993+00:00"
+  },
+  {
+    "path": "sources/ca6-date-search.html",
+    "url": "https://www.opn.ca6.uscourts.gov/opinions/opiniondate.php",
+    "sha256": "6b3533fc9fd618e1ceb102e2ed14d5c47177133b6b4de4eb7c656e1cd1023ace",
+    "bytes": 23113,
+    "retrieved_or_verified_utc": "2026-11-13T14:18:02.257784+00:00"
+  },
+  {
+    "path": "sources/ca1-2000-index.html",
+    "url": "https://www.ca1.uscourts.gov/opn/aci?page=705",
+    "sha256": "b3b678646930c6e0cfdb3da28b52d62a0fc177a05b24e09cb788088060853470",
+    "bytes": 47659,
+    "retrieved_or_verified_utc": "2026-11-13T14:18:02.403439+00:00"
+  },
+  {
+    "path": "sources/ca1-2000-opinion-1.pdf",
+    "url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/99-1758-01A.pdf",
+    "sha256": "1b5e02105c2efb71e78ee87d16627c8d7b655c4ad8addf0a9e1a3ff93771c8b9",
+    "bytes": 29836,
+    "retrieved_or_verified_utc": "2026-11-13T14:18:20.615532+00:00"
+  },
+  {
+    "path": "sources/ca1-2000-opinion-2.pdf",
+    "url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/99-1701-01A.pdf",
+    "sha256": "4468de8e57be939f02692bdcea3d1fc7c64dee4bb68173349f54e37a314931b8",
+    "bytes": 21510,
+    "retrieved_or_verified_utc": "2026-11-13T14:18:24.489982+00:00"
+  },
+  {
+    "path": "sources/ca1-2000-opinion-3.pdf",
+    "url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/98-2046-01A.pdf",
+    "sha256": "1b27356bbcd52b48a113e83a88ece5793bdd1a0eec979ecdb61d292fae005f86",
+    "bytes": 64524,
+    "retrieved_or_verified_utc": "2026-11-13T14:18:26.294837+00:00"
+  }
+]

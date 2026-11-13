@@ -1,0 +1,33 @@
+{
+  "target_start": "2000-01-01",
+  "state": "Oregon",
+  "official_api_session_inventory": {
+    "source_url": "https://api.oregonlegislature.gov/odata/odataservice.svc/LegislativeSessions?%24format=json&%24orderby=BeginDate&%24inlinecount=allpages&%24select=SessionKey%2CSessionName%2CBeginDate%2CEndDate&%24top=1000",
+    "sha256": "95f61e7ad5c4fe90c55c717ee3e9d7b47603519fb86e6a9d9ca8604d6e7cb71b",
+    "source_count": 41,
+    "retrieved_rows": 41,
+    "earliest_session": "2007R1",
+    "earliest_begin_date": "2007-01-08"
+  },
+  "requested_early_key_probes": "2000R1 and2001R1 return zero in allfive queried tables; they are probe keys, NOT proof there was a regular session in2000 or that state activity was absent.",
+  "official_older_archives": [
+    {
+      "source_url": "https://www.oregonlegislature.gov/bills_laws/Pages/archived-bills.aspx",
+      "verified_scope": "Official page states archived legislative bills1995\u20132006. Read through public-web tool; download/index enumeration not completed.",
+      "normalized_records": 0
+    },
+    {
+      "source_url": "https://sos.oregon.gov/archives/records/Pages/committee-records-inventory.aspx",
+      "verified_scope": "Official inventory explicitly includes1999\u20132001 interim and2001 regular-session committee minutes/exhibits/audio. Inventory existence does not establish digitized or normalized completeness.",
+      "normalized_records": 0
+    }
+  ],
+  "collection_session": "2007R1",
+  "gaps": [
+    "2000-01-01 through2006-12-31: no normalized vote/action data delivered here; official document/archive route still required",
+    "2008\u20132024 and other sessions are inventoried, not collected by this tranche",
+    "This is Oregon only, not all50 states",
+    "Historical judiciary and executive service intervals are not established by this legislative API. Never project current judicial roster backward."
+  ],
+  "observed_at": "2026-11-13T14:18:36.075390+00:00"
+}

@@ -21,3 +21,5 @@ A missing row is not evidence that an action or relationship never existed. Terr
 Per-row URLs and machine-readable manifests accompany the normalized datasets. The manifests record exact fetched inputs, timestamps or dates, and checksums where available. Use the README for reference scope and the manifest for reproducibility.
 
 - Oregon 2025R1: [official legislative snapshot source manifest](oregon-2025R1.json), [separate judiciary and executive directory sources](oregon-branch-sources.json), [scope and reproduction](../../studies/states/or/2025R1/README.md).
+
+- [Historical coverage since January 1 2000](../../studies/historical-coverage/README.md)

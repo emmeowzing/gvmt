@@ -1,0 +1,4 @@
+event_id,state,biennium,chamber,bill_id,motion,vote_date,yea,nay,absent,excused,source_url
+WA:1999-00:House:HB 2400:7:2000-01-31,WA,1999-00,House,HB 2400,Final Passage,2000-01-31,97,0,0,1,https://wslwebservices.leg.wa.gov/legislationservice.asmx/GetRollCalls?biennium=1999-00&billNumber=2400
+WA:1999-00:House:HB 2400:6:2000-03-08,WA,1999-00,House,HB 2400,Final Passage,2000-03-08,97,1,0,0,https://wslwebservices.leg.wa.gov/legislationservice.asmx/GetRollCalls?biennium=1999-00&billNumber=2400
+WA:1999-00:Senate:HB 2400:14:2000-03-02,WA,1999-00,Senate,HB 2400,Final Passage,2000-03-02,48,0,0,1,https://wslwebservices.leg.wa.gov/legislationservice.asmx/GetRollCalls?biennium=1999-00&billNumber=2400

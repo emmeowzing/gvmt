@@ -1,0 +1,83 @@
+{
+  "scope": "Bounded pilot, not statewide historical completion",
+  "date_floor": "2000-01-01",
+  "washington": {
+    "legislature": 56,
+    "biennium": "1999-00",
+    "sessions": [
+      {
+        "kind": "regular",
+        "start": "2000-01-10",
+        "end": "2000-03-09"
+      },
+      {
+        "kind": "first extra",
+        "start": "2000-03-10",
+        "end": "2000-04-07"
+      },
+      {
+        "kind": "second extra",
+        "start": "2000-04-24",
+        "end": "2000-04-27"
+      }
+    ],
+    "inventory_versions": 4838,
+    "inventory_unique_bill_numbers": 4152,
+    "sample_bill_number": 2400,
+    "sample_events": 3,
+    "sample_member_votes": 245,
+    "sample_date_min": "2000-01-31",
+    "sample_date_max": "2000-03-08",
+    "tests": [
+      "Member-choice counts equal all four official group counts per rollcall",
+      "Unique event/member keys",
+      "Actual vote dates >= date floor"
+    ],
+    "gaps": [
+      "Inventory lists bills active during2000, including1999 carryovers; it is not2000 introduction or vote coverage.",
+      "Only HB2400 rollcalls collected; all other bill voting histories uncollected.",
+      "HB1000 API returns empty array; not proof all historical votes absent.",
+      "Source member IDs retained; no cross-state/current roster identity inference, party inferred nowhere.",
+      "No sponsorship edges or complete historical roster collected."
+    ]
+  },
+  "minnesota": {
+    "election_date": "2000-11-07",
+    "certification_date": "2000-11-21",
+    "status": "Official XLS downloaded and hash recorded, not yet normalized",
+    "landing_url": "https://www.sos.mn.gov/elections-voting/election-results/2000/2000-general-election-results/2000-precinct-results-spreadsheet/",
+    "coverage_warning": "Filed candidates for President/Senator; only major party candidates for US House/State Senate/State House. Non-total-voting statistics explicitly unverified."
+  },
+  "sources": [
+    {
+      "file": "wa2000_inventory.xml",
+      "url": "https://wslwebservices.leg.wa.gov/legislationservice.asmx/GetLegislationByYear?year=2000",
+      "sha256": "c6b4a268ccd063b563a6feb83fb4135ac80f2afdbe07c6a4fa0e07f127985a3c",
+      "bytes": 2280953
+    },
+    {
+      "file": "wa_rollcalls_1000.xml",
+      "url": "https://wslwebservices.leg.wa.gov/legislationservice.asmx/GetRollCalls?biennium=1999-00&billNumber=1000",
+      "sha256": "0edf795a732e3f2655eafd855bfe7c1f8f7da2abef37f6def0ef434c2513e0cf",
+      "bytes": 200
+    },
+    {
+      "file": "wa_rollcalls_2400.xml",
+      "url": "https://wslwebservices.leg.wa.gov/legislationservice.asmx/GetRollCalls?biennium=1999-00&billNumber=2400",
+      "sha256": "54a3ae27236c6744fd9e1f8722f25a4204fb5b89761fe55130544389425d55e8",
+      "bytes": 33610
+    },
+    {
+      "file": "wa_sessions.pdf",
+      "url": "https://leg.wa.gov/media/zabdgzzy/history-of-session-dates_2026.pdf",
+      "sha256": "6a689c7dce4b4e3895be1d4714682bd6d8ade8afa5d5103f4fe7f7b858c3a60f",
+      "bytes": 967162
+    },
+    {
+      "file": "mn2000_results.xls",
+      "url": "https://www.sos.mn.gov/media/1545/2000_general_results.xls",
+      "sha256": "b60f6c01f2aa2b8e75c448d770280a3be6db5cdf499166aab5d41bfdab8b641f",
+      "bytes": 2293760
+    }
+  ]
+}

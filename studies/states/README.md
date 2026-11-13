@@ -1,6 +1,6 @@
 # State studies
 
-One directory for each of the 50 states. Directory and committee coverage is not state bill or vote coverage.
+One directory for each of the 50 states. Directory and committee coverage is not complete state bill or vote coverage.
 
 - [Alabama](al/README.md)
 - [Alaska](ak/README.md)
@@ -56,3 +56,5 @@ One directory for each of the 50 states. Directory and committee coverage is not
 ## Three-branch coverage
 
 The [state executive tranche](../../data/state-executive/people.csv) and [official court-source inventory](../../data/state-judiciary/state_inventory.csv) extend the state layer beyond legislatures. Court names are currently verified for three states only. These are not complete state-level executive or judicial rosters. See [source limitations](../../docs/provenance/README.md).
+
+[Historical coverage since January 1 2000](../historical-coverage/README.md)
