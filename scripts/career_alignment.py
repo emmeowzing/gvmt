@@ -6,6 +6,12 @@ import argparse,csv,gzip,json,re,math,hashlib
 from pathlib import Path
 from collections import defaultdict,Counter
 
+def normalize_party(value):
+ try:
+  number=float(value)
+  return str(int(number)) if math.isfinite(number) and number.is_integer() else str(value)
+ except (ValueError,TypeError):return str(value)
+
 def read(path):
  with (gzip.open(path,'rt',newline='') if str(path).endswith('.gz') else open(path,newline='')) as f:yield from csv.DictReader(f)
 def caucus_delta(ballot,ds,dn,rs,rn,minimum):
@@ -30,7 +36,7 @@ def main():
  roster={r.get('bioguide_id') or r['person_id'].removeprefix('bioguide:'):r for r in read(a.roster) if (r.get('bioguide_id') or r.get('person_id','').startswith('bioguide:'))}
  mapping={};relevant=set();term_chambers=defaultdict(set)
  for t in read(a.terms):
-  c=int(t['congress']);key=(c,t['chamber'],t['person_id']);pid='bioguide:'+t['bioguide_id'] if t['bioguide_id'] else t['person_id'];val=(pid,t['party_code'])
+  c=int(t['congress']);key=(c,t['chamber'],t['person_id']);pid='bioguide:'+t['bioguide_id'] if t['bioguide_id'] else t['person_id'];val=(pid,normalize_party(t['party_code']))
   if key in mapping and mapping[key]!=val:raise ValueError('Conflicting source term mapping '+str(key))
   mapping[key]=val;term_chambers[c].add(t['chamber'])
   if t['bioguide_id'] in roster:relevant.add(c)
@@ -84,11 +90,11 @@ def main():
  (a.out/'career_alignment_method.json').write_text(json.dumps(metadata,indent=2))
  import matplotlib;matplotlib.use('Agg')
  import matplotlib.pyplot as plt
- plt.rcParams.update({'font.family':'serif','font.serif':['Garamond','DejaVu Serif']})
+ plt.rcParams.update({'font.family':'serif','font.serif':['Garamond','DejaVu Serif'],'mathtext.fontset':'dejavuserif'})
  fig,axes=plt.subplots(1,2,figsize=(14,7));fig.suptitle('Current officeholders: career versus recent voting alignment',fontsize=18,y=.98);fig.text(.5,.92,f'How does each member\'s observed career compare with the {latest}th Congress?',ha='center',fontsize=12)
  for ax,ch in zip(axes,['House','Senate']):
   rr=[r for r in results if ch in r['current_chamber'] and r['status']=='scored_both'];x=[r['career_alignment'] for r in rr];y=[r['latest_alignment'] for r in rr]
-  scatter=ax.scatter(x,y,s=[12+min(60,math.sqrt(r['latest_n_scored'])) for r in rr],c=y,cmap='coolwarm_r',vmin=-1,vmax=1,alpha=.65,edgecolors='none');ax.plot([-1,1],[-1,1],color='.4',ls='--',lw=1);ax.set(xlim=(-1.05,1.05),ylim=(-1.05,1.05),xlabel='Career alignment (includes latest Congress)',ylabel=f'{latest}th Congress alignment',title=f'{ch}: {len(rr)} scored current members');ax.grid(alpha=.15)
- fig.subplots_adjust(top=.83,bottom=.20,wspace=.28);fig.text(.5,.09,'−1 Republican-caucus / +1 Democratic-caucus alignment. Own ballot excluded from reference.\nObserved actual Yea/Nay votes only; career comparison is descriptive, not ideological or causal.',ha='center',fontsize=10);fig.savefig(a.out/'career_alignment.png',dpi=180);plt.close(fig)
+  scatter=ax.scatter(x,y,s=[12+min(60,math.sqrt(r['latest_n_scored'])) for r in rr],c=y,cmap='coolwarm_r',vmin=-1,vmax=1,alpha=.65,edgecolors='none');ax.plot([-1,1],[-1,1],color='.4',ls='--',lw=1);ax.set(xlim=(-1.05,1.05),ylim=(-1.05,1.05),xlabel=r'Career alignment $A_{\mathrm{career}}$ (includes latest)',ylabel=rf'{latest}th Congress alignment $A_{{{latest}}}$',title=f'{ch}: {len(rr)} scored current members');ax.grid(alpha=.15)
+ fig.subplots_adjust(top=.83,bottom=.20,wspace=.28);fig.text(.5,.09,'$-1$ Republican-caucus / $+1$ Democratic-caucus alignment. Own ballot excluded from reference.\nObserved actual Yea/Nay votes only; career comparison is descriptive, not ideological or causal.',ha='center',fontsize=10);fig.savefig(a.out/'career_alignment.png',dpi=180);plt.close(fig)
  print(json.dumps({'roster':len(roster),'both_scored':metadata['both_scored'],'output':str(a.out)}))
 if __name__=='__main__':main()

@@ -6,7 +6,9 @@
 - [Current cross-party sponsorship](federal/current_cross_party_bridges.png): Who shares the most bill sponsorship memberships across party lines in this Congress?
 - [Historical roll-call coverage](federal/historical_coverage.png): How does the observed voting record change over time?
 - [Career vs. common-Congress alignment](federal/career_alignment.png): How do current members compare across their own careers and the same Congress?
+- [Voting relative to party](party-drift/README.md): How do actual votes compare with observed caucus behavior, and how does that gap change?
 - [Bill lifecycle](legislative-lifecycle/bill-lifecycle.png): Which stages recur, and where do measures move next?
+- [Congress and presidential actions](cross-branch/README.md): What happened to measures introduced by each party?
 - [All 50 states](states/README.md): State-by-state public roster and committee membership studies. State bills and voting are not yet covered.
 
 The default roster is sourced from current chamber and executive/judicial directories. The separately dated Article III snapshot is available in the data; its freshness does not meet the strict current default. Unlinked nodes indicate missing relationship evidence, not social isolation.

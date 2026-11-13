@@ -74,6 +74,9 @@ def render(snapshot,out,work,congress,session):
  for n in ['bill-lifecycle.png','annual_stage_counts.csv','code_mapping_observed.csv']:copy(work/'lifecycle'/n,out/'legislative-lifecycle')
  run('career_alignment.py','--votes',snapshot/'votes'/'votes-by-congress','--terms',snapshot/'votes'/'member_terms.csv',
      '--roster',snapshot/'federal'/'congress_current.csv','--out',out/'federal')
+ run('party_drift.py','--votes',snapshot/'votes'/'votes-by-congress','--terms',snapshot/'votes'/'member_terms.csv',
+     '--roster',snapshot/'federal'/'congress_current.csv','--alignment',out/'federal'/'alignment_by_congress_chamber.csv',
+     '--out',out/'party-drift')
 def main():
  p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='mode',required=True)
  for n in ('capture','verify','render'):
