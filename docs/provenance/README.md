@@ -10,7 +10,7 @@ A missing row is not evidence that an action or relationship never existed. Terr
 ## Reference index
 
 - [Federal officeholders](federal-officeholders.md)
-- [Supreme Court direction](supreme-court.md)
+- [Supreme Court direction](supreme-court.md) and [official-opinion ruling pilot](../../studies/court-rulings/README.md) ([source manifest](../../data/court-rulings/manifest.json))
 - [Federal roll calls](federal-votes.md)
 - [Election outcomes and chamber control](elections.md)
 - [Federal measures and actions](federal-bills.md)

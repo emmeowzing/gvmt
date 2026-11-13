@@ -12,6 +12,7 @@
 - [Voting relative to party](party-drift/README.md): How do actual votes compare with observed caucus behavior, and how does that gap change?
 - [Bill lifecycle](legislative-lifecycle/bill-lifecycle.png): Which stages recur, and where do measures move next?
 - [Congress and presidential actions](cross-branch/README.md): What happened to measures introduced by each party?
+- [Federal court rulings pilot](court-rulings/README.md): Which justices joined judgments involving three federal statutes?
 - [Federal judicial appointments](judicial-appointments/README.md): Which presidents are linked to recorded federal court appointments?
 - [Bill sponsorship balance](bill-sponsorship/README.md): How does recorded party support vary across measures?
 - [All 50 states](states/README.md): State-by-state public roster and committee membership studies. State bills and voting are not yet covered.

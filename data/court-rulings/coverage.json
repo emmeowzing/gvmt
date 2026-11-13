@@ -1,0 +1,12 @@
+{
+  "cases": 3,
+  "justices": 9,
+  "justice_case_records": 27,
+  "participating_votes": 26,
+  "statutory_links": 3,
+  "graph_nodes": 15,
+  "graph_edges": 30,
+  "method": "hand-reviewed official opinion/docket pilot; source-page guards; no ideology inference",
+  "lower_federal_courts": 0,
+  "complete_court_history": false
+}

@@ -74,8 +74,13 @@ def render(snapshot,out,work,congress,session):
  rendered=out/'congresses'/f'congress-{selected:03}.png'
  if rendered.exists():shutil.copy2(rendered,out/'federal'/'rollcall_patterns.png')
  run('render_states.py','--data',snapshot/'states','--out',out/'states')
+ # The curated, source-pinned ruling pilot is a small versioned dataset in the checkout.
+ run('plot_court_rulings.py','--data',ROOT/'data'/'court-rulings','--out',out/'court-rulings')
  action_files=sorted((snapshot/'bills').glob('*/actions.csv.gz'))
  if not action_files:raise SystemExit('Missing lifecycle action tables')
+ start,end=m['congresses']
+ run('cross_branch_legislation.py','--source',snapshot/'bills','--output',out/'cross-branch',
+     '--congresses',f'{start}-{end}','--snapshot-date',m['as_of'],'--summary-only')
  run('lifecycle.py','--actions',*action_files,'--end-date',m['as_of'],'--output',work/'lifecycle')
  run('build_whole_graph.py','--snapshot',snapshot,'--out',work/'whole-graph')
  run('verify_whole_graph.py','--snapshot',work/'whole-graph')
