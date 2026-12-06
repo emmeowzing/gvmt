@@ -1,0 +1,18 @@
+{
+  "excluded_vote_rows": {
+    "no_valid_candidate_identity_at_vote": 10151,
+    "not_actual_yea_nay": 271
+  },
+  "quarantined_transactions": [],
+  "mapped_transaction_rows": 1,
+  "joined_rows": 17,
+  "coverage_warning": "Absence of a matched observed receipt does not establish no financing. This is a selected exact-ID cohort, not a national denominator. Same-day receipts excluded; reporting/as-of leakage requires independent source-vintage audit.",
+  "scope": "One donor-reported PAC disbursement and one exact-ID-linked House member; February2023 actual roll calls only. Not a national sample, receipt ledger, complete financing net or causal analysis.",
+  "donor_source_perspective": "PAC-reported candidate contribution, not independent recipient ScheduleA verification",
+  "refund_coverage": "Not established beyond this selected event; observed net amount is not a claim of true cumulative net financing.",
+  "no_control_group": true,
+  "public_knowledge_caveat": "Transaction day Jan26 and public filing Jan31 both strictly precede included votes; identity and amendment evidence verified retrospectively, not archival real-time vintage.",
+  "identity_evidence_sha256": "c1dd2ea93c26a5cc9e8843409209845a22f0a3677a668150d1baa3226046e91d",
+  "finance_input_sha256": "1d94262ed63bd534dac968a6fef8737943b3275742993f056ccd887db5eb17e5",
+  "votes_input_sha256": "9e82b8e158e3820eb1754970e9f5475be0b031b722eb3f04d58e2be90b5898dc"
+}

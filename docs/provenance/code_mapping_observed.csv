@@ -1,0 +1,208 @@
+code,type,stage,observations
+,,Other/unknown,1093
+,Calendars,Floor/calendar,9271
+,Calendars,Introduced,795
+,Committee,Committee/referral,127516
+,Discharge,Committee/referral,3226
+,Floor,Chamber return,142
+,Floor,Committee/referral,3
+,Floor,Floor/calendar,19721
+,Floor,Introduced,4704
+,Floor,Senate passage,5568
+,IntroReferral,Committee/referral,62195
+,IntroReferral,Introduced,60
+,IntroReferral,Other/unknown,2325
+,ResolvingDifferences,Chamber return,368
+,ResolvingDifferences,Other/unknown,918
+,Veto,Floor/calendar,50
+,Veto,Override failed,12
+,Veto,Override passed,6
+1000,IntroReferral,Introduced,110515
+10000,IntroReferral,Introduced,60941
+10025,IntroReferral,Introduced,235
+1010,Committee,Committee/referral,115
+1025,IntroReferral,Introduced,2378
+14000,Committee,Committee/referral,7106
+14500,Committee,Committee/referral,3147
+14900,Committee,Committee/referral,450
+17000,Floor,Senate passage,12474
+18000,Floor,Floor/calendar,44
+19500,NotUsed,Chamber return,344
+19500,NotUsed,Other/unknown,226
+20500,NotUsed,Chamber return,228
+20500,NotUsed,Other/unknown,50
+20800,ResolvingDifferences,Other/unknown,179
+20900,ResolvingDifferences,Other/unknown,125
+21000,ResolvingDifferences,Other/unknown,123
+22000,ResolvingDifferences,Other/unknown,1
+23000,ResolvingDifferences,Other/unknown,117
+28000,President,Presented,4355
+31000,President,Veto,49
+32000,Veto,Override passed,6
+33000,Veto,Override failed,21
+34000,Veto,Override passed,6
+35000,Veto,Override failed,12
+36000,BecameLaw,Law,8473
+41000,BecameLaw,Law,24
+5000,Committee,Committee/referral,9577
+5500,Committee,Committee/referral,2370
+8000,Floor,Chamber return,6
+8000,Floor,House passage,15725
+80000,NotUsed,Other/unknown,1
+9000,Floor,Floor/calendar,212
+B00100,IntroReferral,Other/unknown,18923
+B00200,Floor,Floor/calendar,2
+E20000,Floor,Presented,4355
+E30000,President,Other/unknown,3
+E30000,President,Signed,4302
+E30000,President,Veto,49
+E40000,President,Law,4195
+H11100,IntroReferral,Committee/referral,148064
+H11100,IntroReferral,Introduced,1260
+H11100-A,IntroReferral,Committee/referral,8508
+H11200,IntroReferral,Other/unknown,146
+H11210,IntroReferral,Other/unknown,743
+H12100,Committee,Committee/referral,1881
+H12200,Committee,Committee/referral,7680
+H12210,Committee,Committee/referral,112
+H12300,Discharge,Committee/referral,2370
+H12410,Calendars,Floor/calendar,7024
+H12420,Calendars,Floor/calendar,2121
+H12430,Calendars,Floor/calendar,31
+H12440,Calendars,Floor/calendar,31
+H12450,Discharge,Committee/referral,12
+H12490,Discharge,Committee/referral,1
+H12700,Floor,Chamber return,9
+H12700,Floor,Committee/referral,1
+H12700,Floor,Floor/calendar,1490
+H14000,Floor,Floor/calendar,3330
+H15000,Floor,Floor/calendar,1957
+H17000,Discharge,Committee/referral,173
+H1B000,Floor,Chamber return,58
+H1B000,Floor,Floor/calendar,461
+H1B000,Floor,House passage,4
+H1L210,Floor,Chamber return,5
+H1L210,Floor,Committee/referral,1
+H1L210,Floor,Floor/calendar,1942
+H1L220,Floor,Floor/calendar,1292
+H1L310,Floor,Floor/calendar,5
+H25200,ResolvingDifferences,Other/unknown,126
+H27200,Committee,Committee/referral,69
+H29800,Floor,Floor/calendar,14
+H2E000,Floor,Floor/calendar,12
+H30000,Floor,Committee/referral,2
+H30000,Floor,Floor/calendar,21851
+H30000,Floor,Introduced,9
+H30200,Floor,Floor/calendar,976
+H30230,Calendars,Floor/calendar,1
+H30300,Floor,Floor/calendar,10621
+H30500,Floor,Floor/calendar,20
+H30520,Floor,Floor/calendar,3
+H30800,Floor,Floor/calendar,90
+H30830,Calendars,Floor/calendar,4
+H30831,Calendars,Floor/calendar,4
+H30840,Discharge,Committee/referral,2
+H30841,President,Other/unknown,3
+H30850,Calendars,Floor/calendar,1
+H30851,Calendars,Floor/calendar,1
+H31400,Floor,Floor/calendar,9
+H32020,Floor,Floor/calendar,716
+H32030,Floor,Floor/calendar,2
+H32031,Floor,Floor/calendar,2
+H32040,Floor,Floor/calendar,9
+H32050,Floor,Floor/calendar,712
+H32310,Floor,Floor/calendar,37
+H32311,Floor,Floor/calendar,36
+H32330,Floor,Floor/calendar,7
+H32331,Floor,Floor/calendar,7
+H32340,Floor,Floor/calendar,609
+H32341,Floor,Floor/calendar,609
+H32350,Floor,Floor/calendar,16
+H32351,Floor,Floor/calendar,14
+H32400,Floor,Floor/calendar,718
+H32500,Floor,Floor/calendar,191
+H32600,Floor,Floor/calendar,712
+H32700,Floor,Floor/calendar,714
+H34200,Floor,Floor/calendar,15
+H34400,Floor,Floor/calendar,603
+H35000,Floor,Floor/calendar,3199
+H36100,Floor,Floor/calendar,833
+H36110,Floor,Floor/calendar,818
+H36200,Floor,Floor/calendar,221
+H36210,Floor,Floor/calendar,239
+H36500,Floor,Floor/calendar,72
+H36510,Floor,Floor/calendar,72
+H36600,Floor,Floor/calendar,119
+H36610,Floor,Floor/calendar,178
+H36700,Floor,Floor/calendar,28
+H36710,Floor,Floor/calendar,11
+H36800,Floor,Floor/calendar,60
+H36810,Floor,Floor/calendar,47
+H37100,Floor,Floor/calendar,5215
+H37210,Floor,Floor/calendar,644
+H37220,Floor,Floor/calendar,3556
+H37300,Floor,Chamber return,3
+H37300,Floor,Floor/calendar,10616
+H37400,Floor,Floor/calendar,29
+H38300,Floor,Floor/calendar,7
+H38310,Floor,Floor/calendar,15194
+H38400,Floor,Floor/calendar,12
+H38410,Floor,Floor/calendar,10
+H38600,Floor,Floor/calendar,1
+H38700,Floor,Floor/calendar,5
+H38800,Floor,Floor/calendar,967
+H38900,Floor,Floor/calendar,236
+H40110,ResolvingDifferences,Chamber return,20
+H40110,ResolvingDifferences,Other/unknown,158
+H40120,ResolvingDifferences,Other/unknown,4
+H40130,ResolvingDifferences,Other/unknown,26
+H40140,ResolvingDifferences,Chamber return,13
+H40140,ResolvingDifferences,Other/unknown,227
+H40141,ResolvingDifferences,Other/unknown,24
+H40142,ResolvingDifferences,Other/unknown,77
+H40150,ResolvingDifferences,Chamber return,27
+H40150,ResolvingDifferences,Other/unknown,363
+H40200,ResolvingDifferences,Other/unknown,123
+H40210,ResolvingDifferences,Other/unknown,40
+H40300,Veto,Floor/calendar,31
+H40310,President,Other/unknown,11
+H41400,ResolvingDifferences,Other/unknown,298
+H41520,ResolvingDifferences,Other/unknown,3
+H41521,ResolvingDifferences,Other/unknown,3
+H41540,ResolvingDifferences,Other/unknown,11
+H41541,ResolvingDifferences,Other/unknown,18
+H41610,ResolvingDifferences,Chamber return,338
+H41610,ResolvingDifferences,Other/unknown,521
+H41700,ResolvingDifferences,Other/unknown,2
+H41800,ResolvingDifferences,Other/unknown,547
+H41930,ResolvingDifferences,Other/unknown,5
+H41931,ResolvingDifferences,Chamber return,1
+H41931,ResolvingDifferences,Other/unknown,731
+H41940,ResolvingDifferences,Other/unknown,5
+H41941,ResolvingDifferences,Chamber return,1
+H41941,ResolvingDifferences,Other/unknown,3
+H42300,ResolvingDifferences,Other/unknown,97
+H42410,ResolvingDifferences,Other/unknown,26
+H42411,ResolvingDifferences,Other/unknown,26
+H42431,ResolvingDifferences,Other/unknown,1
+H42510,ResolvingDifferences,Other/unknown,124
+H42831,ResolvingDifferences,Other/unknown,121
+H43100,Veto,Committee/referral,2
+H43100,Veto,Floor/calendar,15
+H43110,Veto,Floor/calendar,16
+H43200,Veto,Floor/calendar,4
+H43210,Veto,Floor/calendar,4
+H43410,Veto,Other/unknown,6
+H43410,Veto,Override failed,21
+H81000,ResolvingDifferences,Other/unknown,70
+H82000,ResolvingDifferences,Other/unknown,92
+H82141,ResolvingDifferences,Other/unknown,14
+H88000,Floor,Floor/calendar,2
+H8A000,Floor,Floor/calendar,952
+H8D000,Floor,Chamber return,31
+H8D000,Floor,Committee/referral,14
+H8D000,Floor,Floor/calendar,37406
+Intro-H,IntroReferral,Introduced,108785
+Intro-S,IntroReferral,Other/unknown,27
+S05205,Floor,Floor/calendar,1
+S05360,Floor,Floor/calendar,1

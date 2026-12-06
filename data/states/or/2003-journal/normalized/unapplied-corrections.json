@@ -1,0 +1,29 @@
+[
+  {
+    "bill": "HB 2004",
+    "version": "C-Engrossed",
+    "source_name": "Schaufler",
+    "from": "aye",
+    "to": "nay",
+    "context": "concurrence_in_senate_amendments_and_repassage",
+    "application": "unapplied_original_event_unmatched"
+  },
+  {
+    "bill": "HB 2754",
+    "version": null,
+    "source_name": "Butler",
+    "from": "aye",
+    "to": "nay",
+    "context": "passage",
+    "application": "unapplied_original_event_unmatched"
+  },
+  {
+    "bill": "HB 3315",
+    "version": null,
+    "source_name": "Kitts",
+    "from": "nay",
+    "to": "aye",
+    "context": "passage",
+    "application": "unapplied_original_event_unmatched"
+  }
+]

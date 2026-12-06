@@ -1,0 +1,16 @@
+node_id,node_type,label,source_url
+justice:Roberts,justice,Roberts,https://www.supremecourt.gov/about/biographies.aspx
+justice:Thomas,justice,Thomas,https://www.supremecourt.gov/about/biographies.aspx
+justice:Alito,justice,Alito,https://www.supremecourt.gov/about/biographies.aspx
+justice:Sotomayor,justice,Sotomayor,https://www.supremecourt.gov/about/biographies.aspx
+justice:Kagan,justice,Kagan,https://www.supremecourt.gov/about/biographies.aspx
+justice:Gorsuch,justice,Gorsuch,https://www.supremecourt.gov/about/biographies.aspx
+justice:Kavanaugh,justice,Kavanaugh,https://www.supremecourt.gov/about/biographies.aspx
+justice:Barrett,justice,Barrett,https://www.supremecourt.gov/about/biographies.aspx
+justice:Jackson,justice,Jackson,https://www.supremecourt.gov/about/biographies.aspx
+scotus:22-451,case,Loper Bright Enterprises v. Raimondo,https://www.supremecourt.gov/opinions/23pdf/22-451_7m58.pdf
+usc:5usc706,statutory_provision,"Administrative Procedure Act: scope of review, 5 USC 706",https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap7-sec706.htm
+scotus:22-448,case,CFPB v. Community Financial Services Association,https://www.supremecourt.gov/opinions/23pdf/22-448_o7jp.pdf
+usc:12usc5497,statutory_provision,"CFPB funding, 12 USC 5497",https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap53-subchapV-partA-sec5497.htm
+scotus:22-976,case,Garland v. Cargill,https://www.supremecourt.gov/opinions/23pdf/22-976_e29g.pdf
+usc:26usc5845,statutory_provision,"National Firearms Act definition, 26 USC 5845(b)",https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleE-chap53-subchapB-partI-sec5845.htm

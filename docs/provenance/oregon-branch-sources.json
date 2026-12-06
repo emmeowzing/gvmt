@@ -1,0 +1,28 @@
+{
+  "judiciary": {
+    "source_url": "https://www.courts.oregon.gov/courts/_api/web/lists/getbytitle(%27Judges%27)/items?$select=ID,Title,FirstName,Job_x0020_Title,Company_x0020_Name,Judicial_x0020_District,FullName&$top=1000",
+    "raw_sha256": "b98bf0458eaf9b8dfe60afb442c45d0bc29a0e257ee7ab66fea1f0cadc67292f",
+    "rows": 212,
+    "observed_at": "2026-11-13T13:03:30.323295+00:00",
+    "pagination_complete": true
+  },
+  "executive": {
+    "rows": 3,
+    "input_sources": [
+      {
+        "file": "people.csv",
+        "sha256": "0b99318d39eab75618516b596d1f0d689f5b1e0f7d908ab0ddba02a47278732f"
+      },
+      {
+        "file": "roster-people-executive.csv",
+        "sha256": "3dae8b077fdf1331dc62cf578935d745b191b89a97ebd5feef02fc6240adbeaf"
+      }
+    ]
+  },
+  "gaps": [
+    "No judicial opinions/case outcomes modeled",
+    "No judge ideology or legislative vote comparison",
+    "Executive appointments/subordinate staff incomplete",
+    "No election-date join or PC2 comparison reproduced"
+  ]
+}

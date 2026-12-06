@@ -1,0 +1,45 @@
+{
+  "votes": {
+    "House": {
+      "people": 451,
+      "events": 681,
+      "date_min": "2025-01-03",
+      "date_max": "2026-11-11",
+      "displayed_current_members": 439,
+      "cluster_included": 427,
+      "cluster_excluded": 24,
+      "disputed_events": 523
+    },
+    "Senate": {
+      "people": 104,
+      "events": 917,
+      "date_min": "2025-01-09",
+      "date_max": "2026-11-10",
+      "displayed_current_members": 100,
+      "cluster_included": 98,
+      "cluster_excluded": 6,
+      "disputed_events": 886
+    }
+  },
+  "graph": {
+    "all_plotted_nodes": 43277,
+    "all_plotted_edge_rows": 239215,
+    "sponsorship_pair_types": 105303,
+    "state_people": 19850,
+    "state_edges": 33402,
+    "bill_nodes": 19927,
+    "source_relationship_rows": 205821,
+    "current_view": {
+      "all_plotted_nodes": 30748,
+      "all_plotted_edge_rows": 236728,
+      "sponsorship_pair_types": 100099,
+      "state_people": 7445,
+      "state_edges": 33402,
+      "bill_nodes": 19927,
+      "source_relationship_rows": 205821
+    }
+  },
+  "session": null,
+  "congress": 119,
+  "notes": "Bill views retain whole-Congress sponsorship history; --session filters roll calls only. All study titles include an analytical question. No political beliefs inferred for nonvoters. No network requests or publication."
+}

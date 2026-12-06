@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_level": "index_mediated_excerpt",
+  "source_url": "https://www.oregonlegislature.gov/chief-clerk/Documents/chiefclerk_2003_house_journal.pdf",
+  "source_pdf_sha256": null,
+  "page_label": "HJ-115",
+  "observation_date": "2026-11-13",
+  "method": "Manually reviewed official-PDF search-index text; original PDF download returned HTTP 403 and direct web open timed out. Not raw-PDF extraction or visual page verification.",
+  "search_query": "site:oregonlegislature.gov/chief-clerk/Documents/chiefclerk_2003_house_journal.pdf \"3304\" \"47\"",
+  "date": "2003-05-06",
+  "sitting": "Evening Session",
+  "jurisdiction": "OR",
+  "chamber": "House",
+  "roll_call": {
+    "bill": "HB 3304",
+    "version": "A-Engrossed",
+    "action": "third_reading_and_passage",
+    "carrier_source_name": "Flores",
+    "outcome": "passed",
+    "categories": [
+      {"vote": "yea", "count": 47, "names": [], "name_coverage": "not_enumerated"},
+      {"vote": "nay", "count": 7, "names": ["Ackerman", "Beyer", "Hansen", "March", "Monnes Anderson", "Prozanski", "Wirth"], "name_coverage": "enumerated"},
+      {"vote": "excused", "count": 5, "names": ["Avakian", "Barker", "Hass", "Miller", "Nelson"], "name_coverage": "enumerated"},
+      {"vote": "excused_house_business", "count": 1, "names": ["Speaker Minnis"], "name_coverage": "enumerated"}
+    ]
+  },
+  "correction_notices": [
+    {"bill": "HB 2004", "version": "C-Engrossed", "source_name": "Schaufler", "from": "aye", "to": "nay", "context": "concurrence_in_senate_amendments_and_repassage", "application": "unapplied_original_event_unmatched"},
+    {"bill": "HB 2754", "version": null, "source_name": "Butler", "from": "aye", "to": "nay", "context": "passage", "application": "unapplied_original_event_unmatched"},
+    {"bill": "HB 3315", "version": null, "source_name": "Kitts", "from": "nay", "to": "aye", "context": "passage", "application": "unapplied_original_event_unmatched"}
+  ],
+  "limits": [
+    "One selected recorded passage, not complete day/session/chamber coverage.",
+    "Names are journal strings, not resolved legislator IDs or a dated roster.",
+    "No inferred individual yeas, party labels, service dates or ideological scores.",
+    "Three correction notices concern other bills; never apply them to HB 3304.",
+    "Absence of a correction in this bounded excerpt does not prove HB 3304 was never corrected.",
+    "No Senate, special-session, executive or judicial data normalized by this fixture."
+  ]
+}

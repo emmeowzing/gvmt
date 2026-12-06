@@ -1,0 +1,19 @@
+{
+  "source": "https://www.fjc.gov/sites/default/files/history/federal-judicial-service.csv",
+  "source_as_of": "2026-10-23",
+  "source_sha256": "50746c3143661d38ecf385906472617bf92b823c4d708960cb4fbee095b58777",
+  "service_records": 4777,
+  "judges": 4077,
+  "source_seat_identifiers": 4768,
+  "courts": 159,
+  "presidents": 44,
+  "presidential_service_records": 4623,
+  "nonpresidential_assignment_records": 154,
+  "confirmation_edges": 4588,
+  "nomination_edges": 4616,
+  "status_counts": {
+    "active_ongoing_at_snapshot": 850,
+    "terminated": 3309,
+    "senior_ongoing_at_snapshot": 618
+  }
+}

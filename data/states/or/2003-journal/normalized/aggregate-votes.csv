@@ -1,0 +1,5 @@
+bill,date,vote,count,named_count,evidence_level
+HB 3304,2003-05-06,yea,47,0,index_mediated_excerpt
+HB 3304,2003-05-06,nay,7,7,index_mediated_excerpt
+HB 3304,2003-05-06,excused,5,5,index_mediated_excerpt
+HB 3304,2003-05-06,excused_house_business,1,1,index_mediated_excerpt

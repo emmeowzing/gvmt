@@ -1,0 +1,20 @@
+[
+  {
+    "file": "population.csv",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+    "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9",
+    "bytes": 53555
+  },
+  {
+    "file": "ncsl-2025.pdf",
+    "url": "https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2025_8.29.25.pdf",
+    "sha256": "b06aac1b4a654b8a124f6247785d6c7a505db78cdce54f40589563eeb9bde2a4",
+    "bytes": 734462
+  },
+  {
+    "file": "apportionment.csv",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment.csv",
+    "sha256": "d9be9c833ad936ee309a83fa6428a3ae2f82d5d8e5b2c69c4d6ff1e79ba57fcd",
+    "bytes": 39917
+  }
+]

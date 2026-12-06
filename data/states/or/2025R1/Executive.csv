@@ -1,0 +1,4 @@
+person_id,name,role,organization,source_url,observed_at,scope
+public-executive:oregon:dan-rayfield,Dan Rayfield,Attorney General,Office of the Attorney General,https://www.naag.org/find-my-ag/,2026-11-13T12:08:25.244463+00:00,association_roster_not_independent_state_office_confirmation
+public-executive:oregon:tobias-read,Tobias Read,Secretary of State - Elected,Secretary of State,https://www.nass.org/memberships/secretaries-statelieutenant-governors,2026-11-13T12:08:25.244463+00:00,association_roster_not_independent_state_office_confirmation
+governor-oregon-tina-kotek,Tina Kotek,Governor,Office of the Governor,https://www.nga.org/governors/oregon/,2026-11-13,association_roster_not_independent_state_office_confirmation

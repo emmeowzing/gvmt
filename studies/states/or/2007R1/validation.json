@@ -1,0 +1,22 @@
+{
+  "session": "2007R1",
+  "measures": 2920,
+  "workflow_actions": 31666,
+  "individual_votes": 114296,
+  "roll_calls": 2492,
+  "legislator_rows": 91,
+  "sponsorship_rows": 11704,
+  "directed_edges": 156748,
+  "normalized_source_hashes_verified": true,
+  "all_vote_action_measure_joins_valid": true,
+  "unknown_vote_names": {},
+  "exact_vote_name_join_rows": 114296,
+  "vote_options": {
+    "Aye": 93689,
+    "Nay": 11356,
+    "Excused": 5926,
+    "Absent": 790,
+    "Excused for Business": 2535
+  },
+  "scope": "All source-count-verified 2007R1 rows, not all Oregon history. No name-fuzzy matching. Unknown vote-name IDs remain source-scoped."
+}

@@ -1,0 +1,356 @@
+{
+  "metric": "sum(actual_vote * leave_one_out_caucus_delta) / sum(abs(delta)), per event then pooled; delta=(D mean-R mean)/2",
+  "meaning": "+1 Democratic-caucus alignment; -1 Republican-caucus alignment; not ideology/extremism",
+  "minimum_caucus_actual_votes_after_self_exclusion": 5,
+  "minimum_member_scored_votes": 20,
+  "minimum_absolute_caucus_separation": 0.2,
+  "latest_common_congress": 119,
+  "career_includes_latest": true,
+  "career_aggregation": "roll-call-weighted across observed historical chambers/congresses, not equal-year weighted",
+  "source": "https://voteview.com/",
+  "coverage_warning": "Observed roll calls only; voice votes absent; a current member without data stays missing. Latest dataset may be incomplete. Source party codes 100/200 are not a cross-century ideological scale.",
+  "roster_sha256": "b1201a60bf51682c2ece825252554f0398f8e6a8c9cc2db4c51e04fbdcfc2cba",
+  "terms_sha256": "b6888173c682f4546bf327d3c298a071ca3fa84ffd4de55ff25ac45779c2c894",
+  "partitions_processed": [
+    {
+      "congress": 94,
+      "raw_rows": 680941,
+      "events": 2584,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-094.csv.gz",
+      "sha256": "36695f890df95e8d58b23bf52ce097e78da6e8118cda65d4afae4f6d5c942584"
+    },
+    {
+      "congress": 95,
+      "raw_rows": 782206,
+      "events": 2695,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-095.csv.gz",
+      "sha256": "a4dfcca340de70e3384e5af378a0e99f7409b7def852b2470219d87e26228ef3"
+    },
+    {
+      "congress": 96,
+      "raw_rows": 657822,
+      "events": 2330,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-096.csv.gz",
+      "sha256": "a3ece512b99aa7be99379a931242bf9850ec30ecf60409a17dc23192e5936481"
+    },
+    {
+      "congress": 97,
+      "raw_rows": 447861,
+      "events": 1778,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-097.csv.gz",
+      "sha256": "2be38f6250cde83582a9ded54129115c9cbc23e8ccf57fc768aac59c020b2d1c"
+    },
+    {
+      "congress": 98,
+      "raw_rows": 458402,
+      "events": 1569,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-098.csv.gz",
+      "sha256": "fbc55055b1ec56626c8c7b8d06f5f2378fdaff9f8ea36e74f11d4abbd34b04a4"
+    },
+    {
+      "congress": 99,
+      "raw_rows": 459152,
+      "events": 1630,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-099.csv.gz",
+      "sha256": "c33a086dbc63e11146e2234dc945114c5c75c32c6a773463d336ec43d245a991"
+    },
+    {
+      "congress": 100,
+      "raw_rows": 485597,
+      "events": 1738,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-100.csv.gz",
+      "sha256": "ce498f10dba6ea31fbfe7dd457713db7517d69cc33ae00a5fea104324e5ecbb6"
+    },
+    {
+      "congress": 101,
+      "raw_rows": 443520,
+      "events": 1517,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-101.csv.gz",
+      "sha256": "58848f7523325b6c26c630925f1020c6db7689ca61c6ddc693cc684156794307"
+    },
+    {
+      "congress": 102,
+      "raw_rows": 445003,
+      "events": 1451,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-102.csv.gz",
+      "sha256": "1c6a0dfcd61f1d5130256854cde2df6843ab6537f3803324685fe56f729bded4"
+    },
+    {
+      "congress": 103,
+      "raw_rows": 548095,
+      "events": 1818,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-103.csv.gz",
+      "sha256": "7c6332984cca2119a3753897352eac54cf2368b9ee58b489cdd4b8d86e011ba4"
+    },
+    {
+      "congress": 104,
+      "raw_rows": 664245,
+      "events": 2240,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-104.csv.gz",
+      "sha256": "15c597bf8fe19d99865d404bcc33c7a846ec2b1424a0bba3174b35f0a74232be"
+    },
+    {
+      "congress": 105,
+      "raw_rows": 566223,
+      "events": 1778,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-105.csv.gz",
+      "sha256": "b5f872ed4c80502ebd3c1071d1337beff093fc67634347a37ed69732f899bde5"
+    },
+    {
+      "congress": 106,
+      "raw_rows": 592295,
+      "events": 1881,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-106.csv.gz",
+      "sha256": "3792b07e0c8d6272c59ae8b4b24fef6730d4a06a400922a1ce8b5c3a6fc0a870"
+    },
+    {
+      "congress": 107,
+      "raw_rows": 492635,
+      "events": 1623,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-107.csv.gz",
+      "sha256": "94bcc65de7ed33e698ccf9a4b2cea1d8c184780d65f03cba71ecd5f99859fa95"
+    },
+    {
+      "congress": 108,
+      "raw_rows": 596561,
+      "events": 1893,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-108.csv.gz",
+      "sha256": "d797f1044ffafb221b209406fc2114699dc4d9418c9e3c5f98e5c994fb2eb409"
+    },
+    {
+      "congress": 109,
+      "raw_rows": 588051,
+      "events": 1855,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-109.csv.gz",
+      "sha256": "7dd2467dd8bfe5958146272662fd4252773fad202466ef6a09f9dcd437eb4d3c"
+    },
+    {
+      "congress": 110,
+      "raw_rows": 873977,
+      "events": 2522,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-110.csv.gz",
+      "sha256": "d85b8a90018cd4ece3d87740a446dbf208f3959219f18a567e3395b07609901c"
+    },
+    {
+      "congress": 111,
+      "raw_rows": 783066,
+      "events": 2343,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-111.csv.gz",
+      "sha256": "d2d1233d4ea5ff4134ccb46a1b60f0cd2526c0091dfc75aab0980b43a7166ae1"
+    },
+    {
+      "congress": 112,
+      "raw_rows": 740321,
+      "events": 2088,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-112.csv.gz",
+      "sha256": "9efbf99f9d5ab64885bca7ee812c73000b20141b88a1cbae11321e871780192c"
+    },
+    {
+      "congress": 113,
+      "raw_rows": 584806,
+      "events": 1859,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-113.csv.gz",
+      "sha256": "1c904a809f0ff430620399269457d95f96166aa356e088f0bf80f1caba96cfee"
+    },
+    {
+      "congress": 114,
+      "raw_rows": 622168,
+      "events": 1824,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-114.csv.gz",
+      "sha256": "7bcf7ef2f4db019f214cff48cfe341905ae6131f2d75ee923ab0b6ea854e9fa3"
+    },
+    {
+      "congress": 115,
+      "raw_rows": 579584,
+      "events": 1806,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-115.csv.gz",
+      "sha256": "3d849b17fa598a7f722b8caae81e1628dad9ae9c29f9c027eccb25ed6accf884"
+    },
+    {
+      "congress": 116,
+      "raw_rows": 484029,
+      "events": 1672,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-116.csv.gz",
+      "sha256": "2c624ed81b7f124abf8b0338bba79bb983f1b84ec03e735a6ef82f56cc4432a6"
+    },
+    {
+      "congress": 117,
+      "raw_rows": 523781,
+      "events": 1945,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-117.csv.gz",
+      "sha256": "a7215eae5ca110ad3e910a38c158eba350b3f9b704d2129dc2e0f5a3d6fee101"
+    },
+    {
+      "congress": 118,
+      "raw_rows": 606239,
+      "events": 1926,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-118.csv.gz",
+      "sha256": "9e82b8e158e3820eb1754970e9f5475be0b031b722eb3f04d58e2be90b5898dc"
+    },
+    {
+      "congress": 119,
+      "raw_rows": 386102,
+      "events": 1598,
+      "chambers_with_actual_votes": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events_excluded": 0,
+      "unmapped_actual_ballots_excluded": 0,
+      "source": "/tmp/gvmt-work/votes/data/votes-by-congress/congress-119.csv.gz",
+      "sha256": "f39685c42e16b9a0a686826e756524181b0fbd2c88c53978d9e8285643be8cb9"
+    }
+  ],
+  "roster_count": 539,
+  "both_scored": 537
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "file": "sources/22-451_7m58.pdf",
+    "url": "https://www.supremecourt.gov/opinions/23pdf/22-451_7m58.pdf",
+    "sha256": "12f5ea075004886774c25e7831ea1608fd0f831f0113e83bb0e85811c0a4bb6e",
+    "bytes": 637387,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/22-448_o7jp.pdf",
+    "url": "https://www.supremecourt.gov/opinions/23pdf/22-448_o7jp.pdf",
+    "sha256": "d583c404f4aa2cb108858c3073d6d531153f3f6f82ffd492d3c897cdcf69b9ff",
+    "bytes": 294002,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/22-976_e29g.pdf",
+    "url": "https://www.supremecourt.gov/opinions/23pdf/22-976_e29g.pdf",
+    "sha256": "47a1291214fe3c47a19f4666910e7b23f92cea97c5b213e2b54019246a284d1f",
+    "bytes": 491970,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/5usc706.html",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap7-sec706.htm",
+    "sha256": "a71e346e10c6665e365aefb1038dadc1609b0b659c25b962cc0d9b913e3696cc",
+    "bytes": 4453,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/12usc5497.html",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap53-subchapV-partA-sec5497.htm",
+    "sha256": "624b13ec7dfb84382098cae82e11289bfb5a22d799251ccca7f95351038f983e",
+    "bytes": 17865,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/26usc5845.html",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleE-chap53-subchapB-partI-sec5845.htm",
+    "sha256": "401cb5522431dc5cd9fb472828d90311643307088640bc785a9f92e8ac3084fe",
+    "bytes": 13462,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/court-policies.html",
+    "url": "https://www.supremecourt.gov/policies/web_policies_and_notices.aspx",
+    "sha256": "21c6b5def6f2308acb94b165ecc5ff5eb237eca3aa8447fe1b8cc8306ecec617",
+    "bytes": 41079,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/17usc105.html",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title17/html/USCODE-2023-title17-chap1-sec105.htm",
+    "sha256": "d6a40d40a34d6fc8409318de58f0aa860fb37e3a9454221b26853c45bea18855",
+    "bytes": 17016,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/22-451.html",
+    "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/22-451.html",
+    "sha256": "8c5a111e234e0607868205986b2bda9b754e1136571aff3a5b3a53d054771c9c",
+    "bytes": 226340,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/22-448.html",
+    "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/22-448.html",
+    "sha256": "fd3d8d6bf7474452a7c15b34739fd4465bb21a85059c28a21e06b3097212abb3",
+    "bytes": 112024,
+    "retrieved_date": "2026-11-13"
+  },
+  {
+    "file": "sources/22-976.html",
+    "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/22-976.html",
+    "sha256": "1952c06331a3e35305e28e3cda9113dc35ff48ab748ea8c663b8786ee7b030a4",
+    "bytes": 84693,
+    "retrieved_date": "2026-11-13"
+  }
+]

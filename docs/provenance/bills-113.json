@@ -1,0 +1,85 @@
+{
+  "retrieved_at": "2026-11-13T11:39:54.652566+00:00",
+  "requested_congresses": "113",
+  "archives": [
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hr/BILLSTATUS-113-hr.zip",
+      "local_file": "raw/BILLSTATUS-113-hr.zip",
+      "sha256": "0182b94de536510f06828eb33cdfda80d2cf4efb5d8345bc2799c1d63592bbc5",
+      "xml_records": 5884,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/s/BILLSTATUS-113-s.zip",
+      "local_file": "raw/BILLSTATUS-113-s.zip",
+      "sha256": "674dd3747ff67662cb7ec2310a09b79d128b2f48ae51a47e6a248b2896b4770a",
+      "xml_records": 3020,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hres/BILLSTATUS-113-hres.zip",
+      "local_file": "raw/BILLSTATUS-113-hres.zip",
+      "sha256": "782821328770fcd33a5c74e7fee34452c7e976578bbf00c3a4717b172317157f",
+      "xml_records": 784,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/sres/BILLSTATUS-113-sres.zip",
+      "local_file": "raw/BILLSTATUS-113-sres.zip",
+      "sha256": "7997380ded24f02a836e73dcf47bc98a7714a63a8aab5f56488bfc2bbeaf316f",
+      "xml_records": 601,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hjres/BILLSTATUS-113-hjres.zip",
+      "local_file": "raw/BILLSTATUS-113-hjres.zip",
+      "sha256": "8b3142f0592a111609f5faf390bff876ccd50a19d3c34a14b4a9245e54a3c1af",
+      "xml_records": 131,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/sjres/BILLSTATUS-113-sjres.zip",
+      "local_file": "raw/BILLSTATUS-113-sjres.zip",
+      "sha256": "afe08fc2748804ec630dc65a5e351cbb4e089c871dad999e8afe9b2a3352469a",
+      "xml_records": 47,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hconres/BILLSTATUS-113-hconres.zip",
+      "local_file": "raw/BILLSTATUS-113-hconres.zip",
+      "sha256": "7220914e5fe18ff7e31854838568c5d51ab218f4c0a5003404dc71f447528ece",
+      "xml_records": 125,
+      "error": ""
+    },
+    {
+      "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/sconres/BILLSTATUS-113-sconres.zip",
+      "local_file": "raw/BILLSTATUS-113-sconres.zip",
+      "sha256": "3eadb40f5ec863d0224c01a9226616c14d45a4ffea11a5ab80f8409a732bea59",
+      "xml_records": 44,
+      "error": ""
+    }
+  ],
+  "parse_errors": [],
+  "quarantined": [
+    {
+      "archive": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hr/BILLSTATUS-113-hr.zip",
+      "file": "BILLSTATUS-113hr4200.xml",
+      "reason": "Missing bill identity; official reserved placeholder or incomplete source",
+      "title": "SBIC Advisers Relief Act of 2014"
+    }
+  ],
+  "counts": {
+    "people": 552,
+    "bills": 10636,
+    "relationships": 152587,
+    "actions": 59947,
+    "related_bills": 11632
+  },
+  "limitations": [
+    "Current archive snapshot, not exhaustive historical Congress coverage.",
+    "Bill-mediated edges are not personal endorsements or evidence of private coordination.",
+    "Actions retain source text; no personal floor-mover edge inferred from unstructured text.",
+    "Cosponsorship withdrawal dates retained.",
+    "A member can have multiple chamber roles over time; person role is latest observed record, event retains source."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "session": "2025R1",
+  "measures": 3466,
+  "workflow_actions": 27488,
+  "individual_votes": 72752,
+  "roll_calls": 1613,
+  "legislator_rows": 90,
+  "sponsorship_rows": 13122,
+  "directed_edges": 111045,
+  "normalized_source_hashes_verified": true,
+  "all_vote_action_measure_joins_valid": true,
+  "unknown_vote_names": {
+    "Rep Neron": 321,
+    "Sen Woods": 223
+  },
+  "exact_vote_name_join_rows": 72208,
+  "vote_options": {
+    "Excused": 6519,
+    "Aye": 56651,
+    "Nay": 7984,
+    "Excused for Business": 1538,
+    "Absent": 60
+  },
+  "scope": "All source-count-verified 2025R1 rows, not all Oregon history. No name-fuzzy matching. Unknown vote-name IDs remain source-scoped."
+}

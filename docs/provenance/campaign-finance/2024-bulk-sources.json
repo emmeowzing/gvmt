@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.fec.gov/files/bulk-downloads/2024/cm24.zip",
+    "compressed_sha256": "dce9abf072c6ce2a7d36b6fd9edf8646f773e728eae9007a43226bd3cea58a84",
+    "payload_sha256": "78283c890ddaeb086bcebb008a9a50d831b99a84b6081c857346b434f0f6f64d",
+    "compressed_bytes": 883375,
+    "payload_bytes": 2500592,
+    "retrieved_utc": "2026-11-13T13:06:29.246971+00:00",
+    "raw_persisted": false
+  },
+  {
+    "url": "https://www.fec.gov/files/bulk-downloads/2024/cn24.zip",
+    "compressed_sha256": "22a6fe4f0b4056c145907fff556af43df40b3cd016262005903633d440dc48e1",
+    "payload_sha256": "5463059e7db805aea3a870e09f689735f533fdd1f3ec22e84e376222d22b026d",
+    "compressed_bytes": 356337,
+    "payload_bytes": 952504,
+    "retrieved_utc": "2026-11-13T13:06:33.608292+00:00",
+    "raw_persisted": false
+  },
+  {
+    "url": "https://www.fec.gov/files/bulk-downloads/2024/ccl24.zip",
+    "compressed_sha256": "ddd9f5cc998ce648c33686b348b98de841658bb9dbd1ed30d370aec62a51d5c4",
+    "payload_sha256": "899bfbd4f3de02d11a105dbe4760771aaea0f16057084c5e169c3fa74981e2b4",
+    "compressed_bytes": 94262,
+    "payload_bytes": 353375,
+    "retrieved_utc": "2026-11-13T13:06:37.884757+00:00",
+    "raw_persisted": false
+  },
+  {
+    "url": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+    "compressed_sha256": "a04e4958a613e0800e9c3c7ea9c55ade5713acaf3ed433495fd9c04b89606114",
+    "payload_sha256": "17eadfeeb39ddc67c2a7d569862e1982a9d545c831d2b119deb3adc18109fafa",
+    "compressed_bytes": 24678487,
+    "payload_bytes": 122359279,
+    "retrieved_utc": "2026-11-13T13:06:44.830070+00:00",
+    "raw_persisted": false
+  }
+]

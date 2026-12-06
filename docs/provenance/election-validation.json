@@ -1,0 +1,12 @@
+{
+  "verified_rows": 28,
+  "senate_regular_cycles": 6,
+  "house_initial_result_cycles": 7,
+  "presidential_cycles": 4,
+  "senate_2024": "not procured",
+  "house_unresolved": {
+    "2018": 1,
+    "2020": 1
+  },
+  "raw_winners": "diagnostic only; do not analyze"
+}

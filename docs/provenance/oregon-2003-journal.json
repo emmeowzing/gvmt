@@ -1,0 +1,35 @@
+{
+  "scope": "OR House HJ-115 selected May 6 2003 passage and separate correction notices only",
+  "target_start": "2000-01-01",
+  "evidence_level": "index_mediated_excerpt",
+  "verified_via": "Official-domain indexed search text, independently read; PDF binary not obtained",
+  "source_url": "https://www.oregonlegislature.gov/chief-clerk/Documents/chiefclerk_2003_house_journal.pdf",
+  "source_pdf_sha256": null,
+  "fixture_path": "data/states/or/2003-journal/reviewed-evidence.json",
+  "fixture_sha256": "d1ffa211095f12e6d47d7f5bcf1027dedcce263ffbb5cd7972532660c574e21b",
+  "normalized_manifest": "data/states/or/2003-journal/normalized/manifest.json",
+  "download_attempts": [
+    {
+      "url": "https://www.oregonlegislature.gov/chief-clerk/Documents/chiefclerk_2003_house_journal.pdf",
+      "result": "HTTP 403"
+    },
+    {
+      "url": "https://www.oregonlegislature.gov/chief-clerk/Documents/chiefclerk_2003_house_journal.pdf?download=1",
+      "result": "HTTP 403"
+    }
+  ],
+  "direct_web_open": "timeout",
+  "related_discovery_only": [
+    {
+      "url": "https://www.oregonlegislature.gov/secretary-of-senate/Documents/2003_04_final_journal.pdf",
+      "normalized_records": 0,
+      "independently_read_in_this_tranche": false
+    },
+    {
+      "url": "https://www.oregonlegislature.gov/chief-clerk/Documents/2002_2004_2006_SpecialSessions.pdf",
+      "normalized_records": 0,
+      "independently_read_in_this_tranche": false
+    }
+  ],
+  "coverage": "One index-mediated sample, not full session, raw archive, dated roster or historical judiciary coverage."
+}

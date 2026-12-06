@@ -1,0 +1,134 @@
+[
+  {
+    "congress": 108,
+    "ledger_rows": 156547,
+    "exclusions": {
+      "withdrawn_in_snapshot": 148
+    },
+    "input_sha256": {
+      "bills.csv": "927fe2e78115bff8908aaed69ac49def2891af688c9657c11b4341f721d11f4e",
+      "relationships.csv": "32d50f04c17160bc2eb33f6fd67fe236aa6d7b76441d0fcc41d0e6d3e8045933"
+    }
+  },
+  {
+    "congress": 109,
+    "ledger_rows": 171197,
+    "exclusions": {
+      "withdrawn_in_snapshot": 157
+    },
+    "input_sha256": {
+      "bills.csv": "b1d7ca249592a895a69bc0d7bc3f16cce99da31026d582338d7d8634d160db5d",
+      "relationships.csv": "12d75b0d0215baee869ff207091e60220a6df4e4803539c4d14a5999f30747ab"
+    }
+  },
+  {
+    "congress": 110,
+    "ledger_rows": 211761,
+    "exclusions": {
+      "withdrawn_in_snapshot": 175
+    },
+    "input_sha256": {
+      "bills.csv": "0c62f35efef7dc6f0b3fa5c25dfef1aa4d9268202c5e3b9be740fa2161b32817",
+      "relationships.csv": "92be977b0363ab20ff06e90bd4660d93ed38afd2bde73dcabe50590c34491dca"
+    }
+  },
+  {
+    "congress": 111,
+    "ledger_rows": 193645,
+    "exclusions": {
+      "withdrawn_in_snapshot": 127
+    },
+    "input_sha256": {
+      "bills.csv": "8a0cbfa80968304e4750480bc05783167582148582f95c5e514f75323210e594",
+      "relationships.csv": "47ee70642a3e896970a341b96dc7a3d56baf90033f034118f5589d31dfde48ec"
+    }
+  },
+  {
+    "congress": 112,
+    "ledger_rows": 145062,
+    "exclusions": {
+      "withdrawn_in_snapshot": 143
+    },
+    "input_sha256": {
+      "bills.csv": "8da58db3d2bfe1058d01a4273a860cf7236099fcd88e2c0df466b9d3c4b9453e",
+      "relationships.csv": "7295f828025a41e4adb2106ce227e95bf3eb0afab16183705fedec6ed736ee9a"
+    }
+  },
+  {
+    "congress": 113,
+    "ledger_rows": 152587,
+    "exclusions": {
+      "withdrawn_in_snapshot": 99
+    },
+    "input_sha256": {
+      "bills.csv": "73b50ac26ec33ec60fa7073031fd1e3061fd612f8012a2e6f9a387a2d3289e48",
+      "relationships.csv": "916425601823d8ab6efdc912c4d1df3d3826e98e5c3577da20ea5b191d406dac"
+    }
+  },
+  {
+    "congress": 114,
+    "ledger_rows": 169139,
+    "exclusions": {
+      "withdrawn_in_snapshot": 94
+    },
+    "input_sha256": {
+      "bills.csv": "1a871c5de40f89a9757d962a90dcaae3716222a6640274c1ef35e0cf58e8cfa4",
+      "relationships.csv": "06f5a0a018fdcc4ea7b9a5dd69be7c13f14e70883890b221144bf5301509c64d"
+    }
+  },
+  {
+    "congress": 115,
+    "ledger_rows": 182593,
+    "exclusions": {
+      "withdrawn_in_snapshot": 84
+    },
+    "input_sha256": {
+      "bills.csv": "420033c97772813768581ead4f78172f1a3417a88bb7cd276c6af65d74b88dfa",
+      "relationships.csv": "d6ae4584ab61e4b760840c5256340524fdaea11b05b06df1b258b1b78d09b815"
+    }
+  },
+  {
+    "congress": 116,
+    "ledger_rows": 234695,
+    "exclusions": {
+      "withdrawn_in_snapshot": 70
+    },
+    "input_sha256": {
+      "bills.csv": "c0372fac5d9a8fbf3637c80acabc832f208870f8711dcf401fe3797f83517556",
+      "relationships.csv": "ba5a601d2b41350e4f8b7bed8f4ce70d471bda5179ae8a7ca5d17bf43cd333cc"
+    }
+  },
+  {
+    "congress": 117,
+    "ledger_rows": 232426,
+    "exclusions": {
+      "withdrawn_in_snapshot": 81
+    },
+    "input_sha256": {
+      "bills.csv": "4624cf443647badfd01bafebeccb0640dadfaedfd68b0d4c8a593f1b2bf0190d",
+      "relationships.csv": "a028130c6032a4505c38bf2e0117ff90edd77e7d4c48fc7fd06d562d6cd78547"
+    }
+  },
+  {
+    "congress": 118,
+    "ledger_rows": 225835,
+    "exclusions": {
+      "withdrawn_in_snapshot": 584
+    },
+    "input_sha256": {
+      "bills.csv": "a77e6e4c30a1e325c61ceb0f02c6ab000c88dcdc175d8a172b24776118476b5f",
+      "relationships.csv": "c43564f4dc85c9d28b23bcbab632e751f34fda68a67bea81a39023eef180e0bf"
+    }
+  },
+  {
+    "congress": 119,
+    "ledger_rows": 205771,
+    "exclusions": {
+      "withdrawn_in_snapshot": 84
+    },
+    "input_sha256": {
+      "bills.csv": "8b31c0ddc0c66be48cfc31c3ec82ff0a3d29d9f824f4c2a77e25da62549ffbd2",
+      "relationships.csv": "635c61d66a979bbf25f944a748ce21abe56f7e0176868cdbf10b8fcaec090b3c"
+    }
+  }
+]

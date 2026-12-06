@@ -1,0 +1,448 @@
+chamber,display_order,rank,person_id,name,absolute_change,prior_n_scored,latest_n_scored,party_code_change_observed,page,panel,file
+House,1,1,bioguide:M001219,James C. Moylan,0.6433315090912017,325,66,False,1,1,history-pages/house-01.png
+House,2,2,bioguide:V000133,Jefferson Van Drew,0.4109648738686648,2366,517,True,1,2,history-pages/house-01.png
+House,3,3,bioguide:S000522,Christopher H. Smith,0.38678031724806955,17051,522,False,1,3,history-pages/house-01.png
+House,4,4,bioguide:G000581,Vicente Gonzalez,0.33498144637195204,3167,501,False,1,4,history-pages/house-01.png
+House,5,5,bioguide:K000398,"Thomas H. Kean, Jr.",0.3181257121414909,975,414,False,1,5,history-pages/house-01.png
+House,6,6,bioguide:C001133,Juan Ciscomani,0.2955428378988483,964,511,False,1,6,history-pages/house-01.png
+House,7,7,bioguide:K000397,Young Kim,0.29243828840312447,1655,520,False,1,7,history-pages/house-01.png
+House,8,8,bioguide:L000599,Michael Lawler,0.27128883934238873,965,514,False,1,8,history-pages/house-01.png
+House,9,9,bioguide:C001063,Henry Cuellar,0.26914769645241715,9272,516,False,1,9,history-pages/house-01.png
+House,10,10,bioguide:K000399,Jennifer A. Kiggans,0.26120981088282935,961,520,False,1,10,history-pages/house-01.png
+House,11,11,bioguide:J000307,John James,0.259801252092289,955,501,False,1,11,history-pages/house-01.png
+House,12,12,bioguide:S000168,Maria Elvira Salazar,0.25060295154743084,1583,464,False,1,12,history-pages/house-01.png
+House,13,13,bioguide:F000466,Brian K. Fitzpatrick,0.2473792967326086,3247,517,False,2,1,history-pages/house-02.png
+House,14,14,bioguide:G000597,Andrew R. Garbarino,0.2255070359271425,1599,508,False,2,2,history-pages/house-02.png
+House,15,15,bioguide:L000598,Nick LaLota,0.21925950000743133,965,514,False,2,3,history-pages/house-02.png
+House,16,16,bioguide:M000194,Nancy Mace,0.21477492439526147,1629,445,False,2,4,history-pages/house-02.png
+House,17,17,bioguide:N000193,Zachary Nunn,0.2122145782201489,950,508,False,2,5,history-pages/house-02.png
+House,18,18,bioguide:H001091,Ashley Hinson,0.2077915578968098,1656,517,False,2,6,history-pages/house-02.png
+House,19,19,bioguide:E000246,Chuck Edwards,0.19971935255440176,964,519,False,2,7,history-pages/house-02.png
+House,20,20,bioguide:G000592,Jared F. Golden,0.1948660708307926,2333,511,False,2,8,history-pages/house-02.png
+House,21,21,bioguide:O000019,Jay Obernolte,0.191076016699118,1660,511,False,2,9,history-pages/house-02.png
+House,22,22,bioguide:D000230,Donald G. Davis,0.19001113029438071,947,513,False,2,10,history-pages/house-02.png
+House,23,23,bioguide:S001196,Elise M. Stefanik,0.18192998518409886,4276,448,False,2,11,history-pages/house-02.png
+House,24,24,bioguide:M001213,Blake D. Moore,0.17788129292571542,1654,522,False,2,12,history-pages/house-02.png
+House,25,25,bioguide:L000595,Julia Letlow,0.17523186388676626,1566,500,False,3,1,history-pages/house-03.png
+House,26,26,bioguide:F000480,Vince Fong,0.17090261456448086,228,511,False,3,2,history-pages/house-03.png
+House,27,27,bioguide:F000474,Mike Flood,0.1686263235208013,1164,520,False,3,3,history-pages/house-03.png
+House,28,28,bioguide:M001215,Mariannette Miller-Meeks,0.16086890198338766,1633,508,False,3,4,history-pages/house-03.png
+House,29,29,bioguide:G000593,Carlos A. Gimenez,0.14707394904192383,1630,487,False,3,5,history-pages/house-03.png
+House,30,30,bioguide:S001212,Pete Stauber,0.14694782697434872,2314,519,False,3,6,history-pages/house-03.png
+House,31,31,bioguide:S001201,Thomas R. Suozzi,0.14369633783015479,2574,512,False,3,7,history-pages/house-03.png
+House,32,32,bioguide:D000600,Mario Diaz-Balart,0.14077546784280603,9701,501,False,3,8,history-pages/house-03.png
+House,33,33,bioguide:L000597,Laurel M. Lee,0.13702336686475092,967,497,False,3,9,history-pages/house-03.png
+House,34,34,bioguide:B000490,"Sanford D. Bishop, Jr.",0.13126302116346444,13471,514,False,3,10,history-pages/house-03.png
+House,35,35,bioguide:B000740,Stephanie I. Bice,0.12957364890054746,1668,516,False,3,11,history-pages/house-03.png
+House,36,36,bioguide:C001120,Dan Crenshaw,0.12328023683317602,2284,482,False,3,12,history-pages/house-03.png
+House,37,37,bioguide:R000395,Harold Rogers,0.12195066234593355,17011,513,False,4,1,history-pages/house-04.png
+House,38,38,bioguide:E000071,Jake Ellzey,0.1206641173971259,1454,520,False,4,2,history-pages/house-04.png
+House,39,39,bioguide:S001213,Bryan Steil,0.11951259875760656,2383,520,False,4,3,history-pages/house-04.png
+House,40,40,bioguide:B001307,James R. Baird,0.11218832436343118,2378,500,False,4,4,history-pages/house-04.png
+House,41,41,bioguide:C001059,Jim Costa,0.10869127992147287,8976,507,False,4,5,history-pages/house-04.png
+House,42,42,bioguide:S000510,Adam Smith,0.10758249422312016,11362,500,False,4,6,history-pages/house-04.png
+House,43,43,bioguide:M001184,Thomas Massie,0.10697156447280054,5059,496,False,4,7,history-pages/house-04.png
+House,44,44,bioguide:V000135,Derrick Van Orden,0.10562653081559914,951,485,False,4,8,history-pages/house-04.png
+House,45,45,bioguide:S001148,Michael K. Simpson,0.10487992987735217,11014,516,False,4,9,history-pages/house-04.png
+House,46,46,bioguide:R000610,Guy Reschenthaler,0.10450421240378571,2355,509,False,4,10,history-pages/house-04.png
+House,47,47,bioguide:L000590,Susie Lee,0.10018513090865744,2352,514,False,4,11,history-pages/house-04.png
+House,48,48,bioguide:M000317,Nicole Malliotakis,0.09925278770999302,1644,516,False,4,12,history-pages/house-04.png
+House,49,49,bioguide:M001224,Nathaniel Moran,0.09740473793499638,970,514,False,5,1,history-pages/house-05.png
+House,50,50,bioguide:B001260,Vern Buchanan,0.09718256182346652,8415,497,False,5,2,history-pages/house-05.png
+House,51,51,bioguide:C001119,Angie Craig,0.09108648231900607,2378,512,False,5,3,history-pages/house-05.png
+House,52,52,bioguide:T000467,Glenn Thompson,0.09097554871205404,7315,518,False,5,4,history-pages/house-05.png
+House,53,53,bioguide:M001199,Brian J. Mast,0.09041077171173129,3178,513,False,5,5,history-pages/house-05.png
+House,54,54,bioguide:C001126,Mike Carey,0.08951773344781266,1394,516,False,5,6,history-pages/house-05.png
+House,55,55,bioguide:S001200,Darren Soto,0.08798099291915207,3245,522,False,5,7,history-pages/house-05.png
+House,56,56,bioguide:C001053,Tom Cole,0.08753464612637074,9935,516,False,5,8,history-pages/house-05.png
+House,57,57,bioguide:J000295,David P. Joyce,0.08643673833034948,5056,509,False,5,9,history-pages/house-05.png
+House,58,58,bioguide:O000086,Burgess Owens,0.08638921818438317,1662,515,False,5,10,history-pages/house-05.png
+House,59,59,bioguide:B001306,Troy Balderson,0.08567558350398119,2430,516,False,5,11,history-pages/house-05.png
+House,60,60,bioguide:J000301,Dusty Johnson,0.08287401011710993,2390,506,False,5,12,history-pages/house-05.png
+House,61,61,bioguide:N000189,Dan Newhouse,0.08266737165223159,4168,516,False,6,1,history-pages/house-06.png
+House,62,62,bioguide:B001298,Don Bacon,0.08264811960695062,3244,521,False,6,2,history-pages/house-06.png
+House,63,63,bioguide:B001301,Jack Bergman,0.08200572689581598,3224,512,False,6,3,history-pages/house-06.png
+House,64,64,bioguide:C001055,Ed Case,0.08017055718375388,3772,519,False,6,4,history-pages/house-06.png
+House,65,65,bioguide:T000463,Michael R. Turner,0.07940939505857658,9908,511,False,6,5,history-pages/house-06.png
+House,66,66,bioguide:B001295,Mike Bost,0.07861663430520838,4140,519,False,6,6,history-pages/house-06.png
+House,67,67,bioguide:P000613,Jimmy Panetta,0.07814501992612877,3259,523,False,6,7,history-pages/house-06.png
+House,68,68,bioguide:R000619,Michael A. Rulli,0.07655999462197172,187,495,False,6,8,history-pages/house-06.png
+House,69,69,bioguide:V000129,David G. Valadao,0.07653073808454791,4437,514,False,6,9,history-pages/house-06.png
+House,70,70,bioguide:D000594,Monica De La Cruz,0.07557015055812943,939,497,False,6,10,history-pages/house-06.png
+House,71,71,bioguide:R000609,John H. Rutherford,0.07486375793989941,3134,471,False,6,11,history-pages/house-06.png
+House,72,72,bioguide:R000599,Raul Ruiz,0.07375808327842914,5131,517,False,6,12,history-pages/house-06.png
+House,73,73,bioguide:F000110,Cleo Fields,0.07242486817885685,1685,502,False,7,1,history-pages/house-07.png
+House,74,74,bioguide:P000608,Scott H. Peters,0.07179808898156348,5135,519,False,7,2,history-pages/house-07.png
+House,75,75,bioguide:R000575,Mike Rogers,0.07165849338931252,9894,514,False,7,3,history-pages/house-07.png
+House,76,76,bioguide:D000399,Lloyd Doggett,0.07135912900565178,12816,510,False,7,4,history-pages/house-07.png
+House,77,77,bioguide:W000829,Tony Wied,0.07118216506521935,35,518,False,7,5,history-pages/house-07.png
+House,78,78,bioguide:M001222,Max L. Miller,0.0705710436543191,933,499,False,7,6,history-pages/house-07.png
+House,79,79,bioguide:Y000067,Rudy Yakym III,0.06970515578679137,1020,522,False,7,7,history-pages/house-07.png
+House,80,80,bioguide:W000812,Ann Wagner,0.06880107421882098,5039,519,False,7,8,history-pages/house-07.png
+House,81,81,bioguide:L000600,Nicholas A. Langworthy,0.06756440617941373,940,516,False,7,9,history-pages/house-07.png
+House,82,82,bioguide:P000034,"Frank Pallone, Jr.",0.0668570532946341,14957,519,False,7,10,history-pages/house-07.png
+House,83,83,bioguide:B000668,Cliff Bentz,0.06636537432432443,1668,522,False,7,11,history-pages/house-07.png
+House,84,84,bioguide:F000446,Randy Feenstra,0.0654360797456609,1668,517,False,7,12,history-pages/house-07.png
+House,85,85,bioguide:C000059,Ken Calvert,0.06537603747245069,13625,521,False,8,1,history-pages/house-08.png
+House,86,86,bioguide:G000553,Al Green,0.06518278018377188,9229,517,False,8,2,history-pages/house-08.png
+House,87,87,bioguide:K000009,Marcy Kaptur,0.06379169603316315,16234,500,False,8,3,history-pages/house-08.png
+House,88,88,bioguide:G000568,H. Morgan Griffith,0.06347972611159824,6346,521,False,8,4,history-pages/house-08.png
+House,89,89,bioguide:G000600,Marie Gluesenkamp Perez,0.06240521168554153,968,518,False,8,5,history-pages/house-08.png
+House,90,90,bioguide:K000376,Mike Kelly,0.06220038050536014,6370,514,False,8,6,history-pages/house-08.png
+House,91,91,bioguide:H001066,Steven Horsford,0.06178008895586251,3138,511,False,8,7,history-pages/house-08.png
+House,92,92,bioguide:G000546,Sam Graves,0.061685387382275025,10220,501,False,8,8,history-pages/house-08.png
+House,93,93,bioguide:S001199,Lloyd Smucker,0.06031680618179003,3200,511,False,8,9,history-pages/house-08.png
+House,94,94,bioguide:B001257,Gus M. Bilirakis,0.05948568174638469,8461,512,False,8,10,history-pages/house-08.png
+House,95,95,bioguide:A000055,Robert B. Aderholt,0.057924793056321144,11710,517,False,8,11,history-pages/house-08.png
+House,96,96,bioguide:M001214,Frank J. Mrvan,0.05782048617363311,1656,509,False,8,12,history-pages/house-08.png
+House,97,97,bioguide:T000193,Bennie G. Thompson,0.057633201574381676,13329,509,False,9,1,history-pages/house-09.png
+House,98,98,bioguide:S000185,"Robert C. ""Bobby"" Scott",0.05690463226101483,13750,522,False,9,2,history-pages/house-09.png
+House,99,99,bioguide:D000629,Sharice Davids,0.05586374291295926,2394,517,False,9,3,history-pages/house-09.png
+House,100,100,bioguide:E000294,Tom Emmer,0.05534522403242437,4192,516,False,9,4,history-pages/house-09.png
+House,101,101,bioguide:M001210,Gregory F. Murphy,0.05520856786785133,1811,454,False,9,5,history-pages/house-09.png
+House,102,102,bioguide:F000468,Lizzie Fletcher,0.055034312903687654,2375,523,False,9,6,history-pages/house-09.png
+House,103,103,bioguide:S000344,Brad Sherman,0.05461795190213681,11911,512,False,9,7,history-pages/house-09.png
+House,104,104,bioguide:B001285,Julia Brownley,0.05459466219833142,5145,509,False,9,8,history-pages/house-09.png
+House,105,105,bioguide:A000369,Mark E. Amodei,0.053935928648259246,5682,508,False,9,9,history-pages/house-09.png
+House,106,106,bioguide:T000478,Claudia Tenney,0.05333145144991336,2493,520,False,9,10,history-pages/house-09.png
+House,107,107,bioguide:M001205,Carol D. Miller,0.053216999483366445,2358,504,False,9,11,history-pages/house-09.png
+House,108,108,bioguide:A000148,Jake Auchincloss,0.051682457404973015,1648,502,False,9,12,history-pages/house-09.png
+House,109,109,bioguide:S000929,Victoria Spartz,0.05155106773547946,1581,501,False,10,1,history-pages/house-10.png
+House,110,110,bioguide:B001302,Andy Biggs,0.051456876937301166,3220,475,False,10,2,history-pages/house-10.png
+House,111,111,bioguide:B001287,Ami Bera,0.05125019566287803,5163,513,False,10,3,history-pages/house-10.png
+House,112,112,bioguide:S001224,Keith Self,0.0508244468961887,970,514,False,10,4,history-pages/house-10.png
+House,113,113,bioguide:L000491,Frank D. Lucas,0.0506495732501977,12977,514,False,10,5,history-pages/house-10.png
+House,114,114,bioguide:P000614,Chris Pappas,0.04960474005474391,2390,519,False,10,6,history-pages/house-10.png
+House,115,115,bioguide:M001204,Daniel Meuser,0.04910949919580365,2316,498,False,10,7,history-pages/house-10.png
+House,116,116,bioguide:G000559,John Garamendi,0.048654069057566196,6583,457,False,10,8,history-pages/house-10.png
+House,117,117,bioguide:M001228,Celeste Maloy,0.04864717375827776,404,519,False,10,9,history-pages/house-10.png
+House,118,118,bioguide:S001226,Andrea Salinas,0.04816155905490527,968,522,False,10,10,history-pages/house-10.png
+House,119,119,bioguide:J000299,Mike Johnson,0.04734214606947518,2883,429,False,10,11,history-pages/house-10.png
+House,120,120,bioguide:W000809,Steve Womack,0.04733709259751406,6522,468,False,10,12,history-pages/house-10.png
+House,121,121,bioguide:S001190,Bradley Scott Schneider,0.0470818387905958,4123,511,False,11,1,history-pages/house-11.png
+House,122,122,bioguide:L000560,Rick Larsen,0.04569667355768092,10437,508,False,11,2,history-pages/house-11.png
+House,123,123,bioguide:J000302,John Joyce,0.045453277561072314,2358,522,False,11,3,history-pages/house-11.png
+House,124,124,bioguide:M000687,Kweisi Mfume,0.042254432981459034,5009,506,False,11,4,history-pages/house-11.png
+House,125,125,bioguide:Z000018,Ryan K. Zinke,0.04206382712617529,1990,515,False,11,5,history-pages/house-11.png
+House,126,126,bioguide:D000530,Christopher R. Deluzio,0.04191363411853288,977,523,False,11,6,history-pages/house-11.png
+House,127,127,bioguide:M001177,Tom McClintock,0.041845577475913665,7315,508,False,11,7,history-pages/house-11.png
+House,128,128,bioguide:B001282,Andy Barr,0.04172844512252494,5111,499,False,11,8,history-pages/house-11.png
+House,129,129,bioguide:C001087,"Eric A. ""Rick"" Crawford",0.0416517550889951,6318,515,False,11,9,history-pages/house-11.png
+House,130,130,bioguide:G000591,Michael Guest,0.04157453290669866,2313,513,False,11,10,history-pages/house-11.png
+House,131,131,bioguide:L000397,Zoe Lofgren,0.041492735794469215,12567,514,False,11,11,history-pages/house-11.png
+House,132,132,bioguide:P000620,Brittany Pettersen,0.04147336336466845,971,465,False,11,12,history-pages/house-11.png
+House,133,133,bioguide:A000371,Pete Aguilar,0.04037417909456409,4241,518,False,12,1,history-pages/house-12.png
+House,134,134,bioguide:B001316,Eric Burlison,0.04018078098642086,955,504,False,12,2,history-pages/house-12.png
+House,135,135,bioguide:W000806,Daniel Webster,0.03932553848353049,6207,521,False,12,3,history-pages/house-12.png
+House,136,136,bioguide:C001110,J. Luis Correa,0.03916581241892425,3205,491,False,12,4,history-pages/house-12.png
+House,137,137,bioguide:F000454,Bill Foster,0.03915352430487662,6380,520,False,12,5,history-pages/house-12.png
+House,138,138,bioguide:L000596,Anna Paulina Luna,0.039129893068683974,820,476,False,12,6,history-pages/house-12.png
+House,139,139,bioguide:D000628,Neal P. Dunn,0.03863068116198176,3155,444,False,12,7,history-pages/house-12.png
+House,140,140,bioguide:V000131,Marc A. Veasey,0.03767009603566429,5161,511,False,12,8,history-pages/house-12.png
+House,141,141,bioguide:H001072,J. French Hill,0.037146832906952976,4267,518,False,12,9,history-pages/house-12.png
+House,142,142,bioguide:M000871,Tracey Mann,0.03696400942452194,1668,522,False,12,10,history-pages/house-12.png
+House,143,143,bioguide:S001183,David Schweikert,0.03673089217238901,6458,516,False,12,11,history-pages/house-12.png
+House,144,144,bioguide:S001216,Kim Schrier,0.036158864997999696,2389,516,False,12,12,history-pages/house-12.png
+House,145,145,bioguide:F000470,Michelle Fischbach,0.03607782964279149,1663,521,False,13,1,history-pages/house-13.png
+House,146,146,bioguide:M001194,John R. Moolenaar,0.03591590812822887,4276,521,False,13,2,history-pages/house-13.png
+House,147,147,bioguide:N000015,Richard E. Neal,0.03576345986094409,14576,498,False,13,3,history-pages/house-13.png
+House,148,148,bioguide:C000537,James E. Clyburn,0.03548668215126205,13434,517,False,13,4,history-pages/house-13.png
+House,149,149,bioguide:M001218,Richard McCormick,0.03521172242459514,959,522,False,13,5,history-pages/house-13.png
+House,150,150,bioguide:G000576,Glenn Grothman,0.03467157548381561,4205,511,False,13,6,history-pages/house-13.png
+House,151,151,bioguide:L000557,John B. Larson,0.034448008127696106,10834,511,False,13,7,history-pages/house-13.png
+House,152,152,bioguide:O000172,Alexandria Ocasio-Cortez,0.03426721529930932,2364,509,False,13,8,history-pages/house-13.png
+House,153,153,bioguide:S001211,Greg Stanton,0.03377801388209034,2391,512,False,13,9,history-pages/house-13.png
+House,154,154,bioguide:H000874,Steny H. Hoyer,0.033385342139360286,16901,513,False,13,10,history-pages/house-13.png
+House,155,155,bioguide:G000565,Paul A. Gosar,0.03328554804353745,6129,490,False,13,11,history-pages/house-13.png
+House,156,156,bioguide:C001066,Kathy Castor,0.0327357823835166,8378,514,False,13,12,history-pages/house-13.png
+House,157,157,bioguide:S001215,Haley M. Stevens,0.03246655155514999,2399,519,False,14,1,history-pages/house-14.png
+House,158,158,bioguide:T000460,Mike Thompson,0.03211294619511029,11142,519,False,14,2,history-pages/house-14.png
+House,159,159,bioguide:D000197,Diana DeGette,0.03210758880733067,11656,513,False,14,3,history-pages/house-14.png
+House,160,160,bioguide:D000096,Danny K. Davis,0.0316946806768621,11464,513,False,14,4,history-pages/house-14.png
+House,161,161,bioguide:H001090,Josh Harder,0.03156259942779671,2363,520,False,14,5,history-pages/house-14.png
+House,162,162,bioguide:H001077,Clay Higgins,0.03135342381708983,3017,515,False,14,6,history-pages/house-14.png
+House,163,163,bioguide:L000585,Darin LaHood,0.031214888771427085,3832,493,False,14,7,history-pages/house-14.png
+House,164,164,bioguide:M001196,Seth Moulton,0.03105179424226656,4192,463,False,14,8,history-pages/house-14.png
+House,165,165,bioguide:H001047,James A. Himes,0.030766407527295314,7304,518,False,14,9,history-pages/house-14.png
+House,166,166,bioguide:C001051,John R. Carter,0.0307272334356552,9607,519,False,14,10,history-pages/house-14.png
+House,167,167,bioguide:D000626,Warren Davidson,0.03067004503039228,3469,514,False,14,11,history-pages/house-14.png
+House,168,168,bioguide:E000235,Mike Ezell,0.030352057707534463,939,517,False,14,12,history-pages/house-14.png
+House,169,169,bioguide:H001085,Chrissy Houlahan,0.02999369867385382,2371,510,False,15,1,history-pages/house-15.png
+House,170,170,bioguide:V000136,Gabe Vasquez,0.029949209677610944,975,519,False,15,2,history-pages/house-15.png
+House,171,171,bioguide:M001136,Lisa C. McClain,0.02991686568988139,1648,515,False,15,3,history-pages/house-15.png
+House,172,172,bioguide:W000187,Maxine Waters,0.029121847287902014,13741,504,False,15,4,history-pages/house-15.png
+House,173,173,bioguide:B001315,Nikki Budzinski,0.029096115182619453,976,523,False,15,5,history-pages/house-15.png
+House,174,174,bioguide:K000392,David Kustoff,0.028672108409651065,3195,520,False,15,6,history-pages/house-15.png
+House,175,175,bioguide:K000402,Timothy M. Kennedy,0.028544235595703737,263,522,False,15,7,history-pages/house-15.png
+House,176,176,bioguide:F000459,"Charles J. ""Chuck"" Fleischmann",0.028165396465472448,6491,522,False,15,8,history-pages/house-15.png
+House,177,177,bioguide:C001072,André Carson,0.028029213826459953,7559,518,False,15,9,history-pages/house-15.png
+House,178,178,bioguide:B001317,Josh Brecheen,0.027972007301451995,962,499,False,15,10,history-pages/house-15.png
+House,179,179,bioguide:M001143,Betty McCollum,0.027944792645517746,10421,517,False,15,11,history-pages/house-15.png
+House,180,180,bioguide:C001091,Joaquin Castro,0.027604876266912992,4982,512,False,15,12,history-pages/house-15.png
+House,181,181,bioguide:B001309,Tim Burchett,0.02716408846147844,2353,510,False,16,1,history-pages/house-16.png
+House,182,182,bioguide:F000478,Russell Fry,0.02707688492655025,969,519,False,16,2,history-pages/house-16.png
+House,183,183,bioguide:R000579,Patrick Ryan,0.02680498080901128,1062,521,False,16,3,history-pages/house-16.png
+House,184,184,bioguide:V000134,Beth Van Duyne,0.026285113936009297,1657,520,False,16,4,history-pages/house-16.png
+House,185,185,bioguide:W000804,Robert J. Wittman,0.02624981051418318,7709,512,False,16,5,history-pages/house-16.png
+House,186,186,bioguide:T000481,Rashida Tlaib,0.02611016606676897,2367,515,False,16,6,history-pages/house-16.png
+House,187,187,bioguide:F000475,Brad Finstad,0.02572680898012647,1061,517,False,16,7,history-pages/house-16.png
+House,188,188,bioguide:S001220,Dale W. Strong,0.025172504095972048,971,513,False,16,8,history-pages/house-16.png
+House,189,189,bioguide:D000216,Rosa L. DeLauro,0.02498171405884797,14290,518,False,16,9,history-pages/house-16.png
+House,190,190,bioguide:V000081,Nydia M. Velázquez,0.02491877268441911,13468,501,False,16,10,history-pages/house-16.png
+House,191,191,bioguide:M001137,Gregory W. Meeks,0.02470095315558396,10888,509,False,16,11,history-pages/house-16.png
+House,192,192,bioguide:M001157,Michael T. McCaul,0.02456582235313942,9226,474,False,16,12,history-pages/house-16.png
+House,193,193,bioguide:M001217,Jared Moskowitz,0.02456375775619335,927,506,False,17,1,history-pages/house-17.png
+House,194,194,bioguide:C001108,James Comer,0.02448061309003291,3260,513,False,17,2,history-pages/house-17.png
+House,195,195,bioguide:P000048,August Pfluger,0.02432963557257317,1649,521,False,17,3,history-pages/house-17.png
+House,196,196,bioguide:S001189,Austin Scott,0.024291459718585928,6425,521,False,17,4,history-pages/house-17.png
+House,197,197,bioguide:L000593,Mike Levin,0.023944596043326438,2401,520,False,17,5,history-pages/house-17.png
+House,198,198,bioguide:N000002,Jerrold Nadler,0.02389521871562894,13364,470,False,17,6,history-pages/house-17.png
+House,199,199,bioguide:H001067,Richard Hudson,0.023491772183057757,4973,519,False,17,7,history-pages/house-17.png
+House,200,200,bioguide:S001185,Terri A. Sewell,0.023312590317004056,6268,514,False,17,8,history-pages/house-17.png
+House,201,201,bioguide:T000482,Lori Trahan,0.022960658395979383,2392,506,False,17,9,history-pages/house-17.png
+House,202,202,bioguide:F000450,Virginia Foxx,0.022163965672595376,9311,520,False,17,10,history-pages/house-17.png
+House,203,203,bioguide:H001096,Harriet M. Hageman,0.021981025240691565,959,522,False,17,11,history-pages/house-17.png
+House,204,204,bioguide:S000250,Pete Sessions,0.02189414163201897,10892,522,False,17,12,history-pages/house-17.png
+House,205,205,bioguide:F000471,Scott Fitzgerald,0.02179315478787547,1659,519,False,18,1,history-pages/house-18.png
+House,206,206,bioguide:R000603,David Rouzer,0.021501120151459885,4275,517,False,18,2,history-pages/house-18.png
+House,207,207,bioguide:S001221,Hillary J. Scholten,0.02107589297220458,971,516,False,18,3,history-pages/house-18.png
+House,208,208,bioguide:C001061,Emanuel Cleaver,0.020963793951281895,8780,500,False,18,4,history-pages/house-18.png
+House,209,209,bioguide:F000472,Scott Franklin,0.020887219706448912,1659,521,False,18,5,history-pages/house-18.png
+House,210,210,bioguide:L000601,Greg Landsman,0.02027323881125176,936,519,False,18,6,history-pages/house-18.png
+House,211,211,bioguide:T000480,William R. Timmons IV,0.02002109328812307,2277,518,False,18,7,history-pages/house-18.png
+House,212,212,bioguide:B001278,Suzanne Bonamici,0.020004620086049862,5628,519,False,18,8,history-pages/house-18.png
+House,213,213,bioguide:L000562,Stephen F. Lynch,0.020004489185588836,10187,505,False,18,9,history-pages/house-18.png
+House,214,214,bioguide:D000617,Suzan K. DelBene,0.019754890095878275,5211,515,False,18,10,history-pages/house-18.png
+House,215,215,bioguide:G000558,Brett Guthrie,0.01971594178083591,7351,522,False,18,11,history-pages/house-18.png
+House,216,216,bioguide:H001093,Erin Houchin,0.01920387081633379,976,515,False,18,12,history-pages/house-18.png
+House,217,217,bioguide:A000379,Mark Alford,0.01915415024609668,974,516,False,19,1,history-pages/house-19.png
+House,218,218,bioguide:M001206,Joseph D. Morelle,0.018259782294024585,2368,515,False,19,2,history-pages/house-19.png
+House,219,219,bioguide:W000816,Roger Williams,0.01782038617131998,4975,508,False,19,3,history-pages/house-19.png
+House,220,220,bioguide:M001211,Mary E. Miller,0.017747580630420923,1601,507,False,19,4,history-pages/house-19.png
+House,221,221,bioguide:T000486,Ritchie Torres,0.017543696527986596,1638,512,False,19,5,history-pages/house-19.png
+House,222,222,bioguide:H001095,Wesley Hunt,0.017296028509378725,815,423,False,19,6,history-pages/house-19.png
+House,223,223,bioguide:P000617,Ayanna Pressley,0.016942702988194003,2339,512,False,19,7,history-pages/house-19.png
+House,224,224,bioguide:M001188,Grace Meng,0.01692054406971566,5104,509,False,19,8,history-pages/house-19.png
+House,225,225,bioguide:J000288,"Henry C. ""Hank"" Johnson, Jr.",0.01659252533897082,8324,515,False,19,9,history-pages/house-19.png
+House,226,226,bioguide:H001086,Diana Harshbarger,0.0163916040004789,1659,518,False,19,10,history-pages/house-19.png
+House,227,227,bioguide:A000375,Jodey C. Arrington,0.016138183604977763,3139,506,False,19,11,history-pages/house-19.png
+House,228,228,bioguide:D000631,Madeleine Dean,0.0159370403187733,2388,518,False,19,12,history-pages/house-19.png
+House,229,229,bioguide:T000469,Paul Tonko,0.015815613212064594,7327,518,False,20,1,history-pages/house-20.png
+House,230,230,bioguide:C001118,Ben Cline,0.015707767830776098,2379,520,False,20,2,history-pages/house-20.png
+House,231,231,bioguide:C001121,Jason Crow,0.015490095209579002,2354,523,False,20,3,history-pages/house-20.png
+House,232,232,bioguide:C001039,Kat Cammack,0.01501386020143769,1626,515,False,20,4,history-pages/house-20.png
+House,233,233,bioguide:C001123,"Gilbert Ray Cisneros, Jr.",0.01452854407104709,725,522,False,20,5,history-pages/house-20.png
+House,234,234,bioguide:M000312,James P. McGovern,0.014419318625341848,11888,514,False,20,6,history-pages/house-20.png
+House,235,235,bioguide:K000375,William R. Keating,0.014122236804781085,6378,505,False,20,7,history-pages/house-20.png
+House,236,236,bioguide:O000173,Ilhan Omar,0.014076838077317078,2352,514,False,20,8,history-pages/house-20.png
+House,237,237,bioguide:B001291,Brian Babin,0.013786660343908741,4204,515,False,20,9,history-pages/house-20.png
+House,238,238,bioguide:M001226,Robert Menendez,0.013652562117403622,967,523,False,20,10,history-pages/house-20.png
+House,239,239,bioguide:U000040,Lauren Underwood,0.013536774737064938,2380,520,False,20,11,history-pages/house-20.png
+House,240,240,bioguide:M001212,Barry Moore,0.013439660334039205,1650,513,False,20,12,history-pages/house-20.png
+House,241,241,bioguide:S001225,Eric Sorensen,0.013296524397903742,924,522,False,21,1,history-pages/house-21.png
+House,242,242,bioguide:F000469,Russ Fulcher,0.013285020219151122,2341,516,False,21,2,history-pages/house-21.png
+House,243,243,bioguide:H001081,Jahana Hayes,0.013166346287581843,2371,518,False,21,3,history-pages/house-21.png
+House,244,244,bioguide:O000175,Andrew Ogles,0.013020218713940657,951,490,False,21,4,history-pages/house-21.png
+House,245,245,bioguide:P000609,Gary J. Palmer,0.012770467246755457,4228,518,False,21,5,history-pages/house-21.png
+House,246,246,bioguide:C001131,Greg Casar,0.012721856109222607,967,457,False,21,6,history-pages/house-21.png
+House,247,247,bioguide:L000602,Summer L. Lee,0.012653913755360735,979,523,False,21,7,history-pages/house-21.png
+House,248,248,bioguide:S001145,Janice D. Schakowsky,0.012596506963918896,11084,503,False,21,8,history-pages/house-21.png
+House,249,249,bioguide:C001115,Michael Cloud,0.012527868772670203,2445,518,False,21,9,history-pages/house-21.png
+House,250,250,bioguide:F000476,Maxwell Frost,0.01229863094731698,972,522,False,21,10,history-pages/house-21.png
+House,251,251,bioguide:C001103,"Earl L. ""Buddy"" Carter",0.01227905350888192,4199,499,False,21,11,history-pages/house-21.png
+House,252,252,bioguide:M001160,Gwen Moore,0.012245172686016437,8998,513,False,21,12,history-pages/house-21.png
+House,253,253,bioguide:C001132,Elijah Crane,0.012181274872402947,965,516,False,22,1,history-pages/house-22.png
+House,254,254,bioguide:M001163,Doris O. Matsui,0.012135831593442226,9259,522,False,22,2,history-pages/house-22.png
+House,255,255,bioguide:C001112,Salud O. Carbajal,0.012049362530168084,3234,521,False,22,3,history-pages/house-22.png
+House,256,256,bioguide:C001101,Katherine M. Clark,0.01200658457938919,4681,521,False,22,4,history-pages/house-22.png
+House,257,257,bioguide:K000385,Robin L. Kelly,0.011967447052787517,5009,513,False,22,5,history-pages/house-22.png
+House,258,258,bioguide:B001292,"Donald S. Beyer, Jr.",0.01169493963772017,4191,510,False,22,6,history-pages/house-22.png
+House,259,259,bioguide:P000197,Nancy Pelosi,0.011676943967763531,11737,486,False,22,7,history-pages/house-22.png
+House,260,260,bioguide:V000130,Juan Vargas,0.011637032991221874,5127,517,False,22,8,history-pages/house-22.png
+House,261,261,bioguide:K000391,Raja Krishnamoorthi,0.011408145578999607,3252,509,False,22,9,history-pages/house-22.png
+House,262,262,bioguide:I000056,Darrell Issa,0.01110716304863879,9582,518,False,22,10,history-pages/house-22.png
+House,263,263,bioguide:H001068,Jared Huffman,0.011077987573754666,5068,517,False,22,11,history-pages/house-22.png
+House,264,264,bioguide:J000289,Jim Jordan,0.01101190336514779,8508,504,False,22,12,history-pages/house-22.png
+House,265,265,bioguide:R000606,Jamie Raskin,0.01084626415558021,3235,521,False,23,1,history-pages/house-23.png
+House,266,266,bioguide:A000380,Gabe Amo,0.010781296770664084,433,523,False,23,2,history-pages/house-23.png
+House,267,267,bioguide:B001314,Aaron Bean,0.01073175628360934,973,522,False,23,3,history-pages/house-23.png
+House,268,268,bioguide:D000616,Scott DesJarlais,0.010640982170028512,6248,507,False,23,4,history-pages/house-23.png
+House,269,269,bioguide:W000821,Bruce Westerman,0.01063318789770884,4264,520,False,23,5,history-pages/house-23.png
+House,270,270,bioguide:S001195,Jason Smith,0.010553972762071373,5005,514,False,23,6,history-pages/house-23.png
+House,271,271,bioguide:W000822,Bonnie Watson Coleman,0.010407145888694957,4158,518,False,23,7,history-pages/house-23.png
+House,272,272,bioguide:D000032,Byron Donalds,0.010324172867253734,1570,474,False,23,8,history-pages/house-23.png
+House,273,273,bioguide:T000472,Mark Takano,0.0103171728410284,5160,521,False,23,9,history-pages/house-23.png
+House,274,274,bioguide:M001223,Seth Magaziner,0.010139766705858033,911,513,False,23,10,history-pages/house-23.png
+House,275,275,bioguide:L000583,Barry Loudermilk,0.009907084358977802,4031,502,False,23,11,history-pages/house-23.png
+House,276,276,bioguide:P000605,Scott Perry,0.009857165945063362,5112,510,False,23,12,history-pages/house-23.png
+House,277,277,bioguide:W000798,Tim Walberg,0.009561155267135302,7712,519,False,24,1,history-pages/house-24.png
+House,278,278,bioguide:Q000023,Mike Quigley,0.00945513068491799,7143,501,False,24,2,history-pages/house-24.png
+House,279,279,bioguide:G000589,Lance Gooden,0.009419058144359282,2367,523,False,24,3,history-pages/house-24.png
+House,280,280,bioguide:F000462,Lois Frankel,0.009266892038579888,5037,499,False,24,4,history-pages/house-24.png
+House,281,281,bioguide:N000026,Troy E. Nehls,0.009145391616064869,1577,496,False,24,5,history-pages/house-24.png
+House,282,282,bioguide:J000309,Jonathan L. Jackson,0.009106629752271611,964,492,False,24,6,history-pages/house-24.png
+House,283,283,bioguide:L000582,Ted Lieu,0.009081918121283228,4050,509,False,24,7,history-pages/house-24.png
+House,284,284,bioguide:S001223,Emilia Strong Sykes,0.008909187562237797,953,508,False,24,8,history-pages/house-24.png
+House,285,285,bioguide:E000296,Dwight Evans,0.008907814624788957,2967,483,False,24,9,history-pages/house-24.png
+House,286,286,bioguide:S001176,Steve Scalise,0.00888134003377894,7186,514,False,24,10,history-pages/house-24.png
+House,287,287,bioguide:B001296,Brendan F. Boyle,0.008797377264744832,4192,508,False,24,11,history-pages/house-24.png
+House,288,288,bioguide:R000614,Chip Roy,0.008651428406659667,2322,495,False,24,12,history-pages/house-24.png
+House,289,289,bioguide:E000298,Ron Estes,0.008573316060769831,3018,520,False,25,1,history-pages/house-25.png
+House,290,290,bioguide:H001052,Andy Harris,0.008334383103075549,6429,509,False,25,2,history-pages/house-25.png
+House,291,291,bioguide:C001125,Troy A. Carter,0.008305730833470082,1551,518,False,25,3,history-pages/house-25.png
+House,292,292,bioguide:T000468,Dina Titus,0.008069427351951375,5897,479,False,25,4,history-pages/house-25.png
+House,293,293,bioguide:T000165,Thomas P. Tiffany,0.008003074100938923,1731,498,False,25,5,history-pages/house-25.png
+House,294,294,bioguide:G000585,Jimmy Gomez,0.0076521646402976096,2947,502,False,25,6,history-pages/house-25.png
+House,295,295,bioguide:G000587,Sylvia R. Garcia,0.00763169247289297,2365,498,False,25,7,history-pages/house-25.png
+House,296,296,bioguide:M001208,Lucy McBath,0.0075343988335948575,2382,495,False,25,8,history-pages/house-25.png
+House,297,297,bioguide:C001117,Sean Casten,0.007410858421649569,2371,518,False,25,9,history-pages/house-25.png
+House,298,298,bioguide:W000797,Debbie Wasserman Schultz,0.007253505341032862,9025,514,False,25,10,history-pages/house-25.png
+House,299,299,bioguide:G000583,Josh Gottheimer,0.00720268519634959,3187,472,False,25,11,history-pages/house-25.png
+House,300,300,bioguide:T000474,Norma J. Torres,0.007020001911298479,4248,515,False,25,12,history-pages/house-25.png
+House,301,301,bioguide:E000299,Veronica Escobar,0.006707240785005175,2345,520,False,26,1,history-pages/house-26.png
+House,302,302,bioguide:J000304,Ronny Jackson,0.006700387250815232,1604,512,False,26,2,history-pages/house-26.png
+House,303,303,bioguide:G000586,"Jesús G. ""Chuy"" García",0.006583284315951787,2307,514,False,26,3,history-pages/house-26.png
+House,304,304,bioguide:C001068,Steve Cohen,0.0065703514816181086,8460,504,False,26,4,history-pages/house-26.png
+House,305,305,bioguide:A000372,Rick W. Allen,0.0062910462790271016,4241,518,False,26,5,history-pages/house-26.png
+House,306,306,bioguide:P000607,Mark Pocan,0.005856474725492333,5036,519,False,26,6,history-pages/house-26.png
+House,307,307,bioguide:S001159,Marilyn Strickland,0.005838791758145279,1650,515,False,26,7,history-pages/house-26.png
+House,308,308,bioguide:M001216,Cory Mills,0.005784237635543588,963,492,False,26,8,history-pages/house-26.png
+House,309,309,bioguide:C001116,Andrew S. Clyde,0.005783938633203478,1637,497,False,26,9,history-pages/house-26.png
+House,310,310,bioguide:N000188,Donald Norcross,0.005771745367384784,4220,457,False,26,10,history-pages/house-26.png
+House,311,311,bioguide:M001225,Kevin Mullin,0.0054213250853238915,931,499,False,26,11,history-pages/house-26.png
+House,312,312,bioguide:H001082,Kevin Hern,0.00539372656759407,2388,514,False,26,12,history-pages/house-26.png
+House,313,313,bioguide:F000246,Pat Fallon,0.005147362413338574,1636,518,False,27,1,history-pages/house-27.png
+House,314,314,bioguide:B001281,Joyce Beatty,0.005135789869494145,5075,492,False,27,2,history-pages/house-27.png
+House,315,315,bioguide:M001220,Morgan McGarvey,0.004813162598979903,977,522,False,27,3,history-pages/house-27.png
+House,316,316,bioguide:T000488,Shri Thanedar,0.004708668410945416,978,520,False,27,4,history-pages/house-27.png
+House,317,317,bioguide:H001058,Bill Huizenga,0.004597537658833417,6394,518,False,27,5,history-pages/house-27.png
+House,318,318,bioguide:G000598,Robert Garcia,0.004344781212140769,930,508,False,27,6,history-pages/house-27.png
+House,319,319,bioguide:L000603,Morgan Luttrell,0.0043188715797768396,965,518,False,27,7,history-pages/house-27.png
+House,320,320,bioguide:T000487,Jill N. Tokuda,0.004311016916021759,971,522,False,27,8,history-pages/house-27.png
+House,321,321,bioguide:W000808,Frederica S. Wilson,0.0040498923171682355,6044,393,False,27,9,history-pages/house-27.png
+House,322,322,bioguide:M001227,Jennifer L. McClellan,0.0040369877253561,851,519,False,27,10,history-pages/house-27.png
+House,323,323,bioguide:P000610,Stacey E. Plaskett,0.003978326760161854,631,37,False,27,11,history-pages/house-27.png
+House,324,324,bioguide:S001188,Marlin A. Stutzman,0.003927815369400567,3198,515,False,27,12,history-pages/house-27.png
+House,325,325,bioguide:N000191,Joe Neguse,0.00391517130437169,2397,522,False,28,1,history-pages/house-28.png
+House,326,326,bioguide:C001130,Jasmine Crockett,0.003754609422909616,941,493,False,28,2,history-pages/house-28.png
+House,327,327,bioguide:C001067,Yvette D. Clarke,0.003533229092446577,8364,509,False,28,3,history-pages/house-28.png
+House,328,328,bioguide:J000294,Hakeem S. Jeffries,0.0030406369097170094,5100,520,False,28,4,history-pages/house-28.png
+House,329,329,bioguide:S001218,Melanie A. Stansbury,0.0028051334792642546,1515,511,False,28,5,history-pages/house-28.png
+House,330,330,bioguide:C001069,Joe Courtney,0.002755945889294509,8581,494,False,28,6,history-pages/house-28.png
+House,331,331,bioguide:L000273,Teresa Leger Fernandez,0.002702985197045926,1639,483,False,28,7,history-pages/house-28.png
+House,332,332,bioguide:D000623,Mark DeSaulnier,0.002699379552724812,4243,512,False,28,8,history-pages/house-28.png
+House,333,333,bioguide:G000599,Daniel S. Goldman,0.002652248798494239,932,478,False,28,9,history-pages/house-28.png
+House,334,334,bioguide:L000566,Robert E. Latta,0.002635366763461766,7793,523,False,28,10,history-pages/house-28.png
+House,335,335,bioguide:R000612,John W. Rose,0.002609855243828063,2324,503,False,28,11,history-pages/house-28.png
+House,336,336,bioguide:B001300,Nanette Diaz Barragán,0.0024932849740770813,3206,511,False,28,12,history-pages/house-28.png
+House,337,337,bioguide:M001229,LaMonica McIver,0.002486956055395506,45,522,False,29,1,history-pages/house-29.png
+House,338,338,bioguide:J000305,Sara Jacobs,0.002247896883791678,1642,521,False,29,2,history-pages/house-29.png
+House,339,339,bioguide:S001156,Linda T. Sánchez,0.0022092684985259847,9763,512,False,29,3,history-pages/house-29.png
+House,340,340,bioguide:R000617,Delia C. Ramirez,0.002011615475013828,961,505,False,29,4,history-pages/house-29.png
+House,341,341,bioguide:S001172,Adrian Smith,0.0019999625561116785,8547,515,False,29,5,history-pages/house-29.png
+House,342,342,bioguide:P000597,Chellie Pingree,0.0019445589627151705,7236,506,False,29,6,history-pages/house-29.png
+House,343,343,bioguide:W000814,"Randy K. Weber, Sr.",0.0017166693023246138,5107,514,False,29,7,history-pages/house-29.png
+House,344,344,bioguide:A000370,Alma S. Adams,0.0016340252667030875,4185,522,False,29,8,history-pages/house-29.png
+House,345,345,bioguide:H001094,Val T. Hoyle,0.0016021445765683762,953,512,False,29,9,history-pages/house-29.png
+House,346,346,bioguide:E000297,Adriano Espaillat,0.001257659752734619,3240,518,False,29,10,history-pages/house-29.png
+House,347,347,bioguide:S001205,Mary Gay Scanlon,0.0012414108287924774,2362,518,False,29,11,history-pages/house-29.png
+House,348,348,bioguide:C001080,Judy Chu,0.001158056995307355,6895,522,False,29,12,history-pages/house-29.png
+House,349,349,bioguide:J000298,Pramila Jayapal,0.0011536855726589357,3205,489,False,30,1,history-pages/house-30.png
+House,350,350,bioguide:B000825,Lauren Boebert,0.0010458654886225105,1596,507,False,30,2,history-pages/house-30.png
+House,351,351,bioguide:C001129,Mike Collins,0.0010266227777862014,970,516,False,30,3,history-pages/house-30.png
+House,352,352,bioguide:K000388,Trent Kelly,0.0009949403549183167,4001,519,False,30,4,history-pages/house-30.png
+House,353,353,bioguide:D000624,Debbie Dingell,0.0009423268022981102,4199,509,False,30,5,history-pages/house-30.png
+House,354,354,bioguide:F000477,Valerie P. Foushee,0.0009396665944062521,957,512,False,30,6,history-pages/house-30.png
+House,355,355,bioguide:I000058,Glenn Ivey,0.0009146533186076278,969,515,False,30,7,history-pages/house-30.png
+House,356,356,bioguide:S001214,W. Gregory Steube,0.0007669570422763616,2253,513,False,30,8,history-pages/house-30.png
+House,357,357,bioguide:N000147,Eleanor Holmes Norton,0.0007053948883082306,1576,71,False,30,9,history-pages/house-30.png
+House,358,358,bioguide:B001313,Shontel M. Brown,0.0006409433233585116,1398,522,False,30,10,history-pages/house-30.png
+House,359,359,bioguide:K000400,Sydney Kamlager-Dove,0.0006404279188642059,947,508,False,30,11,history-pages/house-30.png
+House,360,360,bioguide:W000795,Joe Wilson,0.0005014134492227207,10187,498,False,30,12,history-pages/house-30.png
+House,361,361,bioguide:B001318,Becca Balint,0.0003634322105723342,966,522,False,31,1,history-pages/house-31.png
+House,362,362,bioguide:W000788,Nikema Williams,0.0003584436866349572,1664,500,False,31,2,history-pages/house-31.png
+House,363,363,bioguide:N000190,Ralph Norman,0.0003200432758998506,2920,469,False,31,3,history-pages/house-31.png
+House,364,364,bioguide:R000305,Deborah K. Ross,0.00017781607946587563,1657,521,False,31,4,history-pages/house-31.png
+House,365,365,bioguide:K000389,Ro Khanna,0.00016235391895313978,3238,517,False,31,5,history-pages/house-31.png
+Senate,1,1,bioguide:C001035,Susan M. Collins,0.49078143968592214,6824,885,False,1,1,history-pages/senate-01.png
+Senate,2,2,bioguide:F000479,John Fetterman,0.358313480077446,470,827,False,1,2,history-pages/senate-01.png
+Senate,3,3,bioguide:M001153,Lisa Murkowski,0.3328944256367637,5367,848,False,1,3,history-pages/senate-01.png
+Senate,4,4,bioguide:C001047,Shelley Moore Capito,0.27046221433035034,2718,868,False,1,4,history-pages/senate-01.png
+Senate,5,5,bioguide:R000605,Mike Rounds,0.26323222230106846,2517,877,False,1,5,history-pages/senate-01.png
+Senate,6,6,bioguide:Y000064,Todd Young,0.24007862378448774,2399,878,False,1,6,history-pages/senate-01.png
+Senate,7,7,bioguide:T000476,Thom Tillis,0.22945221447522124,2632,774,False,1,7,history-pages/senate-01.png
+Senate,8,8,bioguide:G000386,Chuck Grassley,0.22559846316354148,10585,862,False,1,8,history-pages/senate-01.png
+Senate,9,9,bioguide:W000437,Roger F. Wicker,0.17736510008243123,4335,854,False,1,9,history-pages/senate-01.png
+Senate,10,10,bioguide:M000934,Jerry Moran,0.16441184875005455,3364,832,False,1,10,history-pages/senate-01.png
+Senate,11,11,bioguide:C001096,Kevin Cramer,0.16251349307002771,1823,854,False,1,11,history-pages/senate-01.png
+Senate,12,12,bioguide:S001181,Jeanne Shaheen,0.1589264780999997,4140,849,False,1,12,history-pages/senate-01.png
+Senate,13,13,bioguide:H001061,John Hoeven,0.15794842477171722,3590,878,False,2,1,history-pages/senate-02.png
+Senate,14,14,bioguide:C001075,Bill Cassidy,0.1466081970160209,2701,838,False,2,2,history-pages/senate-02.png
+Senate,15,15,bioguide:C001056,John Cornyn,0.1401117392378185,5476,876,False,2,3,history-pages/senate-02.png
+Senate,16,16,bioguide:K000393,John Kennedy,0.1371583817789802,2355,869,False,2,4,history-pages/senate-02.png
+Senate,17,17,bioguide:R000618,Pete Ricketts,0.1317844270397256,584,877,False,2,5,history-pages/senate-02.png
+Senate,18,18,bioguide:H001079,Cindy Hyde-Smith,0.11512362234163476,2080,869,False,2,6,history-pages/senate-02.png
+Senate,19,19,bioguide:M000355,Mitch McConnell,0.1060837164993026,9590,760,False,2,7,history-pages/senate-02.png
+Senate,20,20,bioguide:E000295,Joni Ernst,0.09854186677824184,2729,864,False,2,8,history-pages/senate-02.png
+Senate,21,21,bioguide:B001236,John Boozman,0.0982090010164991,3588,872,False,2,9,history-pages/senate-02.png
+Senate,22,22,bioguide:M001169,Christopher Murphy,0.09727130947123286,3287,857,False,2,10,history-pages/senate-02.png
+Senate,23,23,bioguide:C000880,Mike Crapo,0.0969521480946619,6287,875,False,2,11,history-pages/senate-02.png
+Senate,24,24,bioguide:F000463,Deb Fischer,0.0910331850893189,3262,876,False,2,12,history-pages/senate-02.png
+Senate,25,25,bioguide:L000571,Cynthia M. Lummis,0.0879664108761018,1382,857,False,3,1,history-pages/senate-03.png
+Senate,26,26,bioguide:K000377,Mark Kelly,0.0870970121842497,1450,835,False,3,2,history-pages/senate-03.png
+Senate,27,27,bioguide:R000608,Jacky Rosen,0.08686579210889633,1981,871,False,3,3,history-pages/senate-03.png
+Senate,28,28,bioguide:L000577,Mike Lee,0.08622033590961797,3539,859,False,3,4,history-pages/senate-03.png
+Senate,29,29,bioguide:T000250,John Thune,0.0849215457933803,5118,885,False,3,5,history-pages/senate-03.png
+Senate,30,30,bioguide:H001076,Margaret Wood Hassan,0.0843351400434843,2430,870,False,3,6,history-pages/senate-03.png
+Senate,31,31,bioguide:D000618,Steve Daines,0.08432692668839825,2709,860,False,3,7,history-pages/senate-03.png
+Senate,32,32,bioguide:P000603,Rand Paul,0.08341450589814592,3457,845,False,3,8,history-pages/senate-03.png
+Senate,33,33,bioguide:W000790,Raphael G. Warnock,0.08024491123346034,1389,861,False,3,9,history-pages/senate-03.png
+Senate,34,34,bioguide:H000273,John W. Hickenlooper,0.07655061785205175,1417,874,False,3,10,history-pages/senate-03.png
+Senate,35,35,bioguide:R000584,James E. Risch,0.0745966240978656,4063,862,False,3,11,history-pages/senate-03.png
+Senate,36,36,bioguide:D000563,Richard J. Durbin,0.07454276543696958,6745,862,False,3,12,history-pages/senate-03.png
+Senate,37,37,bioguide:B001305,Ted Budd,0.07387783494880673,587,860,False,4,1,history-pages/senate-04.png
+Senate,38,38,bioguide:B001261,John Barrasso,0.0732903428652979,4338,882,False,4,2,history-pages/senate-04.png
+Senate,39,39,bioguide:H001046,Martin Heinrich,0.07118228687393835,3249,852,False,4,3,history-pages/senate-04.png
+Senate,40,40,bioguide:K000384,Tim Kaine,0.07075912811105234,3261,874,False,4,4,history-pages/senate-04.png
+Senate,41,41,bioguide:H000601,Bill Hagerty,0.06909814174067996,1354,855,False,4,5,history-pages/senate-04.png
+Senate,42,42,bioguide:G000555,Kirsten E. Gillibrand,0.06874167571115908,4096,868,False,4,6,history-pages/senate-04.png
+Senate,43,43,bioguide:C001113,Catherine Cortez Masto,0.06853959250455233,2427,868,False,4,7,history-pages/senate-04.png
+Senate,44,44,bioguide:S001198,Dan Sullivan,0.0655649917741219,2685,860,False,4,8,history-pages/senate-04.png
+Senate,45,45,bioguide:W000779,Ron Wyden,0.06529198870536379,6960,864,False,4,9,history-pages/senate-04.png
+Senate,46,46,bioguide:J000293,Ron Johnson,0.06453806760842695,3541,874,False,4,10,history-pages/senate-04.png
+Senate,47,47,bioguide:M001198,Roger Marshall,0.06435050459441782,1395,878,False,4,11,history-pages/senate-04.png
+Senate,48,48,bioguide:W000800,Peter Welch,0.060607890986488,594,832,False,4,12,history-pages/senate-04.png
+Senate,49,49,bioguide:O000174,Jon Ossoff,0.060353353399997034,1405,833,False,5,1,history-pages/senate-05.png
+Senate,50,50,bioguide:M001111,Patty Murray,0.056480845875494956,7847,836,False,5,2,history-pages/senate-05.png
+Senate,51,51,bioguide:L000575,James Lankford,0.055246196711546625,2790,881,False,5,3,history-pages/senate-05.png
+Senate,52,52,bioguide:C001095,Tom Cotton,0.05350474666217142,2748,873,False,5,4,history-pages/senate-05.png
+Senate,53,53,bioguide:B001267,Michael F. Bennet,0.052186547060680266,4113,808,False,5,5,history-pages/senate-05.png
+Senate,54,54,bioguide:S001184,Tim Scott,0.0500753590618358,3149,859,False,5,6,history-pages/senate-05.png
+Senate,55,55,bioguide:R000122,Jack Reed,0.04956585717961459,6808,877,False,5,7,history-pages/senate-05.png
+Senate,56,56,bioguide:B001319,Katie Boyd Britt,0.04686111917557456,570,864,False,5,8,history-pages/senate-05.png
+Senate,57,57,bioguide:L000570,Ben Ray Luján,0.04502678150666306,1379,873,False,5,9,history-pages/senate-05.png
+Senate,58,58,bioguide:S001227,Eric Schmitt,0.04414849688269029,581,875,False,5,10,history-pages/senate-05.png
+Senate,59,59,bioguide:C001098,Ted Cruz,0.04251872443798166,3012,842,False,5,11,history-pages/senate-05.png
+Senate,60,60,bioguide:W000802,Sheldon Whitehouse,0.04018755711285882,4609,850,False,5,12,history-pages/senate-05.png
+Senate,61,61,bioguide:K000367,Amy Klobuchar,0.0345591714013499,4526,872,False,6,1,history-pages/senate-06.png
+Senate,62,62,bioguide:B001288,Cory A. Booker,0.030179963003189147,2849,844,False,6,2,history-pages/senate-06.png
+Senate,63,63,bioguide:V000128,Chris Van Hollen,0.02957419569447295,2376,869,False,6,3,history-pages/senate-06.png
+Senate,64,64,bioguide:B001243,Marsha Blackburn,0.02936932432408612,1911,837,False,6,4,history-pages/senate-06.png
+Senate,65,65,bioguide:P000145,Alex Padilla,0.028858267910058855,1416,851,False,6,5,history-pages/senate-06.png
+Senate,66,66,bioguide:H001089,Josh Hawley,0.027601567678578465,1932,848,False,6,6,history-pages/senate-06.png
+Senate,67,67,bioguide:S000148,Charles E. Schumer,0.025092623838410266,6375,881,False,6,7,history-pages/senate-06.png
+Senate,68,68,bioguide:S001217,Rick Scott,0.022232725442469237,1914,884,False,6,8,history-pages/senate-06.png
+Senate,69,69,bioguide:D000622,Tammy Duckworth,0.02198655630709334,2355,826,False,6,9,history-pages/senate-06.png
+Senate,70,70,bioguide:S001203,Tina Smith,0.021024158973364848,2159,839,False,6,10,history-pages/senate-06.png
+Senate,71,71,bioguide:M001176,Jeff Merkley,0.020989505605245706,4147,876,False,6,11,history-pages/senate-06.png
+Senate,72,72,bioguide:C000127,Maria Cantwell,0.017735549897016867,5956,883,False,6,12,history-pages/senate-06.png
+Senate,73,73,bioguide:W000805,Mark R. Warner,0.016969650364120792,4104,846,False,7,1,history-pages/senate-07.png
+Senate,74,74,bioguide:P000595,Gary C. Peters,0.014756882891542866,2782,867,False,7,2,history-pages/senate-07.png
+Senate,75,75,bioguide:M000133,Edward J. Markey,0.0103506697832636,3053,874,False,7,3,history-pages/senate-07.png
+Senate,76,76,bioguide:H001042,Mazie K. Hirono,0.010219420717532457,3280,879,False,7,4,history-pages/senate-07.png
+Senate,77,77,bioguide:T000278,Tommy Tuberville,0.008373569566520245,1388,827,False,7,5,history-pages/senate-07.png
+Senate,78,78,bioguide:W000817,Elizabeth Warren,0.007533226860405806,3099,865,False,7,6,history-pages/senate-07.png
+Senate,79,79,bioguide:C001088,Christopher A. Coons,0.006406028582423007,3608,834,False,7,7,history-pages/senate-07.png
+Senate,80,80,bioguide:S001194,Brian Schatz,0.004040051892364338,3236,873,False,7,8,history-pages/senate-07.png
+Senate,81,81,bioguide:B001230,Tammy Baldwin,0.0028870608054561986,3300,880,False,7,9,history-pages/senate-07.png
+Senate,82,82,bioguide:B001277,Richard Blumenthal,6.498585543712743e-05,3620,874,False,7,10,history-pages/senate-07.png

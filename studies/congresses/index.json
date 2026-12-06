@@ -1,0 +1,3576 @@
+{
+  "count": 119,
+  "all_pngs_fully_decoded": true,
+  "studies": [
+    {
+      "congress": 1,
+      "input_sha256": "01bd5367f960e63c22464daf29eff93f2c157dfcd6d89b2832c2a518dec0d985",
+      "chambers": {
+        "House": {
+          "members": 66,
+          "rollcalls": 109,
+          "eligible": 60,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1789-05-16",
+          "date_max": "1791-03-03"
+        },
+        "Senate": {
+          "members": 29,
+          "rollcalls": 100,
+          "eligible": 26,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1789-07-17",
+          "date_max": "1791-03-03"
+        }
+      },
+      "png_sha256": "3d9f307e2a54ff2a72dc4d97e2460e44e4728a399d9bf62341100b899ac26627",
+      "png_bytes": 133490,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 2,
+      "input_sha256": "121a73709e731995fcb04920d8805c9f19a09296474237e022b4258179c7f800",
+      "chambers": {
+        "House": {
+          "members": 71,
+          "rollcalls": 102,
+          "eligible": 62,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1791-11-15",
+          "date_max": "1793-03-02"
+        },
+        "Senate": {
+          "members": 31,
+          "rollcalls": 52,
+          "eligible": 27,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1791-12-07",
+          "date_max": "1793-03-02"
+        }
+      },
+      "png_sha256": "4e8d935164bd7f247d2febd725ed12cd834c85aed4ebf9cc45e0efeb37c60641",
+      "png_bytes": 134400,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 3,
+      "input_sha256": "7436e107b3052c5b346362d16ccedbcfcd111b3f6cca3a3366517625db680be4",
+      "chambers": {
+        "House": {
+          "members": 110,
+          "rollcalls": 69,
+          "eligible": 95,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1794-01-02",
+          "date_max": "1795-03-02"
+        },
+        "Senate": {
+          "members": 32,
+          "rollcalls": 79,
+          "eligible": 26,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1794-01-08",
+          "date_max": "1795-03-03"
+        }
+      },
+      "png_sha256": "9ffbd6322c7c8a27480b566c76882a9aa658784dda3d77a18f51e2a70694ecb8",
+      "png_bytes": 130407,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 4,
+      "input_sha256": "09b8308d6cab5f5f6242b77d92c2d00d736d0104e15e1bd393e291ca7b5db348",
+      "chambers": {
+        "House": {
+          "members": 115,
+          "rollcalls": 83,
+          "eligible": 92,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1796-01-06",
+          "date_max": "1797-03-03"
+        },
+        "Senate": {
+          "members": 43,
+          "rollcalls": 86,
+          "eligible": 27,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1795-06-13",
+          "date_max": "1797-03-03"
+        }
+      },
+      "png_sha256": "999d8c20ce8121a7e6b797dcb106987e3a8017f28ee00028a6e6455e2d3e1423",
+      "png_bytes": 134352,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 5,
+      "input_sha256": "ec40904e09afc622fc3a4265f5628f231bda73be3ab8e680a926b1f6e499ae71",
+      "chambers": {
+        "House": {
+          "members": 117,
+          "rollcalls": 155,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1797-06-01",
+          "date_max": "1799-03-02"
+        },
+        "Senate": {
+          "members": 45,
+          "rollcalls": 202,
+          "eligible": 26,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1797-05-23",
+          "date_max": "1799-03-02"
+        }
+      },
+      "png_sha256": "1ae5da195ee7fe2d0bab235896c6374c30a01fa8fc2ff1d1fed1be055f68afe8",
+      "png_bytes": 132449,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 6,
+      "input_sha256": "3299b5adae238131f06b378aff2020d545c435435f52f3b13d2e104b15531097",
+      "chambers": {
+        "House": {
+          "members": 113,
+          "rollcalls": 96,
+          "eligible": 101,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1799-12-30",
+          "date_max": "1801-03-03"
+        },
+        "Senate": {
+          "members": 38,
+          "rollcalls": 120,
+          "eligible": 29,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1799-12-24",
+          "date_max": "1801-03-03"
+        }
+      },
+      "png_sha256": "6c459f587a2445a790403c7dfe8b1a25e2ea80b5ba9e20d24d09d55c56d441b1",
+      "png_bytes": 132632,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 7,
+      "input_sha256": "d69262fa994c708d13b377276c20606d28a8b09e87be659cbf4cc7974a5cdb0f",
+      "chambers": {
+        "House": {
+          "members": 111,
+          "rollcalls": 142,
+          "eligible": 93,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1801-12-21",
+          "date_max": "1803-03-03"
+        },
+        "Senate": {
+          "members": 36,
+          "rollcalls": 88,
+          "eligible": 28,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1801-03-04",
+          "date_max": "1803-03-03"
+        }
+      },
+      "png_sha256": "9db31cce8f6984316e5b125cc16cf7d26bae8adcdd7296f5886cabced64be404",
+      "png_bytes": 129637,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 8,
+      "input_sha256": "277c1fd9acb0803dc123de38e985749a9365039f7539a7adb27932102444b8a8",
+      "chambers": {
+        "House": {
+          "members": 150,
+          "rollcalls": 132,
+          "eligible": 124,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1803-10-24",
+          "date_max": "1805-03-02"
+        },
+        "Senate": {
+          "members": 44,
+          "rollcalls": 150,
+          "eligible": 30,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1803-10-20",
+          "date_max": "1805-03-03"
+        }
+      },
+      "png_sha256": "90769f4bf34f78a60bd48969a17549d127e054c02689e0bd201b4abaeb2604e5",
+      "png_bytes": 134712,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 9,
+      "input_sha256": "c18a06ba23591ee97350a1d01d93033dbec6dff20dcd75bbec784c6a06b620d8",
+      "chambers": {
+        "House": {
+          "members": 147,
+          "rollcalls": 158,
+          "eligible": 122,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1805-12-24",
+          "date_max": "1807-03-02"
+        },
+        "Senate": {
+          "members": 37,
+          "rollcalls": 88,
+          "eligible": 32,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1805-12-17",
+          "date_max": "1807-03-03"
+        }
+      },
+      "png_sha256": "c49dd758477b142780c286d5d6ddafa6dd987a3cd1dafee55fcbf21a9434668f",
+      "png_bytes": 137768,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 10,
+      "input_sha256": "2d51611648023a1c572b7b0054b60542b7df8f1ccc2a2599c582412a66b01d4e",
+      "chambers": {
+        "House": {
+          "members": 149,
+          "rollcalls": 237,
+          "eligible": 123,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1807-10-28",
+          "date_max": "1809-03-03"
+        },
+        "Senate": {
+          "members": 37,
+          "rollcalls": 91,
+          "eligible": 31,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1807-12-01",
+          "date_max": "1809-03-03"
+        }
+      },
+      "png_sha256": "1abfacb9995cd8b7a8bd3c1383ff9610b8b26f9b871f67b2b22055c5c1e81cf4",
+      "png_bytes": 135015,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 11,
+      "input_sha256": "fcedb3cf66a59f498a410c9c5202825c30d3b0368aff897238050b6fe1c58c87",
+      "chambers": {
+        "House": {
+          "members": 154,
+          "rollcalls": 293,
+          "eligible": 123,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1809-05-23",
+          "date_max": "1811-03-03"
+        },
+        "Senate": {
+          "members": 44,
+          "rollcalls": 167,
+          "eligible": 33,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1809-03-07",
+          "date_max": "1811-03-02"
+        }
+      },
+      "png_sha256": "b13ff93a0130aac3f83e6360dba6223484a1ebdcbb5489333b7bddf2d4abc8d4",
+      "png_bytes": 140078,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 12,
+      "input_sha256": "df9be15453f950d0be6bd4e933927413d1583012f59fd0d2bdf9a4064ec4c8db",
+      "chambers": {
+        "House": {
+          "members": 147,
+          "rollcalls": 314,
+          "eligible": 127,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1811-11-12",
+          "date_max": "1813-03-03"
+        },
+        "Senate": {
+          "members": 37,
+          "rollcalls": 204,
+          "eligible": 33,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1811-11-14",
+          "date_max": "1813-03-03"
+        }
+      },
+      "png_sha256": "705e9d9e5495f19dfefabd7bfa64415a20d30fba676a16343863fff68580bc42",
+      "png_bytes": 138274,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 13,
+      "input_sha256": "3a93aa7c5d3db00aba4d1af6081d2c35433ebf581fe877728e2b810c6d4e5c1c",
+      "chambers": {
+        "House": {
+          "members": 196,
+          "rollcalls": 352,
+          "eligible": 157,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1813-05-31",
+          "date_max": "1815-03-03"
+        },
+        "Senate": {
+          "members": 46,
+          "rollcalls": 263,
+          "eligible": 31,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1813-06-03",
+          "date_max": "1815-03-03"
+        }
+      },
+      "png_sha256": "0d49748618feeed7934172260f4095d05e66dcb623d8fd3c3e99f0b2a3fcb74c",
+      "png_bytes": 136937,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 14,
+      "input_sha256": "4122b72e61dbb49b8b91ae0f8e35daba603fc0b3062bb697047d2b17bd273473",
+      "chambers": {
+        "House": {
+          "members": 197,
+          "rollcalls": 113,
+          "eligible": 160,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1815-12-27",
+          "date_max": "1817-03-03"
+        },
+        "Senate": {
+          "members": 44,
+          "rollcalls": 189,
+          "eligible": 32,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1815-12-19",
+          "date_max": "1817-03-03"
+        }
+      },
+      "png_sha256": "9428babede7f0d37639c55ee66fc1b71ae168ead2d5430a3fc2342a54b0da8fe",
+      "png_bytes": 142464,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 15,
+      "input_sha256": "72f8c261286b4044cfc1382d4563f932fe1bf107c696c29b375ec8a8ddc60019",
+      "chambers": {
+        "House": {
+          "members": 195,
+          "rollcalls": 106,
+          "eligible": 176,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1817-12-11",
+          "date_max": "1819-03-03"
+        },
+        "Senate": {
+          "members": 46,
+          "rollcalls": 132,
+          "eligible": 34,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1817-12-18",
+          "date_max": "1819-03-03"
+        }
+      },
+      "png_sha256": "098c2eef4feee69de0fce3e5500373fa182697fc94939a8f0b57800edb7d18d3",
+      "png_bytes": 141271,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 16,
+      "input_sha256": "75e0970fff703c0a8116bf28a45d79b4c26040c1b82b2ad9598018d9393b66f0",
+      "chambers": {
+        "House": {
+          "members": 199,
+          "rollcalls": 147,
+          "eligible": 169,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1819-12-21",
+          "date_max": "1821-03-02"
+        },
+        "Senate": {
+          "members": 51,
+          "rollcalls": 120,
+          "eligible": 40,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1820-01-14",
+          "date_max": "1821-03-03"
+        }
+      },
+      "png_sha256": "8eb072b054c856fe677ebbce85040960a4ebbeea25e2841c8f32f6a847720343",
+      "png_bytes": 146344,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 17,
+      "input_sha256": "767aa041ece31c5ea312e0a2ed956dc620241c8913402339a5a9382f7c381d27",
+      "chambers": {
+        "House": {
+          "members": 201,
+          "rollcalls": 95,
+          "eligible": 179,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1821-12-19",
+          "date_max": "1823-03-01"
+        },
+        "Senate": {
+          "members": 52,
+          "rollcalls": 91,
+          "eligible": 45,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1822-01-24",
+          "date_max": "1823-03-03"
+        }
+      },
+      "png_sha256": "ae7dba81a7b7f543b6c78b9e8e70fcc36f4320041a2a2202a5bd00f7ebcc5c5a",
+      "png_bytes": 143233,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 18,
+      "input_sha256": "54173708bf88308b63b6053dd3d89cd2c9f429b23e1c25c2a6563569a6f39eb2",
+      "chambers": {
+        "House": {
+          "members": 221,
+          "rollcalls": 94,
+          "eligible": 209,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1823-12-26",
+          "date_max": "1825-03-01"
+        },
+        "Senate": {
+          "members": 52,
+          "rollcalls": 178,
+          "eligible": 47,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1823-12-22",
+          "date_max": "1825-03-03"
+        }
+      },
+      "png_sha256": "eeb3aa2537105bbcd4c8c01b6ffd5f40630deb14b296895206d476e5b7b0d9b4",
+      "png_bytes": 145141,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 19,
+      "input_sha256": "d6362a99d056bb32d9c37679fc85f4ee5ece7d67fc196a085728604613ffdbc6",
+      "chambers": {
+        "House": {
+          "members": 225,
+          "rollcalls": 111,
+          "eligible": 195,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1826-01-04",
+          "date_max": "1827-03-02"
+        },
+        "Senate": {
+          "members": 60,
+          "rollcalls": 234,
+          "eligible": 44,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1825-03-07",
+          "date_max": "1827-03-03"
+        }
+      },
+      "png_sha256": "694b96c96e59130e8bc821a806bbcb3e0404862397bf278ff1e2af9205c0fd64",
+      "png_bytes": 143308,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 20,
+      "input_sha256": "2761a63b1b0ebde16b0e6591f7ddf900b0178adce7c7d8f44399834aaf14e083",
+      "chambers": {
+        "House": {
+          "members": 220,
+          "rollcalls": 233,
+          "eligible": 200,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1827-12-21",
+          "date_max": "1829-03-03"
+        },
+        "Senate": {
+          "members": 53,
+          "rollcalls": 238,
+          "eligible": 48,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1827-12-04",
+          "date_max": "1829-03-03"
+        }
+      },
+      "png_sha256": "9a7bcdf6319f83b339b97007560334fb1d5bb37ace37e280dbfec71570d988ef",
+      "png_bytes": 143258,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 21,
+      "input_sha256": "0c1b8a1400667ad369044143e413f5985e72b499a51fe547698475f4970061b8",
+      "chambers": {
+        "House": {
+          "members": 220,
+          "rollcalls": 273,
+          "eligible": 201,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1829-12-15",
+          "date_max": "1831-03-03"
+        },
+        "Senate": {
+          "members": 54,
+          "rollcalls": 277,
+          "eligible": 47,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1829-03-07",
+          "date_max": "1831-03-03"
+        }
+      },
+      "png_sha256": "2d39b5d671a9d784eb2e9edc495f8d0c422df4d619bd84df412abad14417a482",
+      "png_bytes": 139402,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 22,
+      "input_sha256": "de858074f62efd702f9ff11167583f5dc63cfb2b2273113982e9923e47e31a58",
+      "chambers": {
+        "House": {
+          "members": 217,
+          "rollcalls": 462,
+          "eligible": 204,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1831-12-15",
+          "date_max": "1833-03-02"
+        },
+        "Senate": {
+          "members": 53,
+          "rollcalls": 422,
+          "eligible": 48,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1831-12-22",
+          "date_max": "1833-03-02"
+        }
+      },
+      "png_sha256": "65a0f6035dd87051c7f5842b6efd6ff80cdaefff6a77528a7023c73319205dc4",
+      "png_bytes": 142626,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 23,
+      "input_sha256": "acee3e5d6f8d565dce5dc583ea2e0ff532b25afd151ad555c69613ecc788dcaf",
+      "chambers": {
+        "House": {
+          "members": 258,
+          "rollcalls": 327,
+          "eligible": 225,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1833-12-13",
+          "date_max": "1835-03-03"
+        },
+        "Senate": {
+          "members": 54,
+          "rollcalls": 229,
+          "eligible": 45,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1833-12-02",
+          "date_max": "1835-03-03"
+        }
+      },
+      "png_sha256": "9edde6e0b53f28838a8ff8e68116b05a90ac9d9ce0b37a381fca0101d6f22cac",
+      "png_bytes": 141430,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 24,
+      "input_sha256": "0c7ab39a378ec09d524793c3cb005e99ff26db5420c6643c7ee5cf532d3b08dd",
+      "chambers": {
+        "House": {
+          "members": 255,
+          "rollcalls": 459,
+          "eligible": 219,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1835-12-16",
+          "date_max": "1837-03-03"
+        },
+        "Senate": {
+          "members": 61,
+          "rollcalls": 439,
+          "eligible": 39,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1835-12-30",
+          "date_max": "1837-03-03"
+        }
+      },
+      "png_sha256": "6644e039cb4f35342bec724d63ce90a9abc6425b97f017960b572ead0052f4b0",
+      "png_bytes": 144886,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 25,
+      "input_sha256": "195901dd389ce5adcb38f44b19fd6a6683dfe9ce083c87f37ec563d48dba8a06",
+      "chambers": {
+        "House": {
+          "members": 257,
+          "rollcalls": 475,
+          "eligible": 225,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1837-09-05",
+          "date_max": "1839-03-03"
+        },
+        "Senate": {
+          "members": 59,
+          "rollcalls": 410,
+          "eligible": 49,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1837-03-07",
+          "date_max": "1839-03-03"
+        }
+      },
+      "png_sha256": "bb7359809a8951763c43dc74a15366b3defd3364a4dda6154f610bdbe299cde5",
+      "png_bytes": 144457,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 26,
+      "input_sha256": "ee5ddc4f87de21b7e5caa9715719decc53a8f7e045636ff2921fcac877d521a5",
+      "chambers": {
+        "House": {
+          "members": 255,
+          "rollcalls": 751,
+          "eligible": 202,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1839-12-11",
+          "date_max": "1841-03-03"
+        },
+        "Senate": {
+          "members": 60,
+          "rollcalls": 334,
+          "eligible": 47,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1840-01-03",
+          "date_max": "1841-03-03"
+        }
+      },
+      "png_sha256": "29dccad3b84e707938461be69be27117697c31abde2f0242cdc897eef46306a2",
+      "png_bytes": 141718,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 27,
+      "input_sha256": "fea8dcb54b785d2f4523a936d5bfbcaef430beaeadf59258df30fc98a8bb2b08",
+      "chambers": {
+        "House": {
+          "members": 256,
+          "rollcalls": 974,
+          "eligible": 223,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1841-05-31",
+          "date_max": "1843-03-03"
+        },
+        "Senate": {
+          "members": 59,
+          "rollcalls": 822,
+          "eligible": 43,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1841-03-05",
+          "date_max": "1843-03-03"
+        }
+      },
+      "png_sha256": "d99c829b92900038e2635b6a34b006082a2c914e8d795484607121f2fd1f610b",
+      "png_bytes": 142321,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 28,
+      "input_sha256": "f9eda0bc0f51818567a8cce8bc1d25bdc68f1945a77e9918b586587508d545c1",
+      "chambers": {
+        "House": {
+          "members": 234,
+          "rollcalls": 597,
+          "eligible": 198,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1843-12-04",
+          "date_max": "1845-03-03"
+        },
+        "Senate": {
+          "members": 58,
+          "rollcalls": 305,
+          "eligible": 51,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1844-01-08",
+          "date_max": "1845-03-03"
+        }
+      },
+      "png_sha256": "caacc7dab245f09e1b9af4786bc207529febae1e14001600c81815b8e3f920f0",
+      "png_bytes": 141994,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 29,
+      "input_sha256": "a7eacdf6257db823f0f1336fc7b76edb7d62cd39c497a9e97b9b8831cc4dbbba",
+      "chambers": {
+        "House": {
+          "members": 237,
+          "rollcalls": 642,
+          "eligible": 202,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1845-12-01",
+          "date_max": "1847-03-03"
+        },
+        "Senate": {
+          "members": 64,
+          "rollcalls": 383,
+          "eligible": 52,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1845-03-06",
+          "date_max": "1847-03-03"
+        }
+      },
+      "png_sha256": "c957f4f5ef80e2821fdde4ad572bb16c3d800d0fc7069a27913115bb261aac79",
+      "png_bytes": 142362,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 30,
+      "input_sha256": "526c9b18474d853c6714d9ae1ffb829260456b22407e82c39f08c1baa9995eca",
+      "chambers": {
+        "House": {
+          "members": 236,
+          "rollcalls": 478,
+          "eligible": 212,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1847-12-06",
+          "date_max": "1849-03-03"
+        },
+        "Senate": {
+          "members": 72,
+          "rollcalls": 344,
+          "eligible": 49,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1847-12-22",
+          "date_max": "1849-03-03"
+        }
+      },
+      "png_sha256": "d8ed098189e521a51857981b23921018e6c70b7a8a150881f8b1bdafb44af080",
+      "png_bytes": 142393,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 31,
+      "input_sha256": "446fab8bbb2905bf7417585691cfac8331a06176ef99f9318255df8e6d579082",
+      "chambers": {
+        "House": {
+          "members": 243,
+          "rollcalls": 572,
+          "eligible": 217,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1849-12-05",
+          "date_max": "1851-03-03"
+        },
+        "Senate": {
+          "members": 70,
+          "rollcalls": 499,
+          "eligible": 56,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1849-03-07",
+          "date_max": "1851-03-03"
+        }
+      },
+      "png_sha256": "cb42729d86616e71ce314874cdc85a7939ad8af5ff4dcf44813e7bbef2e95db8",
+      "png_bytes": 148846,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 32,
+      "input_sha256": "65997f51f7a8a0470bf1196b4c3f248d45fa176816175d7bd786f8c4bd2757a8",
+      "chambers": {
+        "House": {
+          "members": 239,
+          "rollcalls": 455,
+          "eligible": 203,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1851-12-01",
+          "date_max": "1853-03-03"
+        },
+        "Senate": {
+          "members": 73,
+          "rollcalls": 358,
+          "eligible": 58,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1851-03-05",
+          "date_max": "1853-03-03"
+        }
+      },
+      "png_sha256": "74f833fa25fe2fbf926af9476491cf39b70e049e887b789a5c687546d089493d",
+      "png_bytes": 145933,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 33,
+      "input_sha256": "99ad009e244ce3a93f8016296ed81021458cd2b3c5f5927fe42b9fd6cee228da",
+      "chambers": {
+        "House": {
+          "members": 242,
+          "rollcalls": 607,
+          "eligible": 209,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1853-12-05",
+          "date_max": "1855-03-03"
+        },
+        "Senate": {
+          "members": 70,
+          "rollcalls": 546,
+          "eligible": 54,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1853-03-15",
+          "date_max": "1855-03-03"
+        }
+      },
+      "png_sha256": "2a3a82247a33e3027af9a891e6aaa3b71cff41672c3bb883ff401394fc90c1e3",
+      "png_bytes": 145591,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 34,
+      "input_sha256": "a37460f5d0a821efea37f3a56790b809d94568b712a4c79a7f7a4bc021fc7316",
+      "chambers": {
+        "House": {
+          "members": 238,
+          "rollcalls": 729,
+          "eligible": 217,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1855-12-14",
+          "date_max": "1857-03-03"
+        },
+        "Senate": {
+          "members": 64,
+          "rollcalls": 449,
+          "eligible": 48,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1856-01-03",
+          "date_max": "1857-03-03"
+        }
+      },
+      "png_sha256": "9865f3793a491fefbea93fb53935e9b3240669937b06b0f15bf3c45a5ca6a224",
+      "png_bytes": 145360,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 35,
+      "input_sha256": "562a8dfc7ffd4b3d46108a429d0f74fa7ced1979434637182d2f81d510035c48",
+      "chambers": {
+        "House": {
+          "members": 245,
+          "rollcalls": 548,
+          "eligible": 221,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1857-12-07",
+          "date_max": "1859-03-03"
+        },
+        "Senate": {
+          "members": 73,
+          "rollcalls": 702,
+          "eligible": 56,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1857-03-05",
+          "date_max": "1859-03-03"
+        }
+      },
+      "png_sha256": "dc099a8a9671b3b4627613d3540450b58bef23de391fe3e6bdb6ed42a0294490",
+      "png_bytes": 148456,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 36,
+      "input_sha256": "32c7885ce83445537f9a2348d421877f8969c3bd1487003ba30641e61b9a4e59",
+      "chambers": {
+        "House": {
+          "members": 244,
+          "rollcalls": 433,
+          "eligible": 209,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1859-12-05",
+          "date_max": "1861-03-02"
+        },
+        "Senate": {
+          "members": 70,
+          "rollcalls": 607,
+          "eligible": 51,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1859-03-05",
+          "date_max": "1861-03-02"
+        }
+      },
+      "png_sha256": "899d5a23f6679fbd63d71656489ed16af432a841e402a0fa4f1652b5a648396d",
+      "png_bytes": 146548,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 37,
+      "input_sha256": "cbc4abd751ce165483352e4a777fd573f8f4d2b340f0d6106262d0eeb59d2eb9",
+      "chambers": {
+        "House": {
+          "members": 199,
+          "rollcalls": 638,
+          "eligible": 148,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1861-07-04",
+          "date_max": "1863-03-03"
+        },
+        "Senate": {
+          "members": 73,
+          "rollcalls": 801,
+          "eligible": 41,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1861-03-05",
+          "date_max": "1863-03-03"
+        }
+      },
+      "png_sha256": "c067f5720aa44c5f9dea9b7e7d5ff808688017f2ce26943e4f201931bb52b3fd",
+      "png_bytes": 137517,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 38,
+      "input_sha256": "2493820887348ae17f845a3a9aa81e1178cc8bc7606af1b1451921bab1143eac",
+      "chambers": {
+        "House": {
+          "members": 187,
+          "rollcalls": 600,
+          "eligible": 159,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1863-12-07",
+          "date_max": "1865-03-03"
+        },
+        "Senate": {
+          "members": 55,
+          "rollcalls": 598,
+          "eligible": 44,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1863-03-05",
+          "date_max": "1865-03-03"
+        }
+      },
+      "png_sha256": "77b22487e6835ff56cfc5ea9aec999110aa5c13da35bcfc97095b4ded745394f",
+      "png_bytes": 139075,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 39,
+      "input_sha256": "66da2edd3cce2f9f90bd66bf4a0e22bb34a4b65fffeb2d92f1101bb0a2762b88",
+      "chambers": {
+        "House": {
+          "members": 199,
+          "rollcalls": 613,
+          "eligible": 159,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1865-12-04",
+          "date_max": "1867-03-02"
+        },
+        "Senate": {
+          "members": 59,
+          "rollcalls": 501,
+          "eligible": 42,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1865-03-10",
+          "date_max": "1867-03-02"
+        }
+      },
+      "png_sha256": "0e67118d3b47d3aa855fb0ead03fc2edc2d7b9af58232a1f260ea9b497756ecd",
+      "png_bytes": 140424,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 40,
+      "input_sha256": "b265619aca87b43a8ae86414b2fb185efbe0401285403a43232ad08fb55876d2",
+      "chambers": {
+        "House": {
+          "members": 233,
+          "rollcalls": 717,
+          "eligible": 168,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1867-03-04",
+          "date_max": "1869-03-03"
+        },
+        "Senate": {
+          "members": 69,
+          "rollcalls": 716,
+          "eligible": 49,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1867-03-08",
+          "date_max": "1869-03-03"
+        }
+      },
+      "png_sha256": "74ea1f3adabfedac4048d59929da2af513159f6a49b377f9c8fc58b84473757e",
+      "png_bytes": 140319,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 41,
+      "input_sha256": "4a1895b2f2da2c7e107db65fe8edff1e5de796ac117cb708e31651887bb421ad",
+      "chambers": {
+        "House": {
+          "members": 256,
+          "rollcalls": 634,
+          "eligible": 209,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1869-03-04",
+          "date_max": "1871-03-03"
+        },
+        "Senate": {
+          "members": 80,
+          "rollcalls": 742,
+          "eligible": 59,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1869-03-08",
+          "date_max": "1871-03-03"
+        }
+      },
+      "png_sha256": "a8de56698887ebf0b5e13fa77ab699d203f1bfd1b1691e3d527bda8814af8417",
+      "png_bytes": 146174,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 42,
+      "input_sha256": "cf507c7609a25fbc81152ec49884d98afc110cffab3ec8757817b0b92e718efc",
+      "chambers": {
+        "House": {
+          "members": 254,
+          "rollcalls": 517,
+          "eligible": 214,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1871-03-04",
+          "date_max": "1873-03-03"
+        },
+        "Senate": {
+          "members": 75,
+          "rollcalls": 803,
+          "eligible": 64,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1871-03-10",
+          "date_max": "1873-03-03"
+        }
+      },
+      "png_sha256": "885802ad8f7af58e35412fa01dd036c8ad209323d4df0a239278cc9040d3e889",
+      "png_bytes": 150693,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 43,
+      "input_sha256": "b3c11f39a926867b68dece8c284281dac135517a1209121786264666a7112c0a",
+      "chambers": {
+        "House": {
+          "members": 304,
+          "rollcalls": 475,
+          "eligible": 260,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1873-12-01",
+          "date_max": "1875-03-03"
+        },
+        "Senate": {
+          "members": 79,
+          "rollcalls": 420,
+          "eligible": 64,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1873-03-07",
+          "date_max": "1875-03-03"
+        }
+      },
+      "png_sha256": "48516f6c14d588c27fa729592f0073fe9e4a26db79f8cfc8f638ddb3306fca3a",
+      "png_bytes": 150632,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 44,
+      "input_sha256": "c061535cfabceba03e9103d7691400b292364e41e6301c7368b224e3e2f386a4",
+      "chambers": {
+        "House": {
+          "members": 308,
+          "rollcalls": 328,
+          "eligible": 260,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1875-12-06",
+          "date_max": "1877-03-03"
+        },
+        "Senate": {
+          "members": 82,
+          "rollcalls": 434,
+          "eligible": 61,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1875-03-09",
+          "date_max": "1877-03-03"
+        }
+      },
+      "png_sha256": "2a748bf31c319f6b9782e882d838de31f407d47c121ac290a9519a733f8e1b65",
+      "png_bytes": 149224,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 45,
+      "input_sha256": "43a2432628f7cd466b8dc36b185af22e354009b7ca64aac9ba3d43873e88f173",
+      "chambers": {
+        "House": {
+          "members": 302,
+          "rollcalls": 377,
+          "eligible": 276,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1877-10-15",
+          "date_max": "1879-03-03"
+        },
+        "Senate": {
+          "members": 82,
+          "rollcalls": 585,
+          "eligible": 69,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1877-03-06",
+          "date_max": "1879-03-03"
+        }
+      },
+      "png_sha256": "926c4fb63c71215f75045b1e3cd8ce32b6119860d05504286592b5dadf419214",
+      "png_bytes": 148536,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 46,
+      "input_sha256": "b52ceec711994f6dba6d08f4a39ad0182c5d250354c4b0eb3572f974cf8a976c",
+      "chambers": {
+        "House": {
+          "members": 301,
+          "rollcalls": 439,
+          "eligible": 246,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1879-03-18",
+          "date_max": "1881-03-03"
+        },
+        "Senate": {
+          "members": 81,
+          "rollcalls": 570,
+          "eligible": 56,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1879-03-21",
+          "date_max": "1881-03-03"
+        }
+      },
+      "png_sha256": "a6bb538f3ed91d5be29450120c1b7aaf9752a28bcece824c490413885271e793",
+      "png_bytes": 147731,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 47,
+      "input_sha256": "83a03890a848ff79e7cbfa464bab2b582de31126a71d784d78a4490e5895cf45",
+      "chambers": {
+        "House": {
+          "members": 305,
+          "rollcalls": 349,
+          "eligible": 217,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1881-12-05",
+          "date_max": "1883-03-03"
+        },
+        "Senate": {
+          "members": 83,
+          "rollcalls": 986,
+          "eligible": 57,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1881-03-14",
+          "date_max": "1883-03-03"
+        }
+      },
+      "png_sha256": "4dfaf5de6d899ca8d772ea0cf3af3ac793b1a242b292ce7a592eb0b37759d71b",
+      "png_bytes": 134986,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 48,
+      "input_sha256": "7a342dcbd61265729d5a5d08473ba8e91c3cf3a4d44c91ba28f00e8cd6c93b1c",
+      "chambers": {
+        "House": {
+          "members": 339,
+          "rollcalls": 334,
+          "eligible": 271,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1883-12-03",
+          "date_max": "1885-03-03"
+        },
+        "Senate": {
+          "members": 78,
+          "rollcalls": 428,
+          "eligible": 58,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1883-12-13",
+          "date_max": "1885-03-03"
+        }
+      },
+      "png_sha256": "43dcfb41eb689490d798539a0189dc32923f6d6a928206117971ce15c6b2ba82",
+      "png_bytes": 150054,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 49,
+      "input_sha256": "87e8b6cb4f2fbf99c7a788bfaa6ecc0437f78ac07b85577f773e29416c2638af",
+      "chambers": {
+        "House": {
+          "members": 333,
+          "rollcalls": 306,
+          "eligible": 286,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1885-12-07",
+          "date_max": "1887-03-03"
+        },
+        "Senate": {
+          "members": 81,
+          "rollcalls": 461,
+          "eligible": 59,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1885-03-11",
+          "date_max": "1887-03-03"
+        }
+      },
+      "png_sha256": "7784219c660112028b48ca899a0a7299793bb23b2053e73e445900074202795b",
+      "png_bytes": 150846,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 50,
+      "input_sha256": "e3026fad13f2f466051c410408aa75f35d49e925aa97b389a84c58d445b0a0d6",
+      "chambers": {
+        "House": {
+          "members": 328,
+          "rollcalls": 320,
+          "eligible": 247,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1887-12-05",
+          "date_max": "1889-03-02"
+        },
+        "Senate": {
+          "members": 76,
+          "rollcalls": 389,
+          "eligible": 49,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1887-12-14",
+          "date_max": "1889-03-02"
+        }
+      },
+      "png_sha256": "f1c3ef64ae91112947f9d2c2cdbdd4e219f4f1cbe9e59c5ae6ea30b009cfa51b",
+      "png_bytes": 138734,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 51,
+      "input_sha256": "e4e1a73f08c1880a48607b4dbf70c23effec0ea05a85924c0dedb8929961f8c2",
+      "chambers": {
+        "House": {
+          "members": 350,
+          "rollcalls": 587,
+          "eligible": 247,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1889-12-02",
+          "date_max": "1891-03-02"
+        },
+        "Senate": {
+          "members": 91,
+          "rollcalls": 526,
+          "eligible": 55,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1889-03-07",
+          "date_max": "1891-03-03"
+        }
+      },
+      "png_sha256": "288d2c0cc33c09222588aec852f1bb17a0d1c6ce47b3fb7dfd04b60ad01875e6",
+      "png_bytes": 146529,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 52,
+      "input_sha256": "3d19cfa566a42dc67a3572814011d47cfe43a81db2d1101d822fbd143c6e6797",
+      "chambers": {
+        "House": {
+          "members": 340,
+          "rollcalls": 304,
+          "eligible": 243,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1891-12-08",
+          "date_max": "1893-03-03"
+        },
+        "Senate": {
+          "members": 93,
+          "rollcalls": 209,
+          "eligible": 58,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1892-01-05",
+          "date_max": "1893-03-03"
+        }
+      },
+      "png_sha256": "1322f53caba14b36ca8a8546b16b8ea228b533c0222d76a89fa9e14f6d5a5b47",
+      "png_bytes": 145527,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 53,
+      "input_sha256": "5a14e76d5fa9f9b2e02e7bd814ed0a07b462a83e988e4801d76d8a8741cf9db1",
+      "chambers": {
+        "House": {
+          "members": 377,
+          "rollcalls": 373,
+          "eligible": 209,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1893-08-07",
+          "date_max": "1895-03-02"
+        },
+        "Senate": {
+          "members": 96,
+          "rollcalls": 561,
+          "eligible": 66,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1893-04-10",
+          "date_max": "1895-03-02"
+        }
+      },
+      "png_sha256": "97d1c3e6dba3973d84edf58d07328c49e3e15ba7c933f170bf86b7243b5c979f",
+      "png_bytes": 143264,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 54,
+      "input_sha256": "6b91a29d711b7a6d455205e99ab7ebbf61ce5d447d22805890fc9510ae6a509f",
+      "chambers": {
+        "House": {
+          "members": 370,
+          "rollcalls": 162,
+          "eligible": 261,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1895-12-02",
+          "date_max": "1897-03-03"
+        },
+        "Senate": {
+          "members": 90,
+          "rollcalls": 197,
+          "eligible": 61,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1895-12-18",
+          "date_max": "1897-03-03"
+        }
+      },
+      "png_sha256": "ed026656c322be043775f71ee4f855f4a944efb56e8d6d2ebb5d6e542931b702",
+      "png_bytes": 149253,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 55,
+      "input_sha256": "b5734f6ff336d134b288865699f9b1165a1a68c2e173a48d38301d98eaeada84",
+      "chambers": {
+        "House": {
+          "members": 371,
+          "rollcalls": 183,
+          "eligible": 287,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1897-03-15",
+          "date_max": "1899-03-03"
+        },
+        "Senate": {
+          "members": 96,
+          "rollcalls": 381,
+          "eligible": 70,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1897-03-22",
+          "date_max": "1899-03-03"
+        }
+      },
+      "png_sha256": "bafa47a0b0d534d96f622c9eefe53f0ad0cfc11975fd05bb6a3ae9faeae8f5c2",
+      "png_bytes": 149734,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 56,
+      "input_sha256": "76f2131998ea31e11f9eb5faebd9e7947792f85fd0caf31c28c7ef425cf3ed43",
+      "chambers": {
+        "House": {
+          "members": 370,
+          "rollcalls": 149,
+          "eligible": 286,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1899-12-04",
+          "date_max": "1901-03-02"
+        },
+        "Senate": {
+          "members": 94,
+          "rollcalls": 169,
+          "eligible": 65,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1899-12-14",
+          "date_max": "1901-03-02"
+        }
+      },
+      "png_sha256": "144516495c068924c11015bd58baf5af743e4ea53b4b8b6eead05eac28a23b3f",
+      "png_bytes": 151713,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 57,
+      "input_sha256": "253f5271be8d863841f165b98df1b00f4106b35440b6d99c91523ce1d748bdcd",
+      "chambers": {
+        "House": {
+          "members": 371,
+          "rollcalls": 185,
+          "eligible": 261,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1901-12-02",
+          "date_max": "1903-03-04"
+        },
+        "Senate": {
+          "members": 94,
+          "rollcalls": 118,
+          "eligible": 76,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1901-03-08",
+          "date_max": "1903-03-04"
+        }
+      },
+      "png_sha256": "13182e03c40808eee02489d2ddf3dbf7b94f3a1cc88df74d0acbf5a08f279211",
+      "png_bytes": 140918,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 58,
+      "input_sha256": "57fb21217bf668e1d89ee862596f423178e79de3926f92cd8883b1ea23d1134e",
+      "chambers": {
+        "House": {
+          "members": 397,
+          "rollcalls": 87,
+          "eligible": 314,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1903-11-09",
+          "date_max": "1905-03-02"
+        },
+        "Senate": {
+          "members": 93,
+          "rollcalls": 92,
+          "eligible": 77,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1903-12-16",
+          "date_max": "1905-03-03"
+        }
+      },
+      "png_sha256": "591076a084247ef1e6b3a087d2afda8724eaa17c1d533552d99c837ce6b74aef",
+      "png_bytes": 154697,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 59,
+      "input_sha256": "2c9bd7622b3a4e0127594945efb7e19eb74f9d9ebd400a5b62e8d6d2b811c506",
+      "chambers": {
+        "House": {
+          "members": 398,
+          "rollcalls": 136,
+          "eligible": 275,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1905-12-04",
+          "date_max": "1907-03-02"
+        },
+        "Senate": {
+          "members": 95,
+          "rollcalls": 128,
+          "eligible": 73,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1906-01-18",
+          "date_max": "1907-12-11"
+        }
+      },
+      "png_sha256": "675f7583dd82a7fa40730706f6d05fa04c5d80ee807e43e9ee00577bcfbc8cf4",
+      "png_bytes": 150569,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 60,
+      "input_sha256": "7238c60144f66e13a16719f1f4bc06a0b21c06d9d392ddde1c16452db43bca00",
+      "chambers": {
+        "House": {
+          "members": 399,
+          "rollcalls": 312,
+          "eligible": 274,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1907-12-02",
+          "date_max": "1909-03-03"
+        },
+        "Senate": {
+          "members": 95,
+          "rollcalls": 84,
+          "eligible": 68,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1908-03-25",
+          "date_max": "1909-03-03"
+        }
+      },
+      "png_sha256": "09482e249a31ba85400c96907108529e1504fb00751750196e173e3708604d51",
+      "png_bytes": 135614,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 61,
+      "input_sha256": "3d9f50e033ac9f555929e20f969eab9b43e542460ce11691d8af910d575f75e9",
+      "chambers": {
+        "House": {
+          "members": 402,
+          "rollcalls": 202,
+          "eligible": 340,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1909-03-15",
+          "date_max": "1911-03-04"
+        },
+        "Senate": {
+          "members": 103,
+          "rollcalls": 268,
+          "eligible": 82,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1909-04-20",
+          "date_max": "1911-03-04"
+        }
+      },
+      "png_sha256": "cd8df1d2800ed56737130efb265b6ac24d6a599453559bd4d67debb9f81da97e",
+      "png_bytes": 154822,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 62,
+      "input_sha256": "a6925648054709eee081c2a3ceb623448434a83e73df1c11ab51015392b27af1",
+      "chambers": {
+        "House": {
+          "members": 408,
+          "rollcalls": 262,
+          "eligible": 302,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1911-04-04",
+          "date_max": "1913-03-04"
+        },
+        "Senate": {
+          "members": 109,
+          "rollcalls": 396,
+          "eligible": 72,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1911-05-08",
+          "date_max": "1913-03-03"
+        }
+      },
+      "png_sha256": "385f863f37a2855c0c6036454ec8a9509c4a94c8c520933a7f03ce2daf8e415e",
+      "png_bytes": 152089,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 63,
+      "input_sha256": "9f826aeff1e9ac4c70ac8143a0e88d05f43d221fba62acc1cd038025cf4e9ba8",
+      "chambers": {
+        "House": {
+          "members": 453,
+          "rollcalls": 282,
+          "eligible": 309,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1913-04-07",
+          "date_max": "1915-03-04"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 572,
+          "eligible": 74,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1913-03-13",
+          "date_max": "1915-03-03"
+        }
+      },
+      "png_sha256": "dbe4507ff092701b7e4d674789cf4fd856a4dad0db0da137071587df4e03240a",
+      "png_bytes": 153586,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 64,
+      "input_sha256": "3808367018acb9774860f66c4ef2bdcf745dd1d516d6ab635d135aa20a35a026",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 157,
+          "eligible": 406,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1915-12-06",
+          "date_max": "1917-03-03"
+        },
+        "Senate": {
+          "members": 100,
+          "rollcalls": 406,
+          "eligible": 75,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1915-12-10",
+          "date_max": "1917-03-03"
+        }
+      },
+      "png_sha256": "fca44c606e7b593785620a18da9e297ee9e42f8a53e652e08261224a6dc9f9d5",
+      "png_bytes": 163888,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 65,
+      "input_sha256": "e695609c7a5294a91ee3b160e0213436d6d3b5e99fd695f6ac9ae1ff13f742f1",
+      "chambers": {
+        "House": {
+          "members": 455,
+          "rollcalls": 266,
+          "eligible": 378,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1917-04-02",
+          "date_max": "1919-03-03"
+        },
+        "Senate": {
+          "members": 111,
+          "rollcalls": 384,
+          "eligible": 79,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1917-03-08",
+          "date_max": "1919-03-03"
+        }
+      },
+      "png_sha256": "a5f6ac33591059ca2734884b18802246bb4e8f865e551cddae18e03f1d247eef",
+      "png_bytes": 157559,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 66,
+      "input_sha256": "ccc21dca61feb003ea29ff598db7e211728bf76091465432788a103efb6a7f5c",
+      "chambers": {
+        "House": {
+          "members": 453,
+          "rollcalls": 339,
+          "eligible": 360,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1919-05-19",
+          "date_max": "1921-03-03"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 407,
+          "eligible": 87,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1919-05-19",
+          "date_max": "1921-03-03"
+        }
+      },
+      "png_sha256": "1d498a59b5233c80be74b1b8248556db591ab5c75f6ffc3a62db9a068ce4ba47",
+      "png_bytes": 154219,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 67,
+      "input_sha256": "1ecf9c83158bb0fd0fd5e5f30847e204b7b1d11f462fe49b23e532a295af8ec9",
+      "chambers": {
+        "House": {
+          "members": 452,
+          "rollcalls": 362,
+          "eligible": 351,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1921-04-11",
+          "date_max": "1923-03-03"
+        },
+        "Senate": {
+          "members": 107,
+          "rollcalls": 751,
+          "eligible": 76,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1921-03-07",
+          "date_max": "1923-03-03"
+        }
+      },
+      "png_sha256": "b51a03bfff286c64979750344dbd61a0dd96e44c4ac21b7ed96e086ba4898239",
+      "png_bytes": 154275,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 68,
+      "input_sha256": "2ea8d3ef9c70cb846e733a8f234b699bf477663c802a8e4a2041694c688b9bc9",
+      "chambers": {
+        "House": {
+          "members": 442,
+          "rollcalls": 179,
+          "eligible": 391,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1923-12-03",
+          "date_max": "1925-03-03"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 235,
+          "eligible": 85,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1923-12-10",
+          "date_max": "1925-03-03"
+        }
+      },
+      "png_sha256": "163345cf399b1d69a70820c4bca7c761b9d2c6a0b38d1d38c59fd2fc8ae2e342",
+      "png_bytes": 154205,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 69,
+      "input_sha256": "401142b31ebe2c4e29b58aaa97afd605435fae0642ed7cea72ad07522dcddd7a",
+      "chambers": {
+        "House": {
+          "members": 439,
+          "rollcalls": 114,
+          "eligible": 395,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1925-12-07",
+          "date_max": "1927-03-03"
+        },
+        "Senate": {
+          "members": 105,
+          "rollcalls": 236,
+          "eligible": 89,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1925-03-05",
+          "date_max": "1927-03-04"
+        }
+      },
+      "png_sha256": "aa493cc62e09ff4b947606291d6f139f441cd984438c4b86006b5a6a0e6d2744",
+      "png_bytes": 162211,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 70,
+      "input_sha256": "497bbf79d1780c6b79f500e3663fa5f4886b4476f4e93e26872129404c2371dd",
+      "chambers": {
+        "House": {
+          "members": 444,
+          "rollcalls": 72,
+          "eligible": 396,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1927-12-05",
+          "date_max": "1929-03-03"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 191,
+          "eligible": 87,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1927-12-07",
+          "date_max": "1929-03-03"
+        }
+      },
+      "png_sha256": "237287fb641ba4a52ea9bd8bb80748d0fd374ffec135470de2171a178e197147",
+      "png_bytes": 160377,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 71,
+      "input_sha256": "a816a8bc48d58ca73f65b7159e6678547d99b2e6f1ac9d2fd26f0bfae5a80130",
+      "chambers": {
+        "House": {
+          "members": 456,
+          "rollcalls": 103,
+          "eligible": 393,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1929-04-15",
+          "date_max": "1931-03-03"
+        },
+        "Senate": {
+          "members": 109,
+          "rollcalls": 436,
+          "eligible": 86,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1929-05-01",
+          "date_max": "1931-03-03"
+        }
+      },
+      "png_sha256": "3e4dcde77290223127a369944923503e708873ae8f3b09da11d3b67be67ef202",
+      "png_bytes": 161456,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 72,
+      "input_sha256": "f4e12cfd11c3526d4dee9ccef59ab0d0df9ae90fdabbb49b5db0f26757221e3e",
+      "chambers": {
+        "House": {
+          "members": 447,
+          "rollcalls": 123,
+          "eligible": 411,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1931-12-07",
+          "date_max": "1933-03-01"
+        },
+        "Senate": {
+          "members": 103,
+          "rollcalls": 280,
+          "eligible": 85,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1931-12-08",
+          "date_max": "1933-03-01"
+        }
+      },
+      "png_sha256": "09900bf4344ba03d2927a4c64933c8892a0279a21f0686e99cccfeabe55e6fe1",
+      "png_bytes": 167082,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 73,
+      "input_sha256": "adc249823a8d6fc9aee2d8e16bc70f0e33dacfbda62add0eed73c168beda096f",
+      "chambers": {
+        "House": {
+          "members": 446,
+          "rollcalls": 143,
+          "eligible": 408,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1933-03-09",
+          "date_max": "1934-06-16"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 228,
+          "eligible": 92,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1933-03-06",
+          "date_max": "1934-06-18"
+        }
+      },
+      "png_sha256": "eaf23539a3b642c6a01f40961f9eeb4856c11d76499e9ca5ccd0f93e5c87bd65",
+      "png_bytes": 159408,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 74,
+      "input_sha256": "7511d1e9bf1bb0554e40d11bfd71de6ef0462e5bc35c8dd971c3c55a2088e7d8",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 212,
+          "eligible": 399,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1935-01-03",
+          "date_max": "1936-06-20"
+        },
+        "Senate": {
+          "members": 100,
+          "rollcalls": 193,
+          "eligible": 92,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1935-01-07",
+          "date_max": "1936-06-20"
+        }
+      },
+      "png_sha256": "5a6237ce757a428ca3c4b0d60c70bbfdc37a241e136096f81ed0acc38c4a648c",
+      "png_bytes": 155993,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 75,
+      "input_sha256": "38312b86574fca79af015c167a210c2f3ee8d2bdfe3ea12eb3829a4fa4ac85a7",
+      "chambers": {
+        "House": {
+          "members": 447,
+          "rollcalls": 158,
+          "eligible": 414,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1937-01-05",
+          "date_max": "1938-06-15"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 174,
+          "eligible": 87,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1937-01-06",
+          "date_max": "1938-06-16"
+        }
+      },
+      "png_sha256": "3f823a8e5abe9fd8dea167eab4178e1a4a8a1958b62cec08eabaeb9fb67efcac",
+      "png_bytes": 167013,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 76,
+      "input_sha256": "1dea0730b996610ba271e2fa4b30cdbab9441089206fdb36a1ea607a020f7e99",
+      "chambers": {
+        "House": {
+          "members": 458,
+          "rollcalls": 227,
+          "eligible": 411,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1939-01-03",
+          "date_max": "1940-12-18"
+        },
+        "Senate": {
+          "members": 104,
+          "rollcalls": 266,
+          "eligible": 93,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1939-01-17",
+          "date_max": "1941-01-02"
+        }
+      },
+      "png_sha256": "c3fdfc1cacf414d9e5a5dd771248f884eeecad958fa673f2263149d07568cb24",
+      "png_bytes": 159401,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 77,
+      "input_sha256": "a568e1b8c88209ce281e56bf576a515d6eea0dd4aeaf5c6528b7fc9559d64ced",
+      "chambers": {
+        "House": {
+          "members": 454,
+          "rollcalls": 152,
+          "eligible": 406,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1941-01-03",
+          "date_max": "1942-11-24"
+        },
+        "Senate": {
+          "members": 108,
+          "rollcalls": 192,
+          "eligible": 91,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1941-01-06",
+          "date_max": "1942-12-04"
+        }
+      },
+      "png_sha256": "03e0fd297bee4edf289f215a5c3ae8b9a7b3a6f4b10188e4fb8abfea7958d0ff",
+      "png_bytes": 164896,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 78,
+      "input_sha256": "143ab80d750ef8dead31c9b00ef553176184cbf8f72c46f5ec5ff4bd4f13b3fc",
+      "chambers": {
+        "House": {
+          "members": 451,
+          "rollcalls": 156,
+          "eligible": 410,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1943-01-06",
+          "date_max": "1944-12-16"
+        },
+        "Senate": {
+          "members": 104,
+          "rollcalls": 220,
+          "eligible": 88,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1943-01-14",
+          "date_max": "1944-12-19"
+        }
+      },
+      "png_sha256": "ece26d29d03f9670d8f0d415a016d5f95916fd05789e71c55d8359547ae9a69c",
+      "png_bytes": 163846,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 79,
+      "input_sha256": "4199ef6fe288d79d7bc72d1170595bacf0b3305dd85be853ee6958301a394e67",
+      "chambers": {
+        "House": {
+          "members": 447,
+          "rollcalls": 231,
+          "eligible": 402,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1945-01-03",
+          "date_max": "1946-08-02"
+        },
+        "Senate": {
+          "members": 109,
+          "rollcalls": 244,
+          "eligible": 88,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1945-01-06",
+          "date_max": "1946-08-01"
+        }
+      },
+      "png_sha256": "55cdf18b31be7ab05edf4cc1805762cd32ff6f6fec2fd6bdbfaddb3c479e125e",
+      "png_bytes": 159464,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 80,
+      "input_sha256": "fb37e96895ff0ea435ab1c82f5d38501b6c3405158af93853445cece0ef387f1",
+      "chambers": {
+        "House": {
+          "members": 449,
+          "rollcalls": 163,
+          "eligible": 412,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1947-01-03",
+          "date_max": "1948-08-07"
+        },
+        "Senate": {
+          "members": 97,
+          "rollcalls": 248,
+          "eligible": 92,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1947-01-03",
+          "date_max": "1948-08-07"
+        }
+      },
+      "png_sha256": "e63a8c2c9b9264c9a5fbdd698e5793c9df7179623c413ef8ded525f0f230f75f",
+      "png_bytes": 148428,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 81,
+      "input_sha256": "0c8be15e914f6bdb3721a64345399762275cd3a5b5a9db32da487f7ec82cd3fe",
+      "chambers": {
+        "House": {
+          "members": 445,
+          "rollcalls": 275,
+          "eligible": 409,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1949-01-03",
+          "date_max": "1951-01-02"
+        },
+        "Senate": {
+          "members": 109,
+          "rollcalls": 455,
+          "eligible": 90,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1949-01-03",
+          "date_max": "1951-01-02"
+        }
+      },
+      "png_sha256": "dc931e8878b8b6d0d3e4f12de01bed65e7aa7b9581ff744c780e1d5ae985e77a",
+      "png_bytes": 158030,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 82,
+      "input_sha256": "f030629c802b5c75b83336231bfcb9e0e240708259a4a2983c2d1c855a92bf5f",
+      "chambers": {
+        "House": {
+          "members": 448,
+          "rollcalls": 181,
+          "eligible": 413,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1951-01-03",
+          "date_max": "1952-07-04"
+        },
+        "Senate": {
+          "members": 99,
+          "rollcalls": 313,
+          "eligible": 93,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1951-01-15",
+          "date_max": "1952-07-05"
+        }
+      },
+      "png_sha256": "cc586bd5ef2cc7934fe6132a14907f9b0d04d0cff3b5e30224c59c4252711677",
+      "png_bytes": 165633,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 83,
+      "input_sha256": "4e07cc9db3bfb18db24d019c2a277600959e518c1536cf62295ca9eeaaa548ff",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 147,
+          "eligible": 426,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1953-01-03",
+          "date_max": "1954-08-20"
+        },
+        "Senate": {
+          "members": 110,
+          "rollcalls": 271,
+          "eligible": 93,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1953-01-07",
+          "date_max": "1954-12-01"
+        }
+      },
+      "png_sha256": "0ada6e673872b16463997c296cb919674c07d3cfd26e59f46434d5234c67259d",
+      "png_bytes": 170187,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 84,
+      "input_sha256": "f5a21585f7f4cbf7618d998090534fd0613775dc5cde379eb2c0ed99ee5817a9",
+      "chambers": {
+        "House": {
+          "members": 438,
+          "rollcalls": 149,
+          "eligible": 427,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1955-01-05",
+          "date_max": "1956-07-27"
+        },
+        "Senate": {
+          "members": 99,
+          "rollcalls": 217,
+          "eligible": 95,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1955-01-14",
+          "date_max": "1956-07-27"
+        }
+      },
+      "png_sha256": "efb37802ff234c0772b1150ca65dd225052750a7bba84da375fb33d64e914432",
+      "png_bytes": 173056,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 85,
+      "input_sha256": "6dc79172f79bb9596669e15e972a1ac21b944d1ac8530e2104bb711e9254fee2",
+      "chambers": {
+        "House": {
+          "members": 443,
+          "rollcalls": 193,
+          "eligible": 416,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1957-01-03",
+          "date_max": "1958-08-23"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 307,
+          "eligible": 94,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1957-01-03",
+          "date_max": "1958-08-24"
+        }
+      },
+      "png_sha256": "eef9d39d66523c0d3ef8997db6d425d25faf55c244c1f70b1dada7d5d2789874",
+      "png_bytes": 159932,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 86,
+      "input_sha256": "35592bab861afc0fbc2987301b45e38c6c77ca5bdca351591e848f0aa953f989",
+      "chambers": {
+        "House": {
+          "members": 444,
+          "rollcalls": 180,
+          "eligible": 425,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1959-01-07",
+          "date_max": "1960-08-31"
+        },
+        "Senate": {
+          "members": 103,
+          "rollcalls": 422,
+          "eligible": 96,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1959-01-07",
+          "date_max": "1960-09-01"
+        }
+      },
+      "png_sha256": "4f74b6bf00bf31f9b042afcc1c87e54c6b757f6d69459dd8399c67654b2059e7",
+      "png_bytes": 162187,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 87,
+      "input_sha256": "a96a68e7edd293ad5804deaafafebe463ebbaa0b9730c08b5daddbc0e6c61f82",
+      "chambers": {
+        "House": {
+          "members": 449,
+          "rollcalls": 240,
+          "eligible": 421,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1961-01-03",
+          "date_max": "1962-10-13"
+        },
+        "Senate": {
+          "members": 105,
+          "rollcalls": 428,
+          "eligible": 97,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1961-01-11",
+          "date_max": "1962-10-05"
+        }
+      },
+      "png_sha256": "c4befcbd7f6ab4ea896a9c8aab3de83f72135c12f3bf9220e25be5027ab65d15",
+      "png_bytes": 155082,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 88,
+      "input_sha256": "89409527560f68819e34446f0917cfbb534f1df2c61e7c679df577d2d26e1227",
+      "chambers": {
+        "House": {
+          "members": 443,
+          "rollcalls": 232,
+          "eligible": 419,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1963-01-03",
+          "date_max": "1964-10-03"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 534,
+          "eligible": 98,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1963-01-31",
+          "date_max": "1964-10-02"
+        }
+      },
+      "png_sha256": "7b553b98a472382f54b878d4d7924dce9e2f6bbae42df17ec8dcfb1da6281db8",
+      "png_bytes": 156061,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 89,
+      "input_sha256": "422c058546fc812c34cf535899e4dd082b81b150b33e9d0415da857fddb135c1",
+      "chambers": {
+        "House": {
+          "members": 442,
+          "rollcalls": 394,
+          "eligible": 421,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1965-01-04",
+          "date_max": "1966-10-21"
+        },
+        "Senate": {
+          "members": 103,
+          "rollcalls": 497,
+          "eligible": 97,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1965-01-28",
+          "date_max": "1966-10-22"
+        }
+      },
+      "png_sha256": "462d2ae948c1226edd56afa6b1af7686d3873c5abf68b6e327baca70b8a5b14f",
+      "png_bytes": 158273,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 90,
+      "input_sha256": "662267dd37bbf90504f5e77870da73499fdc680a364080494ae252ee3ab0a4d3",
+      "chambers": {
+        "House": {
+          "members": 438,
+          "rollcalls": 478,
+          "eligible": 424,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1967-01-10",
+          "date_max": "1968-10-11"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 596,
+          "eligible": 98,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1967-01-18",
+          "date_max": "1968-10-10"
+        }
+      },
+      "png_sha256": "68d2cf74e90e58f4573e476161d4abbc06a8a73ca2a505328faf694917da43f8",
+      "png_bytes": 162305,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 91,
+      "input_sha256": "122b54cdc962c7f6e7cadfc7b6d6ed92c87876848b46d4b0bcfa656412c6f9e6",
+      "chambers": {
+        "House": {
+          "members": 449,
+          "rollcalls": 443,
+          "eligible": 422,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1969-01-03",
+          "date_max": "1970-12-31"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 666,
+          "eligible": 95,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1969-01-06",
+          "date_max": "1970-12-30"
+        }
+      },
+      "png_sha256": "b9b8891d56c60b945187f8122eff649eb3ecf1170f2f0c68379d8ef93a21333a",
+      "png_bytes": 148266,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 92,
+      "input_sha256": "2bb08a341a52febdb6f65aca671ac17995c0d79e6cf925a12829939b137d6d26",
+      "chambers": {
+        "House": {
+          "members": 443,
+          "rollcalls": 649,
+          "eligible": 423,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1971-01-21",
+          "date_max": "1972-10-18"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 955,
+          "eligible": 96,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1971-02-10",
+          "date_max": "1972-10-17"
+        }
+      },
+      "png_sha256": "fdab9bf98c366f357fb283947d799968880306ac5591216b8a00ff6bc8fffc8a",
+      "png_bytes": 152714,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 93,
+      "input_sha256": "4922fa21616b5e601f0717f19d11440d210fa6abcfe182fc301f25e224e395a9",
+      "chambers": {
+        "House": {
+          "members": 442,
+          "rollcalls": 1078,
+          "eligible": 424,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1973-01-03",
+          "date_max": "1974-12-20"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 1138,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1973-01-23",
+          "date_max": "1974-12-20"
+        }
+      },
+      "png_sha256": "4495c12efb406eb8798f7388b65d184c2cb1b86a8a8b3f24ac3e1b4ed0a2242f",
+      "png_bytes": 153766,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 94,
+      "input_sha256": "36695f890df95e8d58b23bf52ce097e78da6e8118cda65d4afae4f6d5c942584",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 1273,
+          "eligible": 425,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1975-01-14",
+          "date_max": "1976-10-01"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 1311,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1975-01-27",
+          "date_max": "1976-10-01"
+        }
+      },
+      "png_sha256": "8d546c17c621b13f44c3bb5632f011ed196e2c49ccd0495980da3dbb047a5c06",
+      "png_bytes": 164310,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 95,
+      "input_sha256": "a4dfcca340de70e3384e5af378a0e99f7409b7def852b2470219d87e26228ef3",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 1540,
+          "eligible": 430,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1977-01-04",
+          "date_max": "1978-10-14"
+        },
+        "Senate": {
+          "members": 104,
+          "rollcalls": 1156,
+          "eligible": 97,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1977-01-14",
+          "date_max": "1978-10-14"
+        }
+      },
+      "png_sha256": "a83151ec73e591d4ff34b655ed693b95f663833c23acae724817acfdbe73ce2c",
+      "png_bytes": 154613,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 96,
+      "input_sha256": "a3ece512b99aa7be99379a931242bf9850ec30ecf60409a17dc23192e5936481",
+      "chambers": {
+        "House": {
+          "members": 440,
+          "rollcalls": 1276,
+          "eligible": 428,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1979-01-15",
+          "date_max": "1980-12-15"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 1054,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1979-02-22",
+          "date_max": "1980-12-15"
+        }
+      },
+      "png_sha256": "f99755165733196083139f74b8325d6725b3f7e65d7246e970213572f706deef",
+      "png_bytes": 163957,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 97,
+      "input_sha256": "2be38f6250cde83582a9ded54129115c9cbc23e8ccf57fc768aac59c020b2d1c",
+      "chambers": {
+        "House": {
+          "members": 442,
+          "rollcalls": 812,
+          "eligible": 428,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1981-01-05",
+          "date_max": "1982-12-21"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 966,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1981-01-20",
+          "date_max": "1982-12-22"
+        }
+      },
+      "png_sha256": "3b4f0dafa737685ff93a98f481477433b0a0224fc3ba93e3ea98a0c532d9747c",
+      "png_bytes": 165703,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 98,
+      "input_sha256": "fbc55055b1ec56626c8c7b8d06f5f2378fdaff9f8ea36e74f11d4abbd34b04a4",
+      "chambers": {
+        "House": {
+          "members": 439,
+          "rollcalls": 906,
+          "eligible": 431,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1983-01-03",
+          "date_max": "1984-10-11"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 663,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1983-02-01",
+          "date_max": "1984-10-12"
+        }
+      },
+      "png_sha256": "beebc9ac55f0fa691c50a29b94dec94b9ebdc68caa7a28140933fb9b581a01b9",
+      "png_bytes": 163355,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 99,
+      "input_sha256": "c33a086dbc63e11146e2234dc945114c5c75c32c6a773463d336ec43d245a991",
+      "chambers": {
+        "House": {
+          "members": 439,
+          "rollcalls": 890,
+          "eligible": 431,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1985-01-03",
+          "date_max": "1986-10-17"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 740,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1985-01-29",
+          "date_max": "1986-10-17"
+        }
+      },
+      "png_sha256": "0e782e864199565712eee4b29fe917b2fd2b5a1c1ea0ae5bf8e83fca77b52e72",
+      "png_bytes": 166281,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 100,
+      "input_sha256": "ce498f10dba6ea31fbfe7dd457713db7517d69cc33ae00a5fea104324e5ecbb6",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 939,
+          "eligible": 428,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1987-01-06",
+          "date_max": "1988-10-21"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 799,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1987-01-06",
+          "date_max": "1988-10-18"
+        }
+      },
+      "png_sha256": "5c83b68c19e83a34a9f452624803251b34d5215827f936f2af1b1c37e9ec19bc",
+      "png_bytes": 159657,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 101,
+      "input_sha256": "58848f7523325b6c26c630925f1020c6db7689ca61c6ddc693cc684156794307",
+      "chambers": {
+        "House": {
+          "members": 443,
+          "rollcalls": 879,
+          "eligible": 431,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1989-01-03",
+          "date_max": "1990-10-27"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 638,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1989-01-25",
+          "date_max": "1990-10-27"
+        }
+      },
+      "png_sha256": "b0b31f4db8a6dc1a4cd98647f42a2958ea5a39567b03ade7892d831da99220b4",
+      "png_bytes": 166031,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 102,
+      "input_sha256": "1c6a0dfcd61f1d5130256854cde2df6843ab6537f3803324685fe56f729bded4",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 901,
+          "eligible": 434,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1991-01-03",
+          "date_max": "1992-10-05"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 550,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1991-01-12",
+          "date_max": "1992-10-08"
+        }
+      },
+      "png_sha256": "00944d5a7b6289249fe19b331a6d8f83ce75290490cf92e54e421cc7d0f38e4c",
+      "png_bytes": 158882,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 103,
+      "input_sha256": "7c6332984cca2119a3753897352eac54cf2368b9ee58b489cdd4b8d86e011ba4",
+      "chambers": {
+        "House": {
+          "members": 446,
+          "rollcalls": 1094,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1993-01-05",
+          "date_max": "1994-11-29"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 724,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1993-02-03",
+          "date_max": "1994-12-01"
+        }
+      },
+      "png_sha256": "1b5e837c31aa7b253844147d8f24492752bf0e7bffee769318317b775cf40a4b",
+      "png_bytes": 161492,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 104,
+      "input_sha256": "15c597bf8fe19d99865d404bcc33c7a846ec2b1424a0bba3174b35f0a74232be",
+      "chambers": {
+        "House": {
+          "members": 440,
+          "rollcalls": 1321,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1995-01-04",
+          "date_max": "1996-09-28"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 919,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1995-01-05",
+          "date_max": "1996-10-03"
+        }
+      },
+      "png_sha256": "da665fcdd7f54026abd84b44642101b222bdce9a7c5f879cfec35325d6fa4f47",
+      "png_bytes": 160529,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 105,
+      "input_sha256": "b5f872ed4c80502ebd3c1071d1337beff093fc67634347a37ed69732f899bde5",
+      "chambers": {
+        "House": {
+          "members": 444,
+          "rollcalls": 1166,
+          "eligible": 429,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1997-01-07",
+          "date_max": "1998-12-19"
+        },
+        "Senate": {
+          "members": 100,
+          "rollcalls": 612,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1997-01-22",
+          "date_max": "1998-10-21"
+        }
+      },
+      "png_sha256": "019ec54524de6c556c1bfbacf400fd4687177795e1660d63b2b2e0ba8732bdd6",
+      "png_bytes": 146193,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 106,
+      "input_sha256": "3792b07e0c8d6272c59ae8b4b24fef6730d4a06a400922a1ce8b5c3a6fc0a870",
+      "chambers": {
+        "House": {
+          "members": 437,
+          "rollcalls": 1209,
+          "eligible": 433,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1999-01-06",
+          "date_max": "2000-12-15"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 672,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "1999-01-08",
+          "date_max": "2000-12-07"
+        }
+      },
+      "png_sha256": "5a11d5f3826037bba390506d216b511dd324b5850a46fc622ebac8159770677b",
+      "png_bytes": 142732,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 107,
+      "input_sha256": "94bcc65de7ed33e698ccf9a4b2cea1d8c184780d65f03cba71ecd5f99859fa95",
+      "chambers": {
+        "House": {
+          "members": 442,
+          "rollcalls": 990,
+          "eligible": 433,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2001-01-03",
+          "date_max": "2002-11-15"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 633,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2001-01-23",
+          "date_max": "2002-11-19"
+        }
+      },
+      "png_sha256": "3f0a443be6a6d5b402e0d7b03e0408f13b385d558dcc70cc2d9010175ccf72ba",
+      "png_bytes": 143862,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 108,
+      "input_sha256": "d797f1044ffafb221b209406fc2114699dc4d9418c9e3c5f98e5c994fb2eb409",
+      "chambers": {
+        "House": {
+          "members": 439,
+          "rollcalls": 1218,
+          "eligible": 431,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2003-01-07",
+          "date_max": "2004-12-07"
+        },
+        "Senate": {
+          "members": 100,
+          "rollcalls": 675,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2003-01-07",
+          "date_max": "2004-12-08"
+        }
+      },
+      "png_sha256": "38cdbf81f7120b9263e840592e062d72fa007bca47521d2fe55506ea0360126b",
+      "png_bytes": 138592,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 109,
+      "input_sha256": "7dd2467dd8bfe5958146272662fd4252773fad202466ef6a09f9dcd437eb4d3c",
+      "chambers": {
+        "House": {
+          "members": 440,
+          "rollcalls": 1210,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2005-01-04",
+          "date_max": "2006-12-09"
+        },
+        "Senate": {
+          "members": 101,
+          "rollcalls": 645,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2005-01-06",
+          "date_max": "2006-12-09"
+        }
+      },
+      "png_sha256": "9242c7e7d51937eb43d8fcb9ff2ff45a7617467c9b5c1c0551cd813b25cadb9c",
+      "png_bytes": 141510,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 110,
+      "input_sha256": "d85b8a90018cd4ece3d87740a446dbf208f3959219f18a567e3395b07609901c",
+      "chambers": {
+        "House": {
+          "members": 453,
+          "rollcalls": 1865,
+          "eligible": 428,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2007-01-04",
+          "date_max": "2008-12-10"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 657,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2007-01-08",
+          "date_max": "2008-12-11"
+        }
+      },
+      "png_sha256": "d7ea76b6269c0172c9ebf03da7575e02f1e1b28fb0a26e2749a96268a7f1c3d3",
+      "png_bytes": 143643,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 111,
+      "input_sha256": "d2d1233d4ea5ff4134ccb46a1b60f0cd2526c0091dfc75aab0980b43a7166ae1",
+      "chambers": {
+        "House": {
+          "members": 451,
+          "rollcalls": 1647,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2009-01-06",
+          "date_max": "2010-12-22"
+        },
+        "Senate": {
+          "members": 110,
+          "rollcalls": 696,
+          "eligible": 98,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2009-01-11",
+          "date_max": "2010-12-22"
+        }
+      },
+      "png_sha256": "8c61d4ac4d55fe93bcd3e48530d7e5a0562a0d72ace145b44437e648928c896f",
+      "png_bytes": 138831,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 112,
+      "input_sha256": "9efbf99f9d5ab64885bca7ee812c73000b20141b88a1cbae11321e871780192c",
+      "chambers": {
+        "House": {
+          "members": 445,
+          "rollcalls": 1602,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2011-01-05",
+          "date_max": "2013-01-01"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 486,
+          "eligible": 99,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2011-01-26",
+          "date_max": "2013-01-01"
+        }
+      },
+      "png_sha256": "69b26285cf6cdcbcd1c1c97d8e2e2d8fdb36c3f28065d3f061d2d0e0241bd44c",
+      "png_bytes": 141729,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 113,
+      "input_sha256": "1c904a809f0ff430620399269457d95f96166aa356e088f0bf80f1caba96cfee",
+      "chambers": {
+        "House": {
+          "members": 444,
+          "rollcalls": 1202,
+          "eligible": 428,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2013-01-03",
+          "date_max": "2014-12-11"
+        },
+        "Senate": {
+          "members": 105,
+          "rollcalls": 657,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2013-01-24",
+          "date_max": "2014-12-16"
+        }
+      },
+      "png_sha256": "29fbe5db059323cef84990615e81349838eaa0bf59bef23b47749054ba8c6d9a",
+      "png_bytes": 145052,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 114,
+      "input_sha256": "7bcf7ef2f4db019f214cff48cfe341905ae6131f2d75ee923ab0b6ea854e9fa3",
+      "chambers": {
+        "House": {
+          "members": 441,
+          "rollcalls": 1322,
+          "eligible": 433,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2015-01-06",
+          "date_max": "2016-12-08"
+        },
+        "Senate": {
+          "members": 100,
+          "rollcalls": 502,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2015-01-08",
+          "date_max": "2016-12-10"
+        }
+      },
+      "png_sha256": "3fed116392060810b517f9d892ecd51bad53c9c6f85ec88e747332b0bc083626",
+      "png_bytes": 143033,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 115,
+      "input_sha256": "3d849b17fa598a7f722b8caae81e1628dad9ae9c29f9c027eccb25ed6accf884",
+      "chambers": {
+        "House": {
+          "members": 450,
+          "rollcalls": 1207,
+          "eligible": 431,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2017-01-03",
+          "date_max": "2018-12-21"
+        },
+        "Senate": {
+          "members": 105,
+          "rollcalls": 599,
+          "eligible": 98,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2017-01-04",
+          "date_max": "2018-12-21"
+        }
+      },
+      "png_sha256": "2204819975d80f45249896681935fa762851ce5feefa569ac00ebae65b508b88",
+      "png_bytes": 136871,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 116,
+      "input_sha256": "2c624ed81b7f124abf8b0338bba79bb983f1b84ec03e735a6ef82f56cc4432a6",
+      "chambers": {
+        "House": {
+          "members": 448,
+          "rollcalls": 952,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2019-01-03",
+          "date_max": "2020-12-28"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 720,
+          "eligible": 97,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2019-01-08",
+          "date_max": "2021-01-01"
+        }
+      },
+      "png_sha256": "235d7ca61a24cd62c40a84a89c8916e72da9f2518e65ee4a2b6a9796c6a1bbd6",
+      "png_bytes": 142762,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 117,
+      "input_sha256": "a7215eae5ca110ad3e910a38c158eba350b3f9b704d2129dc2e0f5a3d6fee101",
+      "chambers": {
+        "House": {
+          "members": 455,
+          "rollcalls": 996,
+          "eligible": 431,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2021-01-03",
+          "date_max": "2022-12-23"
+        },
+        "Senate": {
+          "members": 102,
+          "rollcalls": 949,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2021-01-06",
+          "date_max": "2022-12-22"
+        }
+      },
+      "png_sha256": "5162b9e6ac73e2cdffdff53bf9ad760c5dd923d2a0ce40dba205772efb3cd1a3",
+      "png_bytes": 140236,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 118,
+      "input_sha256": "9e82b8e158e3820eb1754970e9f5475be0b031b722eb3f04d58e2be90b5898dc",
+      "chambers": {
+        "House": {
+          "members": 451,
+          "rollcalls": 1235,
+          "eligible": 432,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2023-01-03",
+          "date_max": "2024-12-20"
+        },
+        "Senate": {
+          "members": 104,
+          "rollcalls": 691,
+          "eligible": 100,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2023-01-23",
+          "date_max": "2024-12-21"
+        }
+      },
+      "png_sha256": "e270f0cfab3cd130cba7ff51e5064d7ee4ebcda9d5104b8f2001cc06129bd0bf",
+      "png_bytes": 149235,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    },
+    {
+      "congress": 119,
+      "input_sha256": "f39685c42e16b9a0a686826e756524181b0fbd2c88c53978d9e8285643be8cb9",
+      "chambers": {
+        "House": {
+          "members": 439,
+          "rollcalls": 681,
+          "eligible": 427,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2025-01-03",
+          "date_max": "2026-11-11"
+        },
+        "Senate": {
+          "members": 100,
+          "rollcalls": 917,
+          "eligible": 98,
+          "clusters": 3,
+          "canonical_conflicts": 0,
+          "date_min": "2025-01-09",
+          "date_max": "2026-11-10"
+        }
+      },
+      "png_sha256": "88dc96c58a206db8e825353ab89078e51c0d98824c64c835f837af04b8eaf35a",
+      "png_bytes": 143355,
+      "image_dimensions": [
+        1320,
+        880
+      ]
+    }
+  ]
+}

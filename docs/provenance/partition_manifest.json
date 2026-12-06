@@ -1,0 +1,716 @@
+[
+  {
+    "path": "votes-by-congress/congress-001.csv.gz",
+    "bytes": 38268,
+    "sha256": "01bd5367f960e63c22464daf29eff93f2c157dfcd6d89b2832c2a518dec0d985",
+    "rows": 9562
+  },
+  {
+    "path": "votes-by-congress/congress-002.csv.gz",
+    "bytes": 33495,
+    "sha256": "121a73709e731995fcb04920d8805c9f19a09296474237e022b4258179c7f800",
+    "rows": 8250
+  },
+  {
+    "path": "votes-by-congress/congress-003.csv.gz",
+    "bytes": 39000,
+    "sha256": "7436e107b3052c5b346362d16ccedbcfcd111b3f6cca3a3366517625db680be4",
+    "rows": 9466
+  },
+  {
+    "path": "votes-by-congress/congress-004.csv.gz",
+    "bytes": 46970,
+    "sha256": "09b8308d6cab5f5f6242b77d92c2d00d736d0104e15e1bd393e291ca7b5db348",
+    "rows": 11450
+  },
+  {
+    "path": "votes-by-congress/congress-005.csv.gz",
+    "bytes": 92075,
+    "sha256": "ec40904e09afc622fc3a4265f5628f231bda73be3ab8e680a926b1f6e499ae71",
+    "rows": 22791
+  },
+  {
+    "path": "votes-by-congress/congress-006.csv.gz",
+    "bytes": 56780,
+    "sha256": "3299b5adae238131f06b378aff2020d545c435435f52f3b13d2e104b15531097",
+    "rows": 13971
+  },
+  {
+    "path": "votes-by-congress/congress-007.csv.gz",
+    "bytes": 72545,
+    "sha256": "d69262fa994c708d13b377276c20606d28a8b09e87be659cbf4cc7974a5cdb0f",
+    "rows": 17844
+  },
+  {
+    "path": "votes-by-congress/congress-008.csv.gz",
+    "bytes": 97087,
+    "sha256": "277c1fd9acb0803dc123de38e985749a9365039f7539a7adb27932102444b8a8",
+    "rows": 23752
+  },
+  {
+    "path": "votes-by-congress/congress-009.csv.gz",
+    "bytes": 102315,
+    "sha256": "c18a06ba23591ee97350a1d01d93033dbec6dff20dcd75bbec784c6a06b620d8",
+    "rows": 25104
+  },
+  {
+    "path": "votes-by-congress/congress-010.csv.gz",
+    "bytes": 150023,
+    "sha256": "2d51611648023a1c572b7b0054b60542b7df8f1ccc2a2599c582412a66b01d4e",
+    "rows": 36656
+  },
+  {
+    "path": "votes-by-congress/congress-011.csv.gz",
+    "bytes": 192588,
+    "sha256": "fcedb3cf66a59f498a410c9c5202825c30d3b0368aff897238050b6fe1c58c87",
+    "rows": 46935
+  },
+  {
+    "path": "votes-by-congress/congress-012.csv.gz",
+    "bytes": 206633,
+    "sha256": "df9be15453f950d0be6bd4e933927413d1583012f59fd0d2bdf9a4064ec4c8db",
+    "rows": 51010
+  },
+  {
+    "path": "votes-by-congress/congress-013.csv.gz",
+    "bytes": 302340,
+    "sha256": "3a93aa7c5d3db00aba4d1af6081d2c35433ebf581fe877728e2b810c6d4e5c1c",
+    "rows": 72860
+  },
+  {
+    "path": "votes-by-congress/congress-014.csv.gz",
+    "bytes": 114783,
+    "sha256": "4122b72e61dbb49b8b91ae0f8e35daba603fc0b3062bb697047d2b17bd273473",
+    "rows": 27260
+  },
+  {
+    "path": "votes-by-congress/congress-015.csv.gz",
+    "bytes": 104325,
+    "sha256": "72f8c261286b4044cfc1382d4563f932fe1bf107c696c29b375ec8a8ddc60019",
+    "rows": 24803
+  },
+  {
+    "path": "votes-by-congress/congress-016.csv.gz",
+    "bytes": 135891,
+    "sha256": "75e0970fff703c0a8116bf28a45d79b4c26040c1b82b2ad9598018d9393b66f0",
+    "rows": 32436
+  },
+  {
+    "path": "votes-by-congress/congress-017.csv.gz",
+    "bytes": 92252,
+    "sha256": "767aa041ece31c5ea312e0a2ed956dc620241c8913402339a5a9382f7c381d27",
+    "rows": 21961
+  },
+  {
+    "path": "votes-by-congress/congress-018.csv.gz",
+    "bytes": 118046,
+    "sha256": "54173708bf88308b63b6053dd3d89cd2c9f429b23e1c25c2a6563569a6f39eb2",
+    "rows": 28318
+  },
+  {
+    "path": "votes-by-congress/congress-019.csv.gz",
+    "bytes": 144953,
+    "sha256": "d6362a99d056bb32d9c37679fc85f4ee5ece7d67fc196a085728604613ffdbc6",
+    "rows": 34653
+  },
+  {
+    "path": "votes-by-congress/congress-020.csv.gz",
+    "bytes": 254050,
+    "sha256": "2761a63b1b0ebde16b0e6591f7ddf900b0178adce7c7d8f44399834aaf14e083",
+    "rows": 60721
+  },
+  {
+    "path": "votes-by-congress/congress-021.csv.gz",
+    "bytes": 293457,
+    "sha256": "0c1b8a1400667ad369044143e413f5985e72b499a51fe547698475f4970061b8",
+    "rows": 70728
+  },
+  {
+    "path": "votes-by-congress/congress-022.csv.gz",
+    "bytes": 493151,
+    "sha256": "de858074f62efd702f9ff11167583f5dc63cfb2b2273113982e9923e47e31a58",
+    "rows": 118109
+  },
+  {
+    "path": "votes-by-congress/congress-023.csv.gz",
+    "bytes": 373159,
+    "sha256": "acee3e5d6f8d565dce5dc583ea2e0ff532b25afd151ad555c69613ecc788dcaf",
+    "rows": 88480
+  },
+  {
+    "path": "votes-by-congress/congress-024.csv.gz",
+    "bytes": 552507,
+    "sha256": "0c7ab39a378ec09d524793c3cb005e99ff26db5420c6643c7ee5cf532d3b08dd",
+    "rows": 130705
+  },
+  {
+    "path": "votes-by-congress/congress-025.csv.gz",
+    "bytes": 573376,
+    "sha256": "195901dd389ce5adcb38f44b19fd6a6683dfe9ce083c87f37ec563d48dba8a06",
+    "rows": 135345
+  },
+  {
+    "path": "votes-by-congress/congress-026.csv.gz",
+    "bytes": 835738,
+    "sha256": "ee5ddc4f87de21b7e5caa9715719decc53a8f7e045636ff2921fcac877d521a5",
+    "rows": 197597
+  },
+  {
+    "path": "votes-by-congress/congress-027.csv.gz",
+    "bytes": 1156919,
+    "sha256": "fea8dcb54b785d2f4523a936d5bfbcaef430beaeadf59258df30fc98a8bb2b08",
+    "rows": 275800
+  },
+  {
+    "path": "votes-by-congress/congress-028.csv.gz",
+    "bytes": 626164,
+    "sha256": "f9eda0bc0f51818567a8cce8bc1d25bdc68f1945a77e9918b586587508d545c1",
+    "rows": 146880
+  },
+  {
+    "path": "votes-by-congress/congress-029.csv.gz",
+    "bytes": 700786,
+    "sha256": "a7eacdf6257db823f0f1336fc7b76edb7d62cd39c497a9e97b9b8831cc4dbbba",
+    "rows": 164613
+  },
+  {
+    "path": "votes-by-congress/congress-030.csv.gz",
+    "bytes": 545257,
+    "sha256": "526c9b18474d853c6714d9ae1ffb829260456b22407e82c39f08c1baa9995eca",
+    "rows": 128861
+  },
+  {
+    "path": "votes-by-congress/congress-031.csv.gz",
+    "bytes": 675549,
+    "sha256": "446fab8bbb2905bf7417585691cfac8331a06176ef99f9318255df8e6d579082",
+    "rows": 161063
+  },
+  {
+    "path": "votes-by-congress/congress-032.csv.gz",
+    "bytes": 541928,
+    "sha256": "65997f51f7a8a0470bf1196b4c3f248d45fa176816175d7bd786f8c4bd2757a8",
+    "rows": 127506
+  },
+  {
+    "path": "votes-by-congress/congress-033.csv.gz",
+    "bytes": 736541,
+    "sha256": "99ad009e244ce3a93f8016296ed81021458cd2b3c5f5927fe42b9fd6cee228da",
+    "rows": 174624
+  },
+  {
+    "path": "votes-by-congress/congress-034.csv.gz",
+    "bytes": 819341,
+    "sha256": "a37460f5d0a821efea37f3a56790b809d94568b712a4c79a7f7a4bc021fc7316",
+    "rows": 194995
+  },
+  {
+    "path": "votes-by-congress/congress-035.csv.gz",
+    "bytes": 730251,
+    "sha256": "562a8dfc7ffd4b3d46108a429d0f74fa7ced1979434637182d2f81d510035c48",
+    "rows": 173237
+  },
+  {
+    "path": "votes-by-congress/congress-036.csv.gz",
+    "bytes": 577929,
+    "sha256": "32c7885ce83445537f9a2348d421877f8969c3bd1487003ba30641e61b9a4e59",
+    "rows": 136857
+  },
+  {
+    "path": "votes-by-congress/congress-037.csv.gz",
+    "bytes": 633299,
+    "sha256": "cbc4abd751ce165483352e4a777fd573f8f4d2b340f0d6106262d0eeb59d2eb9",
+    "rows": 150583
+  },
+  {
+    "path": "votes-by-congress/congress-038.csv.gz",
+    "bytes": 580094,
+    "sha256": "2493820887348ae17f845a3a9aa81e1178cc8bc7606af1b1451921bab1143eac",
+    "rows": 138511
+  },
+  {
+    "path": "votes-by-congress/congress-039.csv.gz",
+    "bytes": 582474,
+    "sha256": "66da2edd3cce2f9f90bd66bf4a0e22bb34a4b65fffeb2d92f1101bb0a2762b88",
+    "rows": 138937
+  },
+  {
+    "path": "votes-by-congress/congress-040.csv.gz",
+    "bytes": 768779,
+    "sha256": "b265619aca87b43a8ae86414b2fb185efbe0401285403a43232ad08fb55876d2",
+    "rows": 182189
+  },
+  {
+    "path": "votes-by-congress/congress-041.csv.gz",
+    "bytes": 829347,
+    "sha256": "4a1895b2f2da2c7e107db65fe8edff1e5de796ac117cb708e31651887bb421ad",
+    "rows": 195095
+  },
+  {
+    "path": "votes-by-congress/congress-042.csv.gz",
+    "bytes": 771986,
+    "sha256": "cf507c7609a25fbc81152ec49884d98afc110cffab3ec8757817b0b92e718efc",
+    "rows": 181343
+  },
+  {
+    "path": "votes-by-congress/congress-043.csv.gz",
+    "bytes": 717448,
+    "sha256": "b3c11f39a926867b68dece8c284281dac135517a1209121786264666a7112c0a",
+    "rows": 167509
+  },
+  {
+    "path": "votes-by-congress/congress-044.csv.gz",
+    "bytes": 542941,
+    "sha256": "c061535cfabceba03e9103d7691400b292364e41e6301c7368b224e3e2f386a4",
+    "rows": 126360
+  },
+  {
+    "path": "votes-by-congress/congress-045.csv.gz",
+    "bytes": 661205,
+    "sha256": "43a2432628f7cd466b8dc36b185af22e354009b7ca64aac9ba3d43873e88f173",
+    "rows": 153689
+  },
+  {
+    "path": "votes-by-congress/congress-046.csv.gz",
+    "bytes": 738849,
+    "sha256": "b52ceec711994f6dba6d08f4a39ad0182c5d250354c4b0eb3572f974cf8a976c",
+    "rows": 170439
+  },
+  {
+    "path": "votes-by-congress/congress-047.csv.gz",
+    "bytes": 755355,
+    "sha256": "83a03890a848ff79e7cbfa464bab2b582de31126a71d784d78a4490e5895cf45",
+    "rows": 176361
+  },
+  {
+    "path": "votes-by-congress/congress-048.csv.gz",
+    "bytes": 616185,
+    "sha256": "7a342dcbd61265729d5a5d08473ba8e91c3cf3a4d44c91ba28f00e8cd6c93b1c",
+    "rows": 140308
+  },
+  {
+    "path": "votes-by-congress/congress-049.csv.gz",
+    "bytes": 585794,
+    "sha256": "87e8b6cb4f2fbf99c7a788bfaa6ecc0437f78ac07b85577f773e29416c2638af",
+    "rows": 133245
+  },
+  {
+    "path": "votes-by-congress/congress-050.csv.gz",
+    "bytes": 581975,
+    "sha256": "e3026fad13f2f466051c410408aa75f35d49e925aa97b389a84c58d445b0a0d6",
+    "rows": 133052
+  },
+  {
+    "path": "votes-by-congress/congress-051.csv.gz",
+    "bytes": 1031992,
+    "sha256": "e4e1a73f08c1880a48607b4dbf70c23effec0ea05a85924c0dedb8929961f8c2",
+    "rows": 237089
+  },
+  {
+    "path": "votes-by-congress/congress-052.csv.gz",
+    "bytes": 521780,
+    "sha256": "3d19cfa566a42dc67a3572814011d47cfe43a81db2d1101d822fbd143c6e6797",
+    "rows": 118326
+  },
+  {
+    "path": "votes-by-congress/congress-053.csv.gz",
+    "bytes": 774396,
+    "sha256": "5a14e76d5fa9f9b2e02e7bd814ed0a07b462a83e988e4801d76d8a8741cf9db1",
+    "rows": 179050
+  },
+  {
+    "path": "votes-by-congress/congress-054.csv.gz",
+    "bytes": 332239,
+    "sha256": "6b91a29d711b7a6d455205e99ab7ebbf61ce5d447d22805890fc9510ae6a509f",
+    "rows": 75007
+  },
+  {
+    "path": "votes-by-congress/congress-055.csv.gz",
+    "bytes": 434501,
+    "sha256": "b5734f6ff336d134b288865699f9b1165a1a68c2e173a48d38301d98eaeada84",
+    "rows": 98649
+  },
+  {
+    "path": "votes-by-congress/congress-056.csv.gz",
+    "bytes": 297913,
+    "sha256": "76f2131998ea31e11f9eb5faebd9e7947792f85fd0caf31c28c7ef425cf3ed43",
+    "rows": 67259
+  },
+  {
+    "path": "votes-by-congress/congress-057.csv.gz",
+    "bytes": 334731,
+    "sha256": "253f5271be8d863841f165b98df1b00f4106b35440b6d99c91523ce1d748bdcd",
+    "rows": 75504
+  },
+  {
+    "path": "votes-by-congress/congress-058.csv.gz",
+    "bytes": 184167,
+    "sha256": "57fb21217bf668e1d89ee862596f423178e79de3926f92cd8883b1ea23d1134e",
+    "rows": 41559
+  },
+  {
+    "path": "votes-by-congress/congress-059.csv.gz",
+    "bytes": 279080,
+    "sha256": "2c9bd7622b3a4e0127594945efb7e19eb74f9d9ebd400a5b62e8d6d2b811c506",
+    "rows": 63222
+  },
+  {
+    "path": "votes-by-congress/congress-060.csv.gz",
+    "bytes": 566994,
+    "sha256": "7238c60144f66e13a16719f1f4bc06a0b21c06d9d392ddde1c16452db43bca00",
+    "rows": 128502
+  },
+  {
+    "path": "votes-by-congress/congress-061.csv.gz",
+    "bytes": 453931,
+    "sha256": "3d9f50e033ac9f555929e20f969eab9b43e542460ce11691d8af910d575f75e9",
+    "rows": 103530
+  },
+  {
+    "path": "votes-by-congress/congress-062.csv.gz",
+    "bytes": 615386,
+    "sha256": "a6925648054709eee081c2a3ceb623448434a83e73df1c11ab51015392b27af1",
+    "rows": 139309
+  },
+  {
+    "path": "votes-by-congress/congress-063.csv.gz",
+    "bytes": 779144,
+    "sha256": "9f826aeff1e9ac4c70ac8143a0e88d05f43d221fba62acc1cd038025cf4e9ba8",
+    "rows": 177311
+  },
+  {
+    "path": "votes-by-congress/congress-064.csv.gz",
+    "bytes": 465669,
+    "sha256": "3808367018acb9774860f66c4ef2bdcf745dd1d516d6ab635d135aa20a35a026",
+    "rows": 106924
+  },
+  {
+    "path": "votes-by-congress/congress-065.csv.gz",
+    "bytes": 663803,
+    "sha256": "e695609c7a5294a91ee3b160e0213436d6d3b5e99fd695f6ac9ae1ff13f742f1",
+    "rows": 151036
+  },
+  {
+    "path": "votes-by-congress/congress-066.csv.gz",
+    "bytes": 814307,
+    "sha256": "ccc21dca61feb003ea29ff598db7e211728bf76091465432788a103efb6a7f5c",
+    "rows": 185467
+  },
+  {
+    "path": "votes-by-congress/congress-067.csv.gz",
+    "bytes": 998821,
+    "sha256": "1ecf9c83158bb0fd0fd5e5f30847e204b7b1d11f462fe49b23e532a295af8ec9",
+    "rows": 227493
+  },
+  {
+    "path": "votes-by-congress/congress-068.csv.gz",
+    "bytes": 436129,
+    "sha256": "2ea8d3ef9c70cb846e733a8f234b699bf477663c802a8e4a2041694c688b9bc9",
+    "rows": 99664
+  },
+  {
+    "path": "votes-by-congress/congress-069.csv.gz",
+    "bytes": 314785,
+    "sha256": "401142b31ebe2c4e29b58aaa97afd605435fae0642ed7cea72ad07522dcddd7a",
+    "rows": 71695
+  },
+  {
+    "path": "votes-by-congress/congress-070.csv.gz",
+    "bytes": 214587,
+    "sha256": "497bbf79d1780c6b79f500e3663fa5f4886b4476f4e93e26872129404c2371dd",
+    "rows": 49021
+  },
+  {
+    "path": "votes-by-congress/congress-071.csv.gz",
+    "bytes": 373093,
+    "sha256": "a816a8bc48d58ca73f65b7159e6678547d99b2e6f1ac9d2fd26f0bfae5a80130",
+    "rows": 85847
+  },
+  {
+    "path": "votes-by-congress/congress-072.csv.gz",
+    "bytes": 350242,
+    "sha256": "f4e12cfd11c3526d4dee9ccef59ab0d0df9ae90fdabbb49b5db0f26757221e3e",
+    "rows": 79747
+  },
+  {
+    "path": "votes-by-congress/congress-073.csv.gz",
+    "bytes": 364356,
+    "sha256": "adc249823a8d6fc9aee2d8e16bc70f0e33dacfbda62add0eed73c168beda096f",
+    "rows": 83361
+  },
+  {
+    "path": "votes-by-congress/congress-074.csv.gz",
+    "bytes": 482387,
+    "sha256": "7511d1e9bf1bb0554e40d11bfd71de6ef0462e5bc35c8dd971c3c55a2088e7d8",
+    "rows": 109416
+  },
+  {
+    "path": "votes-by-congress/congress-075.csv.gz",
+    "bytes": 371893,
+    "sha256": "38312b86574fca79af015c167a210c2f3ee8d2bdfe3ea12eb3829a4fa4ac85a7",
+    "rows": 84591
+  },
+  {
+    "path": "votes-by-congress/congress-076.csv.gz",
+    "bytes": 541230,
+    "sha256": "1dea0730b996610ba271e2fa4b30cdbab9441089206fdb36a1ea607a020f7e99",
+    "rows": 123020
+  },
+  {
+    "path": "votes-by-congress/congress-077.csv.gz",
+    "bytes": 366766,
+    "sha256": "a568e1b8c88209ce281e56bf576a515d6eea0dd4aeaf5c6528b7fc9559d64ced",
+    "rows": 83825
+  },
+  {
+    "path": "votes-by-congress/congress-078.csv.gz",
+    "bytes": 387004,
+    "sha256": "143ab80d750ef8dead31c9b00ef553176184cbf8f72c46f5ec5ff4bd4f13b3fc",
+    "rows": 88245
+  },
+  {
+    "path": "votes-by-congress/congress-079.csv.gz",
+    "bytes": 534767,
+    "sha256": "4199ef6fe288d79d7bc72d1170595bacf0b3305dd85be853ee6958301a394e67",
+    "rows": 123674
+  },
+  {
+    "path": "votes-by-congress/congress-080.csv.gz",
+    "bytes": 401872,
+    "sha256": "fb37e96895ff0ea435ab1c82f5d38501b6c3405158af93853445cece0ef387f1",
+    "rows": 93754
+  },
+  {
+    "path": "votes-by-congress/congress-081.csv.gz",
+    "bytes": 721942,
+    "sha256": "0c8be15e914f6bdb3721a64345399762275cd3a5b5a9db32da487f7ec82cd3fe",
+    "rows": 168177
+  },
+  {
+    "path": "votes-by-congress/congress-082.csv.gz",
+    "bytes": 465476,
+    "sha256": "f030629c802b5c75b83336231bfcb9e0e240708259a4a2983c2d1c855a92bf5f",
+    "rows": 108117
+  },
+  {
+    "path": "votes-by-congress/congress-083.csv.gz",
+    "bytes": 383146,
+    "sha256": "4e07cc9db3bfb18db24d019c2a277600959e518c1536cf62295ca9eeaaa548ff",
+    "rows": 89824
+  },
+  {
+    "path": "votes-by-congress/congress-084.csv.gz",
+    "bytes": 365007,
+    "sha256": "f5a21585f7f4cbf7618d998090534fd0613775dc5cde379eb2c0ed99ee5817a9",
+    "rows": 85481
+  },
+  {
+    "path": "votes-by-congress/congress-085.csv.gz",
+    "bytes": 483812,
+    "sha256": "6dc79172f79bb9596669e15e972a1ac21b944d1ac8530e2104bb711e9254fee2",
+    "rows": 112755
+  },
+  {
+    "path": "votes-by-congress/congress-086.csv.gz",
+    "bytes": 510017,
+    "sha256": "35592bab861afc0fbc2987301b45e38c6c77ca5bdca351591e848f0aa953f989",
+    "rows": 119843
+  },
+  {
+    "path": "votes-by-congress/congress-087.csv.gz",
+    "bytes": 628651,
+    "sha256": "a96a68e7edd293ad5804deaafafebe463ebbaa0b9730c08b5daddbc0e6c61f82",
+    "rows": 147129
+  },
+  {
+    "path": "votes-by-congress/congress-088.csv.gz",
+    "bytes": 651253,
+    "sha256": "89409527560f68819e34446f0917cfbb534f1df2c61e7c679df577d2d26e1227",
+    "rows": 153561
+  },
+  {
+    "path": "votes-by-congress/congress-089.csv.gz",
+    "bytes": 931265,
+    "sha256": "422c058546fc812c34cf535899e4dd082b81b150b33e9d0415da857fddb135c1",
+    "rows": 219976
+  },
+  {
+    "path": "votes-by-congress/congress-090.csv.gz",
+    "bytes": 1120269,
+    "sha256": "662267dd37bbf90504f5e77870da73499fdc680a364080494ae252ee3ab0a4d3",
+    "rows": 266073
+  },
+  {
+    "path": "votes-by-congress/congress-091.csv.gz",
+    "bytes": 1084915,
+    "sha256": "122b54cdc962c7f6e7cadfc7b6d6ed92c87876848b46d4b0bcfa656412c6f9e6",
+    "rows": 257536
+  },
+  {
+    "path": "votes-by-congress/congress-092.csv.gz",
+    "bytes": 1572997,
+    "sha256": "2bb08a341a52febdb6f65aca671ac17995c0d79e6cf925a12829939b137d6d26",
+    "rows": 375653
+  },
+  {
+    "path": "votes-by-congress/congress-093.csv.gz",
+    "bytes": 2414570,
+    "sha256": "4922fa21616b5e601f0717f19d11440d210fa6abcfe182fc301f25e224e395a9",
+    "rows": 584425
+  },
+  {
+    "path": "votes-by-congress/congress-094.csv.gz",
+    "bytes": 2809061,
+    "sha256": "36695f890df95e8d58b23bf52ce097e78da6e8118cda65d4afae4f6d5c942584",
+    "rows": 680941
+  },
+  {
+    "path": "votes-by-congress/congress-095.csv.gz",
+    "bytes": 3210640,
+    "sha256": "a4dfcca340de70e3384e5af378a0e99f7409b7def852b2470219d87e26228ef3",
+    "rows": 782206
+  },
+  {
+    "path": "votes-by-congress/congress-096.csv.gz",
+    "bytes": 2699406,
+    "sha256": "a3ece512b99aa7be99379a931242bf9850ec30ecf60409a17dc23192e5936481",
+    "rows": 657822
+  },
+  {
+    "path": "votes-by-congress/congress-097.csv.gz",
+    "bytes": 1799911,
+    "sha256": "2be38f6250cde83582a9ded54129115c9cbc23e8ccf57fc768aac59c020b2d1c",
+    "rows": 447861
+  },
+  {
+    "path": "votes-by-congress/congress-098.csv.gz",
+    "bytes": 1840841,
+    "sha256": "fbc55055b1ec56626c8c7b8d06f5f2378fdaff9f8ea36e74f11d4abbd34b04a4",
+    "rows": 458402
+  },
+  {
+    "path": "votes-by-congress/congress-099.csv.gz",
+    "bytes": 1845339,
+    "sha256": "c33a086dbc63e11146e2234dc945114c5c75c32c6a773463d336ec43d245a991",
+    "rows": 459152
+  },
+  {
+    "path": "votes-by-congress/congress-100.csv.gz",
+    "bytes": 1967918,
+    "sha256": "ce498f10dba6ea31fbfe7dd457713db7517d69cc33ae00a5fea104324e5ecbb6",
+    "rows": 485597
+  },
+  {
+    "path": "votes-by-congress/congress-101.csv.gz",
+    "bytes": 1782559,
+    "sha256": "58848f7523325b6c26c630925f1020c6db7689ca61c6ddc693cc684156794307",
+    "rows": 443520
+  },
+  {
+    "path": "votes-by-congress/congress-102.csv.gz",
+    "bytes": 1792477,
+    "sha256": "1c6a0dfcd61f1d5130256854cde2df6843ab6537f3803324685fe56f729bded4",
+    "rows": 445003
+  },
+  {
+    "path": "votes-by-congress/congress-103.csv.gz",
+    "bytes": 2205648,
+    "sha256": "7c6332984cca2119a3753897352eac54cf2368b9ee58b489cdd4b8d86e011ba4",
+    "rows": 548095
+  },
+  {
+    "path": "votes-by-congress/congress-104.csv.gz",
+    "bytes": 2667479,
+    "sha256": "15c597bf8fe19d99865d404bcc33c7a846ec2b1424a0bba3174b35f0a74232be",
+    "rows": 664245
+  },
+  {
+    "path": "votes-by-congress/congress-105.csv.gz",
+    "bytes": 2257433,
+    "sha256": "b5f872ed4c80502ebd3c1071d1337beff093fc67634347a37ed69732f899bde5",
+    "rows": 566223
+  },
+  {
+    "path": "votes-by-congress/congress-106.csv.gz",
+    "bytes": 2351424,
+    "sha256": "3792b07e0c8d6272c59ae8b4b24fef6730d4a06a400922a1ce8b5c3a6fc0a870",
+    "rows": 592295
+  },
+  {
+    "path": "votes-by-congress/congress-107.csv.gz",
+    "bytes": 1938255,
+    "sha256": "94bcc65de7ed33e698ccf9a4b2cea1d8c184780d65f03cba71ecd5f99859fa95",
+    "rows": 492635
+  },
+  {
+    "path": "votes-by-congress/congress-108.csv.gz",
+    "bytes": 2360631,
+    "sha256": "d797f1044ffafb221b209406fc2114699dc4d9418c9e3c5f98e5c994fb2eb409",
+    "rows": 596561
+  },
+  {
+    "path": "votes-by-congress/congress-109.csv.gz",
+    "bytes": 2330393,
+    "sha256": "7dd2467dd8bfe5958146272662fd4252773fad202466ef6a09f9dcd437eb4d3c",
+    "rows": 588051
+  },
+  {
+    "path": "votes-by-congress/congress-110.csv.gz",
+    "bytes": 3482098,
+    "sha256": "d85b8a90018cd4ece3d87740a446dbf208f3959219f18a567e3395b07609901c",
+    "rows": 873977
+  },
+  {
+    "path": "votes-by-congress/congress-111.csv.gz",
+    "bytes": 3062807,
+    "sha256": "d2d1233d4ea5ff4134ccb46a1b60f0cd2526c0091dfc75aab0980b43a7166ae1",
+    "rows": 783066
+  },
+  {
+    "path": "votes-by-congress/congress-112.csv.gz",
+    "bytes": 2982205,
+    "sha256": "9efbf99f9d5ab64885bca7ee812c73000b20141b88a1cbae11321e871780192c",
+    "rows": 740321
+  },
+  {
+    "path": "votes-by-congress/congress-113.csv.gz",
+    "bytes": 2333117,
+    "sha256": "1c904a809f0ff430620399269457d95f96166aa356e088f0bf80f1caba96cfee",
+    "rows": 584806
+  },
+  {
+    "path": "votes-by-congress/congress-114.csv.gz",
+    "bytes": 2478623,
+    "sha256": "7bcf7ef2f4db019f214cff48cfe341905ae6131f2d75ee923ab0b6ea854e9fa3",
+    "rows": 622168
+  },
+  {
+    "path": "votes-by-congress/congress-115.csv.gz",
+    "bytes": 2291292,
+    "sha256": "3d849b17fa598a7f722b8caae81e1628dad9ae9c29f9c027eccb25ed6accf884",
+    "rows": 579584
+  },
+  {
+    "path": "votes-by-congress/congress-116.csv.gz",
+    "bytes": 1913431,
+    "sha256": "2c624ed81b7f124abf8b0338bba79bb983f1b84ec03e735a6ef82f56cc4432a6",
+    "rows": 484029
+  },
+  {
+    "path": "votes-by-congress/congress-117.csv.gz",
+    "bytes": 2038746,
+    "sha256": "a7215eae5ca110ad3e910a38c158eba350b3f9b704d2129dc2e0f5a3d6fee101",
+    "rows": 523781
+  },
+  {
+    "path": "votes-by-congress/congress-118.csv.gz",
+    "bytes": 2407391,
+    "sha256": "9e82b8e158e3820eb1754970e9f5475be0b031b722eb3f04d58e2be90b5898dc",
+    "rows": 606239
+  },
+  {
+    "path": "votes-by-congress/congress-119.csv.gz",
+    "bytes": 1519340,
+    "sha256": "f39685c42e16b9a0a686826e756524181b0fbd2c88c53978d9e8285643be8cb9",
+    "rows": 386102
+  }
+]

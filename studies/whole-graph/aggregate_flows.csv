@@ -1,0 +1,26 @@
+source_type,target_type,relation,edge_count
+Federal measure,Bill action,has_recorded_action,933200
+Federal measure,Federal measure,related_measure:Companion bill,430
+Federal measure,Federal measure,related_measure:Contained in public law,222
+Federal measure,Federal measure,related_measure:Cross-Congress related bill,1624
+Federal measure,Federal measure,related_measure:Identical bill,33930
+Federal measure,Federal measure,related_measure:PrimaryCompanionBillBecameLaw,20
+Federal measure,Federal measure,related_measure:Procedurally related,534
+Federal measure,Federal measure,related_measure:Procedurally-related,4297
+Federal measure,Federal measure,related_measure:Public law contains the text,218
+Federal measure,Federal measure,related_measure:Related bill,109215
+Federal measure,Federal measure,related_measure:Related document,190
+Federal measure,Federal measure,related_measure:SecondaryCompanionBillBecameLaw,20
+Federal measure,Federal measure,related_measure:Text similarities,2175
+Federal/other public person,Federal measure,called_up_in_house,2
+Federal/other public person,Federal measure,cosponsored,2107603
+Federal/other public person,Federal measure,moved_suspend_and_pass,1
+Federal/other public person,Federal measure,signed_into_law,3
+Federal/other public person,Federal measure,sponsored,173655
+Federal/other public person,Federal/other public person,works_in_office,100
+Federal/other public person,Public organization,executive_roster_role,56
+Federal/other public person,Public organization,roster_role,549
+Federal/other public person,Public organization,served_in,7564
+State public person,State chamber/office,recorded_state_role,24595
+State public person,State committee,committee_member,33394
+Unresolved endpoint,State committee,committee_member,8

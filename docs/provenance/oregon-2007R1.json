@@ -1,0 +1,252 @@
+{
+  "state": "Oregon",
+  "session": "2007R1",
+  "tables": {
+    "Measures": {
+      "rows": 2920,
+      "source_count": 2920,
+      "pages": [
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/Measures?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=SessionKey%2CMeasurePrefix%2CMeasureNumber%2CCatchLine%2CCurrentLocation%2CChapterNumber%2CVetoed%2CCreatedDate%2CModifiedDate&%24orderby=MeasurePrefix%2CMeasureNumber&%24inlinecount=allpages&%24top=5000",
+          "sha256": "f0cb6b5fc7cbf17951eba4a8d3f4e19a1b47a4fb3828784bb68d6dba6270daf4",
+          "rows": 2920,
+          "retrieved_at": "2026-11-13T14:17:40.434029+00:00"
+        }
+      ],
+      "sha256": "39bc0aadbdec82e3e48059edcac48108b3d6eca6b29e9f082bd964f51a652021"
+    },
+    "MeasureHistoryActions": {
+      "rows": 31666,
+      "source_count": 31666,
+      "pages": [
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000",
+          "sha256": "34921c6e6755529500d0a6e3708a206a12c0aedfcd5db7df9587846a28802249",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:41.091553+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000&%24skip=5000",
+          "sha256": "4a36e6aeb4e49457a8e234bd3abb029eb7a4fcc6088ab024d5412a347daf5510",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:43.823756+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000&%24skip=10000",
+          "sha256": "d30b59b5d0fd3a016dd4df96377e540a187de3c19fca7bd3fb3dc4851aeabd52",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:46.171043+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000&%24skip=15000",
+          "sha256": "85bd7095ba62ed2ffd0812a221a903631525907fcab43116d2381dc27206baf5",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:49.661731+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000&%24skip=20000",
+          "sha256": "7d9035e24da25a2dcb15bfc54e30ffafa06537e6f305083c0b25d803c712701b",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:53.018584+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000&%24skip=25000",
+          "sha256": "86aab9bb73c6ced46fb4d7eee9bc2c30043f6ed0c1cf829e6cd23eafa3677cca",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:56.216171+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CChamber%2CActionDate%2CActionText%2CVoteText%2CCreatedDate%2CModifiedDate&%24orderby=MeasureHistoryId&%24inlinecount=allpages&%24top=5000&%24skip=30000",
+          "sha256": "48c09afe51c707e8c14bc7d760a6f461cda344f70f5d358f12722aeb9540026f",
+          "rows": 1666,
+          "retrieved_at": "2026-11-13T14:17:59.383815+00:00"
+        }
+      ],
+      "sha256": "9279a93bfcf53a909a404d5d74530603bceaaf0956190b3860739477bb7a1aa9"
+    },
+    "MeasureVotes": {
+      "rows": 114296,
+      "source_count": 114296,
+      "pages": [
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000",
+          "sha256": "60434aa50f8c6724cc02de37c7da69061a9f4ba17f91378b620074a4a15b48cd",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:42.302458+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=5000",
+          "sha256": "d345433cf8ed80e2ddc742943c6e4df6427ab84da9d0b94ae56e25641fed7fe9",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:44.651303+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=10000",
+          "sha256": "216c9c77d2b27c3b6e508c8f0c1e458c62fa32fd47c473918b4caa1620a97999",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:47.350133+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=15000",
+          "sha256": "aecbec61593abd22044df9ed86004e8bec4b4bbf0a28c579acfc7f739becf9ed",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:50.150612+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=20000",
+          "sha256": "5f9b461849ee39450e0d9028dd466c493ce9d7a97a9f8dd1e1bf423c6abb162d",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:53.929765+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=25000",
+          "sha256": "b22e59ac1e497f116f55f2a25df47c09bb6d20a5af651dfd5f663d1b92d5b776",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:57.132223+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=30000",
+          "sha256": "ef7c39177d418275f05fbcf230bb0b9fd6c6023856de562798bffebe8d9aa281",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:00.388940+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=35000",
+          "sha256": "3290b6c3db652363536fed6edd629a6e20d855a07f558b28786758d896c3aaa3",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:06.698229+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=40000",
+          "sha256": "387b2202389b94eb976e71064d234e1d8c556009222b332c0bd8571952b6041b",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:14.051817+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=45000",
+          "sha256": "f936c5900bc8a55e3fbb1631697c7fe3ea92f829c6d9f6ef89f47f907625c80b",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:17.583138+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=50000",
+          "sha256": "205a57dc0e0a86ca3cc6a22ea2739bba02e47a596079e4a36cb6202aeb17da26",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:22.066281+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=55000",
+          "sha256": "782b1ef7659cfe1094262924cc07ab50a434641b978d11eb71dc8905592f5257",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:27.379844+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=60000",
+          "sha256": "9c299d5a9d414a330e997451b0a491b4f7e9c688646565f3193bd42ecd830c40",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:32.039761+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=65000",
+          "sha256": "3dde7b11c82ed3a13391b87bca18caec0d831b98e6fbda00e7fe8a29758cb9a3",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:38.287686+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=70000",
+          "sha256": "a6524f8033c5a129e3e4247039298b08f511157f5c1f10b700843058afe14f77",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:42.674376+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=75000",
+          "sha256": "6540b9cf5aafd52097d332054c878ba04b1cfd2a4216b5d3c993942831e7f930",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:48.974279+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=80000",
+          "sha256": "d578b81d29a0d56cfc210be9f7b451ef3c7ea07fbe3614a8d718e929df4d4efd",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:52.822369+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=85000",
+          "sha256": "3afcd14a2ba88742a38cbae8dae96344a3cb7b3b0c32539cb6c9b3764a63a15a",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:18:59.486507+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=90000",
+          "sha256": "ff836d089470a668fbca2ad66f17f936474e13be093ff8632a3e2dec5d7aff9d",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:19:04.165129+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=95000",
+          "sha256": "ad402607dd05bba8cfeb603ba2387d059f03a4afb18ffb54f21a207586aeb7e8",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:19:08.193821+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=100000",
+          "sha256": "aedba93b60ba6033fec04b80e8032cc83dbaccdb68ff28ce61733cb5809cdcdb",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:19:12.034469+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=105000",
+          "sha256": "30a7d57ca6b9ecf8b54f1649916e65f76ab7290f58c6dc2fdf0f35c82328cc1c",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:19:16.294576+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureVotes?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureVoteId%2CMeasureHistoryId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CVote%2CChamber%2CActionDate%2CActionText%2CVoteName%2CCreatedDate%2CModifiedDate&%24orderby=MeasureVoteId&%24inlinecount=allpages&%24top=5000&%24skip=110000",
+          "sha256": "aabed961e035121be39062939c3459f1eaebf7f6cd6effb3489eb708c541f811",
+          "rows": 4296,
+          "retrieved_at": "2026-11-13T14:19:20.890177+00:00"
+        }
+      ],
+      "sha256": "714e2f50c4863b17569e462dc796dafbaa508409828f369520483e7db3657d7e"
+    },
+    "Legislators": {
+      "rows": 91,
+      "source_count": 91,
+      "pages": [
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/Legislators?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=SessionKey%2CLegislatorCode%2CFirstName%2CLastName%2CTitle%2CChamber%2CParty%2CDistrictNumber%2CWebSiteUrl%2CCreatedDate%2CModifiedDate&%24orderby=LegislatorCode&%24inlinecount=allpages&%24top=5000",
+          "sha256": "5860332321bfd08ed2b9e18dfb0940a7ba85b39a7cf91b8753b36783eea3db1d",
+          "rows": 91,
+          "retrieved_at": "2026-11-13T14:17:42.898550+00:00"
+        }
+      ],
+      "sha256": "5cb4fec4a26ff38c3d3599f34eec5123388505ef4d3452e8381201f1d7f8642a"
+    },
+    "MeasureSponsors": {
+      "rows": 11704,
+      "source_count": 11704,
+      "pages": [
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureSponsors?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureSponsorId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CSponsorType%2CLegislatoreCode%2CCommitteeCode%2CSponsorLevel%2CCreatedDate%2CModifiedDate&%24orderby=MeasureSponsorId&%24inlinecount=allpages&%24top=5000",
+          "sha256": "30ee9438f3728104496172c858c6db3f42149ade1a8d90689841127bab4c9812",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:46.205495+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureSponsors?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureSponsorId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CSponsorType%2CLegislatoreCode%2CCommitteeCode%2CSponsorLevel%2CCreatedDate%2CModifiedDate&%24orderby=MeasureSponsorId&%24inlinecount=allpages&%24top=5000&%24skip=5000",
+          "sha256": "b3a00b5b5b4259c049b65857cfcfa03c2e707d7b3b82b65c4a5dc79b36e738fc",
+          "rows": 5000,
+          "retrieved_at": "2026-11-13T14:17:49.661184+00:00"
+        },
+        {
+          "url": "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureSponsors?%24format=json&%24filter=SessionKey+eq+%272007R1%27&%24select=MeasureSponsorId%2CSessionKey%2CMeasurePrefix%2CMeasureNumber%2CSponsorType%2CLegislatoreCode%2CCommitteeCode%2CSponsorLevel%2CCreatedDate%2CModifiedDate&%24orderby=MeasureSponsorId&%24inlinecount=allpages&%24top=5000&%24skip=10000",
+          "sha256": "f362f1c50d6b3578160a0259a7ad3bfc78b8631be66104c1dd2338fd4f46b7da",
+          "rows": 1704,
+          "retrieved_at": "2026-11-13T14:17:53.318519+00:00"
+        }
+      ],
+      "sha256": "6872443e4f169a90edf6d9dccf9711c545288ebbb6f5c6f4225dac8e9924dfeb"
+    }
+  },
+  "scope": "Full source-count-verified session tables, not all Oregon history. No contacts requested."
+}

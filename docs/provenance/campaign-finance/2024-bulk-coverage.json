@@ -1,0 +1,16 @@
+{
+  "source_rows": 703163,
+  "excluded_non24K": 86699,
+  "individual_entity_flag": 302,
+  "unresolved_committee_endpoint": 1,
+  "retained_organization_transactions": 616161,
+  "committee_master_rows": 20937,
+  "candidate_master_rows": 9796,
+  "candidate_committee_links": 8619,
+  "aggregation_status": {
+    "invalid_or_outside_cycle_date": 7,
+    "pending_report_chain_verification": 607131,
+    "memo_nonadditive": 6392,
+    "repeated_committee_transaction_id_needs_report_chain": 2631
+  }
+}

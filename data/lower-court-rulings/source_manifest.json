@@ -1,0 +1,32 @@
+[
+  {
+    "file": "data/lower-court-rulings/sources/oregon-12426.pdf",
+    "source_url": "https://cdm17027.contentdm.oclc.org/digital/api/collection/p17027coll5/id/12426/download",
+    "sha256": "d9366ab74eddd45cdcdc01abae2449b9a12e08afafd3459bbcee1317de957089",
+    "bytes": 381883
+  },
+  {
+    "file": "data/lower-court-rulings/sources/oregon-12435.pdf",
+    "source_url": "https://cdm17027.contentdm.oclc.org/digital/api/collection/p17027coll5/id/12435/download",
+    "sha256": "b3e6b3553fc26c1ab506e6012731892af208d68e4c25499dc7bd2246055c0bb3",
+    "bytes": 1185253
+  },
+  {
+    "file": "data/lower-court-rulings/sources/oregon-12424.pdf",
+    "source_url": "https://cdm17027.contentdm.oclc.org/digital/api/collection/p17027coll5/id/12424/download",
+    "sha256": "81d068dd5951d53ed02529146b3f8955aefa3956238c577c67854c7f9f54e155",
+    "bytes": 606614
+  },
+  {
+    "file": "data/lower-court-rulings/sources/ca1-2000-opinion-1.pdf",
+    "source_url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/99-1758-01A.pdf",
+    "sha256": "1b5e02105c2efb71e78ee87d16627c8d7b655c4ad8addf0a9e1a3ff93771c8b9",
+    "bytes": 29836
+  },
+  {
+    "file": "data/lower-court-rulings/sources/ca1-2000-opinion-2.pdf",
+    "source_url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/99-1701-01A.pdf",
+    "sha256": "4468de8e57be939f02692bdcea3d1fc7c64dee4bb68173349f54e37a314931b8",
+    "bytes": 21510
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "transaction_rows": 616161,
+  "aggregation_status": {
+    "invalid_or_outside_cycle_date": 7,
+    "pending_report_chain_verification": 607131,
+    "memo_nonadditive": 6392,
+    "repeated_committee_transaction_id_needs_report_chain": 2631
+  },
+  "committee_link_rows": 8619,
+  "validity_status": {
+    "missing_daily_bounds": 8619
+  },
+  "dollar_aggregation_performed": false,
+  "real_vote_join_performed": false,
+  "blockers": [
+    "Unresolved transaction/report-chain amendment/additivity evidence",
+    "No verified daily candidate\u2013committee validity bounds in supplied cycle links",
+    "No verified exact Bioguide\u2013FEC candidate bridge supplied to this module"
+  ],
+  "source_sha256": {
+    "organization_transactions.csv": "e5f449fd1969b017e2c8b2afef85f032fa77c706a01f5a748d71dea8d67e8869",
+    "candidate_committee_links.csv": "c9c8f3a4f4693e76629b797a264bd2061b5e1d729afae2b7edc76bc836e91b75"
+  }
+}

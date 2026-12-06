@@ -1,0 +1,49 @@
+{
+  "source_url": "https://api.open.fec.gov/v1/schedules/schedule_b/?api_key=DEMO_KEY&committee_id=C00550392&two_year_transaction_period=2024&per_page=100",
+  "raw_sha256": "524122bc5a05ab65b8ade659f333d6ec02c85139bec4cb89a84365eba283c508",
+  "pagination": {
+    "count": 1,
+    "is_count_exact": true,
+    "last_indexes": {
+      "last_disbursement_date": "2023-01-26",
+      "last_index": "4020120231721955219"
+    },
+    "pages": 1,
+    "per_page": 100
+  },
+  "transaction": {
+    "sub_id": "4020120231721955219",
+    "transaction_id": "SB23.4253",
+    "file_number": 1686205,
+    "recipient_committee_id": "C00420935",
+    "recipient_name": "KEVIN MCCARTHY FOR CONGRESS",
+    "disbursement_date": "2023-01-26",
+    "disbursement_amount": 2500.0,
+    "line_number": "23",
+    "memoed_subtotal": false,
+    "back_reference_transaction_id": null,
+    "amendment_indicator": "A",
+    "pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202301319576485616"
+  },
+  "filing": {
+    "file_number": 1686205,
+    "form_type": "F3X",
+    "report_type": "TER",
+    "report_year": 2023,
+    "receipt_date": "2023-01-31T00:00:00",
+    "coverage_start_date": "2023-01-01",
+    "coverage_end_date": "2023-01-31",
+    "amendment_indicator": "T",
+    "amendment_chain": [
+      1686205
+    ],
+    "amendment_version": 0,
+    "is_amended": false,
+    "most_recent": true,
+    "previous_file_number": 1686205,
+    "beginning_image_number": "202301319576485611",
+    "pdf_url": "https://docquery.fec.gov/pdf/611/202301319576485611/202301319576485611.pdf",
+    "fec_url": "https://docquery.fec.gov/dcdev/posted/1686205.fec"
+  },
+  "notes": "ScheduleB derived amendment_indicator=A differs from filing-level termination T. Report-chain metadata and exact file_number used, not row flag."
+}

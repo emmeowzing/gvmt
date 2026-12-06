@@ -1,0 +1,282 @@
+{
+  "latest_common_congress": 119,
+  "min_caucus_actual_ballots_after_self_exclusion": 5,
+  "min_member_eligible_votes": 30,
+  "disputed_definition": "opposing non-tied Democratic and Republican majorities after excluding focal ballot",
+  "party_baseline": "source party at event; only codes100/200; independents/other codes not silently assigned to a caucus",
+  "disagreement_ranking": "descending fraction of disagreement with own contemporaneous party majority on eligible disputed votes, separately by chamber",
+  "longitudinal_ranking": "absolute change, latest common Congress versus prior-only observed career in same current chamber; contemporaneous alignment is agenda/caucus-relative, not ideology",
+  "switch_note": "party-code changes flagged, not called disloyalty or assumed ideological movement; current party is never projected backwards",
+  "history_comparison": "For each person/Congress/chamber compare actual alignment to leave-one-out own-party mean on exactly the same eligible votes: sum(v*delta)/sum(abs(delta)) versus sum(own_party_mean*delta)/sum(abs(delta)); abs(delta)>=0.2, minimum sample required. Non-D/R periods unavailable.",
+  "source": "https://voteview.com/",
+  "source_hashes": {
+    "/tmp/gvmt-work/federal/congress_current.csv": "b1201a60bf51682c2ece825252554f0398f8e6a8c9cc2db4c51e04fbdcfc2cba",
+    "/tmp/gvmt-work/votes/data/member_terms.csv": "b6888173c682f4546bf327d3c298a071ca3fa84ffd4de55ff25ac45779c2c894",
+    "/tmp/gvmt-work/federal/career-study/alignment_by_congress_chamber.csv": "f977140f2f96e5aaa68fbc7108659036ae92c10ed202822357218b2f52112ba0"
+  },
+  "partitions": [
+    {
+      "congress": 94,
+      "events": 2584,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "36695f890df95e8d58b23bf52ce097e78da6e8118cda65d4afae4f6d5c942584"
+    },
+    {
+      "congress": 95,
+      "events": 2695,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "a4dfcca340de70e3384e5af378a0e99f7409b7def852b2470219d87e26228ef3"
+    },
+    {
+      "congress": 96,
+      "events": 2330,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "a3ece512b99aa7be99379a931242bf9850ec30ecf60409a17dc23192e5936481"
+    },
+    {
+      "congress": 97,
+      "events": 1778,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "2be38f6250cde83582a9ded54129115c9cbc23e8ccf57fc768aac59c020b2d1c"
+    },
+    {
+      "congress": 98,
+      "events": 1569,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "fbc55055b1ec56626c8c7b8d06f5f2378fdaff9f8ea36e74f11d4abbd34b04a4"
+    },
+    {
+      "congress": 99,
+      "events": 1630,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "c33a086dbc63e11146e2234dc945114c5c75c32c6a773463d336ec43d245a991"
+    },
+    {
+      "congress": 100,
+      "events": 1738,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "ce498f10dba6ea31fbfe7dd457713db7517d69cc33ae00a5fea104324e5ecbb6"
+    },
+    {
+      "congress": 101,
+      "events": 1517,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "58848f7523325b6c26c630925f1020c6db7689ca61c6ddc693cc684156794307"
+    },
+    {
+      "congress": 102,
+      "events": 1451,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "1c6a0dfcd61f1d5130256854cde2df6843ab6537f3803324685fe56f729bded4"
+    },
+    {
+      "congress": 103,
+      "events": 1818,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "7c6332984cca2119a3753897352eac54cf2368b9ee58b489cdd4b8d86e011ba4"
+    },
+    {
+      "congress": 104,
+      "events": 2240,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "15c597bf8fe19d99865d404bcc33c7a846ec2b1424a0bba3174b35f0a74232be"
+    },
+    {
+      "congress": 105,
+      "events": 1778,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "b5f872ed4c80502ebd3c1071d1337beff093fc67634347a37ed69732f899bde5"
+    },
+    {
+      "congress": 106,
+      "events": 1881,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "3792b07e0c8d6272c59ae8b4b24fef6730d4a06a400922a1ce8b5c3a6fc0a870"
+    },
+    {
+      "congress": 107,
+      "events": 1623,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "94bcc65de7ed33e698ccf9a4b2cea1d8c184780d65f03cba71ecd5f99859fa95"
+    },
+    {
+      "congress": 108,
+      "events": 1893,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "d797f1044ffafb221b209406fc2114699dc4d9418c9e3c5f98e5c994fb2eb409"
+    },
+    {
+      "congress": 109,
+      "events": 1855,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "7dd2467dd8bfe5958146272662fd4252773fad202466ef6a09f9dcd437eb4d3c"
+    },
+    {
+      "congress": 110,
+      "events": 2522,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "d85b8a90018cd4ece3d87740a446dbf208f3959219f18a567e3395b07609901c"
+    },
+    {
+      "congress": 111,
+      "events": 2343,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "d2d1233d4ea5ff4134ccb46a1b60f0cd2526c0091dfc75aab0980b43a7166ae1"
+    },
+    {
+      "congress": 112,
+      "events": 2088,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "9efbf99f9d5ab64885bca7ee812c73000b20141b88a1cbae11321e871780192c"
+    },
+    {
+      "congress": 113,
+      "events": 1859,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "1c904a809f0ff430620399269457d95f96166aa356e088f0bf80f1caba96cfee"
+    },
+    {
+      "congress": 114,
+      "events": 1824,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "7bcf7ef2f4db019f214cff48cfe341905ae6131f2d75ee923ab0b6ea854e9fa3"
+    },
+    {
+      "congress": 115,
+      "events": 1806,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "3d849b17fa598a7f722b8caae81e1628dad9ae9c29f9c027eccb25ed6accf884"
+    },
+    {
+      "congress": 116,
+      "events": 1672,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "2c624ed81b7f124abf8b0338bba79bb983f1b84ec03e735a6ef82f56cc4432a6"
+    },
+    {
+      "congress": 117,
+      "events": 1945,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "a7215eae5ca110ad3e910a38c158eba350b3f9b704d2129dc2e0f5a3d6fee101"
+    },
+    {
+      "congress": 118,
+      "events": 1926,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "9e82b8e158e3820eb1754970e9f5475be0b031b722eb3f04d58e2be90b5898dc"
+    },
+    {
+      "congress": 119,
+      "events": 1598,
+      "chambers": [
+        "House",
+        "Senate"
+      ],
+      "conflicting_person_events": 0,
+      "sha256": "f39685c42e16b9a0a686826e756524181b0fbd2c88c53978d9e8285643be8cb9"
+    }
+  ],
+  "roster": 539,
+  "disagreement_ranked": 532,
+  "longitudinal_ranked": 447
+}

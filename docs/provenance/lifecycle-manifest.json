@@ -1,0 +1,130 @@
+{
+  "projected_cycle_stages": [
+    "Introduced",
+    "Committee/referral",
+    "Floor/calendar",
+    "House passage",
+    "Senate passage",
+    "Chamber return",
+    "Presented",
+    "Veto",
+    "Other/unknown"
+  ],
+  "chronological_dag_cycles": 0,
+  "inputs": [
+    {
+      "path": "../publish/snapshot/bills/108/actions.csv.gz",
+      "sha256": "b064e86b8a56530f41dd6f41a62a7112679cc14909e41dca6b7d5f84cb0449d1"
+    },
+    {
+      "path": "../publish/snapshot/bills/109/actions.csv.gz",
+      "sha256": "bad171736bf88a263f499e71a3eeba2f48eda4b44eed6e7d10d520003f8de622"
+    },
+    {
+      "path": "../publish/snapshot/bills/110/actions.csv.gz",
+      "sha256": "8da951f818eb3d9ec353188a5a1170a5cf475f74dd69b6b3c74503d4bbf61ace"
+    },
+    {
+      "path": "../publish/snapshot/bills/111/actions.csv.gz",
+      "sha256": "9499077aef84bfa3609ab86ee09e60532aebc262353f89140e3745f9d1eea276"
+    },
+    {
+      "path": "../publish/snapshot/bills/112/actions.csv.gz",
+      "sha256": "3291aaf321f53c9db030d0f58d4a2902df816a395658d06c95881463546b4fb6"
+    },
+    {
+      "path": "../publish/snapshot/bills/113/actions.csv.gz",
+      "sha256": "ab0f1eb4816fd8a8dc60f3518414596980a0eef6c4c00c842f4bea0ca41c72e6"
+    },
+    {
+      "path": "../publish/snapshot/bills/114/actions.csv.gz",
+      "sha256": "563b6b4f350ad8d6b856627a2eed8b426ba0d556a8fbfd065e386830a3dc5603"
+    },
+    {
+      "path": "../publish/snapshot/bills/115/actions.csv.gz",
+      "sha256": "d95e561ddc16516d33ca24dad269c3c399a7b43e709e1793bc9e008206fa28e8"
+    },
+    {
+      "path": "../publish/snapshot/bills/116/actions.csv.gz",
+      "sha256": "cf772117c1b928125c8b339dfd38ec5ea1a12cfa291f5c64fa6673d8253b28b3"
+    },
+    {
+      "path": "../publish/snapshot/bills/117/actions.csv.gz",
+      "sha256": "4b40c0a0c2c5c69197b20758bb4c2f72d58e28528e363334d3f5684c9d23b60b"
+    },
+    {
+      "path": "../publish/snapshot/bills/118/actions.csv.gz",
+      "sha256": "b6f33eab88bc34accd03adeb7391e978f4002dd0a27cf7fb1e07290512c2f6e4"
+    },
+    {
+      "path": "../publish/snapshot/bills/119/actions.csv.gz",
+      "sha256": "7876b9f0f48bfa165c04922aac2eb536a3acae7bbed14672c5f36372ce8802f4"
+    }
+  ],
+  "congresses": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "date_filter": [
+    null,
+    "2026-11-13"
+  ],
+  "measure_types": "all supplied types including resolutions",
+  "actions": 933200,
+  "bills": 173656,
+  "annual_bins": [
+    "108 / 2003 / S1",
+    "108 / 2004 / S2",
+    "109 / 2005 / S1",
+    "109 / 2006 / S2",
+    "109 / 2007 / unknown session",
+    "110 / 2007 / S1",
+    "110 / 2008 / S2",
+    "110 / 2009 / unknown session",
+    "111 / 2009 / S1",
+    "111 / 2010 / S2",
+    "111 / 2011 / unknown session",
+    "112 / 2011 / S1",
+    "112 / 2012 / S2",
+    "112 / 2013 / unknown session",
+    "113 / 2013 / S1",
+    "113 / 2014 / S2",
+    "113 / 2015 / unknown session",
+    "114 / 2015 / S1",
+    "114 / 2016 / S2",
+    "114 / 2017 / unknown session",
+    "115 / 2017 / S1",
+    "115 / 2018 / S2",
+    "115 / 2019 / unknown session",
+    "116 / 2019 / S1",
+    "116 / 2020 / S2",
+    "116 / 2021 / unknown session",
+    "117 / 2021 / S1",
+    "117 / 2022 / S2",
+    "117 / 2023 / unknown session",
+    "118 / 2023 / S1",
+    "118 / 2024 / S2",
+    "118 / 2025 / unknown session",
+    "119 / 2025 / S1",
+    "119 / 2026 / S2"
+  ],
+  "unambiguous_date_transitions": 38542,
+  "ambiguous_date_boundaries_and_mixed_days": 342178,
+  "implicit_strict_date_dag_edges": 1447179,
+  "excluded": {},
+  "coverage": "Only supplied action files; not all decades unless all source decades supplied.",
+  "ordering": "No within-day causality inferred. Original action IDs preserve snapshot ordinal; numerical ordinal is not a stable historical ID.",
+  "return_semantics": "Explicit returned-to or inter-chamber amendment response text. Not every referral is a return.",
+  "veto_semantics": "Veto, override passed and override failed are separate from discussion of a veto message.",
+  "classification": "Codes plus narrowly matched action text; generic E30000 requires text. Other/unknown preserved."
+}
