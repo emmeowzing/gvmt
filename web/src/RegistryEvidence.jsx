@@ -83,10 +83,10 @@ export function RegistryEvidence(){
         </div>
         {pageError?<p role="status">This filing page is temporarily unavailable.</p>:!rows?<p role="status">Loading filing observations…</p>:
           <div className="registry-table"><table aria-label="State filing observations">
-            <thead><tr>{["Company","Charter","Document","Reported effective date","Filing type","Other reported charter"].map(text=><th key={text} scope="col">{text}</th>)}</tr></thead>
+            <thead><tr>{["Company","Charter","Document","Reported date","Filing type","Other reported charter"].map(text=><th key={text} scope="col">{text}</th>)}</tr></thead>
             <tbody>{rows.map(row=><tr key={row.record}>
               <td>{row.name??"Not reported"}</td><td>{row.charter}</td><td>{row.filing??"Not reported"}</td>
-              <td>{row.date?<time dateTime={row.date}>{row.date}</time>:"Not reported"}</td>
+              <td>{row.date?<><time dateTime={row.date}>{row.date}</time>{row.date_basis&&<small><br/>{row.date_basis}</small>}</>:"Not reported"}</td>
               <td>{row.type??"Not reported"}</td><td>{row.other_charter??"Not reported"}</td>
             </tr>)}</tbody>
           </table></div>}

@@ -87,3 +87,22 @@ python -m gvmt_registry.site_export site --study "$study" --output web/public/da
 ```
 
 To produce a new frozen pack, first ingest the official monthly files with `tools/ohio_monthly.py`. Then use `python -m gvmt_registry.site_export freeze --database ohio-monthly.sqlite --snapshot <new-directory>` and review the resulting receipts and checksums alongside that snapshot. Vite publishes the generated index and 200-row filing pages; individual pages are fetched on demand. Reviewed SEC ownership claims stay separate from registry filings.
+
+## Mississippi reviewed date cohort
+
+The [Mississippi Secretary of State's public report](https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3)
+returned 80 records for **Formation Date is equal to December 3, 2026**.
+The 80 projected rows reconciled to the agency total across four rendered pages.
+This is a date cohort, not the agency's statewide file. Four rows are labeled
+Foreign, and the source's date is not proof that any of them formed in Mississippi.
+The published Excel control was not available through the browser used here, so
+the receipt fingerprints the manually verified projection, not an agency workbook.
+
+```sh
+gvmt-registry import-csv MS reviewed-day mississippi.sqlite receipts/MS-2026-12-03.csv
+gvmt-registry counts mississippi.sqlite
+```
+
+See the [capture and integrity receipt](receipts/MS-2026-12-03.json). The
+agency's public export limit does not authorize partitioning the full register
+around that limit. Obtain the full file through its official request channel.

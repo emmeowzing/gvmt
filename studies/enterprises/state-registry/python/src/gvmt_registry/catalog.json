@@ -453,6 +453,23 @@
           "access": "manual",
           "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
           "coverage": "Interactive formation/status filtering and manual Excel export."
+        },
+        {
+          "key": "reviewed-day",
+          "title": "Mississippi verified date cohort",
+          "access": "csv",
+          "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+          "coverage": "Curated, manually reconciled one-day official report projection, not the agency bulk file. The reported date and domicile are preserved in the receipt CSV; neither a qualification date nor a jurisdiction is inferred.",
+          "fields": {
+            "registry_identifier": "business_id",
+            "legal_name": "legal_name",
+            "entity_type": "entity_type",
+            "status": "status"
+          },
+          "kind": "registration",
+          "order": null,
+          "numeric_key": false,
+          "namespace": "registry"
         }
       ]
     },

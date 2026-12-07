@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import csv
 import gzip
 import hashlib
 import json
@@ -9,7 +10,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .api import DATA, STATES
+from .api import DATA, STATES, get_adapter
 from .models import Record, codec
 
 PAGE_ROWS = 200
@@ -83,7 +84,36 @@ def export_site(study, output, snapshot_date):
     expected = Counter({("OH", r["source"]): r["normalized_rows"] for r in ohio["reports"] if r["normalized_rows"]})
     if expected != by_source or len(rows) != ohio["counts"]["registry_record"]:
         raise ValueError("Ohio rows and source receipts do not reconcile.")
+    mississippi_csv = receipts / "MS-2026-12-03.csv"
+    mississippi = json.loads(mississippi_csv.with_suffix(".json").read_text())
+    if hashlib.sha256(mississippi_csv.read_bytes()).hexdigest() != mississippi["projected_csv_sha256"]:
+        raise ValueError("Mississippi projection checksum mismatch.")
+    adapter = get_adapter("MS")
+    source = adapter.source("reviewed-day")
+    with mississippi_csv.open(newline="", encoding="utf-8") as stream:
+        projected = list(csv.DictReader(stream))
+    if len(projected) != mississippi["official_report_match_count"] or len({r["business_id"] for r in projected}) != len(projected):
+        raise ValueError("Mississippi rows and reviewed report count do not reconcile.")
+    for raw in projected:
+        model = adapter.project(source, raw)
+        if model is None:
+            raise ValueError("Missing Mississippi business identifier.")
+        rows.append(
+            {
+                "state": model.state,
+                "source": model.source_key,
+                "record": model.record_key,
+                "charter": model.registry_identifier,
+                "name": model.legal_name,
+                "type": model.entity_type,
+                "date": raw["source_formation_date"],
+                "date_basis": f"Registry report formation field · {raw['domicile']}",
+            }
+        )
+    colorado = json.loads((receipts / "CO-entities-verified.json").read_text())
     sources = defaultdict(list)
+    sources["CO"].append({"key": colorado["source"], "rows": colorado["normalized_rows"], "status": colorado["status"]})
+    sources["MS"].append({"key": source.key, "rows": len(projected), "status": "Partial: verified one-day report"})
     for item in core["sources"]:
         sources[item["state"]].append(
             {
