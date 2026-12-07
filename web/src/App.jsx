@@ -1,3 +1,4 @@
+import {ANTITRUST_LABELS,antitrustAt} from "./antitrust.mjs";
 import {LineageDirectory} from "./LineageDirectory.jsx";
 import RingGuide from "./RingGuide.jsx";
 import PlotIcon from "./PlotIcon.jsx";
@@ -55,11 +56,17 @@ function Details({entity,archive,day,setEntity}){
   const [tab,setTab]=useState("timeline");
   const byId=useMemo(()=>new Map(archive.nodes.map(n=>[n.id,n])),[archive]);
   if(!entity)return <section className="details placeholder"><p className="eyebrow">Evidence</p><h2>Select an enterprise</h2><p>Select a node or a directory entry to read its sources, timeline, and documented connections.</p></section>;
-  const annual=financial(entity,day),pe=valuation(entity,day);
+  const annual=financial(entity,day),pe=valuation(entity,day),antitrust=antitrustAt(entity,day);
   const relations=archive.edges.filter(e=>e.date<=day&&(e.source===entity.id||e.target===entity.id)).slice().reverse();
   const history=entity.history.filter(h=>h.date<=day).slice().reverse();
   return <section className="details" aria-label="Enterprise evidence">
     <p className="eyebrow">Enterprise evidence</p><h2>{entity.name}</h2>{entity.state_basis&&<p className="hint">{entity.state_basis}</p>}
+    {!!antitrust.length&&<section className="antitrust-evidence" aria-label="Documented antitrust outcomes">
+      <h3>Documented antitrust outcomes</h3><ul>{antitrust.map(event=><li key={event.case_id}>
+        <strong>{ANTITRUST_LABELS[event.outcome]}</strong> · <time dateTime={event.date}>{formatDay(event.date)}</time>
+        <p>{event.notes}</p><Link url={event.source_url}>{event.case}</Link>
+      </li>)}</ul>
+    </section>}
     <div className="detail-tabs" aria-label="Evidence views">
       {[["timeline","Timeline"],["connections","Connections"],["financials","Financials"]].map(([id,label])=>
         <button className={tab===id?"current":""} aria-pressed={tab===id} onClick={()=>setTab(id)} key={id}>{label}</button>)}

@@ -50,3 +50,14 @@ If a hard access boundary is needed, serve the entire site and its data behind a
 The web build precomputes a rotated two-dimensional Gaussian for each metric and date where its evidence or the graph changes. The browser looks up the latest eligible fit and draws a faint backdrop beneath the unchanged graph. Filters do not move this reference; use the date controls to update it. Manual rotation changes the illustration only, and reset restores the fitted angle.
 
 Weights are positive observed USD revenue, positive profit (losses are excluded), or directly sourced market capitalization from that month and known by the selected date. The archive currently has no usable market-cap observations; that option shows missing evidence, never a proxy. At least three non-collinear observations are needed. The count excludes missing or ineligible records. Since the graph already puts the largest revenue-ranked firms near the center, this describes the layout and its recorded financial data, not independent evidence of economic or geographic concentration.
+
+
+### Antitrust outcomes
+
+A burgundy diamond marks a company on or after a reviewed court outcome.
+Select the company to see the case, date, outcome type, and primary source.
+Court-approved settlements and district-court judgments are labeled as such;
+they are not interchangeable with admissions or appellate decisions. The
+curated ledger excludes allegations and does not transfer outcomes to parent,
+successor, or acquired companies. Unmarked nodes are not a finding of no
+antitrust history.

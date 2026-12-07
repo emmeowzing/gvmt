@@ -10,7 +10,9 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zlib
+from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO = "https://github.com/lavenvale/government"
 
@@ -52,6 +54,36 @@ def export_lineage(study, output):
     for name, rows in sorted(shards.items()):
         put(dest / (name + ".json"), rows)
     put(dest / "directory.json", {"summary": raw["summary"], "entries": entries, "sectors": raw["sectors"]})
+
+
+def antitrust_outcomes(path, known, cutoff):
+    """Read verified court outcomes, never infer them from case mentions or merger edges."""
+    allowed = {"dissolution-order", "consent-decree", "district-court-judgment"}
+    if not path.exists():
+        return {}
+    grouped, seen = {}, set()
+    for record in read_csv(path):
+        company = record.pop("company_id")
+        key = (company, record["case_id"])
+        host = urlsplit(record["source_url"])
+        decision = date.fromisoformat(record["date"]).isoformat()
+        vacated = record.get("vacated_on") or ""
+        if (
+            company not in known
+            or key in seen
+            or record["outcome"] not in allowed
+            or decision != record["date"]
+            or decision > cutoff
+            or not record["case"]
+            or host.scheme != "https"
+            or not host.hostname
+            or bool(host.username or host.password)
+            or (vacated and (date.fromisoformat(vacated).isoformat() != vacated or not decision < vacated <= cutoff))
+        ):
+            raise ValueError(f"Invalid antitrust evidence for {key}")
+        seen.add(key)
+        grouped.setdefault(company, []).append({name: value for name, value in record.items() if value})
+    return {company: sorted(records, key=lambda row: (row["date"], row["case_id"])) for company, records in grouped.items()}
 
 
 def main():
@@ -123,9 +155,11 @@ def main():
         raise ValueError("Missing ISO cutoff in graph-audit.json")
     nodes.sort(key=lambda e: e["id"])
     edges.sort(key=lambda e: (e["date"], e["source"], e["target"], e["kind"]))
+    outcomes = antitrust_outcomes(transactions / "antitrust-outcomes.csv", {node["id"] for node in nodes}, cutoff)
     for node in nodes:
         i = node["id"]
         node.update(
+            antitrust=outcomes.get(i, []),
             history=sorted(history.get(i, []), key=lambda e: e["date"]),
             annual=sorted(annual.get(i, []), key=lambda e: (e["as_of"], e["period_end"])),
             market_caps=sorted(market_caps.get(i, []), key=lambda e: (e["market_date"], e["as_of"])),

@@ -1,3 +1,4 @@
+import {antitrustAt} from "./antitrust.mjs";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {financial,valuation} from "./model.mjs";
 import {RING_METRICS,ringMaximum,ringRadius} from "./rings.mjs";
@@ -15,7 +16,7 @@ function chartColors(el){
   const css=getComputedStyle(el);
   const token=(name)=>css.getPropertyValue(name).trim();
   return {ink:token("--ink"),muted:token("--muted"),paper:token("--chart-paper"),
-    edge:token("--chart-relationships"),selected:token("--chart-selected"),
+    edge:token("--chart-relationships"),selected:token("--chart-selected"),antitrust:token("--chart-antitrust"),
     ring:Object.fromEntries(RING_METRICS.map(metric=>[metric.id,token("--chart-"+metric.id)]))};
 }
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
@@ -90,16 +91,23 @@ export default function Network({data,view,day,selected,onSelect,showNames,ringS
         }
       }
       const names=distinctNodeNames(view.nodes);
+      const affected=new Set(view.nodes.filter(node=>antitrustAt(node,day).length).map(node=>node.id));
       traces.push({type:"scatter",mode:"markers",x:view.nodes.map(v=>v.x),y:view.nodes.map(v=>v.y),
-        text:view.nodes.map(v=>esc(names.get(v.id))),customdata:view.nodes.map(v=>v.id),hovertemplate:"%{text}<extra></extra>",
-        marker:{size:view.nodes.map(v=>v.id===selected?11:6),color:view.nodes.map(v=>v.id===selected?color.selected:color.ink)}});
+        text:view.nodes.map(v=>esc(names.get(v.id))),customdata:view.nodes.map(v=>v.id),
+        hovertemplate:view.nodes.map(v=>affected.has(v.id)?"%{text}<br>Documented antitrust outcome<extra></extra>":"%{text}<extra></extra>"),
+        marker:{
+          size:view.nodes.map(v=>v.id===selected?11:affected.has(v.id)?8:6),
+          symbol:view.nodes.map(v=>affected.has(v.id)?"diamond":"circle"),
+          color:view.nodes.map(v=>affected.has(v.id)?color.antitrust:v.id===selected?color.selected:color.ink),
+          line:{color:color.selected,width:view.nodes.map(v=>v.id===selected&&affected.has(v.id)?1.5:0)},
+        }});
       if(showNames){
         const labels=[...focus.values()].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)
           ||Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)||a.id.localeCompare(b.id));
         traces.push({type:"scatter",mode:"text",x:labels.map(v=>v.x),y:labels.map(v=>v.y),
           text:labels.map(v=>esc(names.get(v.id))),textposition:"middle center",
           meta:{kind:"network-labels",selected,ids:labels.map(v=>v.id),radii:labels.map(v=>extents.get(v.id)??0),
-            markerRadii:labels.map(v=>v.id===selected?5.5:3)},
+            markerRadii:labels.map(v=>v.id===selected?5.5:affected.has(v.id)?4:3)},
           textfont:{family:"EB Garamond, serif",size:13,color:color.ink},hoverinfo:"skip"});
       }
       const xs=data.nodes.map(v=>v.x),ys=data.nodes.map(v=>v.y);
@@ -117,6 +125,7 @@ export default function Network({data,view,day,selected,onSelect,showNames,ringS
   function fit(){loadPlotly().then(P=>host.current&&P.relayout(host.current,{"xaxis.autorange":true,"yaxis.autorange":true})).catch(e=>setError(e.message));}
   return <div className="plot-shell">
     <div className="plot-tools"><PlotIcon name="fit" label="Fit graph" onClick={fit}/><span>Drag to pan · Scroll or pinch to zoom</span></div>
+    <p className="antitrust-key"><span aria-hidden="true">◆</span> Documented antitrust ruling or court-ordered remedy</p>
     <details className="concentration-controls">
       <summary>{CONCENTRATION_METRICS[concentrationMetric]} concentration{snapshot?` · ${snapshot.count} of ${snapshot.total} companies`:""}</summary>
       <label>Fit metric <select value={concentrationMetric} onChange={e=>setConcentrationMetric(e.target.value)}>

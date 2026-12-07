@@ -10,7 +10,7 @@
   --light:var(--lv-purple-50);--accent:var(--lv-purple-600);
   --chart-paper:#FFFFFF;--chart-relationships:var(--lv-purple-500);
   --chart-revenue:#315D78;--chart-profit:var(--lv-sage-700);--chart-pe:var(--lv-purple-700);
-  --chart-selected:var(--lv-purple-600);
+  --chart-selected:var(--lv-purple-600);--chart-antitrust:#a12c54;
   --population-yale:var(--lv-purple-500);--population-wiki:var(--lv-sage-700);--population-sec:var(--lv-purple-800);
   font-family:"EB Garamond",Georgia,serif;font-size:18px;color:var(--ink);background:var(--lv-purple-25);line-height:1.4;
 }
@@ -70,3 +70,9 @@ nav a{padding:.3rem .58rem;border-radius:.24rem;border:0}nav a[aria-current]{bac
 
 /* Keep one-finger vertical page scrolling; two-finger scaling belongs to the plots. */
 .native-plot,.plot{touch-action:pan-y}
+
+.antitrust-key{margin:.25rem .55rem 0;color:var(--muted);font-size:.76rem}
+.antitrust-key span{color:var(--chart-antitrust);font-size:.9rem;margin-right:.3em}
+.antitrust-evidence{margin:.65rem 0;padding:.4rem .65rem;border-left:3px solid var(--chart-antitrust)}
+.antitrust-evidence h3{margin:.2rem 0;font-size:1rem}
+.antitrust-evidence ul{margin:0;padding-left:1.1rem}
