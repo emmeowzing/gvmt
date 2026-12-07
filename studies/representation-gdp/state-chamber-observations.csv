@@ -1,0 +1,331 @@
+date,state,metric,value,source,precision,note
+1890-11-12,WY,state_house,33,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1890-11-12,WY,state_upper,16,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1897-01-12,WY,state_house,38,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1897-01-12,WY,state_upper,19,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-01-13,WY,state_house,50,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-01-13,WY,state_upper,23,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1909-01-12,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1909-01-12,WY,state_upper,27,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1913-01-14,WY,state_house,57,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1919-01-14,WY,state_house,54,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1921-01-11,WY,state_upper,25,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1923-01-09,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1925-01-13,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1925-01-13,WY,state_upper,27,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1935-01-08,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1945-01-09,WY,state_house,55,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1947-01-14,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1960-01-01,AL,state_house,106,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AL,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AK,state_house,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AK,state_upper,20,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AZ,state_house,80,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AZ,state_upper,28,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AR,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AR,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CA,state_house,80,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CA,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CO,state_house,65,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CO,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CT,state_house,294,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CT,state_upper,36,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,DE,state_house,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,DE,state_upper,17,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,FL,state_house,95,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,FL,state_upper,38,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,GA,state_house,205,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,GA,state_upper,54,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,HI,state_house,51,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,HI,state_upper,25,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ID,state_house,59,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ID,state_upper,44,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IL,state_house,177,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IL,state_upper,58,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IN,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IN,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IA,state_house,108,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IA,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KS,state_house,125,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KS,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KY,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KY,state_upper,38,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,LA,state_house,105,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,LA,state_upper,39,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ME,state_house,151,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ME,state_upper,33,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MD,state_house,123,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MD,state_upper,29,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MA,state_house,240,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MA,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MI,state_house,110,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MI,state_upper,34,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MN,state_house,135,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MN,state_upper,67,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MS,state_house,140,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MS,state_upper,49,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MO,state_house,157,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MO,state_upper,34,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MT,state_house,94,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MT,state_upper,56,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NE,state_upper,43,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NV,state_house,47,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NV,state_upper,17,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NH,state_house,400,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NH,state_upper,24,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NJ,state_house,60,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NJ,state_upper,21,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NM,state_house,66,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NM,state_upper,32,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NY,state_house,150,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NY,state_upper,58,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NC,state_house,120,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NC,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ND,state_house,115,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ND,state_upper,49,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OK,state_house,121,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OK,state_upper,44,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OR,state_house,60,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OR,state_upper,30,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,PA,state_house,210,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,PA,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,RI,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,RI,state_upper,44,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SC,state_house,124,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SC,state_upper,46,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SD,state_house,75,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SD,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TN,state_house,99,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TN,state_upper,33,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TX,state_house,150,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TX,state_upper,31,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,UT,state_house,64,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,UT,state_upper,25,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VT,state_house,246,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VT,state_upper,30,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VA,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VA,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WA,state_house,99,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WA,state_upper,49,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WV,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WV,state_upper,32,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WI,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WI,state_upper,33,NCSL_HISTORY,year,1960 reference-year baseline
+1962-12-31,FL,state_house,124,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,FL,state_upper,45,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,ID,state_house,63,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,ME,state_upper,34,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MD,state_house,142,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MS,state_house,122,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MS,state_upper,52,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MO,state_house,163,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,NV,state_house,37,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,ND,state_house,113,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,OH,state_house,137,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,RI,state_upper,46,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,DE,state_upper,18,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,FL,state_house,112,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,FL,state_upper,44,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,ID,state_house,79,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,IA,state_house,124,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,IA,state_upper,59,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,MI,state_upper,38,MI_CONST,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,NE,state_upper,49,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,NM,state_house,77,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,NY,state_house,151,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,ND,state_house,109,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,OH,state_upper,32,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,OK,state_house,99,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,OK,state_upper,48,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,PA,state_house,209,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,UT,state_house,69,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,UT,state_upper,27,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,WV,state_upper,34,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1965-01-12,WY,state_house,61,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1965-01-12,WY,state_upper,25,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1966-12-31,AZ,state_house,60,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,AZ,state_upper,30,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,CT,state_house,177,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,FL,state_house,119,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,FL,state_upper,48,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,ID,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,ID,state_upper,35,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,IA,state_upper,61,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,MD,state_upper,43,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,MT,state_house,104,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,MT,state_upper,55,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NV,state_house,40,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NV,state_upper,20,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NJ,state_upper,29,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NM,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NM,state_upper,42,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NY,state_house,150,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NY,state_upper,57,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,ND,state_house,98,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,OH,state_house,99,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,OH,state_upper,33,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,PA,state_house,203,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,RI,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,UT,state_upper,28,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,VT,state_house,150,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1967-01-10,WY,state_upper,30,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1968-12-31,DE,state_house,39,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,DE,state_upper,19,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,GA,state_house,195,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,GA,state_upper,56,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,ME,state_upper,32,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,NJ,state_house,80,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,NJ,state_upper,40,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1970-12-31,IA,state_house,100,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1970-12-31,IA,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,CT,state_house,151,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,DE,state_house,41,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,DE,state_upper,21,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,FL,state_house,120,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,FL,state_upper,40,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,GA,state_house,180,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,IL,state_upper,59,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,ME,state_upper,33,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,MN,state_house,134,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,MT,state_house,100,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,MT,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,NY,state_upper,60,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,ND,state_house,102,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,ND,state_upper,51,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,OK,state_house,101,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,SD,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,UT,state_house,75,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,UT,state_upper,29,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,WA,state_house,98,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,WI,state_house,99,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1973-01-09,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1974-12-31,AL,state_house,105,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1974-12-31,MD,state_house,141,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1974-12-31,MD,state_upper,47,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1976-12-31,ND,state_house,100,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1976-12-31,ND,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1978-12-31,MA,state_house,160,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,IL,state_house,118,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,NV,state_house,42,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,NV,state_upper,21,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,NY,state_upper,61,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,ND,state_house,106,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,ND,state_upper,53,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1983-01-11,WY,state_house,64,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1984-12-31,ID,state_house,84,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1984-12-31,ID,state_upper,42,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1984-12-31,ME,state_upper,35,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ID,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ID,state_upper,35,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ND,state_house,98,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ND,state_upper,49,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1993-01-12,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1995-01-10,WY,state_house,64,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1997-01-14,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+2004-12-31,NY,state_upper,62,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,ND,state_house,94,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,ND,state_upper,47,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,RI,state_house,75,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,RI,state_upper,38,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2012-12-31,NY,state_upper,63,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2023-03-03,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+2023-03-03,WY,state_upper,31,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+2025-08-29,AL,state_house,105,NCSL_2025,day,
+2025-08-29,AL,state_upper,35,NCSL_2025,day,
+2025-08-29,AK,state_house,40,NCSL_2025,day,
+2025-08-29,AK,state_upper,20,NCSL_2025,day,
+2025-08-29,AZ,state_house,60,NCSL_2025,day,
+2025-08-29,AZ,state_upper,30,NCSL_2025,day,
+2025-08-29,AR,state_house,100,NCSL_2025,day,
+2025-08-29,AR,state_upper,35,NCSL_2025,day,
+2025-08-29,CA,state_house,80,NCSL_2025,day,
+2025-08-29,CA,state_upper,40,NCSL_2025,day,
+2025-08-29,CO,state_house,65,NCSL_2025,day,
+2025-08-29,CO,state_upper,35,NCSL_2025,day,
+2025-08-29,CT,state_house,151,NCSL_2025,day,
+2025-08-29,CT,state_upper,36,NCSL_2025,day,
+2025-08-29,DE,state_house,41,NCSL_2025,day,
+2025-08-29,DE,state_upper,21,NCSL_2025,day,
+2025-08-29,FL,state_house,120,NCSL_2025,day,
+2025-08-29,FL,state_upper,40,NCSL_2025,day,
+2025-08-29,GA,state_house,180,NCSL_2025,day,
+2025-08-29,GA,state_upper,56,NCSL_2025,day,
+2025-08-29,HI,state_house,51,NCSL_2025,day,
+2025-08-29,HI,state_upper,25,NCSL_2025,day,
+2025-08-29,ID,state_house,70,NCSL_2025,day,
+2025-08-29,ID,state_upper,35,NCSL_2025,day,
+2025-08-29,IL,state_house,118,NCSL_2025,day,
+2025-08-29,IL,state_upper,59,NCSL_2025,day,
+2025-08-29,IN,state_house,100,NCSL_2025,day,
+2025-08-29,IN,state_upper,50,NCSL_2025,day,
+2025-08-29,IA,state_house,100,NCSL_2025,day,
+2025-08-29,IA,state_upper,50,NCSL_2025,day,
+2025-08-29,KS,state_house,125,NCSL_2025,day,
+2025-08-29,KS,state_upper,40,NCSL_2025,day,
+2025-08-29,KY,state_house,100,NCSL_2025,day,
+2025-08-29,KY,state_upper,38,NCSL_2025,day,
+2025-08-29,LA,state_house,105,NCSL_2025,day,
+2025-08-29,LA,state_upper,39,NCSL_2025,day,
+2025-08-29,ME,state_house,151,NCSL_2025,day,
+2025-08-29,ME,state_upper,35,NCSL_2025,day,
+2025-08-29,MD,state_house,141,NCSL_2025,day,
+2025-08-29,MD,state_upper,47,NCSL_2025,day,
+2025-08-29,MA,state_house,160,NCSL_2025,day,
+2025-08-29,MA,state_upper,40,NCSL_2025,day,
+2025-08-29,MI,state_house,110,NCSL_2025,day,
+2025-08-29,MI,state_upper,38,NCSL_2025,day,
+2025-08-29,MN,state_house,134,NCSL_2025,day,
+2025-08-29,MN,state_upper,67,NCSL_2025,day,
+2025-08-29,MS,state_house,122,NCSL_2025,day,
+2025-08-29,MS,state_upper,52,NCSL_2025,day,
+2025-08-29,MO,state_house,163,NCSL_2025,day,
+2025-08-29,MO,state_upper,34,NCSL_2025,day,
+2025-08-29,MT,state_house,100,NCSL_2025,day,
+2025-08-29,MT,state_upper,50,NCSL_2025,day,
+2025-08-29,NE,state_upper,49,NCSL_2025,day,
+2025-08-29,NV,state_house,42,NCSL_2025,day,
+2025-08-29,NV,state_upper,21,NCSL_2025,day,
+2025-08-29,NH,state_house,400,NCSL_2025,day,
+2025-08-29,NH,state_upper,24,NCSL_2025,day,
+2025-08-29,NJ,state_house,80,NCSL_2025,day,
+2025-08-29,NJ,state_upper,40,NCSL_2025,day,
+2025-08-29,NM,state_house,70,NCSL_2025,day,
+2025-08-29,NM,state_upper,42,NCSL_2025,day,
+2025-08-29,NY,state_house,150,NCSL_2025,day,
+2025-08-29,NY,state_upper,63,NCSL_2025,day,
+2025-08-29,NC,state_house,120,NCSL_2025,day,
+2025-08-29,NC,state_upper,50,NCSL_2025,day,
+2025-08-29,ND,state_house,94,NCSL_2025,day,
+2025-08-29,ND,state_upper,47,NCSL_2025,day,
+2025-08-29,OH,state_house,99,NCSL_2025,day,
+2025-08-29,OH,state_upper,33,NCSL_2025,day,
+2025-08-29,OK,state_house,101,NCSL_2025,day,
+2025-08-29,OK,state_upper,48,NCSL_2025,day,
+2025-08-29,OR,state_house,60,NCSL_2025,day,
+2025-08-29,OR,state_upper,30,NCSL_2025,day,
+2025-08-29,PA,state_house,203,NCSL_2025,day,
+2025-08-29,PA,state_upper,50,NCSL_2025,day,
+2025-08-29,RI,state_house,75,NCSL_2025,day,
+2025-08-29,RI,state_upper,38,NCSL_2025,day,
+2025-08-29,SC,state_house,124,NCSL_2025,day,
+2025-08-29,SC,state_upper,46,NCSL_2025,day,
+2025-08-29,SD,state_house,70,NCSL_2025,day,
+2025-08-29,SD,state_upper,35,NCSL_2025,day,
+2025-08-29,TN,state_house,99,NCSL_2025,day,
+2025-08-29,TN,state_upper,33,NCSL_2025,day,
+2025-08-29,TX,state_house,150,NCSL_2025,day,
+2025-08-29,TX,state_upper,31,NCSL_2025,day,
+2025-08-29,UT,state_house,75,NCSL_2025,day,
+2025-08-29,UT,state_upper,29,NCSL_2025,day,
+2025-08-29,VT,state_house,150,NCSL_2025,day,
+2025-08-29,VT,state_upper,30,NCSL_2025,day,
+2025-08-29,VA,state_house,100,NCSL_2025,day,
+2025-08-29,VA,state_upper,40,NCSL_2025,day,
+2025-08-29,WA,state_house,98,NCSL_2025,day,
+2025-08-29,WA,state_upper,49,NCSL_2025,day,
+2025-08-29,WV,state_house,100,NCSL_2025,day,
+2025-08-29,WV,state_upper,34,NCSL_2025,day,
+2025-08-29,WI,state_house,99,NCSL_2025,day,
+2025-08-29,WI,state_upper,33,NCSL_2025,day,
+2025-08-29,WY,state_house,62,NCSL_2025,day,
+2025-08-29,WY,state_upper,31,NCSL_2025,day,
