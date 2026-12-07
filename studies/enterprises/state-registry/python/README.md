@@ -61,3 +61,16 @@ gvmt-registry counts restored.sqlite
 Migration copies schema version, rows, evidence, receipts and checkpoints by stable keys with bounded batches and one destination transaction. Repeating it is idempotent on unchanged records. Use an empty destination for exact snapshot comparison; existing data is not deleted. The CI integration test checks every table in both directions against a disposable PostgreSQL service. No database server needs to run for ordinary SQLite ingestion.
 
 Run `python -m unittest discover -s tests -v` locally. The live PostgreSQL check runs when `GVMT_TEST_POSTGRES_DSN` points to an empty test database. Large registry extracts and their SQLite stores are kept outside Git; publish minimal source receipts, code and curated evidence. Authorization to access a portal does not imply its underlying document images are open for reuse.
+
+## Ohio monthly filing supplement
+
+The [Ohio Secretary of State's public business reports](https://www.ohiosos.gov/business/business-reports) rotate monthly. The 15 listed new-business and amendment files for this release yielded [16,751 normalized filing observations](receipts/ohio-monthly.json), including 47 merger/consolidation rows with the reported other charter. These rows do not establish continuing ownership; retain the other charter as a lead, not a parent or successor edge. Some reported elective effective dates fall after the collection date. This feed does not replace the separately ordered registry file.
+
+Download the 15 exact URLs listed in [the receipt](receipts/ohio-monthly.json) into a local directory, then run:
+
+```sh
+python tools/ohio_monthly.py ./raw-ohio ./ohio-monthly.sqlite ./ohio-projected
+gvmt-registry migrate ./ohio-monthly.sqlite ./enterprise.sqlite
+```
+
+Run in a new snapshot database after the agency rotates the files. The projection discards filer, agent and address fields. The processor reconciles imported rows and stores raw-file hashes in its public receipt. Only the code and provenance are staged in Git.

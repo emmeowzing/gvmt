@@ -641,6 +641,276 @@
           "access": "order",
           "citation": "https://www.ohiosos.gov/assets/200.pdf",
           "coverage": "Order bulk data; interactive dashboard is separate."
+        },
+        {
+          "key": "foreign-for-profit",
+          "title": "Foreign For Profit",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0010R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "foreign-nonprofit",
+          "title": "Foreign Nonprofit",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0030R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "foreign-professional",
+          "title": "Foreign Professional",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0040R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "domestic-for-profit",
+          "title": "Domestic For Profit",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0050R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "domestic-nonprofit",
+          "title": "Domestic Nonprofit",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0070R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "domestic-professional",
+          "title": "Domestic Professional",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0080R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "foreign-llc",
+          "title": "Foreign Llc",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0090R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "domestic-llc",
+          "title": "Domestic Llc",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0100R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "foreign-lp",
+          "title": "Foreign Lp",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0110R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "domestic-lp",
+          "title": "Domestic Lp",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0120R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "mergers-consolidations",
+          "title": "Mergers Consolidations",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0210R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": true,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "dissolutions-withdrawals",
+          "title": "Dissolutions Withdrawals",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0220R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "cancellations",
+          "title": "Cancellations",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0230R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "reinstatements",
+          "title": "Reinstatements",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0240R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
+        },
+        {
+          "key": "amendments-corrections",
+          "title": "Amendments Corrections",
+          "access": "csv",
+          "kind": "filing_index_event",
+          "citation": "https://www.ohiosos.gov/business/business-reports",
+          "url": "https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0250R.TXT",
+          "coverage": "One rotating monthly report. Effective date as reported, not a verified filing or ownership start date. Reproduce projection with tools/ohio_monthly.py.",
+          "grouped": false,
+          "fields": {
+            "registry_identifier": "registry_id",
+            "filing_identifier": "document_id",
+            "legal_name": "legal_name",
+            "effective_on": "effective_date",
+            "filing_type": "filing_type",
+            "other_registry_identifier": "other_charter"
+          }
         }
       ]
     },

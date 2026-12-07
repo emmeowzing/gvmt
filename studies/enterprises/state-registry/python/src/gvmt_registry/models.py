@@ -71,6 +71,7 @@ class Record:
     effective_on: date | None = None
     survivor_identifier: str | None = None
     foreign_name: str | None = None
+    other_registry_identifier: str | None = None
     invalid_dates: dict[str, str] = field(factory=dict)
     schema_version: int = SCHEMA_VERSION
 
