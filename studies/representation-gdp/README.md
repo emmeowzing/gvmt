@@ -1,6 +1,7 @@
 # Representation and economic output
 
 [Watch the animated study](representation-gdp.gif) · 29 annual frames, 1997–2025, half a second per frame · [2025 still](representation-gdp-2025.png)
+For earlier years, see the separate [1963–1997 archived SIC study](sic-1963-1997/README.md). The overlapping 1997 frames use different classification systems and are not joined.
 
 This is a companion to the [cross-state representation matrix](../representation/README.md). Each frame compares the same four representation metrics against state GDP per resident. The bottom panels put that year in national context without pretending that one annual U.S. GDP number supplies 50 independent observations.
 

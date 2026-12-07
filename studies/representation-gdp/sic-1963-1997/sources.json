@@ -1,0 +1,31 @@
+{
+  "series": "1963\u20131997 SIC archived data. Separate from NAICS; do not splice or compute cross-era correlation.",
+  "retrieved": "2026-12-07",
+  "sources": {
+    "gdp": {
+      "url": "https://apps.bea.gov/regional/zip/SAGDP_SIC.zip",
+      "sha256": "e52a5bbfa71dbc0c3083c2011f007dbc65716fbd0b37b766912ffb2080c42634",
+      "bytes": 7024327
+    },
+    "population": {
+      "url": "https://apps.bea.gov/regional/zip/SAINC.zip",
+      "sha256": "cb28a9a200c71b48e283c4e4e6ef1b18524cb6c1edc31d7b768862c766ff770f",
+      "bytes": 17620171
+    },
+    "nominal_gdi": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDIA",
+      "sha256": "4c03e428717d0d143c6d876cf037615d2221bd8faa863880fb4958302f5a9afc",
+      "bytes": 1938
+    },
+    "real_gdi": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A261RX1A020NBEA",
+      "sha256": "3b589184c985f724958aad68c049bb99188c2ca1dff492547e9f7874d3d4d620",
+      "bytes": 2004
+    }
+  },
+  "regional_members": {
+    "gdp": "SAGDP2S__ALL_AREAS_1963_1997.csv",
+    "population": "SAINC1__ALL_AREAS_1929_2025.csv"
+  },
+  "repository_apportionment_sha256": "d9be9c833ad936ee309a83fa6428a3ae2f82d5d8e5b2c69c4d6ff1e79ba57fcd"
+}

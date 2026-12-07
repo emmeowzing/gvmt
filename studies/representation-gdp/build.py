@@ -152,7 +152,10 @@ def rank_corr(x, y):
     return corr(rank(x[m]), rank(y[m]))[0]
 
 
-def points(history):
+def points(history, root=ROOT, legacy=False):
+    national_nominal_key = "us_nominal_gdi_billions" if legacy else "us_nominal_gdp_billions"
+    national_growth_key = "us_real_gdi_yoy_pct" if legacy else "us_real_gdp_yoy_pct"
+    national_share_key = "share_nominal_us_gdi_pct" if legacy else "share_nominal_us_gdp_pct"
     h = read(history) if history else []
     metrics = {"state_house": "state_house_seats", "state_upper": "state_senate_or_unicameral_seats",
                "state_house_seats": "state_house_seats",
@@ -168,16 +171,16 @@ def points(history):
     groups = {}
     metrics = {}
     panel = []
-    for r in read(ROOT / "source-panel.csv"):
+    for r in read(root / "source-panel.csv"):
         y = int(r["year"])
         pop, g = float(r["population"]), float(r["state_gdp_millions"])
-        nominal = float(r["us_nominal_gdp_billions"])
+        nominal = float(r[national_nominal_key])
         stat = {"gdp_per_resident_k": g * 1000 / pop,
                 "share_nominal_us_gdp_pct": 0.1 * g / nominal,
                 "postal": r["postal"],
                 "state": r["state"]}
         panelrow = dict(r, gdp_per_resident_k=fmt(stat["gdp_per_resident_k"], 6),
-                        share_nominal_us_gdp_pct=fmt(stat["share_nominal_us_gdp_pct"], 6))
+                        **{national_share_key: fmt(stat["share_nominal_us_gdp_pct"], 6)})
         for key, _, _ in COLS:
             marker_date, provenance = "", ""
             if key.startswith("state"):
@@ -201,8 +204,8 @@ def points(history):
                 panelrow[key + "_source"] = provenance if np.isfinite(value) else ""
         panel.append(panelrow)
         groups.setdefault(y, []).append(stat)
-        metrics[y] = {"year": y, "us_nominal_gdp_billions": nominal,
-                      "us_real_gdp_yoy_pct": float(r["us_real_gdp_yoy_pct"])}
+        metrics[y] = {"year": y, national_nominal_key: nominal,
+                      national_growth_key: float(r[national_growth_key])}
     for y, grp in groups.items():
         assert len(grp) == 50
         economics = np.array([r["share_nominal_us_gdp_pct"] for r in grp])
@@ -218,12 +221,15 @@ def points(history):
         dist = 50 * np.abs(np.array(house) / 435 - economics).sum()
         metrics[y]["house_seat_gdp_share_gap_pp"] = dist
         metrics[y]["house_share_gap_yoy_pp"] = "" if y == min(groups) else dist - metrics[y - 1]["house_seat_gdp_share_gap_pp"]
-    write(ROOT / "paired-panel.csv", panel)
-    write(ROOT / "annual-correlations.csv", list(metrics.values()))
+    write(root / "paired-panel.csv", panel)
+    write(root / "annual-correlations.csv", list(metrics.values()))
     return groups, metrics
 
 
-def animate(groups, metrics):
+def animate(groups, metrics, root=ROOT, legacy=False):
+    national_kind = "GDI" if legacy else "GDP"
+    national_nominal_key = f"us_nominal_{national_kind.lower()}_billions"
+    national_growth_key = f"us_real_{national_kind.lower()}_yoy_pct"
     plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans",
                          "axes.spines.right": False, "axes.spines.top": False})
     years = list(groups)
@@ -248,9 +254,10 @@ def animate(groups, metrics):
              fontsize=8.5, color="#293643")
     frames = []
     for y in years:
-        title.set_text(f"Representation and economic output  ·  {y}")
-        desc.set_text(f"U.S. nominal GDP: ${metrics[y]['us_nominal_gdp_billions'] / 1000:,.2f}T   |   "
-                      "All 50 states in scope; missing chamber history is not zero.")
+        title.set_text(f"Representation and economic output  ·  {y}" + ("  ·  SIC" if legacy else ""))
+        desc.set_text(f"U.S. nominal {national_kind}: ${metrics[y][national_nominal_key] / 1000:,.2f}T   |   " +
+                      ("Archived state GDP series; do not splice into NAICS." if legacy else
+                       "All 50 states in scope; missing chamber history is not zero."))
         for ax, (key, label, color) in zip(ax_list, COLS):
             ax.clear()
             x = np.array([p["gdp_per_resident_k"] for p in groups[y]])
@@ -279,25 +286,25 @@ def animate(groups, metrics):
         bars.clear()
         gap.clear()
         bars.axhline(0, color="#a8afb3", linewidth=.6, zorder=0)
-        bars.bar(available, [metrics[i]["us_real_gdp_yoy_pct"] for i in available],
+        bars.bar(available, [metrics[i][national_growth_key] for i in available],
                  color=["#b5c2ca" if i != y else "#277c7d" for i in available], width=.8)
-        bars.set(xlim=(years[0] - .6, years[-1] + .6), ylim=(-4, 7),
-                 title="National real GDP growth  ·  % year over year")
+        bars.set(xlim=(years[0] - .6, years[-1] + .6), ylim=(-4, 9) if legacy else (-4, 7),
+                 title=f"National real {national_kind} growth  ·  % year over year")
         d = [metrics[i]["house_seat_gdp_share_gap_pp"] for i in years]
         gap.plot(available, [metrics[i]["house_seat_gdp_share_gap_pp"] for i in available], color="#7d56a0")
         gap.scatter(y, metrics[y]["house_seat_gdp_share_gap_pp"], color="#7d56a0", s=20)
         gap.set(xlim=(years[0] - .6, years[-1] + .6), ylim=(min(d) - .8, max(d) + .8),
                 title="U.S. House vs. state GDP share gap  ·  pp")
         for a in (bars, gap):
-            a.set_xticks([1997, 2005, 2015, 2025])
+            a.set_xticks([1963, 1975, 1985, 1997] if legacy else [1997, 2005, 2015, 2025])
             a.grid(axis="y", alpha=.17)
         fig.canvas.draw()
         frame = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB")
         if y == years[-1]:
-            frame.save(ROOT / "representation-gdp-2025.png", optimize=True)
+            frame.save(root / f"representation-gdp-{y}.png", optimize=True)
         frames.append(frame.quantize(colors=128, dither=Image.Dither.NONE))
     plt.close(fig)
-    dest = ROOT / "representation-gdp.gif"
+    dest = root / "representation-gdp.gif"
     frames[0].save(dest, save_all=True, append_images=frames[1:], duration=500, loop=0, disposal=1)
     with Image.open(dest) as gif:
         assert gif.n_frames == len(years) and gif.info["loop"] == 0
