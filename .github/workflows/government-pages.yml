@@ -1,0 +1,132 @@
+name: Government civic atlas · Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - web/**
+      - .github/workflows/government-pages.yml
+  pull_request:
+    paths:
+      - web/**
+      - studies/enterprises/**
+      - .github/workflows/government-pages.yml
+permissions:
+  contents: read
+concurrency:
+  group: government-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Resolve checked-out or independently pinned research
+        id: evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f studies/enterprises/population/year-to-date.json ]]; then
+            printf 'root=studies/enterprises\nrevision=%s\nfetch=false\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            ref="$(cat web/enterprise-evidence.sha)"
+            [[ "$ref" =~ ^[a-f0-9]{40}$ ]]
+            printf 'root=pinned-research/studies/enterprises\nrevision=%s\nfetch=true\n' "$ref" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        if: steps.evidence.outputs.fetch == 'true'
+        with:
+          ref: ${{ steps.evidence.outputs.revision }}
+          path: pinned-research
+          sparse-checkout: studies/enterprises
+          persist-credentials: false
+      - name: Export exact public evidence
+        env:
+          SOURCE_ROOT: ${{ steps.evidence.outputs.root }}
+          SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
+        run: python3 web/scripts/export.py --study "$SOURCE_ROOT" --revision "$SOURCE_REVISION"
+      - name: Prepare checksum-pinned FFmpeg and FFprobe
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/site-media-bin"
+          mkdir -p "$tool_dir"
+          base="https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1"
+          fetch_tool() {
+            local tool="$1" digest="$2"
+            curl --fail --silent --show-error --location --retry 2 --connect-timeout 10 --max-time 100 \
+              "$base/$tool-linux-x64.gz" --output "$tool_dir/$tool.gz"
+            printf '%s  %s\n' "$digest" "$tool_dir/$tool.gz" | sha256sum --check
+            gzip -dc "$tool_dir/$tool.gz" > "$tool_dir/$tool"
+            chmod 0755 "$tool_dir/$tool"
+            "$tool_dir/$tool" -version
+          }
+          fetch_tool ffmpeg bfe8a8fc511530457b528c48d77b5737527b504a3797a9bc4866aeca69c2dffa
+          fetch_tool ffprobe 25d9b6ccb05e3d9de9e04e31e2506d8dd7f9f0418981965ac6df12e8d3afd067
+          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
+      - name: Build provenance-linked study media
+        env:
+          SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          mapfile -t study_refs < <(python3 -c 'import json; print("\n".join(json.load(open("web/scripts/gallery-sources.json"))["basis"].values()))')
+          study_refs+=("$SOURCE_REVISION")
+          for ref in "${study_refs[@]}"; do
+            [[ "$ref" =~ ^[a-f0-9]{40}$ ]]
+            if ! git cat-file -e "$ref^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$ref"
+            fi
+          done
+          python3 web/scripts/export_gallery.py --repo . --enterprise-ref "$SOURCE_REVISION"
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - name: Configure a browser for verification
+        working-directory: web
+        shell: bash
+        run: |
+          set -euo pipefail
+          if chrome="$(command -v google-chrome)"; then
+            "$chrome" --version
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE=$chrome" >> "$GITHUB_ENV"
+          else
+            npm exec -- playwright install chromium --only-shell
+          fi
+      - run: npm run test:browser
+        working-directory: web
+      - name: Upload verified artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: web/dist
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{steps.release.outputs.page_url}}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Publish verified archive
+        id: release
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
