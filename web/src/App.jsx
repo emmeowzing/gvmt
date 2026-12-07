@@ -1,4 +1,5 @@
 import {LineageDirectory} from "./LineageDirectory.jsx";
+import {RegistryEvidence} from "./RegistryEvidence.jsx";
 import RingGuide from "./RingGuide.jsx";
 import React,{useEffect,useMemo,useRef,useState,lazy,Suspense} from "react";
 import {clampDay,financial,formatDay,hashFromState,iso,moveDate,numLabel,observed,populationAt,stateFromHash,usableLink,utc,valuation} from "./model.mjs";
@@ -176,6 +177,7 @@ export default function App({archive,population}){
         <Details entity={entity} archive={archive} day={state.day} setEntity={select}/>
       </div>
       <LineageDirectory/>
+      <RegistryEvidence/>
     </div>}
     {state.tab==="studies"&&<Library archive={archive}/>}
     {state.tab==="sources"&&<Provenance archive={archive}/>}

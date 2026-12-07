@@ -74,3 +74,16 @@ gvmt-registry migrate ./ohio-monthly.sqlite ./enterprise.sqlite
 ```
 
 Run in a new snapshot database after the agency rotates the files. The projection discards filer, agent and address fields. The processor reconciles imported rows and stores raw-file hashes in its public receipt. Only the code and provenance are staged in Git.
+
+## Website export
+
+The PR includes the complete projected Ohio monthly reporting release under `site-snapshot/` as a hashed, compressed pack. This snapshot contains all 16,751 normalized Ohio observations, with no addresses or agent fields. The seven other states contribute exact counts and source definitions from `receipts/ingestion-summary.json`; their individual rows are not in this site release. The website does not claim complete national registry coverage or make live requests to agency portals.
+
+```sh
+# For a checked-in snapshot, from the repository root:
+study=studies/enterprises/state-registry/python
+python -m pip install "$study"
+python -m gvmt_registry.site_export site --study "$study" --output web/public/data/registry --snapshot-date 2026-12-07
+```
+
+To produce a new frozen pack, first ingest the official monthly files with `tools/ohio_monthly.py`. Then use `python -m gvmt_registry.site_export freeze --database ohio-monthly.sqlite --snapshot <new-directory>` and review the resulting receipts and checksums alongside that snapshot. Vite publishes the generated index and 200-row filing pages; individual pages are fetched on demand. Reviewed SEC ownership claims stay separate from registry filings.
