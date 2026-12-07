@@ -146,9 +146,9 @@ new unique IDs against the separately reviewed one-day sample, not both totals.
 If the server fails or a workbook does not reconcile, no snapshot is published.
 
 For a low-volume diagnostic, add `--formation-date YYYY-MM-DD`. The
-adapter uses the report's visible date filter, stops if the UI shows more
-than 1,000 matches, and verifies the workbook's date and exact count against
-the filtered search. The export resets to page 1 independently of the
+adapter uses the report's visible date filter without an extra local row
+cutoff. It validates the returned count against the publisher's filtered total
+and published 300,000-row maximum. The export resets to page 1 independently of the
 grid's row pagination. The diagnostic is not a way to shard the whole state
 around its 300,000-row export limit.
 
@@ -178,3 +178,11 @@ inferences. An unfinished input cannot become site evidence. If the
 publisher stops during the workbook generation/download, start a new
 official request; the publisher does not document byte-range continuation.
 Keep raw files and checkpoint databases out of Git and the web output.
+
+The collector stops a failed export as soon as Mississippi returns a non-2xx
+response. With `--failure-receipt /path/to/stop.json`, HTTP 429 and 5xx return
+a retryable status and the provider's `Retry-After` time (or one day by default).
+Other HTTP errors return a stop decision, not an empty dataset. No loop
+automatically resubmits the export within the same run. Reuse the same receipt
+path on scheduled runs to prevent requests before the retry time (or after a
+recorded terminal denial).

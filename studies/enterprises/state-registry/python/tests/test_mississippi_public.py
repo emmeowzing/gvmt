@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import closing
-from datetime import date, datetime
+from datetime import UTC, date, datetime, timedelta
 from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
@@ -112,6 +112,33 @@ class MississippiPublicTests(unittest.TestCase):
         self.assertEqual(public.parse_report_date("12/03/2026"), "2026-12-03")
         with self.assertRaises(ValueError):
             public.parse_report_date("12/32/2026 12:00:00 AM")
+
+    def test_site_controls_backoff_and_hard_denials(self):
+        now = datetime(2026, 12, 7, 22, 0, tzinfo=UTC)
+        throttle = public.PublisherStop(429, "3600", now=now).evidence()
+        self.assertEqual(throttle["status"], "retry")
+        self.assertEqual(throttle["retry_not_before_utc"], "2026-12-07T23:00:00+00:00")
+        hours = public.PublisherStop(503, "Tue, 08 Dec 2026 01:00:00 GMT", now=now).evidence()
+        self.assertEqual(hours["retry_not_before_utc"], "2026-12-08T01:00:00+00:00")
+        self.assertEqual(public.PublisherStop(503, None, now=now).not_before, "2026-12-08T22:00:00+00:00")
+        self.assertEqual(public.PublisherStop(403, "10", now=now).evidence()["status"], "stopped")
+        self.assertIsNone(public.PublisherStop(403, "10", now=now).not_before)
+
+    def test_persisted_stop_honors_retry_after_across_processes(self):
+        gate = self.root / "stop.json"
+        now = datetime(2026, 12, 7, 22, 0, tzinfo=UTC)
+        decision = public.PublisherStop(429, "3600", now=now).evidence()
+        gate.write_text(json.dumps(decision))
+        self.assertEqual(public.pending_stop(gate, now=now), decision)
+        self.assertIsNone(public.pending_stop(gate, now=now + timedelta(hours=1)))
+        denial = public.PublisherStop(403, now=now).evidence()
+        gate.write_text(json.dumps(denial))
+        self.assertEqual(public.pending_stop(gate, now=now + timedelta(days=10)), denial)
+
+    def test_generated_rate_limit_is_not_published_as_empty_workbook(self):
+        with patch.object(public, "download", side_effect=public.PublisherStop(429, "120")), self.assertRaises(public.PublisherStop):
+            public.capture(self.target)
+        self.assertFalse(self.target.exists())
 
     def test_html_error_is_not_a_workbook(self):
         self.original.write_text("<html><p>Service Unavailable</p></html>")
