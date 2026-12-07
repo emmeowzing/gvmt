@@ -1,10 +1,12 @@
+import {LineageDirectory} from "./LineageDirectory.jsx";
+import RingGuide from "./RingGuide.jsx";
 import React,{useEffect,useMemo,useRef,useState,lazy,Suspense} from "react";
 import {clampDay,financial,formatDay,hashFromState,iso,moveDate,numLabel,observed,populationAt,stateFromHash,usableLink,utc,valuation} from "./model.mjs";
 import {sources,studies,studyLinks} from "./studies.mjs";
 
 const Network=lazy(()=>import("./Network.jsx"));
 const Gallery=lazy(()=>import("./Gallery.jsx"));
-const repo="https://github.com/emmeowzing/gvmt";
+const repo="https://github.com/lavenvale/government";
 const normal=new Intl.NumberFormat("en-US");
 const cash=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1});
 const DAY=86400000;
@@ -136,7 +138,6 @@ export default function App({archive,population}){
       <nav aria-label="Main views">{[["enterprises","Enterprises"],["studies","Studies"],["sources","Sources"]].map(([id,label])=>
         <a key={id} href={hashFromState({...state,tab:id})} aria-current={state.tab===id?"page":undefined}
           onClick={e=>{e.preventDefault();setPlaying(false);set({tab:id});}}>{label}</a>)}</nav>
-      <a className="repo" href={repo} target="_blank" rel="noopener noreferrer">Repository</a>
     </header>
     <main>
     {state.tab==="enterprises"&&<div id="main-content" className="main-layout">
@@ -169,15 +170,16 @@ export default function App({archive,population}){
             <label><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/> Names</label></div>
           <div className="figure-body"><Suspense fallback={<p className="loading" role="status">Loading the plot…</p>}><Network data={archive} view={view} day={state.day} selected={state.selected} onSelect={select} showNames={showNames}/></Suspense>
             <Populations population={population} day={state.day} coverage={archive.coverage}/></div>
-          <div className="legend" aria-label="Financial ring legend"><span><i className="swatch revenue"/>Reported revenue</span><span><i className="swatch profit"/>Net income</span><span><i className="swatch pe"/>Dated P/E</span></div>
-          <p className="hint figure-note">Named nodes and source populations answer different questions. Ring sizes encode reported values; absent rings mean no usable record.</p>
+          <RingGuide scale={archive.scale}/>
+          <p className="hint figure-note">Named nodes and source populations answer different questions.</p>
         </section>
         <Details entity={entity} archive={archive} day={state.day} setEntity={select}/>
       </div>
+      <LineageDirectory/>
     </div>}
     {state.tab==="studies"&&<Library archive={archive}/>}
     {state.tab==="sources"&&<Provenance archive={archive}/>}
     </main>
-    <footer><span>Government · A public-record research atlas</span><Link url={archive.source}>{archive.preview?"Working preview · based on ":"Source revision "}{archive.revision.slice(0,7)}</Link></footer>
+    <footer><span>Government · A public-record research atlas</span><Link url={archive.source}>{archive.preview?"Working preview · based on ":"Source revision "}{archive.revision.slice(0,7)}</Link><a className="github-footer" href={repo} aria-label="Government on GitHub" target="_blank" rel="noopener noreferrer"><img src={import.meta.env.BASE_URL+"github-mark.svg"} alt="" width="23" height="23"/></a></footer>
   </>;
 }

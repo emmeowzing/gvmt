@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-07",
-  "entities": 128,
-  "transactions": 91,
-  "archival_company_entities": 84,
+  "entities": 154,
+  "transactions": 112,
+  "archival_company_entities": 111,
   "first_dated_transaction": "1892-04-15",
   "last_dated_transaction": "2026-07-01",
   "fixed_node_label_size_pt": 10.5,
@@ -10,7 +10,7 @@
   "financial_count_as_of": 8,
   "market_count_in_550_day_window": 2,
   "calendar_years": 251,
-  "animation_frames": 381,
+  "animation_frames": 406,
   "archive_newspaper_price_rows": 10,
   "dated_ttm_quote_count": 21,
   "count_reference_years": [

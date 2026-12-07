@@ -1,0 +1,40 @@
+import {expect,test} from "@playwright/test";
+import {readFileSync} from "node:fs";
+const archive=JSON.parse(readFileSync(new URL("../public/data/archive.json",import.meta.url)));
+test("log-radius legend uses calibrated examples, three stroke colors, and a dashed loss",async({page})=>{
+  await page.goto("/#tab=enterprises&day="+archive.cutoff);
+  const guide=page.getByRole("region",{name:"Log-scale financial ring guide"});
+  await expect(guide.getByRole("heading",{name:"Financial ring sizes"})).toBeVisible();
+  await expect(guide.getByText("Log-scaled radius · fixed across dates")).toBeVisible();
+  await expect(guide.getByRole("list",{name:"Revenue reference sizes"})).toContainText("$100B");
+  await expect(guide.getByRole("list",{name:"Net income reference sizes"})).toContainText("$100M");
+  await expect(guide.getByRole("list",{name:"Dated P/E reference sizes"})).toContainText("30×");
+  await expect(guide.getByText(/Dashed net income means a loss/)).toBeVisible();
+  const colors=async()=>await page.getByTestId("network-plot").evaluate(el=>Array.from(new Set((el.layout?.shapes??[])
+    .map(s=>s.line.color.toLowerCase()))).sort());
+  await expect.poll(colors).toEqual(["#315d78","#49633f","#634079"]);
+  const examples=await guide.locator("circle").evaluateAll(circles=>circles.map(c=>c.getAttribute("r")));
+  await page.locator("#date").fill("2023-02-03");
+  await expect.poll(async()=>await page.getByTestId("network-plot").evaluate(el=>
+    (el.layout?.shapes??[]).some(s=>s.line.color.toLowerCase()==="#49633f"&&s.line.dash==="dash"))).toBe(true);
+  expect(await guide.locator("circle").evaluateAll(circles=>circles.map(c=>c.getAttribute("r")))).toEqual(examples);
+  await page.locator("#date").fill("1776-01-01");
+  await expect.poll(colors).toEqual([]);
+});
+
+test("issuer roster surfaces documented history without inventing P/E", async ({page}) => {
+  await page.goto("/");
+  await expect(page.getByRole("banner").getByRole("link",{name:"Repository",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("contentinfo").getByRole("link",{name:"Government on GitHub"})).toHaveAttribute("href",/lavenvale\/government/);
+  await page.getByRole("button",{name:"Open issuer index"}).click();
+  await page.getByRole("searchbox",{name:"Search by company, ticker, or CIK"}).fill("Valero");
+  await page.getByRole("button",{name:/Valero Energy Corp/i}).first().click();
+  const receipt=page.locator(".issuer-receipt");
+  await expect(receipt.getByRole("heading",{name:/Valero Energy Corp/i})).toBeVisible();
+  await expect(receipt.getByText(/documented backward paths/i)).toBeVisible();
+  await expect(receipt.locator("dl").getByText("P/E",{exact:true}).locator("..")).toContainText("not checked");
+  await page.getByRole("searchbox",{name:"Search by company, ticker, or CIK"}).fill("0000001750");
+  await page.getByRole("button",{name:/AAR CORP/i}).first().click();
+  await expect(receipt.getByRole("heading",{name:/AAR CORP/i})).toBeVisible();
+  await expect(receipt.locator("dl").getByText("formation",{exact:true}).locator("..")).toContainText("not checked");
+});

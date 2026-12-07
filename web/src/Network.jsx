@@ -1,16 +1,18 @@
 import React,{useEffect,useRef,useState} from "react";
 import {financial,valuation} from "./model.mjs";
+import {RING_METRICS,ringMaximum,ringRadius} from "./rings.mjs";
 
 let plotly;
 function loadPlotly(){return plotly ??= import("plotly.js-basic-dist-min").then(mod=>mod.default);}
 function cullLabels(el){
   const labels=[...el.querySelectorAll(".scatterlayer .textpoint text")];
   const canvas=el.getBoundingClientRect(),kept=[];
+  const rings=[...el.querySelectorAll(".shapelayer path")].map(path=>path.getBoundingClientRect()).filter(r=>r.width&&r.height);
   for(const label of labels)label.style.visibility="visible";
   for(const label of labels){
     const rect=label.getBoundingClientRect();
     const clipped=rect.left<canvas.left+5||rect.right>canvas.right-5||rect.top<canvas.top+28||rect.bottom>canvas.bottom-4;
-    const overlap=kept.some(b=>rect.left<b.right+5&&rect.right>b.left-5&&rect.top<b.bottom+2&&rect.bottom>b.top-2);
+    const overlap=[...kept,...rings].some(b=>rect.left<b.right+5&&rect.right>b.left-5&&rect.top<b.bottom+2&&rect.bottom>b.top-2);
     if(clipped||overlap){label.style.visibility="hidden";continue;}
     kept.push(rect);
   }
@@ -20,13 +22,9 @@ function chartColors(el){
   const token=(name)=>css.getPropertyValue(name).trim();
   return {ink:token("--ink"),muted:token("--muted"),paper:token("--chart-paper"),
     edge:token("--chart-relationships"),selected:token("--chart-selected"),
-    ring:["revenue","profit","pe"].map(key=>token("--chart-"+key))};
+    ring:Object.fromEntries(RING_METRICS.map(metric=>[metric.id,token("--chart-"+metric.id)]))};
 }
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
-function fmtRing(data,scale,unit,min,max){
-  if(data===null||data===undefined||data==="")return 0;
-  return min+(max-min)*Math.min(1,Math.log1p(Math.abs(+data)/unit)/Math.log1p(Math.max(1,scale)/unit));
-}
 export default function Network({data,view,day,selected,onSelect,showNames}){
   const host=useRef(null),select=useRef(onSelect),[error,setError]=useState(null);
   select.current=onSelect;
@@ -64,14 +62,13 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
       const shape=[];
       for(const n of view.nodes){
         const f=financial(n,day),p=valuation(n,day);
-        const amounts=[f?.revenue,f?.profit,p?.pe_ratio];
-        const ranges=[[.26,.37],[.15,.24],[.4,.53]];
-        amounts.forEach((v,i)=>{
-          const keys=["revenue","profit","pe_ratio"];
-          const r=fmtRing(v,data.scale[keys[i]],i===2?1:1e9,...ranges[i]);
-          if(r)shape.push({type:"circle",x0:n.x-r,x1:n.x+r,y0:n.y-r,y1:n.y+r,
-            line:{color:color.ring[i],width:1,dash:i===1&&+v<0?"dash":"solid"},layer:"below"});
-        });
+        const amounts={revenue:f?.revenue,profit:f?.profit,pe:p?.pe_ratio};
+        for(const metric of RING_METRICS){
+          const value=amounts[metric.id];
+          const r=ringRadius(value,ringMaximum(data.scale,metric),metric);
+          if(r!==null)shape.push({type:"circle",x0:n.x-r,x1:n.x+r,y0:n.y-r,y1:n.y+r,
+            line:{color:color.ring[metric.id],width:1,dash:metric.id==="profit"&&+value<0?"dash":"solid"},layer:"below"});
+        }
       }
       traces.push({type:"scatter",mode:"markers",x:view.nodes.map(v=>v.x),y:view.nodes.map(v=>v.y),
         text:view.nodes.map(v=>esc(v.name)),customdata:view.nodes.map(v=>v.id),hovertemplate:"%{text}<extra></extra>",
