@@ -160,18 +160,19 @@
           "access": "api",
           "citation": "https://data.ct.gov/d/n7gp-d28j",
           "url": "https://data.ct.gov/resource/n7gp-d28j.json",
-          "coverage": "State master, separate from filing index; public ID and internal filing join key must not be conflated.",
+          "coverage": "Published business master. Key source rows by system ID; accountnumber remains the legal identifier and is not always unique.",
           "fields": {
             "registry_identifier": "accountnumber",
             "legal_name": "name",
             "entity_type": "business_type",
             "status": "status",
             "registry_filed_on": "date_registration",
-            "jurisdiction": "state_or_territory_formation"
+            "jurisdiction": "state_or_territory_formation",
+            "source_record_identifier": "id"
           },
           "kind": "registration",
-          "order": "accountnumber",
-          "numeric_key": true,
+          "order": "id",
+          "numeric_key": false,
           "namespace": "registry"
         }
       ]
