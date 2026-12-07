@@ -17,6 +17,7 @@
 - [Federal judicial appointments](judicial-appointments/README.md): Which presidents are linked to recorded federal court appointments?
 - [Bill sponsorship balance](bill-sponsorship/README.md): How does recorded party support vary across measures?
 - [All 50 states](states/README.md): State-by-state public roster and committee membership studies. State bills and voting are not yet covered.
+- [U.S. enterprises and business lineages](enterprises/README.md): firm counts, company relationships and reported financials.
 - [Representation by state](representation/README.md): How large is the resident base for federal and state legislators?
 
 The default roster is sourced from current chamber and executive/judicial directories. The separately dated Article III snapshot is available in the data; its freshness does not meet the strict current default. Unlinked nodes indicate missing relationship evidence, not social isolation.
