@@ -108,5 +108,6 @@ test("studies draw from native records, never image or video assets",async({page
   await selector.selectOption("federal-current");
   await expect(gallery.getByText(/No compatible normalized plot data/)).toBeVisible();
   await expect(gallery.locator("img,video,canvas")).toHaveCount(0);
-  expect(seen.some(u=>/\.(png|gif|mp4|webm|svg)(\?|$)/.test(u))).toBe(false);
+  expect(seen.filter(u=>new URL(u).pathname!=="/lavenvale-organization-mark.png").some(u=>/\.(png|gif|mp4|webm|svg)(\?|$)/.test(u))).toBe(false);
+  await expect(page.getByRole("contentinfo").getByRole("navigation",{name:"Lavenvale sites"}).getByRole("link",{name:"Enterprise"})).toHaveAttribute("href","https://enterprise.lavenvale.com/");
 });
