@@ -1,167 +1,188 @@
-import React,{useEffect,useRef,useState} from "react";
-import {usableLink} from "./model.mjs";
+import React,{lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
+import {buildPlot,framesOf,optionsOf} from "./gallery-plots.mjs";
+import {observed,usableLink} from "./model.mjs";
 import "./gallery.css";
 
-const url=(file)=>import.meta.env.BASE_URL+"gallery/"+file;
-const display=(n)=>n==null?"Not reported":new Intl.NumberFormat("en-US",{maximumFractionDigits:6}).format(n);
+const Network=lazy(()=>import("./Network.jsx"));
+const base=import.meta.env.BASE_URL;
+const galleryPath=(file)=>base+"gallery/"+file;
+const display=(n)=>n==null?"Not reported":typeof n==="number"?new Intl.NumberFormat("en-US",{maximumFractionDigits:6}).format(n):n;
+let plotly;
+const getPlotly=()=>plotly??=import("plotly.js-cartesian-dist-min").then(m=>m.default);
+const fetched=new Map();
 
-function frameAt(starts, ms){
-  let left=0,right=starts.length;
-  while(left+1<right){const mid=Math.floor((left+right)/2);if(starts[mid]<=ms)left=mid;else right=mid;}
-  return left;
-}
-function FrameSlider({index,count,label,title,onChange}){
-  return <label className="gallery-range"><span>{title} <strong>{label}</strong></span>
-    <input type="range" aria-label={title} aria-valuetext={label} min={0} max={count-1} step={1}
-      value={index} onChange={e=>onChange(Number(e.target.value))}/>
-    <span className="hint">Use arrow keys for one step, or Home and End for the first and last.</span>
-  </label>;
-}
-function Animation({figure}){
-  const {title,caption,starts,span,labels,media,poster}=figure;
-  const video=useRef(null),pending=useRef(null),wantsPlay=useRef(false);
-  const [index,setIndex]=useState(0),[loaded,setLoaded]=useState(false),[playing,setPlaying]=useState(false),[error,setError]=useState(false);
-  const marked=labels[index],label=marked||"Frame "+(index+1)+" of "+starts.length;
-  const seek=(i)=>{
-    const next=Math.max(0,Math.min(starts.length-1,i));
-    const player=video.current; setIndex(next); wantsPlay.current=false;
-    if(!player||player.readyState<1){pending.current=next;setLoaded(true);return;}
-    player.pause();
-    player.currentTime=(starts[next]+1)/1000;
-  };
-  const play=()=>{
-    const player=video.current;
-    if(player&&!player.paused){player.pause();return;}
-    wantsPlay.current=true;
-    if(!player||player.readyState<1){setLoaded(true);return;}
-    if(player.ended)player.currentTime=0;
-    player.play().catch(()=>{setPlaying(false);});
-  };
-  const ready=()=>{
-    const player=video.current;if(!player)return;
-    if(pending.current!==null){player.currentTime=(starts[pending.current]+1)/1000;pending.current=null;}
-    if(wantsPlay.current)player.play().catch(()=>setPlaying(false));
-  };
-  return <figure className="study-figure">
-    <div className="plot-screen">
-      {loaded&&!error?<video ref={video} src={url(media)} poster={url(poster)}
-        preload="metadata" playsInline muted aria-label={title+" figure playback"}
-        onLoadedMetadata={ready} onError={()=>{setError(true);setPlaying(false);}}
-        onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
-        onEnded={()=>{setPlaying(false);setIndex(starts.length-1);}}
-        onTimeUpdate={()=>setIndex(frameAt(starts,(video.current?.currentTime||0)*1000+.01))}/>
-        :<img src={url(poster)} alt={title+": first source frame"} decoding="async"/>}
-    </div>
-    <figcaption>{caption}</figcaption>
-    {error?<p className="hint" role="status">Playback could not load. The first figure and original source remain available.</p>:<>
-      <div className="gallery-controls" aria-label={title+" playback controls"}>
-        <button className="action" onClick={play}>{playing?"Pause":loaded?"Play":"Play animation"}</button>
-        <button className="quiet" onClick={()=>seek(index-1)} disabled={index===0}>Previous frame</button>
-        <button className="quiet" onClick={()=>seek(index+1)} disabled={index===starts.length-1}>Next frame</button>
-        <button className="quiet" onClick={()=>seek(0)}>Restart</button>
-        <span className="hint">{starts.length.toLocaleString("en-US")} recorded frames · {(span/1000).toLocaleString("en-US")} s</span>
-      </div>
-      <FrameSlider index={index} count={starts.length} label={label} title="Select recorded frame" onChange={seek}/>
-      {marked&&<output className="hint">Frame {index+1} of {starts.length.toLocaleString("en-US")}</output>}
-    </>}
-  </figure>;
-}
-function DataPlot({figure}){
-  const {observations,columns,title,caption,xLabel}=figure;
-  const [index,setIndex]=useState(observations.length-1),[series,setSeries]=useState(()=>columns.map(()=>true)),[playing,setPlaying]=useState(false);
-  const [hover,setHover]=useState(null);
+function useJSON(path){
+  const [state,set]=useState({path:null,body:null,error:false});
   useEffect(()=>{
-    if(!playing)return;
-    if(index>=observations.length-1){setPlaying(false);return;}
-    const timeout=setTimeout(()=>setIndex(index+1),500);
-    return()=>clearTimeout(timeout);
-  },[index,playing,observations.length]);
-  const palettes=["var(--chart-pe)","var(--chart-revenue)","var(--chart-profit)"];
-  const values=observations.flatMap(r=>r.slice(1)).filter(v=>v!==null);
-  const min=Math.min(0,...values),max=Math.max(0,...values);
-  const xMin=observations[0][0],xMax=observations.at(-1)[0];
-  const x=(year)=>72+(year-xMin)/(xMax-xMin)*642;
-  const y=(value)=>266-(value-min)/(max-min||1)*236;
-  const row=observations[hover??index],active=observations[index];
-  const labels=[0,.25,.5,.75,1].map(n=>min+n*(max-min));
-  const years=[...new Set([xMin,Math.floor(xMin+(xMax-xMin)/3),Math.floor(xMin+(xMax-xMin)*2/3),xMax])];
-  const selection=(i)=>{setPlaying(false);setHover(null);setIndex(i);};
-  const play=()=>{if(!playing&&index===observations.length-1)setIndex(0);setPlaying(!playing);};
-  return <figure className="study-figure">
-    <fieldset className="gallery-series"><legend>Displayed series</legend>
-      {columns.map((col,i)=><label key={col}><input type="checkbox" checked={series[i]}
-        onChange={()=>setSeries(series.map((current,j)=>i===j?!current:current))}/>
-        <i className="gallery-dot" style={{background:palettes[i]}}/>{col}</label>)}</fieldset>
-    <svg className="data-plot" viewBox="0 0 746 309" role="img" aria-label={title+". Exact selected values are available below the figure."}>
-      <title>{title}</title>
-      {labels.map((v,i)=><g key={i}><line x1="69" x2="718" y1={y(v)} y2={y(v)} stroke="var(--line)"/><text x="64" y={y(v)+5} textAnchor="end">{display(Number(v.toFixed(3)))}</text></g>)}
-      {years.map(year=><text x={x(year)} y="292" textAnchor="middle" key={year}>{year}</text>)}
-      <line x1={x(active[0])} x2={x(active[0])} y1="22" y2="270" stroke="var(--chart-relationships)" strokeDasharray="4 4"/>
-      {observations.map((obs,i)=>obs.slice(1).map((v,j)=>!series[j]||v===null?null:
-        <circle key={i+":"+j} cx={x(obs[0])} cy={y(v)}
-          r={i===index?6:3.4} fill={i===index?"white":palettes[j]} stroke={palettes[j]}
-          strokeWidth={i===index?2.2:1} onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
-          onClick={()=>selection(i)}><title>{obs[0]} · {columns[j]}: {display(v)}</title></circle>))}
-    </svg>
-    <figcaption>{caption} The axes use recorded {xLabel} and reported values. Markers are individual observations.</figcaption>
-    <div className="gallery-controls"><button className="action" onClick={play}>{playing?"Pause":"Play observations"}</button>
-      <button className="quiet" disabled={!index} onClick={()=>selection(index-1)}>Previous observation</button>
-      <button className="quiet" disabled={index===observations.length-1} onClick={()=>selection(index+1)}>Next observation</button>
+    if(!path)return;
+    let active=true;
+    if(!fetched.has(path)){
+      const request=fetch(path).then(r=>{
+        if(!r.ok)throw new Error("No study data at "+path);
+        return r.json();
+      });
+      fetched.set(path,request);
+      request.catch(()=>fetched.delete(path));
+    }
+    fetched.get(path).then(body=>active&&set({path,body,error:false}))
+       .catch(()=>active&&set({path,body:null,error:true}));
+    return()=>{active=false;};
+  },[path]);
+  return path===state.path?state:{body:null,error:false};
+}
+
+function NativePlot({model,title,reset}){
+  const slot=useRef(null);
+  const [error,setError]=useState(false);
+  const current=useRef(null);
+  useEffect(()=>{
+    const el=slot.current;
+    let active=true;
+    getPlotly().then(p=>{
+      if(!active)return;
+      current.current=p; 
+      return p.react(el,model.traces,{
+        margin:{l:57,r:20,t:24,b:57},paper_bgcolor:"#fff",plot_bgcolor:"#fff",
+        font:{family:"EB Garamond, Georgia, serif",size:15,color:"#25172f"},
+        legend:{orientation:"h",y:-.22},hovermode:"closest",barmode:"group",
+        autosize:true,uirevision:reset,...model.layout,
+      },{responsive:true,displaylogo:false,scrollZoom:false,
+        modeBarButtonsToRemove:["toImage","select2d","lasso2d"]});
+    }).catch(()=>active&&setError(true));
+    return()=>{active=false;};
+  },[model,reset]);
+  useEffect(()=>{
+    const el=slot.current;
+    return()=>{current.current?.purge(el);};
+  },[]);
+  return <>
+    {error&&<p role="status">The graphic could not render. The normalized source remains available.</p>}
+    <div ref={slot} className="native-plot" role="img" aria-label={title+" data plot"} data-testid="native-study-plot"/>
+  </>;
+}
+function FigureModel({model,title,reset}){
+  if(!model)return <p className="hint" role="status">Loading the archived observation…</p>;
+  return <>
+    {model.traces.some(t=>t.x?.length||t.y?.length)?<NativePlot model={model} title={title} reset={reset}/>:
+      <p className="hint" role="status">No matching measured observations.</p>}
+    {model.note&&<p className="hint">{model.note}</p>}
+    {model.details&&<p className="hint">{model.details}</p>}
+    {model.exact&&<dl className="gallery-values" aria-label="Exact selected values">
+      {model.exact.map(([name,value])=><React.Fragment key={name}><dt>{name}</dt><dd>{display(value)}</dd></React.Fragment>)}
+    </dl>}
+    {model.events?.length>0&&<ul className="gallery-context">
+      {model.events.map(event=><li key={event.date+event.event}><time dateTime={event.date}>{event.date}</time>{" "}
+        <a href={usableLink(event.source_url)} target="_blank" rel="noopener noreferrer">{event.event}</a></li>)}
+    </ul>}
+    {model.records?.length>0&&<details className="native-records"><summary>Documented values ({model.records.length})</summary>
+      <div className="native-records-table"><table aria-label={"Documented values for "+title}><tbody>
+        {model.records.slice(0,100).map((row,i)=><tr key={i}>{row.map((v,j)=><td key={j}>{display(v)}</td>)}</tr>)}
+      </tbody></table></div>
+      {model.records.length>100&&<p className="hint">The first 100 rows are shown here; see the source file for the full set.</p>}
+    </details>}
+    {model.upstream&&<p><a href={usableLink(model.upstream)} target="_blank" rel="noopener noreferrer">Pinned committee inputs</a></p>}
+  </>;
+}
+function EnterpriseFrame({day}){
+  const {body:archive,error}=useJSON(base+"data/archive.json");
+  const [selected,select]=useState("");
+  const view=useMemo(()=>archive?observed(archive,day):null,[archive,day]);
+  const current=archive?.nodes.find(n=>n.id===selected);
+  if(error)return <p role="status">The documented enterprise layer could not load.</p>;
+  if(!archive||!view)return <p role="status" className="hint">Loading dated enterprise records…</p>;
+  return <><Suspense fallback={<p role="status" className="hint">Loading native Plotly graph…</p>}>
+    <Network data={archive} view={view} day={day} selected={selected} onSelect={select} showNames/>
+  </Suspense>
+  <p className="hint">{view.nodes.length} named nodes with documented records by this frame. The full Enterprises workspace includes an evidence sidebar and separate source-population lanes.</p>
+  {current&&<p><strong>{current.name}</strong>{" "}
+    {usableLink(current.source_url)&&<a href={usableLink(current.source_url)} target="_blank" rel="noopener noreferrer">Original enterprise evidence</a>}</p>}
+  </>;
+}
+function Controls({frames,index,jump,play,playing}){
+  if(frames.length<2)return null;
+  const current=frames[index];
+  return <>
+    <div className="gallery-controls" aria-label="Observation playback controls">
+      <button className="action" onClick={play}>{playing?"Pause":"Play observations"}</button>
+      <button className="quiet" onClick={()=>jump(index-1)} disabled={index===0}>Previous observation</button>
+      <button className="quiet" onClick={()=>jump(index+1)} disabled={index===frames.length-1}>Next observation</button>
+      <output className="hint">Observation {index+1} of {frames.length.toLocaleString("en-US")}</output>
     </div>
-    <FrameSlider index={index} count={observations.length} label={String(active[0])} title={"Select observed "+xLabel} onChange={selection}/>
-    <dl className="gallery-values" aria-label={"Exact values for "+row[0]}><dt>Observed {row[0]}</dt><dd></dd>
-      {columns.map((col,i)=>series[i]&&<React.Fragment key={col}><dt>{col}</dt><dd>{display(row[i+1])}</dd></React.Fragment>)}</dl>
+    <label className="gallery-range"><span>Recorded observation <strong>{current}</strong></span>
+      <input type="range" aria-label="Select recorded observation" aria-valuetext={current}
+        min={0} max={frames.length-1} step={1} value={index} onChange={event=>jump(Number(event.target.value))}/>
+      <span className="hint">Use arrow keys to step through records, or Home and End for the first and last. No interpolation.</span>
+    </label>
+  </>;
+}
+function PlotExplorer({spec,figure}){
+  const frames=useMemo(()=>framesOf(spec),[spec]);
+  const [index,setIndex]=useState(Math.max(0,frames.length-1)),[playing,setPlaying]=useState(false),[option,setOption]=useState("");
+  const [disabled,setDisabled]=useState([]);
+  const options=optionsOf(spec,index);
+  const selected=options.includes(option)?option:options[0];
+  const current=frames[index];
+  // While playback is running, wait until the pinned term dataset is present before advancing.
+  const {body:extra,error}=useJSON(spec.kind==="congress"&&current?galleryPath("data/congress-"+current+".json"):null);
+  useEffect(()=>{
+    if(!playing||(spec.kind==="congress"&&!extra))return;
+    const finish=index>=frames.length-1;
+    const delay=finish?5000:spec.kind==="congress"?1000:spec.cadence==="month"?250:500;
+    const timer=setTimeout(()=>{if(finish)setPlaying(false);else setIndex(i=>i+1);},delay);
+    return()=>clearTimeout(timer);
+  },[extra,frames.length,index,playing,spec]);
+  const computed=useMemo(()=>spec.kind!=="network"?buildPlot(spec,index,selected,extra,disabled):null,
+    [spec,index,selected,extra,disabled]);
+  const jump=i=>{setPlaying(false);setIndex(i);};
+  const play=()=>{if(!playing&&index===frames.length-1)setIndex(0);setPlaying(!playing);};
+  const selectionLabel=spec.kind==="matrix"||spec.kind==="scatterFrame"||spec.kind==="congress"?"Choose chamber / metric":"Series / cohort";
+  return <figure className="study-figure">
+    <div className="native-selections">
+      {options.length>0&&<label className="figure-selection">{selectionLabel}
+        <select value={selected} onChange={e=>setOption(e.target.value)}>
+          {options.map(value=><option key={value} value={value}>{value}</option>)}
+        </select></label>}
+      {spec.kind==="series"&&spec.columns?.length>1&&<fieldset className="gallery-series"><legend>Displayed series</legend>
+        {spec.columns.map((col,i)=><label key={col}><input type="checkbox" checked={!disabled.includes(i)}
+          onChange={()=>setDisabled(v=>v.includes(i)?v.filter(k=>k!==i):[...v,i])}/>{col}</label>)}</fieldset>}
+    </div>
+    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing}/>
+    <div className="plot-screen">
+      {error?<p role="status">The selected term could not load.</p>:spec.kind==="network"?
+        <EnterpriseFrame day={current??spec.frames[0]}/>:<FigureModel model={computed} title={figure.title} reset={selected}/>}
+    </div>
+    <figcaption>{figure.caption}</figcaption>
   </figure>;
 }
-function Snapshot({figure}){
-  const palettes=["var(--chart-pe)","var(--chart-revenue)","var(--chart-profit)"];
-  return <figure className="study-figure"><div className="snapshot-plot" role="group" aria-label="Authorized seats by chamber">
-    <p className="hint">Snapshot as of {figure.asOf}</p>
-    {figure.chambers.map(chamber=><section key={chamber.name}><h4>{chamber.name} · {chamber.authorized} authorized seats</h4>
-      <div className="snapshot-bar" aria-hidden="true">{chamber.series.map(([label,n],i)=>
-        <span key={label} style={{width:100*n/chamber.authorized+"%",background:palettes[i]}}/>)}</div>
-      <dl className="gallery-values">{chamber.series.map(([label,n],i)=>
-        <React.Fragment key={label}><dt><i className="gallery-dot" style={{background:palettes[i]}}/> {label}</dt><dd>{n}</dd></React.Fragment>)}</dl>
-    </section>)}
-  </div><figcaption>{figure.caption} <span className="hint">Static snapshot.</span></figcaption></figure>;
-}
-function Still({figure}){
-  return <figure className="study-figure"><div className="plot-screen">
-    <img src={url(figure.media)} alt={figure.title+": documented study plot"} decoding="async"/>
-  </div><figcaption>{figure.caption} <span className="hint">Static figure.</span></figcaption></figure>;
+function PlotEntry({figure,onSwitch}){
+  const {body,error}=useJSON(figure.data?galleryPath(figure.data):null);
+  return <article aria-label={figure.title} className="gallery-panel">
+    <p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>
+    {!figure.data?<><p>{figure.caption}</p><p className="hint" role="status">{figure.note}</p>
+      {figure.related&&<button onClick={()=>onSwitch(figure.related)}>Open related native observations</button>}</>:
+      error?<p role="status">The archived numerical records could not load. No image is substituted.</p>:
+      body?<PlotExplorer key={figure.id} spec={body} figure={figure}/>:<p className="hint" role="status">Loading native plot data…</p>}
+    <p><a href={usableLink(figure.source)} target="_blank" rel="noopener noreferrer">Original study evidence</a></p>
+  </article>;
 }
 export default function Gallery(){
-  const [manifest,setManifest]=useState(null),[error,setError]=useState(false),[id,setId]=useState(null);
-  useEffect(()=>{
-    const controller=new AbortController();
-    fetch(url("index.json"),{signal:controller.signal}).then(r=>{
-      if(!r.ok)throw new Error("Could not load the study register");
-      return r.json();
-    }).then(items=>{
-      if(items.version!==1||!Array.isArray(items.figures)||!items.figures.length)throw new Error("Invalid study register");
-      setManifest(items);
-      setId(items.figures[0].id);
-    }).catch(err=>{if(err.name!=="AbortError")setError(true);});
-    return()=>controller.abort();
-  },[]);
-  if(error)return <p className="hint" role="status">The local plot bundle is unavailable. The citation links below remain available.</p>;
-  if(!manifest)return <p className="hint" role="status">Loading the plot register…</p>;
+  const {body:manifest,error}=useJSON(galleryPath("index.json"));
+  const [id,setId]=useState(null);
+  if(error||(manifest&&manifest.version!==2))return <p className="hint" role="status">The native study register is unavailable. Research source links remain below.</p>;
+  if(!manifest)return <p className="hint" role="status">Loading the study register…</p>;
   const figure=manifest.figures.find(record=>record.id===id)||manifest.figures[0];
   const groups=Map.groupBy(manifest.figures,record=>record.group);
+  const native=manifest.figures.filter(record=>record.data).length;
   return <section className="gallery" aria-labelledby="figures-heading">
     <h2 id="figures-heading">Explore the figures</h2>
-    <p>Choose a study and move through documented observations, or read its static figure if it is a snapshot.</p>
+    <p>Explore documented records in the browser. The chart updates from the study’s data, not a saved image or video.</p>
     <label className="figure-selection">Study figure
       <select value={figure.id} onChange={e=>setId(e.target.value)}>
         {[...groups].map(([group,list])=><optgroup key={group} label={group}>
-          {list.map(f=><option key={f.id} value={f.id}>{f.title}</option>)}</optgroup>)}
+          {list.map(f=><option key={f.id} value={f.id}>{f.title}{!f.data?" (source only)":""}</option>)}</optgroup>)}
       </select>
     </label>
-    <p className="gallery-count hint">{manifest.figures.length} figures in {groups.size} study groups. Playback starts only when requested.</p>
-    <article aria-label={figure.title} className="gallery-panel" key={figure.id}>
-      <p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>
-      {figure.kind==="animation"?<Animation figure={figure}/>:figure.kind==="data"?<DataPlot figure={figure}/>:figure.kind==="snapshot"?<Snapshot figure={figure}/>:<Still figure={figure}/>}
-      <p><a href={usableLink(figure.source)} target="_blank" rel="noopener noreferrer">Original source and study evidence</a></p>
-    </article>
+    <p className="gallery-count hint">{native} native views in {groups.size} study groups. Playback starts only when requested.</p>
+    <PlotEntry key={figure.id} figure={figure} onSwitch={setId}/>
   </section>;
 }

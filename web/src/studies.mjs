@@ -1,4 +1,4 @@
-const repo="https://github.com/emmeowzing/gvmt";
+const repo="https://github.com/lavenvale/government";
 const tree=(ref,path)=>repo+"/tree/"+ref+"/"+path;
 const blob=(ref,path)=>repo+"/blob/"+ref+"/"+path;
 const items=[
