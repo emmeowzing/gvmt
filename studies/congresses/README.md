@@ -1,5 +1,7 @@
 # Per-Congress voting studies
 
+[Watch Congresses 1–119 (GIF)](congresses.gif), in chronological order at 0.5 seconds per frame. The GIF uses the existing plots in [the index](INDEX.md); to rebuild it with Pillow, run `python studies/congresses/animate.py` from the repository root. Use the original PNGs for full-size labels.
+
 Each `congress-NNN.png` is an independently fitted four-panel study: House and Senate standardized-ballot K-means, with actual ballot-count distributions and eligibility thresholds. The question subtitle is smaller than the title; axes use Matplotlib MathText. PNGs are 1320×880 and verified by complete Pillow decoding before their manifest is written.
 
 Congress 119 uses the current official congressional roster; earlier Congresses use all recorded legislative members in that Congress. These are recorded membership cohorts, not claims that historical people are still living/current. Exact Bioguide crosswalks consolidate source aliases, retaining ICPSR when no Bioguide exists. Contradictory canonical votes stop the run rather than being silently overwritten. Party codes are normalized from numeric strings, including decimal representations, but party codes do not influence these clusters.
