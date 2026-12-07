@@ -36,15 +36,11 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -f studies/enterprises/population/year-to-date.json ]]; then
-            echo "root=studies/enterprises" >> "$GITHUB_OUTPUT"
-            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-            echo "fetch=false" >> "$GITHUB_OUTPUT"
+            printf 'root=studies/enterprises\nrevision=%s\nfetch=false\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           else
             ref="$(cat web/enterprise-evidence.sha)"
             [[ "$ref" =~ ^[a-f0-9]{40}$ ]]
-            echo "root=pinned-research/studies/enterprises" >> "$GITHUB_OUTPUT"
-            echo "revision=$ref" >> "$GITHUB_OUTPUT"
-            echo "fetch=true" >> "$GITHUB_OUTPUT"
+            printf 'root=pinned-research/studies/enterprises\nrevision=%s\nfetch=true\n' "$ref" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         if: steps.evidence.outputs.fetch == 'true'
