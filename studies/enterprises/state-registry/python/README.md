@@ -106,3 +106,24 @@ gvmt-registry counts mississippi.sqlite
 See the [capture and integrity receipt](receipts/MS-2026-12-03.json). The
 agency's public export limit does not authorize partitioning the full register
 around that limit. Obtain the full file through its official request channel.
+
+### Complete Mississippi file
+
+The report UI caps Excel output at 300,000 results; Mississippi Business
+Services supplies the complete export separately. Before import, obtain the
+agency's exact scope, snapshot date and expected record count. For the CSV route:
+
+```sh
+python tools/mississippi_full.py /path/to/agency.csv mississippi-snapshot \
+  --expected-rows "$AGENCY_ROW_COUNT" \
+  --agency-reference https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3 \
+  --snapshot "$AGENCY_SNAPSHOT_DATE" --scope "$AGENCY_CONFIRMED_SCOPE"
+```
+
+The adapter recognizes documented public-report field labels and the canonical
+projection headers. A new bulk layout must be reviewed before adding mappings.
+The full import requires a fresh ledger, rejects capped or mismatched inputs,
+drops non-business fields and reconciles unique IDs to the agency count. The
+reported formation field does not assert where the entity was formed, especially
+for a foreign qualification. Retain raw exports outside Git, and replace rather
+than add the previously reviewed-day sample when reporting statewide coverage.

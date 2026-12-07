@@ -470,6 +470,25 @@
           "order": null,
           "numeric_key": false,
           "namespace": "registry"
+        },
+        {
+          "key": "official-full",
+          "title": "Mississippi Secretary of State full export",
+          "access": "csv",
+          "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+          "coverage": "Agency-supplied bulk CSV only, verified against the agency's scope and row count. The bounded public report and this source are distinct.",
+          "fields": {
+            "registry_identifier": "business_id",
+            "legal_name": "legal_name",
+            "entity_type": "entity_type",
+            "status": "status",
+            "domicile": "domicile",
+            "registry_reported_formation_on": "reported_formation_on"
+          },
+          "kind": "registration",
+          "order": null,
+          "numeric_key": false,
+          "namespace": "registry"
         }
       ]
     },
