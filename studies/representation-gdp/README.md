@@ -11,6 +11,8 @@ Solid dots show the current frame. Faint lines trace each state through consecut
 
 Earlier modeled data: [1850–1950 research reconstruction](research-1850-1950/README.md), in separate decadal frames with explicit GDP and seat coverage. It is not spliced into the BEA vintages.
 
+**Latest state release:** [2026 quarterly companion](quarterly/README.md) pairs national and state GDP through Q2; Q3 is national-only as of the cutoff. [1960 stand-alone research proxy](state-income-proxy-1960/README.md) is an explicitly income-driven bridge point, not an official GDP observation. [Early archives and coverage gaps](quarterly/archive-coverage.md) describe earlier inventories that cannot substitute for GDP.
+
 ## Reading the charts
 
 - **Four state comparisons.** The horizontal axis is current-dollar state GDP per resident. The vertical axis is the reciprocal of the matrix's resident-base measure, scaled by a million: more seats per resident plots higher. The U.S. Senate panel is the inverse of the *full state* constituent base per senator, not two disjoint districts. Positive correlations mean states with higher output per resident tend to have more representation per resident by this definition. Axes are fixed across time; the vertical axes are log-scaled. Correlations use the original, unlogged values and report Pearson `r`, Spearman `ρ` and sample size. No rank is interpreted as political influence or actual district population.

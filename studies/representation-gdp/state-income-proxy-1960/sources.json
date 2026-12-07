@@ -1,0 +1,13 @@
+{
+  "replication": "https://drive.google.com/file/d/1hVtPex3hVQWjWD_RzQW8Xk0zMV-7QmYK/view",
+  "doi": "https://doi.org/10.1007/s10887-020-09180-9",
+  "zip_sha256": "28e0bf2bb05a6a55c56bd34217c5dc3e2a89c56bc8cfbb992996e19010c6a62e",
+  "member": "Replication/AV_GDP_panel.dta",
+  "member_sha256": "b56b60a52f2117615c820ccaac3b44352db08a6e3c9bf8af7c029dbc8e79de7f",
+  "indicator": "inc_pw_r \u00d7 emp; authors' income-projected GDP after 1950",
+  "seat_sha256": "cfd795b34a915e1c8077e232a2bc777d433797188dc383e0d0bef374b398da01",
+  "benchmark_sha256": "8d922d25f9dec157b05ae9df057bd7a93d0ea3dd9ec8a4d831c2cf0adfdfba15",
+  "year": 1960,
+  "not_official_gdp": true,
+  "source_panel_sha256": "5a881d3148d5abede34ab58b04151a7225cc4ec4e8177be306290913ce52ebd1"
+}

@@ -1,0 +1,37 @@
+{
+  "verified_as_of": "2026-12-07",
+  "latest_annual": "2025",
+  "latest_state_quarter": "2026:Q2",
+  "latest_national_quarter": "2026:Q3",
+  "state_release": "2026-09-30",
+  "national_latest_release": "2026-11-25",
+  "next_state_release_scheduled": "2026-12-23",
+  "state_zip_member": "SQGDP1__ALL_AREAS_2005_2026.csv",
+  "annual_zip_member": "SAGDP1__ALL_AREAS_1997_2025.csv",
+  "sources": {
+    "SQGDP.zip": {
+      "url": "https://apps.bea.gov/regional/zip/SQGDP.zip",
+      "sha256": "1649260cdceb4166d350fe5cc7d56c796dcaacdefa15d302b0d3a23c7fda7f2c",
+      "bytes": 3668324
+    },
+    "SAGDP.zip": {
+      "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+      "sha256": "3d3c5bc7bd243138cd4ec07d6f5e862bdb533683a538c3a6db61aa2fbc7085ef",
+      "bytes": 10381511
+    },
+    "GDP.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP&cosd=2025-01-01",
+      "sha256": "162fe2da388115d64a28e67faeb932b2b4b40ba9ae814d016d1d25015e66cac5",
+      "bytes": 168
+    },
+    "GDPC1.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1&cosd=2025-01-01",
+      "sha256": "d2f34fdc89bb9f4413e292c8bb3d135f8a872b62f0dd44ee40dce475281f182c",
+      "bytes": 170
+    }
+  },
+  "benchmark": {
+    "path": "studies/representation/state_representation.csv",
+    "sha256": "8d922d25f9dec157b05ae9df057bd7a93d0ea3dd9ec8a4d831c2cf0adfdfba15"
+  }
+}
