@@ -2,6 +2,7 @@ import React,{lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
 import {buildPlot,framesOf,optionsOf} from "./gallery-plots.mjs";
 import {observed,usableLink} from "./model.mjs";
 import "./gallery.css";
+import {attachPlotPinch} from "./plot-pinch.mjs";
 
 const Network=lazy(()=>import("./Network.jsx"));
 const base=import.meta.env.BASE_URL;
@@ -53,7 +54,8 @@ function NativePlot({model,title,reset}){
   },[model,reset]);
   useEffect(()=>{
     const el=slot.current;
-    return()=>{current.current?.purge(el);};
+    const detach=attachPlotPinch(el,()=>current.current);
+    return()=>{detach();current.current?.purge(el);};
   },[]);
   return <>
     {error&&<p role="status">The graphic could not render. The normalized source remains available.</p>}
