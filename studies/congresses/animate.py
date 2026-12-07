@@ -7,6 +7,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 DURATION_MS = 500
+FINAL_DURATION_MS = 5_000
 WIDTH = 990
 OUTPUT = ROOT / "congresses.gif"
 
@@ -30,18 +31,19 @@ def main():
             rgb = background.convert("RGB").resize((WIDTH, height), Image.Resampling.LANCZOS)
             frames.append(rgb.quantize(colors=128, dither=Image.Dither.NONE))
 
+    delays = [DURATION_MS] * (len(frames) - 1) + [FINAL_DURATION_MS]
     frames[0].save(
         OUTPUT, save_all=True, append_images=frames[1:],
-        duration=DURATION_MS, loop=0, disposal=1,
+        duration=delays, loop=0, disposal=1,
     )
     with Image.open(OUTPUT) as gif:
         assert gif.n_frames == len(frames) and gif.info["loop"] == 0
         for i, expected in enumerate(frames):
             gif.seek(i)
-            assert gif.info["duration"] == DURATION_MS, i
+            assert gif.info["duration"] == delays[i], i
             assert gif.convert("RGB").tobytes() == expected.convert("RGB").tobytes(), i
 
-    print(f"{len(frames)} frames at {DURATION_MS} ms each: {OUTPUT}")
+    print(f"{len(frames)} frames; {DURATION_MS} ms each, final {FINAL_DURATION_MS} ms: {OUTPUT}")
 
 
 if __name__ == "__main__":

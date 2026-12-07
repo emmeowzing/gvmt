@@ -2,7 +2,7 @@
 
 Independent chamber/Congress clusters; colors are not stable political labels. See [methods](README.md).
 
-[Watch Congresses 1–119 (GIF)](congresses.gif) · 0.5 seconds per Congress · 59.5-second loop.
+[Watch Congresses 1–119 (GIF)](congresses.gif) · 0.5 seconds per frame · 5-second final hold · 64-second loop.
 
 | Congress | Study | Data coverage |
 |---|---|---|
