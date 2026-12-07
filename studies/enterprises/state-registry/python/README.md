@@ -151,3 +151,30 @@ than 1,000 matches, and verifies the workbook's date and exact count against
 the filtered search. The export resets to page 1 independently of the
 grid's row pagination. The diagnostic is not a way to shard the whole state
 around its 300,000-row export limit.
+
+### Resume and aggregate Mississippi intake
+
+For an agency-supplied full file, keep a private staging directory on the
+same filesystem and rerun the same command if interrupted:
+
+```sh
+python tools/mississippi_full.py /path/to/agency.csv /path/to/verified-full \
+  --expected-rows "$AGENCY_ROW_COUNT" \
+  --agency-reference https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3 \
+  --snapshot "$AGENCY_SNAPSHOT_DATE" --scope "$AGENCY_CONFIRMED_SCOPE" \
+  --resume-dir /path/to/private/import-work
+python -m gvmt_registry.site_export site --study "$PWD" \
+  --snapshot-date "$BUILD_DATE" --output /path/to/review-output \
+  --mississippi-full /path/to/verified-full \
+  --mississippi-checkpoint /path/to/private/ms-aggregate.sqlite
+```
+
+Without `--mississippi-full`, the site uses the staged partials. Use
+`--mississippi-capped` to add a validated public workbook to that union.
+The aggregator journals verified batches by file checksum and uses the
+published business ID to choose one observation across sources; an agency
+full snapshot replaces the partial union. The ledger has no ownership
+inferences. An unfinished input cannot become site evidence. If the
+publisher stops during the workbook generation/download, start a new
+official request; the publisher does not document byte-range continuation.
+Keep raw files and checkpoint databases out of Git and the web output.

@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import tempfile
+from contextlib import nullcontext
 from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -73,7 +74,7 @@ def project(input_path, output_path):
     return count
 
 
-def capture(input_path, output, expected_rows, agency_reference, snapshot, scope):
+def capture(input_path, output, expected_rows, agency_reference, snapshot, scope, resume_dir=None):
     """Stage a new ledger only after source-row, unique-key and SQLite checks agree."""
     if expected_rows <= PUBLIC_REPORT_LIMIT:
         raise ValueError("The capped public report is not a full statewide export.")
@@ -94,13 +95,45 @@ def capture(input_path, output, expected_rows, agency_reference, snapshot, scope
         raise ValueError("Use a new snapshot directory.")
     original_sha = file_sha256(input_path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
-        stage = Path(temporary) / "capture"
-        stage.mkdir()
-        projected = Path(temporary) / "projected.csv"
-        seen = project(input_path, projected)
-        if seen != expected_rows or file_sha256(input_path) != original_sha:
-            raise ValueError(f"Input changed or disagrees with the agency's count: {seen}/{expected_rows}.")
+    if resume_dir is not None:
+        if output.resolve().is_relative_to(resume_dir.resolve()):
+            raise ValueError("Choose a staging directory separate from the final snapshot.")
+        resume_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if resume_dir.stat().st_dev != output.parent.stat().st_dev:
+            raise ValueError("Resume directory and output must be on the same filesystem.")
+    context = tempfile.TemporaryDirectory(dir=output.parent) if resume_dir is None else nullcontext(resume_dir)
+    with context as temporary:
+        work = Path(temporary)
+        stage = work / "capture"
+        projected = work / "projected.csv"
+        state = work / "projection.json"
+        identity = {
+            "version": 1,
+            "input_sha256": original_sha,
+            "agency_expected_rows": expected_rows,
+            "agency_reference": agency_reference,
+            "snapshot_date": snapshot.isoformat(),
+            "agency_scope": scope,
+        }
+        if state.exists():
+            existing = json.loads(state.read_text(encoding="utf-8"))
+            if any(existing.get(key) != value for key, value in identity.items()):
+                raise ValueError("The resume directory belongs to a different Mississippi capture.")
+            if file_sha256(projected) != existing["projected_sha256"]:
+                raise ValueError("The staged Mississippi projection is not intact.")
+        else:
+            temp_projection = work / "projected.tmp"
+            seen = project(input_path, temp_projection)
+            if seen != expected_rows or file_sha256(input_path) != original_sha:
+                raise ValueError(f"Input changed or disagrees with the agency's count: {seen}/{expected_rows}.")
+            temp_projection.replace(projected)
+            temp_receipt = work / "projection.tmp"
+            temp_receipt.write_text(
+                json.dumps({**identity, "projected_sha256": file_sha256(projected)}) + "\n",
+                encoding="utf-8",
+            )
+            temp_receipt.replace(state)
+        stage.mkdir(mode=0o700, exist_ok=True)
         adapter = get_adapter("MS")
         with_db = Store.sqlite(stage / "registry.sqlite")
         try:
@@ -127,6 +160,7 @@ def capture(input_path, output, expected_rows, agency_reference, snapshot, scope
                     "agency_scope": scope,
                     "agency_expected_rows": expected_rows,
                     "normalized_rows": count,
+                    "sqlite_sha256": file_sha256(stage / "registry.sqlite"),
                     "input_sha256": original_sha,
                     "projected_sha256": file_sha256(projected),
                     "import_receipt": checkpoint,
@@ -147,8 +181,9 @@ def main():
     parser.add_argument("--agency-reference", required=True)
     parser.add_argument("--snapshot", required=True, type=date.fromisoformat)
     parser.add_argument("--scope", required=True, help="Coverage expressly confirmed by the agency, e.g. all status classes")
+    parser.add_argument("--resume-dir", type=Path, help="Private persistent staging for a resumable import")
     args = parser.parse_args()
-    capture(args.agency_csv, args.output_directory, args.expected_rows, args.agency_reference, args.snapshot, args.scope)
+    capture(args.agency_csv, args.output_directory, args.expected_rows, args.agency_reference, args.snapshot, args.scope, args.resume_dir)
 
 
 if __name__ == "__main__":

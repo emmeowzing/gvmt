@@ -53,3 +53,23 @@ class MississippiFullTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "verification failed"):
                 self.run_capture(source, target, 2)
             self.assertFalse(target.exists())
+
+    def test_verified_projection_survives_an_interruption_and_is_reused(self):
+        with tempfile.TemporaryDirectory() as workspace, patch.object(capture_module, "PUBLIC_REPORT_LIMIT", 1):
+            root = Path(workspace)
+            source, target, staging = root / "input.csv", root / "out", root / "work"
+            source.write_text(HEADER + ROWS)
+            args = (source, target, 2, SOURCE, date(2026, 12, 7), "all status classes", staging)
+            with patch.object(capture_module, "ingest_csv", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+                capture_module.capture(*args)
+            self.assertTrue((staging / "projection.json").is_file())
+            self.assertFalse(target.exists())
+            source.write_text(HEADER + ROWS.replace("Test B", "Changed"))
+            with self.assertRaisesRegex(ValueError, "different Mississippi capture"):
+                capture_module.capture(*args)
+            source.write_text(HEADER + ROWS)
+            with patch.object(capture_module, "project", side_effect=AssertionError("Unexpected reprojection")):
+                capture_module.capture(*args)
+            result = json.loads((target / "evidence.json").read_text())
+            self.assertEqual(result["normalized_rows"], 2)
+            self.assertEqual(result["sqlite_sha256"], capture_module.file_sha256(target / "registry.sqlite"))
