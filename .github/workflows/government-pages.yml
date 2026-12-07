@@ -54,6 +54,16 @@ jobs:
           SOURCE_ROOT: ${{ steps.evidence.outputs.root }}
           SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
         run: python3 web/scripts/export.py --study "$SOURCE_ROOT" --revision "$SOURCE_REVISION"
+      - name: Install FFmpeg when absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --yes --quiet --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
       - name: Build provenance-linked study media
         env:
           SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
