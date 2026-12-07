@@ -1,0 +1,148 @@
+date,date_display,event,states_admitted,state_house_coverage,state_upper_coverage,federal_house_coverage,federal_senate_coverage,frame_kind
+1776-07-04,1776-07-04,Before modern state ratifications and usable seat or population records in this study,0,0,0,0,0,calendar_context
+1787-12-07,1787-12-07,Statehood / ratification: DE,1,0,0,0,0,source_event
+1787-12-12,1787-12-12,Statehood / ratification: PA,2,0,0,0,0,source_event
+1787-12-18,1787-12-18,Statehood / ratification: NJ,3,0,0,0,0,source_event
+1788-01-02,1788-01-02,Statehood / ratification: GA,4,0,0,0,0,source_event
+1788-01-09,1788-01-09,Statehood / ratification: CT,5,0,0,0,0,source_event
+1788-02-06,1788-02-06,Statehood / ratification: MA,6,0,0,0,0,source_event
+1788-04-28,1788-04-28,Statehood / ratification: MD,7,0,0,0,0,source_event
+1788-05-23,1788-05-23,Statehood / ratification: SC,8,0,0,0,0,source_event
+1788-06-21,1788-06-21,Statehood / ratification: NH,9,0,0,0,0,source_event
+1788-06-25,1788-06-25,Statehood / ratification: VA,10,0,0,0,0,source_event
+1788-07-26,1788-07-26,Statehood / ratification: NY,11,0,0,0,0,source_event
+1789-03-04,1789-03-04,U.S. House allocations,11,0,0,0,0,source_event
+1789-11-21,1789-11-21,Statehood / ratification: NC; U.S. House allocations,12,0,0,0,0,source_event
+1790-05-29,1790-05-29,Statehood / ratification: RI; U.S. House allocations,13,0,0,0,0,source_event
+1790-08-02,1790-08-02,resident population,13,0,0,13,13,source_event
+1791-03-04,1791-03-04,Statehood / ratification: VT,14,0,0,13,13,source_event
+1792-06-01,1792-06-01,Statehood / ratification: KY,15,0,0,13,13,source_event
+1793-03-04,1793-03-04,U.S. House allocations,15,0,0,13,13,source_event
+1796-06-01,1796-06-01,Statehood / ratification: TN,16,0,0,13,13,source_event
+1800-08-04,1800-08-04,resident population,16,0,0,15,16,source_event
+1803-03-01,1803-03-01,Statehood / ratification: OH,17,0,0,15,16,source_event
+1803-03-04,1803-03-04,U.S. House allocations,17,0,0,16,16,source_event
+1810-08-06,1810-08-06,resident population,17,0,0,16,17,source_event
+1812-04-30,1812-04-30,Statehood / ratification: LA,18,0,0,16,17,source_event
+1813-03-04,1813-03-04,U.S. House allocations,18,0,0,17,17,source_event
+1816-12-11,1816-12-11,Statehood / ratification: IN,19,0,0,17,17,source_event
+1817-12-10,1817-12-10,Statehood / ratification: MS,20,0,0,17,17,source_event
+1818-12-03,1818-12-03,Statehood / ratification: IL,21,0,0,17,17,source_event
+1819-12-14,1819-12-14,Statehood / ratification: AL,22,0,0,17,17,source_event
+1820-03-15,1820-03-15,Statehood / ratification: ME; U.S. House allocations,23,0,0,17,17,source_event
+1820-08-07,1820-08-07,resident population,23,0,0,18,23,source_event
+1821-03-04,1821-03-04,U.S. House allocations,23,0,0,18,23,source_event
+1821-08-10,1821-08-10,Statehood / ratification: MO,24,0,0,18,23,source_event
+1823-03-04,1823-03-04,U.S. House allocations,24,0,0,23,23,source_event
+1830-06-01,1830-06-01,resident population,24,0,0,24,24,source_event
+1833-03-04,1833-03-04,U.S. House allocations,24,0,0,24,24,source_event
+1836-06-15,1836-06-15,Statehood / ratification: AR,25,0,0,24,24,source_event
+1837-01-26,1837-01-26,Statehood / ratification: MI,26,0,0,24,24,source_event
+1840-06-01,1840-06-01,resident population,26,0,0,24,26,source_event
+1843-03-04,1843-03-04,U.S. House allocations,26,0,0,26,26,source_event
+1845-03-03,1845-03-03,Statehood / ratification: FL,27,0,0,26,26,source_event
+1845-12-29,1845-12-29,Statehood / ratification: TX,28,0,0,26,26,source_event
+1846-12-28,1846-12-28,Statehood / ratification: IA,29,0,0,26,26,source_event
+1848-05-29,1848-05-29,Statehood / ratification: WI,30,0,0,26,26,source_event
+1850-06-01,1850-06-01,resident population,30,0,0,26,30,source_event
+1850-09-09,1850-09-09,Statehood / ratification: CA; U.S. House allocations,31,0,0,26,30,source_event
+1853-03-04,1853-03-04,U.S. House allocations,31,0,0,30,30,source_event
+1858-05-11,1858-05-11,Statehood / ratification: MN,32,0,0,30,30,source_event
+1859-02-14,1859-02-14,Statehood / ratification: OR,33,0,0,30,30,source_event
+1860-06-01,1860-06-01,resident population,33,0,0,31,33,source_event
+1861-01-29,1861-01-29,Statehood / ratification: KS,34,0,0,31,33,source_event
+1861-03-04,1861-03-04,U.S. House allocations,34,0,0,31,33,source_event
+1863-03-04,1863-03-04,U.S. House allocations,34,0,0,33,33,source_event
+1863-06-20,1863-06-20,Statehood / ratification: WV; U.S. House allocations,35,0,0,33,33,source_event
+1864-10-31,1864-10-31,Statehood / ratification: NV,36,0,0,33,33,source_event
+1867-03-01,1867-03-01,Statehood / ratification: NE,37,0,0,33,33,source_event
+1870-06-01,1870-06-01,resident population,37,0,0,35,37,source_event
+1873-03-04,1873-03-04,U.S. House allocations,37,0,0,37,37,source_event
+1876-08-01,1876-08-01,Statehood / ratification: CO,38,0,0,37,37,source_event
+1880-06-01,1880-06-01,resident population,38,0,0,37,38,source_event
+1883-03-04,1883-03-04,U.S. House allocations,38,0,0,38,38,source_event
+1889-11-02,1889-11-02,"Statehood / ratification: ND, SD",40,0,0,38,38,source_event
+1889-11-08,1889-11-08,Statehood / ratification: MT,41,0,0,38,38,source_event
+1889-11-11,1889-11-11,Statehood / ratification: WA,42,0,0,38,38,source_event
+1890-06-02,1890-06-02,resident population,42,0,0,38,42,source_event
+1890-07-03,1890-07-03,Statehood / ratification: ID,43,0,0,38,42,source_event
+1890-07-10,1890-07-10,Statehood / ratification: WY,44,0,0,38,42,source_event
+1890-11-12,1890-11-12,state chamber sizes,44,0,0,38,42,source_event
+1893-03-04,1893-03-04,U.S. House allocations,44,0,0,42,42,source_event
+1895-01-08,1895-01-08,state chamber sizes,44,0,0,42,42,source_event
+1896-01-04,1896-01-04,Statehood / ratification: UT,45,0,0,42,42,source_event
+1897-01-12,1897-01-12,state chamber sizes,45,0,0,42,42,source_event
+1900-06-01,1900-06-01,resident population,45,1,1,44,45,source_event
+1902-12-31,1902,state chamber sizes,45,45,45,44,45,source_event
+1903-01-13,1903-01-13,state chamber sizes,45,1,1,44,45,source_event
+1903-03-04,1903-03-04,U.S. House allocations,45,1,1,45,45,source_event
+1907-11-16,1907-11-16,Statehood / ratification: OK,46,1,1,45,45,source_event
+1909-01-12,1909-01-12,state chamber sizes,46,1,1,45,45,source_event
+1910-04-15,1910-04-15,resident population,46,1,1,45,46,source_event
+1912-01-06,1912-01-06,Statehood / ratification: NM,47,1,1,45,46,source_event
+1912-02-14,1912-02-14,Statehood / ratification: AZ,48,1,1,45,46,source_event
+1913-01-14,1913-01-14,state chamber sizes,48,1,1,45,46,source_event
+1913-03-04,1913-03-04,U.S. House allocations,48,1,1,46,46,source_event
+1919-01-14,1919-01-14,state chamber sizes,48,1,1,46,46,source_event
+1920-01-01,1920-01-01,resident population,48,1,1,48,48,source_event
+1921-01-11,1921-01-11,state chamber sizes,48,1,1,48,48,source_event
+1923-01-09,1923-01-09,state chamber sizes,48,1,1,48,48,source_event
+1925-01-13,1925-01-13,state chamber sizes,48,1,1,48,48,source_event
+1930-04-01,1930-04-01,resident population,48,1,1,48,48,source_event
+1933-03-04,1933-03-04,U.S. House allocations,48,1,1,48,48,source_event
+1935-01-08,1935-01-08,state chamber sizes,48,1,1,48,48,source_event
+1937-01-05,1937-01-05,state chamber sizes,48,1,2,48,48,source_event
+1940-04-01,1940-04-01,resident population,48,1,2,48,48,source_event
+1943-01-03,1943-01-03,U.S. House allocations,48,1,2,48,48,source_event
+1945-01-09,1945-01-09,state chamber sizes,48,1,2,48,48,source_event
+1947-01-14,1947-01-14,state chamber sizes,48,1,2,48,48,source_event
+1950-04-01,1950-04-01,resident population,48,1,2,48,48,source_event
+1953-01-03,1953-01-03,U.S. House allocations,48,1,2,48,48,source_event
+1959-01-03,1959-01-03,Statehood / ratification: AK; U.S. House allocations,49,1,2,48,48,source_event
+1959-08-21,1959-08-21,Statehood / ratification: HI; U.S. House allocations,50,1,2,48,48,source_event
+1960-01-01,1960,state chamber sizes,50,46,47,48,48,source_event
+1960-04-01,1960-04-01,resident population,50,48,49,50,50,source_event
+1962-12-31,1962,state chamber sizes,50,49,49,50,50,source_event
+1963-01-03,1963-01-03,U.S. House allocations,50,49,49,50,50,source_event
+1964-12-31,1964,state chamber sizes,50,49,50,50,50,source_event
+1965-01-01,1965-01-01,state chamber sizes,50,49,50,50,50,source_event
+1965-01-12,1965-01-12,state chamber sizes,50,49,50,50,50,source_event
+1966-12-31,1966,state chamber sizes,50,49,50,50,50,source_event
+1967-01-10,1967-01-10,state chamber sizes,50,49,50,50,50,source_event
+1968-12-31,1968,state chamber sizes,50,49,50,50,50,source_event
+1970-04-01,1970-04-01,resident population,50,49,50,50,50,source_event
+1970-12-31,1970,state chamber sizes,50,49,50,50,50,source_event
+1972-12-31,1972,state chamber sizes,50,49,50,50,50,source_event
+1973-01-03,1973-01-03,U.S. House allocations,50,49,50,50,50,source_event
+1973-01-09,1973-01-09,state chamber sizes,50,49,50,50,50,source_event
+1974-12-31,1974,state chamber sizes,50,49,50,50,50,source_event
+1976-12-31,1976,state chamber sizes,50,49,50,50,50,source_event
+1978-12-31,1978,state chamber sizes,50,49,50,50,50,source_event
+1980-04-01,1980-04-01,resident population,50,49,50,50,50,source_event
+1982-12-31,1982,state chamber sizes,50,49,50,50,50,source_event
+1983-01-03,1983-01-03,U.S. House allocations,50,49,50,50,50,source_event
+1983-01-11,1983-01-11,state chamber sizes,50,49,50,50,50,source_event
+1984-12-31,1984,state chamber sizes,50,49,50,50,50,source_event
+1990-04-01,1990-04-01,resident population,50,49,50,50,50,source_event
+1992-12-31,1992,state chamber sizes,50,49,50,50,50,source_event
+1993-01-03,1993-01-03,U.S. House allocations,50,49,50,50,50,source_event
+1993-01-12,1993-01-12,state chamber sizes,50,49,50,50,50,source_event
+1995-01-10,1995-01-10,state chamber sizes,50,49,50,50,50,source_event
+1997-01-14,1997-01-14,state chamber sizes,50,49,50,50,50,source_event
+2000-04-01,2000-04-01,resident population,50,49,50,50,50,source_event
+2003-01-03,2003-01-03,U.S. House allocations,50,49,50,50,50,source_event
+2004-12-31,2004,state chamber sizes,50,49,50,50,50,source_event
+2010-04-01,2010-04-01,resident population,50,49,50,50,50,source_event
+2012-12-31,2012,state chamber sizes,50,49,50,50,50,source_event
+2013-01-03,2013-01-03,U.S. House allocations,50,49,50,50,50,source_event
+2020-04-01,2020-04-01,resident population,50,49,50,50,50,source_event
+2020-07-01,2020-07-01,resident population,50,49,50,50,50,source_event
+2021-07-01,2021-07-01,resident population,50,49,50,50,50,source_event
+2022-07-01,2022-07-01,resident population,50,49,50,50,50,source_event
+2023-01-03,2023-01-03,U.S. House allocations,50,49,50,50,50,source_event
+2023-01-10,2023-01-10,state chamber sizes,50,49,50,50,50,source_event
+2023-07-01,2023-07-01,resident population,50,49,50,50,50,source_event
+2024-07-01,2024-07-01,resident population,50,49,50,50,50,source_event
+2025-07-01,2025-07-01,resident population,50,49,50,50,50,source_event
+2025-08-29,2025-08-29,state chamber sizes,50,49,50,50,50,source_event
+2026-12-07,2026-12-07,Calendar endpoint only · shows the latest source snapshot (2025-08-29),50,49,50,50,50,calendar_context

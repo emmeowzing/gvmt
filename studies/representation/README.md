@@ -1,5 +1,7 @@
 # State and federal representation comparison
 
+[Historical cross-state matrix and animation](history/README.md): fixed 50-state axes, statehood events and explicit source coverage.
+
 All 50 states; DC and territories excluded. Rebuild locally with Python, pandas, numpy and matplotlib:
 
     python build.py --directory /path/to/state-representation

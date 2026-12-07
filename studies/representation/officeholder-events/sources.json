@@ -1,0 +1,41 @@
+{
+  "scope": "House and Senate source term boundaries for the 50 present-day states",
+  "as_of": "2026-12-07",
+  "input_commit": "feb08e19f01fbdb257645874b700e6f5ed24ccec",
+  "inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/feb08e19f01fbdb257645874b700e6f5ed24ccec/legislators-historical.yaml",
+      "sha256": "1f0363d15fe61482002cc34bfeec629d5bfda6e1cf51ed911b0dfeeb2e6e7170",
+      "bytes": 8998098
+    },
+    {
+      "url": "https://raw.githubusercontent.com/unitedstates/congress-legislators/feb08e19f01fbdb257645874b700e6f5ed24ccec/legislators-current.yaml",
+      "sha256": "1758d2f9070b812a31430b92f5bf7f1f4ee67781a9200a65332af40cfebfc06e",
+      "bytes": 1082453
+    }
+  ],
+  "terms": 45300,
+  "members": 12707,
+  "states": 50,
+  "boundary_rows": 90067,
+  "boundary_types": {
+    "service_end_lead": 36334,
+    "service_start_lead": 36867,
+    "term_end_continuing": 8433,
+    "term_start_continuing": 8433
+  },
+  "first_date": "1789-03-04",
+  "last_date": "2026-11-30",
+  "excluded_term_labels": {
+    "AS": 23,
+    "DC": 30,
+    "DK": 16,
+    "GU": 27,
+    "MP": 9,
+    "OL": 3,
+    "PI": 41,
+    "PR": 62,
+    "VI": 27
+  },
+  "csv_sha256": "822359a4a0b97609cb1035fcecbd0650ae62e0383e74dc09bfc1c5b4f363cda2"
+}
