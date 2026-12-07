@@ -1,6 +1,19 @@
 # Per-Congress voting studies
 
-[Watch Congresses 1–119 (GIF)](congresses.gif), in chronological order at 0.5 seconds per frame, with a 5-second hold on the final frame. The GIF uses the existing plots in [the index](INDEX.md); to rebuild it with Pillow, run `python studies/congresses/animate.py` from the repository root. Use the original PNGs for full-size labels.
+[Watch Congresses 1–119 (GIF)](congresses.gif), in chronological order at 0.5 seconds per frame, with a 5-second hold on the final frame. Each frame keeps the original roll-call plots, highlights the term on a common 1789–2027 timeline, and adds three dated historical issues or events. Use the [original PNGs and coverage index](INDEX.md) for full-size plot labels. [Example contextual frame: 73rd Congress](context-example.png).
+
+The dates in the footer are **congressional term boundaries**, not the dates of the first and last meetings or a claim that Congress was continuously in session. The March 4 convention applies through the start of the 73rd Congress; the Twentieth Amendment moved the end of that term and later boundaries to January 3. The 119th term’s end is scheduled as of December 7, 2026. Sources: [Senate history of the congressional calendar](https://www.senate.gov/about/origins-foundations/senate-and-constitution/first-monday-december.htm), [actual session dates](https://www.senate.gov/legislative/DatesofSessionsofCongress.htm), [Twentieth Amendment and transition](https://constitution.congress.gov/static/files/GPO-CONAN-2024-SUPP.pdf#page=348).
+
+The [three-event source table](context-events.csv) is an editorial selection of major legislation, national developments, and foreign or security issues; it is not a ranked history or a causal explanation of vote clusters. A date can mark enactment, a vote, an institutional milestone, or a national event relevant to the term. Events need not coincide with a plotted roll call. No election-only result is depicted as voting activity for the 120th Congress.
+
+Rebuild with Python, Pillow, and Matplotlib (for its bundled DejaVu Sans font):
+
+```sh
+python studies/congresses/animate.py
+python studies/congresses/animate.py --frames /tmp/congress-context-frames
+```
+
+The second command also writes the individually readable, non-animated contextual PNGs. The builder checks that each Congress has three distinct events dated within its term, then decodes the full GIF and verifies each duration and rendered frame.
 
 Each `congress-NNN.png` is an independently fitted four-panel study: House and Senate standardized-ballot K-means, with actual ballot-count distributions and eligibility thresholds. The question subtitle is smaller than the title; axes use Matplotlib MathText. PNGs are 1320×880 and verified by complete Pillow decoding before their manifest is written.
 
