@@ -45,8 +45,10 @@ def hostname(url: str) -> str:
         raise Blocked("unsafe_url")
     host = u.hostname.encode("idna").decode("ascii")
     labels = host.split(".")
-    if len(labels) < 2 or not labels[-1].isalpha() or any(
-        not label or label[0] == "-" or label[-1] == "-" or not all(ch.isalnum() or ch == "-" for ch in label) for label in labels
+    if (
+        len(labels) < 2
+        or not labels[-1].isalpha()
+        or any(not label or label[0] == "-" or label[-1] == "-" or not all(ch.isalnum() or ch == "-" for ch in label) for label in labels)
     ):
         raise Blocked("unsafe_host")
     return host
@@ -59,6 +61,7 @@ def request(url: str, limit: int = LIMIT) -> Response:
     if not addresses or any(not ipaddress.ip_address(ip).is_global for ip in addresses):
         raise Blocked("nonpublic_address")
     conn = http.client.HTTPSConnection(host, timeout=8)
+
     # Keep hostname/SNI and TLS verification; connect to the IP that was checked.
     def open_pinned(_address, timeout=None, source_address=None):
         return socket.create_connection((addresses[0], 443), timeout, source_address)
@@ -225,7 +228,9 @@ class Collector:
                 delay = max(delay, rate.seconds / rate.requests)
             if delay > 45:
                 raise Blocked("publisher_delay_exceeds_budget")
-            self.wait_until[host] = max(self.wait_until.get(host, 0.0), time.monotonic() + delay) if delay else self.wait_until.get(host, 0.0)
+            self.wait_until[host] = (
+                max(self.wait_until.get(host, 0.0), time.monotonic() + delay) if delay else self.wait_until.get(host, 0.0)
+            )
             response = self.send(url, delay=delay)
             if opted_out(response.headers.get("x-robots-tag", "")):
                 raise Blocked("publisher_opt_out")
@@ -254,11 +259,16 @@ class Collector:
                     except ValueError:
                         continue
                     sample = f"{label} {urlsplit(absolute).path}".lower()
-                    kinds = [kind for kind, tokens in {
-                        "earnings": ("earnings", "quarterly results", "financial results", "annual report"),
-                        "investor": ("investor", "financials"), "news": ("news", "press release", "updates"),
-                        "history": ("history", "timeline", "milestones", "about us"),
-                    }.items() if any(token in sample for token in tokens)]
+                    kinds = [
+                        kind
+                        for kind, tokens in {
+                            "earnings": ("earnings", "quarterly results", "financial results", "annual report"),
+                            "investor": ("investor", "financials"),
+                            "news": ("news", "press release", "updates"),
+                            "history": ("history", "timeline", "milestones", "about us"),
+                        }.items()
+                        if any(token in sample for token in tokens)
+                    ]
                     if kinds:
                         links.setdefault(absolute, kinds)
                     if len(links) >= 30:
@@ -314,9 +324,10 @@ def main() -> None:
             changed = False
             for kind, url in {"official": row["official_url"], **json.loads(row["reviewed_endpoints"])}.items():
                 args_key = (row["issuer_id"], url, kind)
-                if not args.refresh and db.execute(
-                    "SELECT 1 FROM capture WHERE issuer_id=? AND url=? AND kind=? LIMIT 1", args_key
-                ).fetchone():
+                if (
+                    not args.refresh
+                    and db.execute("SELECT 1 FROM capture WHERE issuer_id=? AND url=? AND kind=? LIMIT 1", args_key).fetchone()
+                ):
                     continue
                 status, details = collector.inspect(url)
                 checked_at = datetime.now(UTC).isoformat()
@@ -325,7 +336,11 @@ def main() -> None:
                         "INSERT INTO capture VALUES (?,?,?,?,?,?)",
                         (*args_key, checked_at, status, json.dumps(details, sort_keys=True)),
                     )
-                print(json.dumps({"issuer_id": row["issuer_id"], "url": url, "kind": kind, "status": status, "checked_at": checked_at, **details}))
+                print(
+                    json.dumps(
+                        {"issuer_id": row["issuer_id"], "url": url, "kind": kind, "status": status, "checked_at": checked_at, **details}
+                    )
+                )
                 changed = True
             touched += changed
             if touched >= args.limit:

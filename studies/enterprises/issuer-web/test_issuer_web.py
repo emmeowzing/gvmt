@@ -20,7 +20,7 @@ class IssuerTests(unittest.TestCase):
             ordered = list(queue(db, 12_000))
             dates = [r["formation_day"] for r in ordered if r["formation_day"]]
             self.assertEqual(dates, sorted(dates, reverse=True))
-            self.assertTrue(all(r["formation_day"] is None for r in ordered[len(dates):]))
+            self.assertTrue(all(r["formation_day"] is None for r in ordered[len(dates) :]))
             self.assertGreater(db.execute("SELECT count(*) FROM issuer WHERE formation_status='unknown'").fetchone()[0], 9000)
             read_reviews(db, Path(__file__).with_name("reviewed-pilot.json"))
             prepare(db, root)

@@ -123,7 +123,11 @@ def main() -> None:
                 item["formation_evidence"] = json.loads(item["formation_evidence"])
                 print(json.dumps(item, ensure_ascii=False))
         else:
-            for row in db.execute("SELECT formation_status,count(*) AS rows FROM issuer GROUP BY formation_status ORDER BY formation_status"):
+            for row in db.execute(
+                "SELECT formation_status,count(*) AS rows FROM issuer GROUP BY formation_status ORDER BY formation_status"
+            ):
                 print(f"{row['formation_status']}: {row['rows']}")
+
+
 if __name__ == "__main__":
     main()
