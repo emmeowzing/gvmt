@@ -15,6 +15,7 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "gvmt-gd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 from PIL import Image
@@ -160,10 +161,13 @@ def render():
         s = 1 if key=="senate" else int(r[key])
         return s*1e6/float(r["frozen_population"])
 
+    by_quarter = {q: {r["postal"]: r for r in panel if r["quarter"] == q} for q in QUARTERS}
     x_max = max(map(gdp,panel))*1.13
     imgs, qa = [], []
-    for qi in QUARTERS:
-        rows = [r for r in panel if r["quarter"]==qi]
+    for k, qi in enumerate(QUARTERS):
+        current = by_quarter[qi]
+        prior = by_quarter[QUARTERS[k-1]] if k else {}
+        rows = list(current.values())
         idx = next(i for i,r in enumerate(national) if r["quarter"]==qi)
         now = national[idx]
         growth = 100*((float(now["us_real_gdp_chained_2017_billions_saar"])/float(national[idx-1]["us_real_gdp_chained_2017_billions_saar"]))**4-1)
@@ -182,7 +186,16 @@ def render():
             ys=[rep(r,key) for r in use]
             covariance=pearson_or_null(np.array(xs),np.array(ys))
             bound=[rep(r,key) for r in panel if r[key]]
-            ax.scatter(xs,ys,s=26,color=BLUE,alpha=.75,edgecolors="white",linewidth=.3)
+            matched = sorted(s for s in current.keys() & prior.keys()
+                             if current[s][key] and prior[s][key])
+            segments = [((gdp(prior[s]), rep(prior[s], key)), (gdp(current[s]), rep(current[s], key)))
+                        for s in matched]
+            assert len(segments) == (0 if not k else (49 if key == "lower" else 50))
+            assert all(np.isfinite([*a, *b]).all() and min(a[1], b[1]) > 0 for a, b in segments)
+            if segments:
+                ax.add_collection(LineCollection(segments, colors=BLUE, linewidths=.75,
+                                                 alpha=.20, capstyle="round", zorder=2), autolim=False)
+            ax.scatter(xs,ys,s=26,color=BLUE,alpha=.82,edgecolors="white",linewidth=.3,zorder=4)
             ax.set_xlim(0,x_max)
             ax.set_ylim(min(bound)/1.25,max(bound)*1.27)
             ax.set_yscale("log")
@@ -205,6 +218,8 @@ def render():
             color=BLUE if i<2 else (ORANGE if i==2 else "#727c84")
             this = ("matched state + U.S." if i<2 else ("U.S. only" if i==2 else "not published"))
             ax.text(x,.38,f"2026 {q} · {this}",transform=ax.transAxes,fontsize=9.5,color=color,weight="semibold" if q in qi else "normal")
+        f.text(.5,.079,"Dots: current quarter. Faint trails connect matched states from Q1 to Q2 only.",
+               ha="center",fontsize=9)
         f.text(.5,.058,"Quarterly GDP is seasonally adjusted at annual rates, not calendar-year GDP or spending.",
                ha="center",fontsize=9)
         f.text(.5,.035,"Both axes use July 2025 population. State seats: August 2025 snapshot. Comparisons are descriptive, not causal.",
