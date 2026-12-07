@@ -78,6 +78,18 @@
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2002-08-30",
+    "from": "conoco-inc",
+    "to": "conocophillips",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2002-08-30",
+    "from": "phillips-petroleum",
+    "to": "conocophillips",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2004-07-01",
     "from": "bank-one",
     "to": "jpmorgan-chase",
@@ -90,9 +102,27 @@
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2005-09-01",
+    "from": "premcor",
+    "to": "valero-energy",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2006-05-05",
     "from": "pixar",
     "to": "disney-legacy",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2006-08-10",
+    "from": "kerr-mcgee-2006",
+    "to": "anadarko-petroleum",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2006-08-23",
+    "from": "western-gas-resources",
+    "to": "anadarko-petroleum",
     "status": "not computed; standalone financials missing"
   },
   {
@@ -126,6 +156,12 @@
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2012-10-11",
+    "from": "diamondback-energy-llc",
+    "to": "diamondback-energy",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2012-12-21",
     "from": "lucasfilm",
     "to": "disney-legacy",
@@ -144,9 +180,21 @@
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2017-06-01",
+    "from": "western-refining",
+    "to": "andeavor",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2017-08-28",
     "from": "whole-foods-market",
     "to": "amazon",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2018-10-01",
+    "from": "andeavor",
+    "to": "marathon-petroleum",
     "status": "not computed; standalone financials missing"
   },
   {
@@ -162,15 +210,33 @@
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2019-08-08",
+    "from": "anadarko-petroleum",
+    "to": "occidental-petroleum",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2020-10-05",
     "from": "noble-energy",
     "to": "chevron",
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2021-01-07",
+    "from": "wpx-energy",
+    "to": "devon-energy",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2021-01-14",
     "from": "fitbit",
     "to": "google",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2021-10-01",
+    "from": "cimarex-energy",
+    "to": "coterra-energy",
     "status": "not computed; standalone financials missing"
   },
   {
@@ -216,6 +282,18 @@
     "status": "not computed; standalone financials missing"
   },
   {
+    "date": "2024-08-01",
+    "from": "crownrock",
+    "to": "occidental-petroleum",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2024-09-10",
+    "from": "endeavor-parent",
+    "to": "diamondback-energy",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "2024-11-22",
     "from": "marathon-oil",
     "to": "conocophillips",
@@ -231,6 +309,18 @@
     "date": "2025-07-18",
     "from": "hess",
     "to": "chevron",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2025-08-01",
+    "from": "encino",
+    "to": "eog-resources",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "2026-05-07",
+    "from": "coterra-energy",
+    "to": "devon-energy",
     "status": "not computed; standalone financials missing"
   }
 ]
