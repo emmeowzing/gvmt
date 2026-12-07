@@ -6,6 +6,8 @@ This extends **observed** annual state GDP back to 1963 without stitching togeth
 
 ![The 1997 SIC observation](representation-gdp-1997.png)
 
+Solid dots show the current frame. Faint lines trace each state through consecutive annual observations available by that frame. A gap in GDP or seat coverage breaks the line; trails do not connect across data vintages. Connecting observed points does not estimate values between them. The coverage strip spans 1776 to December 7, 2026 for context; blue marks this study’s available observations and gray does not imply zero output or representation.
+
 ## Distinct conventions
 
 - **1963–1997 SIC** is the archived, income-aligned state series. Its national comparison is BEA's **Gross Domestic Income** ([nominal GDIA](https://fred.stlouisfed.org/series/GDIA), [real GDI A261RX1A020NBEA](https://fred.stlouisfed.org/series/A261RX1A020NBEA)), not national GDP. GDP and GDI conceptually measure the same production from opposite sides, but their source data differ. The state share shown in the House mismatch normalizes the 50-state SIC aggregate within the 50 states; it is not calculated using national GDI. A separate CSV field records each state's share of national GDI.

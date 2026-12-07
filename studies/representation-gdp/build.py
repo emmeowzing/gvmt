@@ -7,6 +7,7 @@ import io
 import json
 import os
 import tempfile
+from datetime import date
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -15,6 +16,7 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "gvmt-gd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 from PIL import Image
@@ -226,6 +228,56 @@ def points(history, root=ROOT, legacy=False):
     return groups, metrics
 
 
+def trail_segments(history, through, step=1):
+    """Connect a state's adjacent valid observations through the current frame.
+
+    Missing coordinates or missing expected observation dates break trails. The
+    caller provides only one data vintage at a time.
+    """
+    observed = sorted(year for year in history if year <= through)
+    segments = []
+    for left, right in zip(observed, observed[1:]):
+        if right - left != step:
+            continue
+        a, b = history[left], history[right]
+        for state in sorted(a.keys() & b.keys()):
+            start, end = a[state], b[state]
+            if np.isfinite((*start, *end)).all() and min(start[1], end[1]) > 0:
+                segments.append((start, end))
+    return segments
+
+
+def add_trails(ax, history, through, color, step=1):
+    segments = trail_segments(history, through, step)
+    if segments:
+        ax.add_collection(LineCollection(
+            segments, colors=color, linewidths=.64, alpha=.18, zorder=2, capstyle="round",
+        ), autolim=False)
+
+
+def coverage_strip(ax, observation_years, current, discrete=False):
+    """Show study coverage inside the fixed national context, not a data axis."""
+    today = date(2026, 12, 7)
+    cutoff = today.year + (today - date(today.year, 1, 1)).days / 365
+    ax.clear()
+    ax.set_axis_off()
+    ax.set(xlim=(1776, cutoff), ylim=(0, 1))
+    ax.plot([1776, cutoff], [.72, .72], color="#c6ccd0", lw=2, solid_capstyle="round",
+            clip_on=False, zorder=1)
+    if discrete:
+        ax.scatter(observation_years, [.72] * len(observation_years), s=10,
+                   color="#386a7a", zorder=2, linewidths=0)
+    else:
+        ax.plot([min(observation_years), max(observation_years)], [.72, .72],
+                color="#386a7a", lw=3, solid_capstyle="round", zorder=2)
+    ax.scatter([current], [.72], color="#255564", edgecolor="#fbfaf7", linewidth=.6,
+               s=25, zorder=3)
+    ax.text(1776, .04, "1776", fontsize=7.5, ha="left", va="bottom", color="#43505c")
+    ax.text(cutoff, .04, "Dec 7, 2026", fontsize=7.5, ha="right", va="bottom", color="#43505c")
+    ax.text((1776 + cutoff) / 2, .04, "U.S. context · blue: this vintage · gray: outside its coverage",
+            fontsize=7.5, ha="center", va="bottom", color="#43505c")
+
+
 def animate(groups, metrics, root=ROOT, legacy=False):
     national_kind = "GDI" if legacy else "GDP"
     national_nominal_key = f"us_nominal_{national_kind.lower()}_billions"
@@ -233,6 +285,8 @@ def animate(groups, metrics, root=ROOT, legacy=False):
     plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans",
                          "axes.spines.right": False, "axes.spines.top": False})
     years = list(groups)
+    histories = {key: {year: {row["state"]: (row["gdp_per_resident_k"], row[key])
+                       for row in rows} for year, rows in groups.items()} for key, _, _ in COLS}
     xl = (0, 1.07 * max(p["gdp_per_resident_k"] for rows in groups.values() for p in rows))
     yl = {}
     for key, _, _ in COLS:
@@ -246,14 +300,18 @@ def animate(groups, metrics, root=ROOT, legacy=False):
     gap = fig.add_subplot(gs[2, 1])
     title = fig.text(.088, .956, "", fontsize=23, weight="bold", color="#1d2836")
     desc = fig.text(.088, .919, "", fontsize=10, color="#303d49")
+    fig.text(.088, .109, "Dots: current year. Faint trails: each state through this year, with breaks where data are missing.",
+             fontsize=8.5, color="#293643")
     fig.text(.088, .084, "Representation is a seat-density measure, not political power. Both scatter axes use population; correlations are descriptive, not causal.",
              fontsize=8.5, color="#293643")
     fig.text(.088, .059, "Federal production and purchases can contribute where output is produced. Aid, grants or incentives are not automatic GDP additions;",
              fontsize=8.5, color="#293643")
     fig.text(.088, .038, "later spending or investment can support production. The plots do not attribute GDP to federal dollars. Sources: BEA, Census, NCSL.",
              fontsize=8.5, color="#293643")
+    strip = fig.add_axes([.088, .133, .866, .031])
     frames = []
     for y in years:
+        coverage_strip(strip, years, y)
         title.set_text(f"Representation and economic output  ·  {y}" + ("  ·  SIC" if legacy else ""))
         desc.set_text(f"U.S. nominal {national_kind}: ${metrics[y][national_nominal_key] / 1000:,.2f}T   |   " +
                       ("Archived state GDP series; do not splice into NAICS." if legacy else
@@ -271,6 +329,7 @@ def animate(groups, metrics, root=ROOT, legacy=False):
             ax.set_xlabel("State GDP per resident  ·  current $ thousands")
             ax.set_ylabel("Seats per 1M people\n(log scale)" if not key.endswith("constituent_base") else "1M / full state population\n(log scale)")
             ax.grid(color="#e9e7e2", zorder=0)
+            add_trails(ax, histories[key], y, color)
             if ok.any():
                 ax.scatter(x[ok], v[ok], color=color, alpha=.78, s=16, linewidths=0, zorder=4)
                 r = metrics[y][key + "_pearson_r"]

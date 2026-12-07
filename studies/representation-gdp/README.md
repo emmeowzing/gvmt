@@ -7,6 +7,8 @@ This is a companion to the [cross-state representation matrix](../representation
 
 ![Representation and GDP, 2025](representation-gdp-2025.png)
 
+Solid dots show the current frame. Faint lines trace each state through consecutive annual observations available by that frame. A gap in GDP or seat coverage breaks the line; trails do not connect across data vintages. Connecting observed points does not estimate values between them. The coverage strip spans 1776 to December 7, 2026 for context; blue marks this study’s available observations and gray does not imply zero output or representation.
+
 Earlier modeled data: [1850–1950 research reconstruction](research-1850-1950/README.md), in separate decadal frames with explicit GDP and seat coverage. It is not spliced into the BEA vintages.
 
 ## Reading the charts

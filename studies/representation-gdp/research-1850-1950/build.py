@@ -147,6 +147,8 @@ def render(panel, stats):
     strip = fig.add_subplot(gs[2, :])
     title = fig.text(.09, .947, "", fontsize=22, weight="bold", color="#1d2836")
     subtitle = fig.text(.09, .914, "", fontsize=10, color="#334155")
+    fig.text(.09, .113, "Dots: current decade. Faint trails: each state through this decade, with breaks where data are missing.",
+             fontsize=8.5, color="#334155")
     fig.text(.09, .088, "Modeled value added, not BEA observations. Population-weighted GDP across covered county groups; seat rates use full source population.",
              fontsize=8.5, color="#334155")
     fig.text(.09, .063, "Federal output or procurement can count where made; aid, transfers and grants are not automatic GDP. No direct attribution.",
@@ -155,13 +157,18 @@ def render(panel, stats):
              fontsize=8.5, color="#334155")
     xmax = 1.08 * max(gdp.number(r["gdp_per_covered_resident_k"]) for group in panel.values()
                       for r in group if r["gdp_per_covered_resident_k"])
+    histories = {key: {year: {row["state"]: (gdp.number(row["gdp_per_covered_resident_k"]),
+                                             gdp.number(row[key + "_equivalent_per_million"])) for row in rows}
+                       for year, rows in panel.items()} for key in PANEL_META}
     bounds = {}
     for key in PANEL_META:
         v = [gdp.number(r[key + "_equivalent_per_million"]) for a in panel.values() for r in a if r[key + "_equivalent_per_million"]]
         bounds[key] = (min(v) / 1.3, max(v) * 1.3) if v else (1, 1000)
     colors = {"not_admitted": "#596271", "plotted_economy": "#356b70", "insufficient_economic_coverage": "#ae792f"}
+    timeline = fig.add_axes([.09, .137, .87, .031])
     frames = []
     for y in YEARS:
+        gdp.coverage_strip(timeline, YEARS, y, discrete=True)
         title.set_text(f"Representation and reconstructed GDP  ·  {y}")
         subtitle.set_text(f"Research estimates, decadal observations only  |  {stats[y]['eligible_gdp_states']} states with usable GDP  |  no splice into BEA")
         group = panel[y]
@@ -177,6 +184,7 @@ def render(panel, stats):
             ax.set_xlabel("Reconstructed real GDP per resident · thousands")
             ax.set_ylabel("Seats per 1M people\n(log scale)" if key != "federal_senate" else "1M / full state pop.\n(log scale)")
             ax.grid(alpha=.2)
+            gdp.add_trails(ax, histories[key], y, col, step=10)
             ax.scatter(x[mask], z[mask], color=col, s=20, zorder=4, alpha=.8)
             v = stats[y][key + "_pearson_r"]
             rho = stats[y][key + "_spearman_rho"]

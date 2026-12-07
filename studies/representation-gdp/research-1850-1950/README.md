@@ -6,6 +6,8 @@ A separate research vintage, not an extension of official BEA data. [Fulford, Pe
 
 ![1950 frame of research GDP and representation](reconstructed-gdp-1950.png)
 
+Solid dots show the current frame. Faint lines trace each state through consecutive decadal observations available by that frame. A gap in GDP or seat coverage breaks the line; trails do not connect across data vintages. Connecting observed points does not estimate values between them. The coverage strip spans 1776 to December 7, 2026 for context; blue marks this study’s available observations and gray does not imply zero output or representation.
+
 ## Chart and coverage
 
 - All 50 modern state labels stay fixed in the coverage strip. The figure treats non-state areas separately until the same admission dates used in the [representation history](../../representation/history/README.md). Fifty-state coverage before Alaska and Hawaii entered the union is not implied.
