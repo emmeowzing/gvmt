@@ -3,6 +3,8 @@ import {buildPlot,framesOf,optionsOf} from "./gallery-plots.mjs";
 import {observed,usableLink} from "./model.mjs";
 import "./gallery.css";
 import PlotIcon from "./PlotIcon.jsx";
+import PlaybackSpeed from "./PlaybackSpeed.jsx";
+import {playbackDelay} from "./playback-speed.mjs";
 import {followRanges} from "./playback-camera.mjs";
 import {attachPlotPinch} from "./plot-pinch.mjs";
 
@@ -121,7 +123,7 @@ function EnterpriseFrame({day,follow}){
     {usableLink(current.source_url)&&<a href={usableLink(current.source_url)} target="_blank" rel="noopener noreferrer">Original enterprise evidence</a>}</p>}
   </>;
 }
-function Controls({frames,index,jump,play,playing,follow,setFollow}){
+function Controls({frames,index,jump,play,playing,follow,setFollow,speed,setSpeed}){
   if(frames.length<2)return null;
   const current=frames[index];
   return <>
@@ -129,6 +131,7 @@ function Controls({frames,index,jump,play,playing,follow,setFollow}){
       <PlotIcon className="action" name={playing?"pause":"play"} label={playing?"Pause":"Play observations"} onClick={play}/>
       <PlotIcon name="back" label="Previous observation" onClick={()=>jump(index-1)} disabled={index===0}/>
       <PlotIcon name="forward" label="Next observation" onClick={()=>jump(index+1)} disabled={index===frames.length-1}/>
+      <PlaybackSpeed speed={speed} onSpeed={setSpeed}/>
       {setFollow&&<label><input type="checkbox" checked={follow} onChange={e=>setFollow(e.target.checked)}/> Auto-fit during playback</label>}
       <output className="hint">Observation {index+1} of {frames.length.toLocaleString("en-US")}</output>
     </div>
@@ -142,19 +145,19 @@ function Controls({frames,index,jump,play,playing,follow,setFollow}){
 function PlotExplorer({spec,figure}){
   const frames=useMemo(()=>framesOf(spec),[spec]);
   const [index,setIndex]=useState(Math.max(0,frames.length-1)),[playing,setPlaying]=useState(false),[option,setOption]=useState("");
-  const [disabled,setDisabled]=useState([]),[follow,setFollow]=useState(true);
+  const [disabled,setDisabled]=useState([]),[follow,setFollow]=useState(true),[speed,setSpeed]=useState(1);
   const options=optionsOf(spec,index);
   const selected=options.includes(option)?option:options[0];
   const current=frames[index];
   // While playback is running, wait until the pinned term dataset is present before advancing.
   const {body:extra,error}=useJSON(spec.kind==="congress"&&current?galleryPath("data/congress-"+current+".json"):null);
+  const finish=index>=frames.length-1;
+  const delay=playbackDelay({last:finish,kind:spec.kind,cadence:spec.cadence,speed});
   useEffect(()=>{
     if(!playing||(spec.kind==="congress"&&!extra))return;
-    const finish=index>=frames.length-1;
-    const delay=finish?5000:spec.kind==="congress"?1000:spec.cadence==="month"?250:500;
     const timer=setTimeout(()=>{if(finish)setPlaying(false);else setIndex(i=>i+1);},delay);
     return()=>clearTimeout(timer);
-  },[extra,frames.length,index,playing,spec]);
+  },[delay,extra,finish,index,playing,spec.kind]);
   const computed=useMemo(()=>spec.kind!=="network"?buildPlot(spec,index,selected,extra,disabled):null,
     [spec,index,selected,extra,disabled]);
   const jump=i=>{setPlaying(false);setIndex(i);};
@@ -170,7 +173,7 @@ function PlotExplorer({spec,figure}){
         {spec.columns.map((col,i)=><label key={col}><input type="checkbox" checked={!disabled.includes(i)}
           onChange={()=>setDisabled(v=>v.includes(i)?v.filter(k=>k!==i):[...v,i])}/>{col}</label>)}</fieldset>}
     </div>
-    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:setFollow}/>
+    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:setFollow} speed={speed} setSpeed={setSpeed}/>
     <div className="plot-screen">
       {error?<p role="status">The selected term could not load.</p>:spec.kind==="network"?
         <EnterpriseFrame day={current??spec.frames[0]} follow={playing&&follow}/>:<FigureModel model={computed} title={figure.title} reset={selected} follow={playing&&follow}/>}

@@ -13,3 +13,6 @@
 .concentration-controls label{display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap}
 .concentration-controls .hint{margin:.35rem 0}
 .concentration-controls input[type="range"]{width:7rem}
+
+.playback-speed{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.playback-speed select{min-height:2.75rem}

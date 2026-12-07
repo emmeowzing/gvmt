@@ -1,6 +1,8 @@
 import {LineageDirectory} from "./LineageDirectory.jsx";
 import RingGuide from "./RingGuide.jsx";
 import PlotIcon from "./PlotIcon.jsx";
+import PlaybackSpeed from "./PlaybackSpeed.jsx";
+import {playbackDelay} from "./playback-speed.mjs";
 import React,{useEffect,useMemo,useRef,useState,lazy,Suspense} from "react";
 import {clampDay,financial,formatDay,hashFromState,iso,moveDate,numLabel,observed,populationAt,stateFromHash,usableLink,utc,valuation} from "./model.mjs";
 import {sources,studies,studyLinks} from "./studies.mjs";
@@ -167,7 +169,7 @@ export default function App(){
   const [dataset,setDataset]=useState(null);
   const [ringPixelsPerUnit,setRingPixelsPerUnit]=useState(null);
   const [ringScale,setRingScale]=useState("sqrt");
-  const [followPlayback,setFollowPlayback]=useState(true);
+  const [followPlayback,setFollowPlayback]=useState(true),[speed,setSpeed]=useState(1);
   const {archive,population,error}=dataset??{};
   const [state,setState]=useState(()=>stateFromHash(location.hash));
   const [playing,setPlaying]=useState(false),[showNames,setShowNames]=useState(true),[shareStatus,setShareStatus]=useState("");
@@ -200,14 +202,15 @@ export default function App(){
     }).catch(()=>active&&setDataset({error:true}));
     return()=>{active=false;};
   },[needsArchive,dataset]);
+  const frameDelay=playbackDelay({last:state.day===archive?.cutoff,cadence:state.cadence,speed});
   useEffect(()=>{
-    if(!playing)return;
+    if(!playing||!archive)return;
     const timer=setTimeout(()=>{
       if(stateRef.current.day===archive.cutoff){setPlaying(false);return;}
       set({day:moveDate(stateRef.current.day,stateRef.current.cadence,archive)},true);
-    },state.day===archive.cutoff?5000:state.cadence==="year"?500:250);
+    },frameDelay);
     return()=>clearTimeout(timer);
-  },[archive,playing,state.day,state.cadence]);
+  },[archive,playing,state.day,frameDelay]);
   const view=useMemo(()=>archive&&state.tab==="enterprises"?observed(archive,state.day,state):null,[archive,state.tab,state.day,state.query,state.scope,state.selected]);
   const candidate=archive&&state.tab==="enterprises"&&archive.nodes.find(n=>n.id===state.selected);
   const entity=candidate&&(candidate.history.some(e=>e.date<=state.day)
@@ -252,6 +255,7 @@ export default function App(){
           <div className="controls">
             <div className="cadence" aria-label="Playback cadence">{[["month","Monthly"],["year","Yearly"]].map(([id,l])=><button key={id} className={state.cadence===id?"current":""} aria-pressed={state.cadence===id} onClick={()=>set({cadence:id})}>{l}</button>)}</div>
             <PlotIcon className="action" name={playing?"pause":"play"} label={playing?"Pause":"Play"} onClick={()=>{if(!playing&&state.day===archive.cutoff)set({day:archive.start});setPlaying(!playing);}}/>
+            <PlaybackSpeed speed={speed} onSpeed={setSpeed}/>
             <label><input type="checkbox" checked={followPlayback} onChange={e=>setFollowPlayback(e.target.checked)}/> Auto-fit during playback</label>
             <PlotIcon name="latest" label="Latest" onClick={()=>jump(archive.cutoff)}/>
             <PlotIcon name="share" label="Share" onClick={share}/>
