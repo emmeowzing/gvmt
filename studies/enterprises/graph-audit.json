@@ -8,9 +8,11 @@
   "fixed_node_label_size_pt": 10.5,
   "label_overlaps": 0,
   "financial_count_as_of": 8,
-  "market_count_in_550_day_window": 8,
+  "market_count_in_550_day_window": 2,
   "calendar_years": 251,
-  "animation_frames": 324,
+  "animation_frames": 381,
+  "archive_newspaper_price_rows": 10,
+  "dated_ttm_quote_count": 21,
   "count_reference_years": [
     1929,
     1930,
@@ -102,6 +104,6 @@
   "ring_scale_maxima": {
     "profit": 133749000000.0,
     "revenue": 716924000000.0,
-    "pe_ratio": 58.896552
+    "pe_ratio": 40.861244
   }
 }

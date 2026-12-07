@@ -7,6 +7,8 @@ import csv
 import gzip
 from collections import defaultdict
 from datetime import date, timedelta
+from decimal import Decimal
+from types import SimpleNamespace
 from itertools import combinations
 import json
 import math
@@ -41,7 +43,7 @@ TX_STYLES = {
     "formation": ("--", PALETTE["primary"]), "trust-breakup": ("--", PALETTE["primary"]),
     "trust-distribution": ("--", PALETTE["primary"]), "trust-divestiture": ("--", PALETTE["primary"]), "divestiture": ("--", PALETTE["edge"]),
 }
-RINGS = (("P/E · dated price ÷ annual diluted EPS", "primary", "-"),
+RINGS = (("P/E · dated price ÷ trailing four-quarter diluted EPS", "primary", "-"),
          ("Revenue · reported USD", "lavender", "-"),
          ("Net income · USD, dashed for a loss", "sage", "-"))
 
@@ -277,10 +279,10 @@ def revenue_motion(xy_target, annual, scale):
     return x*(1-offset/radius),y*(1-offset/radius)
 
 
-def frame_calendar(txs, history):
+def frame_calendar(txs, history, supplemental=()):
     years=set(date(year,12,31) for year in range(US_START.year,AS_OF.year))
     years.add(AS_OF)
-    return sorted(years | {t.date for t in txs} |
+    return sorted(years | set(supplemental) | {t.date for t in txs} |
                   {value[0] for refs in history.values() for value in refs})
 
 
@@ -289,8 +291,10 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, da
     xlim, ylim = plot_bounds(layout)
     ax.set(xlim=xlim, ylim=ylim, aspect="equal")
     ax.set_axis_off()
-    counts, factory_counts, registry = data_channels
+    counts, factory_counts, registry, valuation = data_channels
     fiscal, quotes = asof_metrics(filings, day, overview)
+    if valuation:
+        quotes=ttm_asof(valuation,day,overview)
     subset = [tx for tx in txs if tx.date <= day]
     birth,death,dated = lifecycle(history,day)
     active = set(fiscal) | set(quotes) | dated | {i for tx in subset for i in (tx.source_id,tx.target_id)}
@@ -342,7 +346,7 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, da
         inset.set_axis_off()
         cols=34
         items=range(registry[0])
-        inset.scatter([i%cols for i in items],[i//cols for i in items],s=.10,linewidth=0,
+        inset.scatter([i%cols for i in items],[i//cols for i in items],s=.25,linewidth=0,
                       c=["#697780" if i<registry[2] else "#CBD1D5" for i in items],alpha=.58)
         inset.set(xlim=(-1,cols),ylim=(-2,math.ceil(registry[0]/cols)+1))
         added.append(inset)
@@ -362,11 +366,18 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, da
     added.append(fig.legend(handles=[Line2D([0],[0],color=TX_STYLES[k][1],ls=TX_STYLES[k][0],lw=1.6,label=l)
                            for l,k in edge_labels],
                            bbox_to_anchor=(.5,.117),loc="center",ncol=4,frameon=False,fontsize=11))
-    q_text = f"{len(quotes)} dated P/E observations" if quotes else "No verified market close with then-available annual EPS"
+    q_text = f"{len(quotes)} dated TTM P/E observations" if quotes else "No verified close with four usable, already disclosed quarters"
     text(.5,.087,f"{q_text}  ·  {len(fiscal)} current-in-window annual filings  ·  Missing values leave their rings absent",
          ha="center",fontsize=13,color=PALETTE["muted"])
+    outcome = []
+    if valuation and valuation["filed"].get(day):
+        outcome.append(f"{len(valuation['filed'][day])} earnings disclosures")
+    if valuation and valuation["papers"].get(day):
+        outcome.append(f"{valuation['papers'][day]} archived newspaper quotations (price only)")
+    if valuation and valuation["quotes"].get(day):
+        outcome.append(f"{len(valuation['quotes'][day])} verified dated TTM multiples")
     moments = len(event_edges) + sum(when==day for refs in history.values() for when,_,_ in refs)
-    text(.5,.063,f"{moments} archived events on this date; see the frame register." if moments else "Arrows point to recorded successors; confirmed dissolved entities leave the active view.",
+    text(.5,.063," · ".join(outcome) if outcome else f"{moments} archived events on this date; see the frame register." if moments else "Arrows point to recorded successors; confirmed dissolved entities leave the active view.",
          ha="center",fontsize=11,color=PALETTE["muted"])
     left, right, y0 = .12,.88,.039
     def timeline_x(when):
@@ -424,6 +435,49 @@ def integrations(root):
     return counts,factory_counts,registry
 
 
+def valuation_inputs(root):
+    qpath = root / "financials/quarterly/pe-at-dated-closes.csv"
+    if not qpath.exists():
+        return None
+    result = {"quotes":defaultdict(dict), "filed":defaultdict(set), "papers":defaultdict(int), "dates":set()}
+    with qpath.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            d = date.fromisoformat(row["date"]);result["dates"].add(d)
+            if row["status"] == "ttm_known_at_dated_close" and row["pe_ratio"]:
+                result["quotes"][d][row["company_id"]] = SimpleNamespace(
+                    pe_ratio=Decimal(row["pe_ratio"]),market_date=d)
+    with (root/"financials/quarterly/events.csv").open(newline="",encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["status"] in {"quarterly_earnings_observed_price_not_carried","annual_not_a_quarter"}:
+                d=date.fromisoformat(row["date"])
+                result["filed"][d].add(row["company_id"])
+    paper_path=root/"sec-archives/newspaper-quotes.csv"
+    if paper_path.exists():
+        with paper_path.open(newline="",encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                d=date.fromisoformat(row["publication_date"])
+                result["papers"][d]+=1
+                result["dates"].add(d)
+    # Animate every validated quote, newspaper issue, and the current year's
+    # dated issuer releases. Earlier unmatched releases remain in the ledger.
+    result["dates"].update(d for d in result["filed"] if d.year==AS_OF.year)
+    return result
+
+
+def ttm_asof(valuation, day, overview):
+    if not overview:
+        return valuation["quotes"].get(day,{})
+    latest={}
+    for observed,quotes in sorted(valuation["quotes"].items()):
+        if observed>day or (day-observed).days>550:
+            continue
+        for company,q in quotes.items():
+            if not any(observed<filed<=day and company in entities
+                       for filed,entities in valuation["filed"].items()):
+                latest[company]=q
+    return latest
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=ROOT)
@@ -434,8 +488,11 @@ def main():
     thesis_font()
     companies, txs, filings, graph, history = raw_data(args.data)
     counts,factory_counts,registry=integrations(args.data)
+    valuation=valuation_inputs(args.data)
     scales={name:max([1.,*(abs(float(value)) for f in filings if (value:=getattr(f,name)) is not None)])
             for name in ("profit","revenue","pe_ratio")}
+    if valuation:
+        scales["pe_ratio"] = max([1.,*(float(q.pe_ratio) for values in valuation["quotes"].values() for q in values.values())])
     current, _ = asof_metrics(filings, AS_OF, overview=True)
     # Rank known active issuers by latest comparable reported revenue; no estimates for private firms.
     scores = {node: float(filing.revenue or 0) for node,filing in current.items()}
@@ -446,18 +503,19 @@ def main():
         graph.nodes[name].update(name=person.name,state=person.state,state_basis=person.state_basis,
                                  source_url=person.source_url,x=x,y=y,label_x=labels[name][0],label_y=labels[name][1])
     nx.write_graphml(graph,args.out / "enterprises.graphml")
-    draw(AS_OF,args.out/"enterprises.png",fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry),scales,history,overview=True)
-    calendar = frame_calendar(txs,history)
+    draw(AS_OF,args.out/"enterprises.png",fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry,valuation),scales,history,overview=True)
+    calendar = frame_calendar(txs,history,valuation["dates"] if valuation else ())
     if not args.no_gif:
         images=[]
         for day in calendar:
             out=BytesIO()
-            draw(day,out,fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry),scales,history,overview=day==AS_OF,raster_dpi=64)
+            draw(day,out,fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry,valuation),scales,history,overview=day==AS_OF,raster_dpi=64)
             with Image.open(out) as im:
                 image=im.convert("RGB")
                 image.thumbnail((1320,990),Image.Resampling.LANCZOS)
                 images.append(image.quantize(colors=128,dither=Image.Dither.NONE))
-        delays=[500]*(len(images)-1)+[5000]
+        delays=[500 if day.month==12 and day.day==31 else 250 for day in calendar]
+        delays[-1]=5000
         gif=args.out/"enterprises.gif"
         images[0].save(gif,save_all=True,append_images=images[1:],duration=delays,loop=0,disposal=1)
         with Image.open(gif) as im:
@@ -495,17 +553,21 @@ def main():
                          "formation_markers_today","closure_markers_today"])
         for day in calendar:
             annual,quotes=asof_metrics(filings,day,overview=day==AS_OF)
+            if valuation: quotes=ttm_asof(valuation,day,day==AS_OF)
             born, closed, obs=lifecycle(history,day)
             writer.writerow([day.year,day.isoformat(),sum(t.date<=day for t in txs),
                              sum(any(v[0]<=day for v in listed) for listed in history.values()),
                              len(annual),len(quotes),len(counts.get(day.year,[])) if day.month==12 and day.day==31 else 0,
                              len(factory_counts.get(day.year,[])) if day.month==12 and day.day==31 else 0,bool(day==AS_OF and registry),sum(v==day for v in born.values()),sum(v==day for v in closed.values())])
     f,pes=asof_metrics(filings,AS_OF,overview=True)
+    if valuation: pes=ttm_asof(valuation,AS_OF,True)
     (args.out/"graph-audit.json").write_text(json.dumps({
         "as_of":AS_OF.isoformat(),"entities":len(companies),"transactions":len(txs),"archival_company_entities":len(history),
         "first_dated_transaction":txs[0].date.isoformat(),"last_dated_transaction":txs[-1].date.isoformat(),
         "fixed_node_label_size_pt":LABEL_PT,"label_overlaps":0,"financial_count_as_of":len(f),
         "market_count_in_550_day_window":len(pes),"calendar_years":len({d.year for d in calendar}),"animation_frames":len(calendar),
+        "archive_newspaper_price_rows":sum(valuation["papers"].values()) if valuation else 0,
+        "dated_ttm_quote_count":sum(len(q) for q in valuation["quotes"].values()) if valuation else 0,
         "count_reference_years":sorted(counts),"latest_sec_directory_counts":registry,"ring_scale_maxima":scales,
     },indent=2)+'\n')
     plt.close(fig)
