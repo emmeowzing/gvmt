@@ -12,18 +12,18 @@ test("ring legend shares calibration, scaling options, colors and dashed losses"
   await expect(guide.getByRole("list",{name:"Dated P/E reference sizes"})).toContainText("30×");
   await expect(guide.getByText(/Dashed net income means a loss/)).toBeVisible();
   const colors=async()=>await page.getByTestId("network-plot").evaluate(el=>Array.from(new Set((el.layout?.shapes??[])
-    .map(s=>s.line.color.toLowerCase()))).sort());
+    .filter(s=>s.type==="circle").map(s=>s.line.color.toLowerCase()))).sort());
   await expect.poll(colors).toEqual(["#315d78","#49633f","#634079"]);
   const radii=()=>guide.locator("circle").evaluateAll(circles=>circles.map(c=>Number(c.getAttribute("r"))));
   await expect.poll(async()=>(await radii())[0]).toBeGreaterThan(0);
   const examples=await radii();
   await page.locator("#date").fill("2023-02-03");
   await expect.poll(async()=>await page.getByTestId("network-plot").evaluate(el=>
-    (el.layout?.shapes??[]).some(s=>s.line.color.toLowerCase()==="#49633f"&&s.line.dash==="dash"))).toBe(true);
+    (el.layout?.shapes??[]).some(s=>s.type==="circle"&&s.line.color.toLowerCase()==="#49633f"&&s.line.dash==="dash"))).toBe(true);
   expect(await radii()).toEqual(examples);
   const graph=page.getByTestId("network-plot");
-  const shapeWidth=()=>graph.evaluate(el=>el.layout.shapes.find(s=>s.line.color.toLowerCase()==="#315d78").x1-
-    el.layout.shapes.find(s=>s.line.color.toLowerCase()==="#315d78").x0);
+  const shapeWidth=()=>graph.evaluate(el=>el.layout.shapes.find(s=>s.type==="circle"&&s.line.color.toLowerCase()==="#315d78").x1-
+    el.layout.shapes.find(s=>s.type==="circle"&&s.line.color.toLowerCase()==="#315d78").x0);
   const sqrtWidth=await shapeWidth();
   await guide.getByLabel("Radius scale").selectOption("linear");
   await expect.poll(shapeWidth).toBeLessThan(sqrtWidth);
