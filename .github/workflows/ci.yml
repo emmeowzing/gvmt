@@ -1,0 +1,100 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gvmt-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - run: python -m pip install -r requirements-ci.txt
+      - name: Validate GitHub workflows
+        run: actionlint
+      - name: Enforce the local Ruff hooks against new or changed Python files
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$PR_BASE" =~ ^[0-9a-f]{40}$ ]]; then
+            base="$PR_BASE"
+          elif [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            base="$BEFORE"
+          elif [[ "$GITHUB_REF" != "refs/heads/master" ]]; then
+            base="$(git merge-base origin/master HEAD)"
+          elif git rev-parse --verify HEAD^ >/dev/null; then
+            base="$(git rev-parse HEAD^)"
+          else
+            base="$(git hash-object -t tree /dev/null)"
+          fi
+          pre-commit run python-lint --from-ref "$base" --to-ref HEAD --show-diff-on-failure
+          pre-commit run python-format --from-ref "$base" --to-ref HEAD --show-diff-on-failure
+      - name: Parse all Python sources without fetching any external evidence
+        run: python -m compileall -q scripts studies
+  tests:
+    name: Tests and source coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - run: python -m pip install -r requirements-ci.txt
+      - name: Install optional enterprise study dependencies
+        if: hashFiles('studies/enterprises/requirements.txt') != ''
+        run: python -m pip install -r studies/enterprises/requirements.txt
+      - name: Run the offline research test suite
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/matplotlib
+        run: python -m pytest --cov --cov-report=term --cov-report=xml:coverage.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-${{ github.sha }}
+          path: coverage.xml
+          retention-days: 2
+          if-no-files-found: error
+  gate:
+    name: CI gate
+    needs: [quality, tests]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the quality and test checks
+        env:
+          QUALITY: ${{ needs.quality.result }}
+          TESTS: ${{ needs.tests.result }}
+        run: |
+          test "$QUALITY" = success
+          test "$TESTS" = success

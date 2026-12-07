@@ -4,3 +4,8 @@ __pycache__/
 raw/
 upstream/
 *.pyc
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/

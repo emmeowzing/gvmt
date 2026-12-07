@@ -1,0 +1,19 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts", "studies"]
+python_files = ["test_*.py"]
+addopts = "--import-mode=prepend -ra"
+
+[tool.coverage.run]
+branch = true
+source = ["scripts", "studies"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
