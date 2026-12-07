@@ -65,5 +65,5 @@ nav a{padding:.3rem .58rem;border-radius:.24rem;border:0}nav a[aria-current]{bac
 @media(max-width:420px){.date-labels{margin-inline-end:calc(min(8.7rem,45%) + .45rem)}}
 
 .github-footer{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin-inline-start:auto}
-.github-footer img{display:block}
+.github-footer svg{display:block}
 .github-footer:focus-visible{outline-offset:2px}
