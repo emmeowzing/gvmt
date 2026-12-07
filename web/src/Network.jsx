@@ -5,22 +5,10 @@ import {RING_METRICS,ringMaximum,ringRadius} from "./rings.mjs";
 import PlotIcon from "./PlotIcon.jsx";
 import {followNetwork} from "./playback-camera.mjs";
 import {attachPlotPinch} from "./plot-pinch.mjs";
+import {distinctNodeNames,positionNetworkLabels,suppressHoveredLabel} from "./network-labels.mjs";
 
 let plotly;
 function loadPlotly(){return plotly ??= import("plotly.js-basic-dist-min").then(mod=>mod.default);}
-function cullLabels(el){
-  const labels=[...el.querySelectorAll(".scatterlayer .textpoint text")];
-  const canvas=el.getBoundingClientRect(),kept=[];
-  const rings=[...el.querySelectorAll(".shapelayer path")].map(path=>path.getBoundingClientRect()).filter(r=>r.width&&r.height);
-  for(const label of labels)label.style.visibility="visible";
-  for(const label of labels){
-    const rect=label.getBoundingClientRect();
-    const clipped=rect.left<canvas.left+5||rect.right>canvas.right-5||rect.top<canvas.top+28||rect.bottom>canvas.bottom-4;
-    const overlap=[...kept,...rings].some(b=>rect.left<b.right+5&&rect.right>b.left-5&&rect.top<b.bottom+2&&rect.bottom>b.top-2);
-    if(clipped||overlap){label.style.visibility="hidden";continue;}
-    kept.push(rect);
-  }
-}
 function chartColors(el){
   const css=getComputedStyle(el);
   const token=(name)=>css.getPropertyValue(name).trim();
@@ -32,7 +20,7 @@ const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 export default function Network({data,view,day,selected,onSelect,showNames,ringScale="sqrt",onPlotScale,follow=false}){
   const host=useRef(null),select=useRef(onSelect),ready=useRef(null),[error,setError]=useState(null);
   select.current=onSelect;
-  const reportScale=useRef(onPlotScale);
+  const reportScale=useRef(onPlotScale),hovered=useRef(null);
   reportScale.current=onPlotScale;
   useEffect(()=>{
     const el=host.current;
@@ -44,9 +32,17 @@ export default function Network({data,view,day,selected,onSelect,showNames,ringS
       return P.newPlot(el,[],{},{responsive:true,displaylogo:false}).then(()=>{if(alive){
         ready.current=P;
         el.on("plotly_click",click);
+        el.on("plotly_hover",event=>{
+          hovered.current=event.points?.find(point=>point.customdata)?.customdata??null;
+          suppressHoveredLabel(el,hovered.current);
+        });
+        el.on("plotly_unhover",()=>{
+          hovered.current=null;
+          suppressHoveredLabel(el,null);
+        });
         el.on("plotly_afterplot",()=>requestAnimationFrame(()=>{
           if(!alive)return;
-          cullLabels(el);
+          positionNetworkLabels(el,hovered.current);
           const axis=el._fullLayout?.xaxis;
           const pixelsPerUnit=axis?Math.abs(axis._length/(axis.range[1]-axis.range[0])):0;
           if(Number.isFinite(pixelsPerUnit)&&pixelsPerUnit>0)reportScale.current?.(pixelsPerUnit);
@@ -73,25 +69,30 @@ export default function Network({data,view,day,selected,onSelect,showNames,ringS
       traces.push({type:"scatter",mode:"lines",x,y,hoverinfo:"skip",line:{color:color.edge,width:1}});
       traces.push({type:"scatter",mode:"markers",x:arrX,y:arrY,hoverinfo:"skip",
         marker:{symbol:"triangle-up",size:5,angle:arrAngle,color:color.edge}});
-      const shape=[];
+      const shape=[],extents=new Map();
       for(const n of view.nodes){
         const f=financial(n,day),p=valuation(n,day);
         const amounts={revenue:f?.revenue,profit:f?.profit,pe:p?.pe_ratio};
         for(const metric of RING_METRICS){
           const value=amounts[metric.id];
           const r=ringRadius(value,ringMaximum(data.scale,metric),metric,ringScale);
-          if(r!==null)shape.push({type:"circle",x0:n.x-r,x1:n.x+r,y0:n.y-r,y1:n.y+r,
+          if(r===null)continue;
+          extents.set(n.id,Math.max(r,extents.get(n.id)??0));
+          shape.push({type:"circle",x0:n.x-r,x1:n.x+r,y0:n.y-r,y1:n.y+r,
             line:{color:color.ring[metric.id],width:1,dash:metric.id==="profit"&&+value<0?"dash":"solid"},layer:"below"});
         }
       }
+      const names=distinctNodeNames(view.nodes);
       traces.push({type:"scatter",mode:"markers",x:view.nodes.map(v=>v.x),y:view.nodes.map(v=>v.y),
-        text:view.nodes.map(v=>esc(v.name)),customdata:view.nodes.map(v=>v.id),hovertemplate:"%{text}<extra></extra>",
+        text:view.nodes.map(v=>esc(names.get(v.id))),customdata:view.nodes.map(v=>v.id),hovertemplate:"%{text}<extra></extra>",
         marker:{size:view.nodes.map(v=>v.id===selected?11:6),color:view.nodes.map(v=>v.id===selected?color.selected:color.ink)}});
       if(showNames){
-        const labels=[...view.nodes].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)
+        const labels=[...focus.values()].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)
           ||Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)||a.id.localeCompare(b.id));
-        traces.push({type:"scatter",mode:"text",x:labels.map(v=>v.label_x),y:labels.map(v=>v.label_y),
-          text:labels.map(v=>esc(v.name)),textposition:labels.map(v=>v.label_x>v.x+.12?"middle right":v.label_x<v.x-.12?"middle left":"middle center"),
+        traces.push({type:"scatter",mode:"text",x:labels.map(v=>v.x),y:labels.map(v=>v.y),
+          text:labels.map(v=>esc(names.get(v.id))),textposition:"middle center",
+          meta:{kind:"network-labels",selected,ids:labels.map(v=>v.id),radii:labels.map(v=>extents.get(v.id)??0),
+            markerRadii:labels.map(v=>v.id===selected?5.5:3)},
           textfont:{family:"EB Garamond, serif",size:13,color:color.ink},hoverinfo:"skip"});
       }
       const xs=data.nodes.map(v=>v.x),ys=data.nodes.map(v=>v.y);
@@ -102,7 +103,7 @@ export default function Network({data,view,day,selected,onSelect,showNames,ringS
         paper_bgcolor:color.paper,plot_bgcolor:color.paper,margin:{l:4,r:4,t:28,b:0},
         xaxis:{visible:false,range:xr,...camera.xaxis},yaxis:{visible:false,range:yr,scaleanchor:"x",scaleratio:1,...camera.yaxis},shapes:shape,
         annotations:view.nodes.length?[]:[{xref:"paper",yref:"paper",x:.5,y:.5,text:"No matching named records at this date",showarrow:false,font:{color:color.muted,size:16}}]},
-        {responsive:true,scrollZoom:true,displaylogo:false,modeBarButtonsToRemove:["select2d","lasso2d","zoomIn2d","zoomOut2d","toImage","autoScale2d"]}).then(()=>requestAnimationFrame(()=>{if(alive)cullLabels(el);}));
+        {responsive:true,scrollZoom:true,displaylogo:false,modeBarButtonsToRemove:["select2d","lasso2d","zoomIn2d","zoomOut2d","toImage","autoScale2d"]}).then(()=>requestAnimationFrame(()=>{if(alive)positionNetworkLabels(el,hovered.current);}));
     }).catch(e=>alive&&setError(e.message));
     return()=>{alive=false;};
   },[data,view,day,selected,showNames,ringScale,follow]);
