@@ -264,11 +264,10 @@ def csv_plot(plot, raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--enterprise-ref", required=True)
     parser.add_argument("--out", type=Path, default=HERE.parent / "public/gallery")
     a = parser.parse_args()
     cfg = json.loads((HERE / "gallery-sources.json").read_text())
-    refs = dict(cfg["basis"], enterprise=a.enterprise_ref)
+    refs = cfg["basis"]
     if any(not re.fullmatch(r"[a-f0-9]{40}", ref) for ref in refs.values()):
         raise ValueError("Expected complete Git source IDs")
 

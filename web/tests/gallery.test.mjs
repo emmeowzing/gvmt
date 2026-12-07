@@ -33,9 +33,7 @@ test("seat denominators form genuine fixed-scale heat maps and preserve missing 
 });
 
 test("original date ledgers, Congress coordinates, and measured chart counts are retained",()=>{
-  const entries=framesOf(data("enterprises-monthly"));
-  assert.equal(entries[0],"1776-01-31");
-  assert.ok(entries.length>=3012);
+  assert.ok(index.figures.every(record=>record.group!=="Enterprises"));
   const congress=data("congresses");
   assert.equal(congress.frames.length,119);
   const terms=data("congress-119");

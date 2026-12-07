@@ -70,3 +70,37 @@ nav a{padding:.3rem .58rem;border-radius:.24rem;border:0}nav a[aria-current]{bac
 
 /* Keep one-finger vertical page scrolling; two-finger scaling belongs to the plots. */
 .native-plot,.plot{touch-action:pan-y}
+
+/* Shared control tokens. Keep layout compact without reducing touch targets. */
+:root {
+  --atlas-control-text: 16px;
+  --atlas-control-line: 1.2;
+  --atlas-control-target: 32px;
+  --atlas-control-glyph: 14px;
+}
+main :is(.controls, .gallery, .ring-guide, .directory-scope, .registry-evidence)
+  :is(button, select),
+main :is(.playback-speed, .figure-selection, .native-selections, .gallery-range),
+button.plot-icon {
+  font-size: var(--atlas-control-text);
+  line-height: var(--atlas-control-line);
+}
+main :is(.controls, .gallery, .ring-guide, .directory-scope, .registry-evidence)
+  :is(button, select) {
+  min-block-size: var(--atlas-control-target);
+}
+button.plot-icon {
+  inline-size: var(--atlas-control-target);
+  min-inline-size: var(--atlas-control-target);
+  block-size: var(--atlas-control-target);
+  min-block-size: var(--atlas-control-target);
+  padding: 0;
+}
+button.plot-icon > svg {
+  inline-size: var(--atlas-control-glyph);
+  block-size: var(--atlas-control-glyph);
+  flex: none;
+}
+@media (pointer: coarse), (max-width: 680px) {
+  :root { --atlas-control-target: 44px; }
+}
