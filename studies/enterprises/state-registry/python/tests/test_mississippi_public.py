@@ -1,0 +1,101 @@
+"""Check the bounded public workbook route fails closed and keeps scoped evidence."""
+
+import importlib.util
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from contextlib import closing
+from datetime import datetime
+from importlib import import_module
+from pathlib import Path
+from unittest.mock import patch
+
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+with patch.object(sys, "path", [str(TOOLS), *sys.path]):
+    public = import_module("mississippi_public")
+
+HEADER = (
+    "Business Id",
+    "Business Name",
+    "Profile Type",
+    "Domicile Type",
+    "Status",
+    "Formation Date",
+    "Address Line1",
+    "Registered Agent",
+)
+ROW = (101, "Example LLC", "Limited Liability Company", "Foreign", "Inactive", datetime(2024, 1, 12), "Omit address", "Omit person")
+
+
+class MississippiPublicTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.original = self.root / "workbook.raw"
+        self.target = self.root / "out"
+
+    def workbook(self, rows, header=HEADER):
+        if importlib.util.find_spec("openpyxl") is None:
+            self.skipTest("requires the public-report optional dependency")
+        from openpyxl import Workbook
+
+        workbook = Workbook()
+        workbook.active.append(header)
+        for row in rows:
+            workbook.active.append(row)
+        workbook.save(self.original)
+
+    def test_automatic_workbook_is_imported_and_contacts_are_dropped(self):
+        self.workbook([ROW])
+        contents = self.original.read_bytes()
+
+        def fake_download(workbook, _timeout, _executable, _proxy):
+            workbook.write_bytes(contents)
+            return [200]
+
+        with patch.object(public, "download", side_effect=fake_download) as method:
+            receipt = public.capture(self.target)
+        method.assert_called_once()
+        self.assertEqual(receipt["normalized_rows"], 1)
+        self.assertEqual(receipt["acquisition"], "official-public-export")
+        self.assertFalse(receipt["full_registry"])
+        self.assertFalse(receipt["cap_reached"])
+        self.assertEqual(sorted(p.name for p in self.target.iterdir()), ["evidence.json", "registry.sqlite"])
+        with closing(sqlite3.connect(self.target / "registry.sqlite")) as ledger:
+            raw = ledger.execute("SELECT payload FROM registry_record").fetchone()[0]
+        row = json.loads(raw)
+        self.assertEqual(row["registry_reported_formation_on"], "2024-01-12")
+        self.assertEqual(row["domicile"], "Foreign")
+        self.assertNotIn("Omit", raw)
+        self.assertNotIn("registry_filed_on", row)
+
+    def test_duplicate_ids_do_not_produce_a_snapshot(self):
+        self.workbook([ROW, ROW])
+        with self.assertRaisesRegex(ValueError, "did not reconcile"):
+            public.capture(self.target, existing=self.original)
+        self.assertFalse(self.target.exists())
+
+    def test_limit_stays_partial_or_rejects_excess(self):
+        self.workbook([ROW, (102, *ROW[1:])])
+        with patch.object(public, "PUBLIC_REPORT_LIMIT", 1), self.assertRaisesRegex(ValueError, "export cap"):
+            public.capture(self.target, existing=self.original)
+        self.assertFalse(self.target.exists())
+        with patch.object(public, "PUBLIC_REPORT_LIMIT", 2):
+            receipt = public.capture(self.target, existing=self.original)
+        self.assertTrue(receipt["cap_reached"])
+        self.assertFalse(receipt["full_registry"])
+
+    def test_html_error_is_not_a_workbook(self):
+        self.original.write_text("<html><p>Service Unavailable</p></html>")
+        with self.assertRaisesRegex(ValueError, "not an HTML/error response"):
+            public.capture(self.target, existing=self.original)
+        self.assertFalse(self.target.exists())
+
+    def test_formula_in_identity_projection_is_rejected(self):
+        self.workbook([(101, "=1+1", *ROW[2:])])
+        with self.assertRaisesRegex(ValueError, "Formula"):
+            public.capture(self.target, existing=self.original)
+        self.assertFalse(self.target.exists())

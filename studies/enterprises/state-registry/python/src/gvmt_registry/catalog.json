@@ -489,6 +489,25 @@
           "order": null,
           "numeric_key": false,
           "namespace": "registry"
+        },
+        {
+          "key": "public-capped",
+          "title": "Mississippi official capped Excel report",
+          "access": "csv",
+          "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+          "coverage": "At most 300,000 rows from the unfiltered public report; not evidence of all statewide records or filing history.",
+          "fields": {
+            "registry_identifier": "business_id",
+            "legal_name": "legal_name",
+            "entity_type": "entity_type",
+            "status": "status",
+            "domicile": "domicile",
+            "registry_reported_formation_on": "reported_formation_on"
+          },
+          "kind": "registration",
+          "order": null,
+          "numeric_key": false,
+          "namespace": "registry"
         }
       ]
     },

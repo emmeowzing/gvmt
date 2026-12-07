@@ -127,3 +127,20 @@ drops non-business fields and reconciles unique IDs to the agency count. The
 reported formation field does not assert where the entity was formed, especially
 for a foreign qualification. Retain raw exports outside Git, and replace rather
 than add the previously reviewed-day sample when reporting statewide coverage.
+
+### Capped Mississippi public workbook
+
+```sh
+python -m pip install '.[public-report]'
+python -m playwright install chromium
+python tools/mississippi_public.py /path/to/new-private-capture
+```
+
+The tool clicks the state's unfiltered Excel export exactly once. For an
+already acquired official workbook, add `--workbook /path/to/report.xlsx`.
+It accepts XLSX or XLS, rejects HTML error responses, verifies unique business
+IDs, and writes only the six-field SQLite projection and a checksum receipt.
+No raw workbook is retained by the automatic route. The 300,000 ceiling
+applies to the whole run. Even a cap-sized workbook remains partial: count
+new unique IDs against the separately reviewed one-day sample, not both totals.
+If the server fails or a workbook does not reconcile, no snapshot is published.
