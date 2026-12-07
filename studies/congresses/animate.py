@@ -5,7 +5,7 @@ import csv
 import re
 from collections import defaultdict
 from datetime import date
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -37,7 +37,7 @@ def term_start(number):
     return date(year, 3, 4) if number <= 73 else date(year, 1, 3)
 
 
-@lru_cache(maxsize=None)
+@cache
 def font(size, bold=False):
     family = font_manager.FontProperties(family="DejaVu Sans", weight="bold" if bold else "normal")
     return ImageFont.truetype(font_manager.findfont(family), size=size)
@@ -50,10 +50,7 @@ def date_text(day):
 def congress_rows():
     index = (ROOT / "INDEX.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| (\d+) \| \[PNG\]\((congress-\d{3}\.png)\) \|", index, re.M)
-    if not rows or any(
-        int(number) != i or filename != f"congress-{i:03d}.png"
-        for i, (number, filename) in enumerate(rows, 1)
-    ):
+    if not rows or any(int(number) != i or filename != f"congress-{i:03d}.png" for i, (number, filename) in enumerate(rows, 1)):
         raise ValueError("Expected consecutive Congress rows starting with Congress 1")
     return [(int(n), filename) for n, filename in rows]
 
@@ -115,7 +112,10 @@ def frame(number, source, events, total):
     draw.text((WIDTH - 35, footer + 21), f"{number} / {total}", anchor="ra", font=font(15, True), fill=ACCENT)
     left, right, track_y = 37, WIDTH - 37, footer + 67
     first, last = US_START, AS_OF
-    pos = lambda day: overview_x(day, first, last, left, right)
+
+    def pos(day):
+        return overview_x(day, first, last, left, right)
+
     draw.rounded_rectangle((left, track_y, right, track_y + 6), radius=3, fill=RULE)
     draw.rounded_rectangle((pos(term_start(1)), track_y, right, track_y + 6), radius=3, fill="#9badbf")
     a, b = pos(start), pos(min(end, AS_OF))
@@ -155,8 +155,7 @@ def main():
     if args.preview is not None:
         return
     delays = [DURATION_MS] * (len(frames) - 1) + [FINAL_DURATION_MS]
-    frames[0].save(args.out, save_all=True, append_images=frames[1:],
-                   duration=delays, loop=0, disposal=1)
+    frames[0].save(args.out, save_all=True, append_images=frames[1:], duration=delays, loop=0, disposal=1)
     with Image.open(args.out) as gif:
         assert gif.n_frames == len(frames) and gif.info["loop"] == 0
         for i, expected in enumerate(frames):
