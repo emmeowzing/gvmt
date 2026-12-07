@@ -30,6 +30,25 @@ def load_inputs(data, selected):
             r['party_code']=str(int(float(r['party_code']))) if r['party_code'] else ''
             terms[int(r['congress'])][r['person_id'],r['chamber']]=r
     current={r['bioguide_id'] for r in read(DATA/'federal/congress_current.csv')} if 119 in selected else set()
+def fixed_panel_legend(fig, ax, *, columns=1, empty=None):
+    """Keep every legend in the same below-axis slot across Congresses.
+
+    Figure-normalized coordinates make the location independent of data and
+    text widths. A blank gutter is reserved below each x-axis before drawing.
+    """
+    handles, labels = ax.get_legend_handles_labels()
+    bounds = ax.get_position()
+    center = (bounds.x0 + bounds.width / 2, bounds.y0 - .083)
+    if handles:
+        return fig.legend(
+            handles, labels, loc="center", bbox_to_anchor=center,
+            bbox_transform=fig.transFigure, ncols=columns, fontsize=8,
+            frameon=False, columnspacing=1.2,
+        )
+    if empty:
+        return fig.text(*center, empty, ha="center", va="center", fontsize=8)
+
+
 def build(c):
     raw=terms[c];canon={key:'bioguide:'+r['bioguide_id'] if r['bioguide_id'] else key[0] for key,r in raw.items()};groups=defaultdict(list)
     path=VOTES/f'votes-by-congress/congress-{c:03}.csv.gz'
@@ -39,7 +58,7 @@ def build(c):
             if key in raw:groups[r['chamber']].append((canon[key],r,raw[key]))
     fig,axes=plt.subplots(2,2,figsize=(12,8));fig.suptitle(f'Congress {c} | recorded voting patterns'+(' | current roster' if c==119 else ''),fontsize=17,y=.98)
     fig.text(.5,.935,'Which members vote similarly, and how much recorded ballot evidence supports the comparison?',ha='center',fontsize=10)
-    fig.subplots_adjust(left=.08,right=.97,bottom=.22,top=.84,hspace=.42,wspace=.28)
+    fig.subplots_adjust(left=.08,right=.97,bottom=.22,top=.84,hspace=.78,wspace=.28)
     result={'congress':c,'input_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'chambers':{}}
     for ci,ch in enumerate(['House','Senate']):
         rows=groups[ch];ids=sorted({p for p,r,t in rows if c!=119 or t['bioguide_id'] in current});events=sorted({r['event_id'] for p,r,t in rows});ip={p:i for i,p in enumerate(ids)};ep={e:i for i,e in enumerate(events)};X=np.full((len(ids),len(events)),np.nan);names={};conflicts=0
@@ -56,12 +75,14 @@ def build(c):
                 ncluster=min(3,len(np.unique(Z,axis=0)));labels=KMeans(n_clusters=ncluster,random_state=42,n_init=10).fit_predict(Z);pca=PCA(n_components=2,svd_solver='full');Y=pca.fit_transform(Z)
                 for k in range(ncluster):
                     m=labels==k;ax.scatter(Y[m,0],Y[m,1],s=14,alpha=.75,label=f'C{k+1}: {m.sum()}')
-                ax.legend(fontsize=8,loc='best');ax.set_xlabel(f'$\\mathrm{{PC}}_1$ ({pca.explained_variance_ratio_[0]:.1%} variance)');ax.set_ylabel(f'$\\mathrm{{PC}}_2$ ({pca.explained_variance_ratio_[1]:.1%})')
+                ax.set_xlabel(f'$\\mathrm{{PC}}_1$ ({pca.explained_variance_ratio_[0]:.1%} variance)');ax.set_ylabel(f'$\\mathrm{{PC}}_2$ ({pca.explained_variance_ratio_[1]:.1%})')
                 with open(OUT/f'congress-{c:03}-{ch.lower()}-clusters.csv','w',newline='') as f:
                     w=csv.writer(f);w.writerow(['person_id','name','cluster','pc1','pc2']);w.writerows((p,names[p],int(k)+1,float(y[0]),float(y[1])) for p,k,y in zip(kept,labels,Y))
         if not ncluster:ax.text(.5,.5,'Insufficient eligible members or variable ballots\nfor a two-dimensional cluster view',ha='center',va='center',transform=ax.transAxes,fontsize=9)
         ax.set_title(f'{ch}: exploratory K-means',fontsize=11);ax.grid(alpha=.15)
-        ax=axes[ci,1];ax.hist(observed,bins=min(20,max(1,len(set(observed)))),color='#447f95',edgecolor='white');ax.axvline(max(20,.5*len(events)),color='#a43c38',linestyle='--',label='Eligibility threshold');ax.set_title(f'{ch}: {len(ids)} members / {len(events)} roll calls',fontsize=11);ax.set_xlabel(r'Actual Yea/Nay ballots per member, $n_i$');ax.set_ylabel(r'Members, $N$');ax.legend(fontsize=8);ax.grid(axis='y',alpha=.15)
+        fixed_panel_legend(fig, ax, columns=3, empty='No clusters estimated')
+        ax=axes[ci,1];ax.hist(observed,bins=min(20,max(1,len(set(observed)))),color='#447f95',edgecolor='white');ax.axvline(max(20,.5*len(events)),color='#a43c38',linestyle='--',label='Eligibility threshold');ax.set_title(f'{ch}: {len(ids)} members / {len(events)} roll calls',fontsize=11);ax.set_xlabel(r'Actual Yea/Nay ballots per member, $n_i$');ax.set_ylabel(r'Members, $N$');ax.grid(axis='y',alpha=.15)
+        fixed_panel_legend(fig, ax)
         result['chambers'][ch]={'members':len(ids),'rollcalls':len(events),'eligible':int(keep.sum()),'clusters':ncluster,'canonical_conflicts':conflicts,'date_min':min((r['date'] for p,r,t in rows),default=None),'date_max':max((r['date'] for p,r,t in rows),default=None)}
     fig.text(.5,.035,'Actual Yea/Nay only; missing or paired votes are not No. Eligibility: ≥20 ballots and ≥50% of chamber roll calls.\nColumn-mean imputation, standardized votes, k≤3, seed 42. PCA is display only; chambers fitted separately.\nCluster colors have no party meaning. No modern left/right scale is imposed on historical parties.',ha='center',fontsize=8,linespacing=1.5)
     dest=OUT/f'congress-{c:03}.png';temp=OUT/f'congress-{c:03}.pending.png';fig.savefig(temp,dpi=110);plt.close(fig)

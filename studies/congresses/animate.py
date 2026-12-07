@@ -13,7 +13,7 @@ from matplotlib import font_manager
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-DURATION_MS = 500
+DURATION_MS = 1_000
 FINAL_DURATION_MS = 5_000
 WIDTH = 1060
 PLOT_WIDTH = 990
@@ -21,6 +21,7 @@ PLOT_TOP = 158
 PLOT_HEIGHT = 660
 HEIGHT = 940
 AS_OF = date(2026, 12, 7)
+US_START = date(1776, 1, 1)
 OUTPUT = ROOT / "congresses.gif"
 
 INK = "#142638"
@@ -113,14 +114,15 @@ def frame(number, source, events, total):
     draw.text((36, footer + 17), f"CONGRESSIONAL TERM  ·  {span}", font=font(19, True), fill=INK)
     draw.text((WIDTH - 35, footer + 21), f"{number} / {total}", anchor="ra", font=font(15, True), fill=ACCENT)
     left, right, track_y = 37, WIDTH - 37, footer + 67
-    first, last = term_start(1), term_start(total + 1)
+    first, last = US_START, AS_OF
     pos = lambda day: overview_x(day, first, last, left, right)
     draw.rounded_rectangle((left, track_y, right, track_y + 6), radius=3, fill=RULE)
-    a, b = pos(start), pos(end)
+    draw.rounded_rectangle((pos(term_start(1)), track_y, right, track_y + 6), radius=3, fill="#9badbf")
+    a, b = pos(start), pos(min(end, AS_OF))
     draw.rounded_rectangle((a, track_y - 5, b, track_y + 11), radius=3, fill=ACCENT)
     center = (a + b) // 2
     draw.polygon([(center - 4, track_y - 12), (center + 4, track_y - 12), (center, track_y - 7)], fill=ACCENT)
-    ticks = [first, *(date(year, 1, 1) for year in range(1825, last.year - 7, 25)), last]
+    ticks = [first, *(date(year, 1, 1) for year in range(1800, last.year - 7, 25)), last]
     for day in ticks:
         x = pos(day)
         draw.line((x, track_y + 9, x, track_y + 13), fill=MUTED, width=1)
