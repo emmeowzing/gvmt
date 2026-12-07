@@ -35,3 +35,14 @@ test("view can be shared safely; unsafe URL schemes are rejected",()=>{
   assert.equal(usableLink("javascript:alert(1)"),null);
   assert.equal(usableLink("https://www.sec.gov/"),"https://www.sec.gov/");
 });
+
+test("the civic overview is the default without changing explicit workspace links",()=>{
+  assert.equal(stateFromHash("",archive).tab,"overview");
+  assert.equal(stateFromHash("#tab=unknown",archive).tab,"overview");
+  const study=stateFromHash("#tab=studies&figure=court-history");
+  assert.equal(study.day,null);
+  assert.equal(new URLSearchParams(hashFromState(study).slice(1)).get("figure"),"court-history");
+  for(const tab of ["overview","studies","enterprises","sources"]){
+    assert.equal(stateFromHash("#tab="+tab,archive).tab,tab);
+  }
+});

@@ -2,6 +2,8 @@ import React,{lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
 import {buildPlot,framesOf,optionsOf} from "./gallery-plots.mjs";
 import {observed,usableLink} from "./model.mjs";
 import "./gallery.css";
+import PlotIcon from "./PlotIcon.jsx";
+import {followRanges} from "./playback-camera.mjs";
 import {attachPlotPinch} from "./plot-pinch.mjs";
 
 const Network=lazy(()=>import("./Network.jsx"));
@@ -32,26 +34,45 @@ function useJSON(path){
   return path===state.path?state:{body:null,error:false};
 }
 
-function NativePlot({model,title,reset}){
+function squareHeatmap(traces){
+  return traces.length>0&&traces.every(({type,x,y,z})=>type==="heatmap"
+    &&x?.length>1&&x.length===y?.length&&z?.length===y.length&&z.every(row=>row.length===x.length));
+}
+function matrixLayout(layout,traces){
+  const {x,y}=traces[0];
+  const style=(axis,values)=>({...axis,type:"category",categoryorder:"array",categoryarray:values,
+    constrain:"domain",automargin:true,nticks:Math.min(axis?.nticks??12,12),tickfont:{size:11}});
+  return {...layout,margin:{l:50,r:54,t:24,b:53},
+    xaxis:style(layout?.xaxis,x),
+    yaxis:{...style(layout?.yaxis,y),scaleanchor:"x",scaleratio:1}};
+}
+function NativePlot({model,title,reset,follow}){
   const slot=useRef(null);
   const [error,setError]=useState(false);
   const current=useRef(null);
+  const square=squareHeatmap(model.traces);
   useEffect(()=>{
     const el=slot.current;
     let active=true;
     getPlotly().then(p=>{
       if(!active)return;
       current.current=p; 
-      return p.react(el,model.traces,{
+      const traces=square?model.traces.map(trace=>trace.showscale===false?trace:{
+        ...trace,colorbar:{...trace.colorbar,thickness:11,x:1.02,xpad:4,ypad:4,tickfont:{size:10},
+          title:{...trace.colorbar?.title,side:"right",font:{size:10}}},
+      }):model.traces;
+      const axes=follow&&!square?followRanges(traces,model.layout??{},el._fullLayout,
+        matchMedia("(prefers-reduced-motion: reduce)").matches):{};
+      return p.react(el,traces,{
         margin:{l:57,r:20,t:24,b:57},paper_bgcolor:"#fff",plot_bgcolor:"#fff",
         font:{family:"EB Garamond, Georgia, serif",size:15,color:"#25172f"},
         legend:{orientation:"h",y:-.22},hovermode:"closest",barmode:"group",
-        autosize:true,uirevision:reset,...model.layout,
+        autosize:true,uirevision:reset,...(square?matrixLayout(model.layout,traces):model.layout),...axes,
       },{responsive:true,displaylogo:false,scrollZoom:false,
         modeBarButtonsToRemove:["toImage","select2d","lasso2d"]});
     }).catch(()=>active&&setError(true));
     return()=>{active=false;};
-  },[model,reset]);
+  },[model,reset,square,follow]);
   useEffect(()=>{
     const el=slot.current;
     const detach=attachPlotPinch(el,()=>current.current);
@@ -59,13 +80,13 @@ function NativePlot({model,title,reset}){
   },[]);
   return <>
     {error&&<p role="status">The graphic could not render. The normalized source remains available.</p>}
-    <div ref={slot} className="native-plot" role="img" aria-label={title+" data plot"} data-testid="native-study-plot"/>
+    <div ref={slot} className={square?"native-plot native-plot-square":"native-plot"} role="img" aria-label={title+" data plot"} data-testid="native-study-plot"/>
   </>;
 }
-function FigureModel({model,title,reset}){
+function FigureModel({model,title,reset,follow}){
   if(!model)return <p className="hint" role="status">Loading the archived observation…</p>;
   return <>
-    {model.traces.some(t=>t.x?.length||t.y?.length)?<NativePlot model={model} title={title} reset={reset}/>:
+    {model.traces.some(t=>t.x?.length||t.y?.length)?<NativePlot model={model} title={title} reset={reset} follow={follow}/>:
       <p className="hint" role="status">No matching measured observations.</p>}
     {model.note&&<p className="hint">{model.note}</p>}
     {model.details&&<p className="hint">{model.details}</p>}
@@ -85,7 +106,7 @@ function FigureModel({model,title,reset}){
     {model.upstream&&<p><a href={usableLink(model.upstream)} target="_blank" rel="noopener noreferrer">Pinned committee inputs</a></p>}
   </>;
 }
-function EnterpriseFrame({day}){
+function EnterpriseFrame({day,follow}){
   const {body:archive,error}=useJSON(base+"data/archive.json");
   const [selected,select]=useState("");
   const view=useMemo(()=>archive?observed(archive,day):null,[archive,day]);
@@ -93,21 +114,22 @@ function EnterpriseFrame({day}){
   if(error)return <p role="status">The documented enterprise layer could not load.</p>;
   if(!archive||!view)return <p role="status" className="hint">Loading dated enterprise records…</p>;
   return <><Suspense fallback={<p role="status" className="hint">Loading native Plotly graph…</p>}>
-    <Network data={archive} view={view} day={day} selected={selected} onSelect={select} showNames/>
+    <Network data={archive} view={view} day={day} selected={selected} onSelect={select} showNames follow={follow}/>
   </Suspense>
   <p className="hint">{view.nodes.length} named nodes with documented records by this frame. The full Enterprises workspace includes an evidence sidebar and separate source-population lanes.</p>
   {current&&<p><strong>{current.name}</strong>{" "}
     {usableLink(current.source_url)&&<a href={usableLink(current.source_url)} target="_blank" rel="noopener noreferrer">Original enterprise evidence</a>}</p>}
   </>;
 }
-function Controls({frames,index,jump,play,playing}){
+function Controls({frames,index,jump,play,playing,follow,setFollow}){
   if(frames.length<2)return null;
   const current=frames[index];
   return <>
     <div className="gallery-controls" aria-label="Observation playback controls">
-      <button className="action" onClick={play}>{playing?"Pause":"Play observations"}</button>
-      <button className="quiet" onClick={()=>jump(index-1)} disabled={index===0}>Previous observation</button>
-      <button className="quiet" onClick={()=>jump(index+1)} disabled={index===frames.length-1}>Next observation</button>
+      <PlotIcon className="action" name={playing?"pause":"play"} label={playing?"Pause":"Play observations"} onClick={play}/>
+      <PlotIcon name="back" label="Previous observation" onClick={()=>jump(index-1)} disabled={index===0}/>
+      <PlotIcon name="forward" label="Next observation" onClick={()=>jump(index+1)} disabled={index===frames.length-1}/>
+      {setFollow&&<label><input type="checkbox" checked={follow} onChange={e=>setFollow(e.target.checked)}/> Auto-fit during playback</label>}
       <output className="hint">Observation {index+1} of {frames.length.toLocaleString("en-US")}</output>
     </div>
     <label className="gallery-range"><span>Recorded observation <strong>{current}</strong></span>
@@ -120,7 +142,7 @@ function Controls({frames,index,jump,play,playing}){
 function PlotExplorer({spec,figure}){
   const frames=useMemo(()=>framesOf(spec),[spec]);
   const [index,setIndex]=useState(Math.max(0,frames.length-1)),[playing,setPlaying]=useState(false),[option,setOption]=useState("");
-  const [disabled,setDisabled]=useState([]);
+  const [disabled,setDisabled]=useState([]),[follow,setFollow]=useState(true);
   const options=optionsOf(spec,index);
   const selected=options.includes(option)?option:options[0];
   const current=frames[index];
@@ -148,10 +170,10 @@ function PlotExplorer({spec,figure}){
         {spec.columns.map((col,i)=><label key={col}><input type="checkbox" checked={!disabled.includes(i)}
           onChange={()=>setDisabled(v=>v.includes(i)?v.filter(k=>k!==i):[...v,i])}/>{col}</label>)}</fieldset>}
     </div>
-    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing}/>
+    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:setFollow}/>
     <div className="plot-screen">
       {error?<p role="status">The selected term could not load.</p>:spec.kind==="network"?
-        <EnterpriseFrame day={current??spec.frames[0]}/>:<FigureModel model={computed} title={figure.title} reset={selected}/>}
+        <EnterpriseFrame day={current??spec.frames[0]} follow={playing&&follow}/>:<FigureModel model={computed} title={figure.title} reset={selected} follow={playing&&follow}/>}
     </div>
     <figcaption>{figure.caption}</figcaption>
   </figure>;
@@ -167,24 +189,61 @@ function PlotEntry({figure,onSwitch}){
     <p><a href={usableLink(figure.source)} target="_blank" rel="noopener noreferrer">Original study evidence</a></p>
   </article>;
 }
-export default function Gallery(){
+function GridCard({figure,onSwitch}){
+  const slot=useRef(null);
+  const [visible,setVisible]=useState(false);
+  const [height,setHeight]=useState(0);
+  useEffect(()=>{
+    const element=slot.current;
+    if(!("IntersectionObserver" in window)){
+      setVisible(true);
+      return;
+    }
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting){
+        const rendered=element.firstElementChild;
+        if(rendered?.classList.contains("gallery-panel"))setHeight(rendered.getBoundingClientRect().height);
+      }
+      setVisible(entry.isIntersecting);
+    },{rootMargin:"240px 0px"});
+    observer.observe(element);
+    return()=>observer.disconnect();
+  },[]);
+  return <div ref={slot} className="gallery-grid-slot" style={{minHeight:height||undefined}}>
+    {visible||!figure.data?<PlotEntry figure={figure} onSwitch={onSwitch}/>:
+      <article className="gallery-grid-placeholder" aria-label={figure.title}>
+        <p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>
+        <p className="hint">Plot loads as you scroll.</p>
+      </article>}
+  </div>;
+}
+const groupPrefix="all:";
+export default function Gallery({initialFigure}={}){
   const {body:manifest,error}=useJSON(galleryPath("index.json"));
-  const [id,setId]=useState(null);
+  const [id,setId]=useState(()=>initialFigure??new URLSearchParams(location.hash.slice(1)).get("figure"));
   if(error||(manifest&&manifest.version!==2))return <p className="hint" role="status">The native study register is unavailable. Research source links remain below.</p>;
   if(!manifest)return <p className="hint" role="status">Loading the study register…</p>;
-  const figure=manifest.figures.find(record=>record.id===id)||manifest.figures[0];
   const groups=Map.groupBy(manifest.figures,record=>record.group);
+  const group=id?.startsWith(groupPrefix)?id.slice(groupPrefix.length):null;
+  const selection=groups.get(group);
+  const figure=manifest.figures.find(record=>record.id===id)||manifest.figures.find(record=>record.id==="congresses")||manifest.figures[0];
   const native=manifest.figures.filter(record=>record.data).length;
   return <section className="gallery" aria-labelledby="figures-heading">
     <h2 id="figures-heading">Explore the figures</h2>
     <p>Explore documented records in the browser. The chart updates from the study’s data, not a saved image or video.</p>
     <label className="figure-selection">Study figure
-      <select value={figure.id} onChange={e=>setId(e.target.value)}>
+      <select value={selection?id:figure.id} onChange={e=>setId(e.target.value)}>
         {[...groups].map(([group,list])=><optgroup key={group} label={group}>
+          <option value={groupPrefix+group}>All {group} plots</option>
           {list.map(f=><option key={f.id} value={f.id}>{f.title}{!f.data?" (source only)":""}</option>)}</optgroup>)}
       </select>
     </label>
     <p className="gallery-count hint">{native} native views in {groups.size} study groups. Playback starts only when requested.</p>
-    <PlotEntry key={figure.id} figure={figure} onSwitch={setId}/>
+    {selection?<section aria-label={"All "+group+" plots"}>
+      <p className="hint">{selection.length} figures. Charts load as you scroll; source-only figures are labeled.</p>
+      <div className="gallery-grid">
+        {selection.map(item=><GridCard key={item.id} figure={item} onSwitch={setId}/>)}
+      </div>
+    </section>:<PlotEntry key={figure.id} figure={figure} onSwitch={setId}/>}
   </section>;
 }

@@ -1,11 +1,12 @@
 import {expect,test} from "@playwright/test";
 import {readFileSync} from "node:fs";
 const archive=JSON.parse(readFileSync(new URL("../public/data/archive.json",import.meta.url)));
-test("log-radius legend uses calibrated examples, three stroke colors, and a dashed loss",async({page})=>{
+test("ring legend shares calibration, scaling options, colors and dashed losses",async({page})=>{
   await page.goto("/#tab=enterprises&day="+archive.cutoff);
-  const guide=page.getByRole("region",{name:"Log-scale financial ring guide"});
+  const guide=page.getByRole("region",{name:"Financial ring guide"});
   await expect(guide.getByRole("heading",{name:"Financial ring sizes"})).toBeVisible();
-  await expect(guide.getByText("Log-scaled radius · fixed across dates")).toBeVisible();
+  await expect(guide.getByLabel("Radius scale")).toHaveValue("sqrt");
+  await expect(guide.getByText(/Example diameters follow/)).toBeVisible();
   await expect(guide.getByRole("list",{name:"Revenue reference sizes"})).toContainText("$100B");
   await expect(guide.getByRole("list",{name:"Net income reference sizes"})).toContainText("$100M");
   await expect(guide.getByRole("list",{name:"Dated P/E reference sizes"})).toContainText("30×");
@@ -13,17 +14,28 @@ test("log-radius legend uses calibrated examples, three stroke colors, and a das
   const colors=async()=>await page.getByTestId("network-plot").evaluate(el=>Array.from(new Set((el.layout?.shapes??[])
     .map(s=>s.line.color.toLowerCase()))).sort());
   await expect.poll(colors).toEqual(["#315d78","#49633f","#634079"]);
-  const examples=await guide.locator("circle").evaluateAll(circles=>circles.map(c=>c.getAttribute("r")));
+  const radii=()=>guide.locator("circle").evaluateAll(circles=>circles.map(c=>Number(c.getAttribute("r"))));
+  await expect.poll(async()=>(await radii())[0]).toBeGreaterThan(0);
+  const examples=await radii();
   await page.locator("#date").fill("2023-02-03");
   await expect.poll(async()=>await page.getByTestId("network-plot").evaluate(el=>
     (el.layout?.shapes??[]).some(s=>s.line.color.toLowerCase()==="#49633f"&&s.line.dash==="dash"))).toBe(true);
-  expect(await guide.locator("circle").evaluateAll(circles=>circles.map(c=>c.getAttribute("r")))).toEqual(examples);
+  expect(await radii()).toEqual(examples);
+  const graph=page.getByTestId("network-plot");
+  const shapeWidth=()=>graph.evaluate(el=>el.layout.shapes.find(s=>s.line.color.toLowerCase()==="#315d78").x1-
+    el.layout.shapes.find(s=>s.line.color.toLowerCase()==="#315d78").x0);
+  const sqrtWidth=await shapeWidth();
+  await guide.getByLabel("Radius scale").selectOption("linear");
+  await expect.poll(shapeWidth).toBeLessThan(sqrtWidth);
+  await expect.poll(async()=>(await radii())[0]).toBeLessThan(examples[0]);
+  await guide.getByLabel("Radius scale").selectOption("log");
+  await expect.poll(async()=>(await radii())[0]).toBeGreaterThan(examples[0]);
   await page.locator("#date").fill("1776-01-01");
   await expect.poll(colors).toEqual([]);
 });
 
 test("issuer roster surfaces documented history without inventing P/E", async ({page}) => {
-  await page.goto("/");
+  await page.goto("/#tab=enterprises");
   await expect(page.getByRole("banner").getByRole("link",{name:"Repository",exact:true})).toHaveCount(0);
   await expect(page.getByRole("contentinfo").getByRole("link",{name:"Government on GitHub"})).toHaveAttribute("href",/lavenvale\/government/);
   await page.getByRole("button",{name:"Open issuer index"}).click();

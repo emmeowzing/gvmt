@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState} from "react";
 import {financial,valuation} from "./model.mjs";
 import {RING_METRICS,ringMaximum,ringRadius} from "./rings.mjs";
 
+import PlotIcon from "./PlotIcon.jsx";
+import {followNetwork} from "./playback-camera.mjs";
 import {attachPlotPinch} from "./plot-pinch.mjs";
 
 let plotly;
@@ -27,9 +29,11 @@ function chartColors(el){
     ring:Object.fromEntries(RING_METRICS.map(metric=>[metric.id,token("--chart-"+metric.id)]))};
 }
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
-export default function Network({data,view,day,selected,onSelect,showNames}){
+export default function Network({data,view,day,selected,onSelect,showNames,ringScale="sqrt",onPlotScale,follow=false}){
   const host=useRef(null),select=useRef(onSelect),ready=useRef(null),[error,setError]=useState(null);
   select.current=onSelect;
+  const reportScale=useRef(onPlotScale);
+  reportScale.current=onPlotScale;
   useEffect(()=>{
     const el=host.current;
     if(!el)return;
@@ -40,7 +44,13 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
       return P.newPlot(el,[],{},{responsive:true,displaylogo:false}).then(()=>{if(alive){
         ready.current=P;
         el.on("plotly_click",click);
-        el.on("plotly_afterplot",()=>requestAnimationFrame(()=>{if(alive)cullLabels(el);}));
+        el.on("plotly_afterplot",()=>requestAnimationFrame(()=>{
+          if(!alive)return;
+          cullLabels(el);
+          const axis=el._fullLayout?.xaxis;
+          const pixelsPerUnit=axis?Math.abs(axis._length/(axis.range[1]-axis.range[0])):0;
+          if(Number.isFinite(pixelsPerUnit)&&pixelsPerUnit>0)reportScale.current?.(pixelsPerUnit);
+        }));
       }else P.purge(el);});
     }).catch(e=>alive&&setError(e.message));
     return()=>{alive=false;ready.current=null;detach();el.dispatchEvent(new Event("gvmt-cleanup"));};
@@ -69,7 +79,7 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
         const amounts={revenue:f?.revenue,profit:f?.profit,pe:p?.pe_ratio};
         for(const metric of RING_METRICS){
           const value=amounts[metric.id];
-          const r=ringRadius(value,ringMaximum(data.scale,metric),metric);
+          const r=ringRadius(value,ringMaximum(data.scale,metric),metric,ringScale);
           if(r!==null)shape.push({type:"circle",x0:n.x-r,x1:n.x+r,y0:n.y-r,y1:n.y+r,
             line:{color:color.ring[metric.id],width:1,dash:metric.id==="profit"&&+value<0?"dash":"solid"},layer:"below"});
         }
@@ -86,17 +96,19 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
       }
       const xs=data.nodes.map(v=>v.x),ys=data.nodes.map(v=>v.y);
       const xr=[Math.min(...xs)-4,Math.max(...xs)+4],yr=[Math.min(...ys)-3,Math.max(...ys)+3];
+      const camera=follow?followNetwork(view.nodes,shape,el._fullLayout,
+        matchMedia("(prefers-reduced-motion: reduce)").matches):{};
       return P.react(el,traces,{uirevision:"fixed-lineage-layout",showlegend:false,dragmode:"pan",hovermode:"closest",
         paper_bgcolor:color.paper,plot_bgcolor:color.paper,margin:{l:4,r:4,t:28,b:0},
-        xaxis:{visible:false,range:xr},yaxis:{visible:false,range:yr,scaleanchor:"x",scaleratio:1},shapes:shape,
+        xaxis:{visible:false,range:xr,...camera.xaxis},yaxis:{visible:false,range:yr,scaleanchor:"x",scaleratio:1,...camera.yaxis},shapes:shape,
         annotations:view.nodes.length?[]:[{xref:"paper",yref:"paper",x:.5,y:.5,text:"No matching named records at this date",showarrow:false,font:{color:color.muted,size:16}}]},
         {responsive:true,scrollZoom:true,displaylogo:false,modeBarButtonsToRemove:["select2d","lasso2d","zoomIn2d","zoomOut2d","toImage","autoScale2d"]}).then(()=>requestAnimationFrame(()=>{if(alive)cullLabels(el);}));
     }).catch(e=>alive&&setError(e.message));
     return()=>{alive=false;};
-  },[data,view,day,selected,showNames]);
+  },[data,view,day,selected,showNames,ringScale,follow]);
   function fit(){loadPlotly().then(P=>host.current&&P.relayout(host.current,{"xaxis.autorange":true,"yaxis.autorange":true})).catch(e=>setError(e.message));}
   return <div className="plot-shell">
-    <div className="plot-tools"><button className="quiet" onClick={fit}>Fit graph</button><span>Drag to pan · Scroll or pinch to zoom</span></div>
+    <div className="plot-tools"><PlotIcon name="fit" label="Fit graph" onClick={fit}/><span>Drag to pan · Scroll or pinch to zoom</span></div>
     {error&&<p role="status">The plot could not load. Use the enterprise directory to read the same records.</p>}
     <div ref={host} className="plot" data-testid="network-plot" aria-label="Interactive enterprise relationship graph. The directory provides equivalent selection."/>
   </div>;

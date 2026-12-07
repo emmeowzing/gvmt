@@ -1,20 +1,29 @@
 import React from "react";
-import {RING_METRICS,ringLabel,ringMaximum,ringRadius} from "./rings.mjs";
+import {RADIUS_SCALES,RING_METRICS,ringLabel,ringMaximum,ringRadius} from "./rings.mjs";
 
-const DISPLAY_SCALE=21/.53;
-function RingExample({value,cap,metric}){
-  const r=ringRadius(value,cap,metric)*DISPLAY_SCALE;
+import "./ring-guide-zoom.css";
+const capMultiplier=new Intl.NumberFormat("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+function RingExample({value,cap,metric,pixelsPerUnit,mode}){
+  const r=ringRadius(value,cap,metric,mode)*(pixelsPerUnit??0);
   return <li>
-    <svg viewBox="0 0 46 45" aria-hidden="true">
-      <circle cx="23" cy="22.5" r={r} fill="none" stroke="currentColor"
+    <svg className="actual-scale-ring" aria-hidden="true">
+      <circle cx="50%" cy="50%" r={r} fill="none" stroke="currentColor"
         strokeWidth="1.7" strokeDasharray={metric.id==="profit"&&value<0?"3.5 2.5":undefined}/>
     </svg>
     <span>{ringLabel(value,metric)}</span>
+    {pixelsPerUnit&&<small className="ring-diameter">{(2*r).toFixed(1)} px</small>}
   </li>;
 }
-export default function RingGuide({scale}){
-  return <section className="ring-guide" aria-label="Log-scale financial ring guide">
-    <div className="ring-guide-head"><h3>Financial ring sizes</h3><p className="hint">Log-scaled radius · fixed across dates</p></div>
+export default function RingGuide({scale,pixelsPerUnit,mode,setMode}){
+  return <section className="ring-guide" aria-label="Financial ring guide">
+    <div className="ring-guide-head"><h3>Financial ring sizes</h3>
+      <label className="ring-scale-select">Radius scale
+        <select value={mode} onChange={event=>setMode(event.target.value)}>
+          {RADIUS_SCALES.map(option=><option key={option.id} value={option.id}>{option.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <p className="hint">Example diameters follow the graph zoom. Large examples may extend beyond their swatches.</p>
     <div className="ring-guide-grid">
       {RING_METRICS.map(metric=>{
         const cap=ringMaximum(scale,metric);
@@ -25,8 +34,8 @@ export default function RingGuide({scale}){
         return <div key={metric.id} className={"ring-guide-row ring-"+metric.id}>
           <h4>{metric.title} <span>· {metric.band} ring</span></h4>
           {valid?<><ul aria-label={metric.title+" reference sizes"}>{unique.map(value=>
-            <RingExample key={value} value={value} cap={cap} metric={metric}/>)}</ul>
-            <p className="hint">Archive maximum magnitude: {ringLabel(cap,metric)}.</p></>:
+            <RingExample key={value} value={value} cap={cap} metric={metric} pixelsPerUnit={pixelsPerUnit} mode={mode}/>)}</ul>
+            <p className="hint">Archive maximum magnitude: {metric.id==="pe"?capMultiplier.format(cap)+"×":ringLabel(cap,metric)}.</p></>:
             <p className="hint">No archive scale is available.</p>}
         </div>;
       })}

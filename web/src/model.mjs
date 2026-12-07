@@ -50,12 +50,16 @@ export function moveDate(day, interval, archive){
 export function stateFromHash(hash, bounds){
   const p=new URLSearchParams(hash.replace(/^#/,""));
   const wanted=p.get("tab");
-  return {tab:["enterprises","studies","sources"].includes(wanted)?wanted:"enterprises",
-    day:clampDay(p.get("day"),bounds),selected:p.get("entity")||"",query:p.get("q")||"",
-    scope:p.get("scope")==="connected"?"connected":"all", cadence:p.get("cadence")==="year"?"year":"month"};
+  return {tab:["overview","enterprises","studies","sources"].includes(wanted)?wanted:"overview",
+    day:bounds?clampDay(p.get("day"),bounds):p.get("day"),selected:p.get("entity")||"",query:p.get("q")||"",
+    scope:p.get("scope")==="connected"?"connected":"all", cadence:p.get("cadence")==="year"?"year":"month",
+    ...(wanted==="studies"&&p.get("figure")?{figure:p.get("figure")}:{})};
 }
 export function hashFromState(state){
-  const p=new URLSearchParams({tab:state.tab,day:state.day,cadence:state.cadence});
+  const p=new URLSearchParams({tab:state.tab});
+  if(state.day)p.set("day",state.day);
+  p.set("cadence",state.cadence);
+  if(state.tab==="studies"&&state.figure)p.set("figure",state.figure);
   if(state.selected)p.set("entity",state.selected);
   if(state.query)p.set("q",state.query);
   if(state.scope!=="all")p.set("scope",state.scope);

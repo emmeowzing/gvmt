@@ -7,7 +7,7 @@ import {financial,valuation} from "../src/model.mjs";
 const archive=JSON.parse(readFileSync(new URL("../public/data/archive.json",import.meta.url)));
 const [revenue,profit,pe]=RING_METRICS;
 
-test("ring radius uses fixed archive-wide log1p, with diminishing size changes",()=>{
+test("default sqrt and optional linear and log use consistent archive bounds",()=>{
   const maximum=ringMaximum(archive.scale,revenue);
   assert.equal(ringRadius(0,maximum,revenue),revenue.min);
   assert.equal(ringRadius(maximum,maximum,revenue),revenue.max);
@@ -15,6 +15,12 @@ test("ring radius uses fixed archive-wide log1p, with diminishing size changes",
   const c=ringRadius(1e11,maximum,revenue),d=ringRadius(1.01e11,maximum,revenue);
   assert.ok(b-a>d-c && d>c && c>b && b>a);
   assert.equal(ringRadius(1e9,maximum,revenue),a);
+  const quarter=maximum/4, band=revenue.max-revenue.min;
+  assert.equal(ringRadius(quarter,maximum,revenue,"sqrt"),revenue.min+.5*band);
+  assert.equal(ringRadius(quarter,maximum,revenue,"linear"),revenue.min+.25*band);
+  assert.ok(ringRadius(quarter,maximum,revenue,"log")>ringRadius(quarter,maximum,revenue,"linear"));
+  for (const scale of ["linear","sqrt","log"])
+    assert.equal(ringRadius(maximum,maximum,revenue,scale),revenue.max);
   assert.equal(ringLabel(100e9,revenue),"$100B");
   assert.equal(ringLabel(30,pe),"30×");
 });
