@@ -30,8 +30,8 @@ BDS_FILES = {
 }
 COLUMNS = ["series", "year", "geography", "geography_id", "firms", "precision", "status"]
 COLORS = {
-    "canvas": "#F8F4FC", "ink": "#25172F", "muted": "#634079", "primary": "#76508F",
-    "lavender": "#A78BCA", "soft": "#EEE5F6", "sage_ink": "#49633F", "sage": "#879B7A",
+    "canvas": "#FFFFFF", "ink": "#20262C", "muted": "#525F69", "primary": "#345A71",
+    "lavender": "#74828D", "soft": "#E4E8EA", "sage_ink": "#48695C", "sage": "#89969B",
 }
 
 

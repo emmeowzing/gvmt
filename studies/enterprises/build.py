@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 from collections import defaultdict
 from datetime import date, timedelta
 from itertools import combinations
@@ -20,22 +22,24 @@ from matplotlib.transforms import Bbox
 import networkx as nx
 from PIL import Image
 
-from model import ComparableTotals, load_companies, load_filings, load_transactions
+from model import Company, ComparableTotals, load_companies, load_filings, load_transactions
 
 ROOT = Path(__file__).resolve().parent
 AS_OF = date(2026, 12, 7)
 US_START = date(1776, 1, 1)
 PALETTE = {
-    "bg": "#F8F4FC", "ink": "#25172F", "muted": "#634079", "primary": "#76508F",
-    "lavender": "#A78BCA", "soft": "#EEE5F6", "sage": "#49633F", "edge": "#879B7A",
+    "bg": "#FFFFFF", "ink": "#20262C", "muted": "#525F69", "primary": "#345A71",
+    "lavender": "#74828D", "soft": "#E4E8EA", "sage": "#48695C", "edge": "#89969B",
 }
 LABEL_PT = 10.5
 RING_MAX = .53
+MOVE_MAX = .36
 TX_STYLES = {
     "merger": ("-", PALETTE["primary"]), "acquisition": ("-", PALETTE["edge"]),
     "assets": (":", PALETTE["primary"]), "reorganization": ("--", PALETTE["primary"]),
     "spin-off": ("--", PALETTE["edge"]), "predecessor": ("--", PALETTE["primary"]),
-    "formation": ("--", PALETTE["primary"]),
+    "formation": ("--", PALETTE["primary"]), "trust-breakup": ("--", PALETTE["primary"]),
+    "trust-distribution": ("--", PALETTE["primary"]), "trust-divestiture": ("--", PALETTE["primary"]), "divestiture": ("--", PALETTE["edge"]),
 }
 RINGS = (("P/E · dated price ÷ annual diluted EPS", "primary", "-"),
          ("Revenue · reported USD", "lavender", "-"),
@@ -53,6 +57,22 @@ def thesis_font():
 def raw_data(root):
     companies = {v.company_id: v for v in load_companies(root / "transactions/entities.csv")}
     txs = load_transactions(root / "transactions/events.csv")
+    history = defaultdict(list)
+    for historical_path in [root / "transactions/historical-entities.csv",root / "transactions/formation-and-breakups.csv",root / "transactions/closure-events.csv"]:
+        if not historical_path.exists():
+            continue
+        with historical_path.open(newline="",encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                when=date.fromisoformat(row["date"])
+                if not US_START <= when <= AS_OF or not row["source_url"].startswith("https://"):
+                    raise ValueError(f"Invalid historical reference: {row}")
+                company=Company(**{k:row[k] for k in ("company_id","name","state","state_basis","source_url")})
+                companies.setdefault(company.company_id,company)
+                history[company.company_id].append((when,row["event"],row["source_url"]))
+    for additional in [root / "transactions/historical-relationships.csv",root / "transactions/trust-relationships.csv"]:
+        if additional.exists():
+            txs += load_transactions(additional)
+    txs.sort(key=lambda v:(v.date,v.source_id,v.target_id,v.kind))
     filings = load_filings(root / "financials/observations.csv")
     graph = nx.MultiDiGraph()
     graph.add_nodes_from(sorted(companies))
@@ -64,7 +84,9 @@ def raw_data(root):
     unknown = {f.company_id for f in filings} - companies.keys()
     if unknown:
         raise ValueError(f"Financial observations lack entity records: {sorted(unknown)}")
-    return companies, txs, [f for f in filings if f.as_of <= AS_OF], graph
+    for node, refs in history.items():
+        graph.nodes[node]["dated_history"] = json.dumps([(when.isoformat(),event,url) for when,event,url in sorted(refs)])
+    return companies, txs, [f for f in filings if f.as_of <= AS_OF], graph, history
 
 
 def xy(radius, angle):
@@ -76,8 +98,9 @@ def make_layout(graph, scores):
     undirected = nx.Graph(graph)
     ranked = sorted((i for i in graph if scores.get(i, 0) > 0), key=lambda i: (-scores[i], i))
     anchors = ranked[:8]
+    solo = {i for i in graph if undirected.degree[i] == 0 and i not in anchors}
     for component in sorted(nx.connected_components(undirected), key=lambda c: min(c)):
-        if not set(anchors) & component:
+        if not set(anchors) & component and not component <= solo:
             anchors.append(min(component, key=lambda n: (-undirected.degree[n], n)))
     if not anchors:
         raise ValueError("No graph anchors")
@@ -90,7 +113,7 @@ def make_layout(graph, scores):
     pos, groups = {}, defaultdict(list)
     walks = {a: nx.single_source_shortest_path_length(undirected, a) for a in anchors}
     for node in sorted(graph):
-        if node in theta:
+        if node in theta or node in solo:
             continue
         candidates = [(walks[a][node], i, a) for i, a in enumerate(anchors) if node in walks[a]]
         distance, _, anchor = min(candidates)
@@ -101,11 +124,17 @@ def make_layout(graph, scores):
             radius += .16
         pos[anchor] = xy(radius, theta[anchor])
         members = sorted(groups[anchor], key=lambda item: (item[0], -undirected.degree[item[1]], item[1]))
+        width = max(3,min(6, math.ceil(math.sqrt(len(members)))))
         for offset, (depth, node) in enumerate(members):
-            layer, column = divmod(offset, 3)
-            slot = [0, -0.29, .29][column] * step
+            layer, column = divmod(offset, width)
+            slot = (column/(width-1)-.5)*.82*step
             radius = (5.7 + 1.62 * layer + .18 * column + .26 * (depth - 1)) if rank < 8 else 7.5 + 1.4 * layer + .18 * column
             pos[node] = xy(radius, theta[anchor] + slot)
+    for i, node in enumerate(sorted(solo)):
+        points_per_ring=22
+        tier, offset=divmod(i, points_per_ring)
+        width=min(points_per_ring,len(solo)-tier*points_per_ring)
+        pos[node]=xy(10.7+1.9*tier,2*math.pi*(offset+.45)/width)
     return pos, set(anchors)
 
 
@@ -132,7 +161,7 @@ def asof_metrics(filings, day, overview=False):
     return fiscal, quotes
 
 
-def place_labels(fig, ax, positions, companies):
+def place_labels(fig, ax, positions, companies, mobile):
     """Measure rendered rectangles once; retain only provably disjoint placements."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
@@ -140,7 +169,7 @@ def place_labels(fig, ax, positions, companies):
     trans = ax.transData
     occupied = []
     for name, (x, y) in positions.items():
-        r = RING_MAX
+        r = (RING_MAX + MOVE_MAX) if name in mobile else .12
         corners = trans.transform([(x-r, y-r), (x+r, y+r)])
         occupied.append(Bbox(corners).expanded(1.05, 1.05))
     label_at = {}
@@ -152,14 +181,16 @@ def place_labels(fig, ax, positions, companies):
         best = None
         # Prefer text below the dot, then to its flanks, then outward around it.
         dirs = [-math.pi/2, math.pi/2, 0, math.pi, -math.pi/4, -3*math.pi/4, math.pi/4, 3*math.pi/4]
-        for stretch in (.74, .94, 1.22, 1.60, 2.08, 2.65, 3.2):
+        dirs += [i*math.pi/12 for i in range(24)]
+        for stretch in (.74, .94, 1.22, 1.60, 2.08, 2.65, 3.2, 3.8, 4.5, 5.35, 6.25):
             for angle in dirs:
                 dx, dy = xy(stretch, angle)
                 horizontal = "center" if abs(dx) < .02 else ("left" if dx > 0 else "right")
                 artist.set_ha(horizontal)
                 artist.set_position((x+dx, y+dy))
                 actual = artist.get_window_extent(renderer)
-                box = Bbox.from_extents(actual.x0-5, actual.y0-3, actual.x1+5, actual.y1+3)
+                drift = abs(trans.transform((x + MOVE_MAX,y))[0]-trans.transform((x,y))[0]) if name in mobile else 0
+                box = Bbox.from_extents(actual.x0-5-drift, actual.y0-3-drift, actual.x1+5+drift, actual.y1+3+drift)
                 if all(fig_space.contains(*point) for point in box.get_points()) and not any(
                     box.overlaps(old) for old in occupied
                 ):
@@ -200,47 +231,93 @@ def plot_bounds(pos):
     return (min(x)-4.25, max(x)+4.25), (min(y)-2.9, max(y)+2.9)
 
 
-def make_figure(pos, companies, anchors):
+def make_figure(pos, companies, anchors, mobile):
     size = max(1., math.sqrt(len(pos)/62))
     fig = plt.figure(figsize=(20*size, 15*size), facecolor=PALETTE["bg"], dpi=110)
-    ax = fig.add_axes([.033, .172, .934, .721], facecolor=PALETTE["bg"], aspect="equal")
+    ax = fig.add_axes([.033, .172, .888, .700], facecolor=PALETTE["bg"], aspect="equal")
     xlim, ylim = plot_bounds(pos)
     ax.set(xlim=xlim, ylim=ylim)
     ax.set_axis_off()
     for increase in (1.,1.12,1.29,1.46):
         fig.set_size_inches(20*size*increase,15*size*increase)
         try:
-            labels = place_labels(fig, ax, pos, companies)
+            labels = place_labels(fig, ax, pos, companies, mobile)
             return fig, ax, labels
         except ValueError as exc:
             failure = exc
     raise failure
 
 
-def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, *, overview=False):
-    pos = layout
+def lifecycle(history, day):
+    birth, death, dated = {}, {}, set()
+    for name, refs in history.items():
+        for when, event, _ in refs:
+            kind = event.lower().strip().replace("_","-")
+            if kind in {"formation","formed","incorporation","incorporated","founded","charter","chartered",
+                        "government-charter","formation-verified","legal-formation","verified-founding"} or kind.startswith(("charter-","incorporat","founded-","issuer-formation")):
+                if name not in birth or when < birth[name]:
+                    birth[name] = when
+            if kind in {"dissolution","dissolved","liquidation","legal-dissolution","issuer-cessation",
+                        "legal-termination","dissolution-verified","cessation","expired-charter"} or kind.startswith("dissolution-effective"):
+                if name not in death or when < death[name]:
+                    death[name] = when
+            elif when <= day:
+                dated.add(name)
+    return birth,death,dated
+
+
+def revenue_motion(xy_target, annual, scale):
+    """Small inward displacement from a fixed family sector, only on reported revenue."""
+    x,y=xy_target
+    radius=math.hypot(x,y)
+    if annual is None or annual.revenue is None or not annual.revenue or radius < MOVE_MAX:
+        return x,y
+    magnitude=fit_scale(annual.revenue,1e9,scale)
+    offset=MOVE_MAX*magnitude
+    return x*(1-offset/radius),y*(1-offset/radius)
+
+
+def frame_calendar(txs, history):
+    years=set(date(year,12,31) for year in range(US_START.year,AS_OF.year))
+    years.add(AS_OF)
+    return sorted(years | {t.date for t in txs} |
+                  {value[0] for refs in history.values() for value in refs})
+
+
+def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, data_channels, scales, history, *, overview=False, raster_dpi=None):
     ax.clear()
-    xlim, ylim = plot_bounds(pos)
+    xlim, ylim = plot_bounds(layout)
     ax.set(xlim=xlim, ylim=ylim, aspect="equal")
     ax.set_axis_off()
+    counts, factory_counts, registry = data_channels
     fiscal, quotes = asof_metrics(filings, day, overview)
     subset = [tx for tx in txs if tx.date <= day]
-    active = set(fiscal) | set(quotes) | {i for tx in subset for i in (tx.source_id,tx.target_id)}
+    birth,death,dated = lifecycle(history,day)
+    active = set(fiscal) | set(quotes) | dated | {i for tx in subset for i in (tx.source_id,tx.target_id)}
+    active = {n for n in active if (n not in birth or birth[n]<=day) and (n not in death or day<death[n])}
+    # Keep just-superseded entities in faded event context on the day the edge appears.
+    event_edges = [t for t in subset if t.date==day]
+    event_only = {i for t in event_edges for i in (t.source_id,t.target_id)} - active
+    pos = {n:revenue_motion(xy,fiscal.get(n) if n in active else None,scales["revenue"]) for n,xy in layout.items()}
     for tx in subset:
+        if tx.date!=day and not ({tx.source_id,tx.target_id} <= active):
+            continue
         style, hue = TX_STYLES.get(tx.kind, ("--", PALETTE["muted"]))
         rg = sum(tx.source_id.encode() + tx.target_id.encode()) % 3 - 1
         tx_xy, rx_xy = pos[tx.source_id], pos[tx.target_id]
         ax.add_patch(FancyArrowPatch(tx_xy,rx_xy,arrowstyle="-|>", mutation_scale=8,
                                     connectionstyle=f"arc3,rad={rg * .05}", shrinkA=6, shrinkB=9,
-                                    lw=.8, color=hue, linestyle=style, alpha=.53, zorder=2))
-    for name in sorted(active):
-        s, q = fiscal.get(name), quotes.get(name)
+                                    lw=1.45 if tx.date==day else .8, color=hue, linestyle=style, alpha=.81 if tx.date==day else .53, zorder=2))
+    for name in sorted(active | event_only):
+        s, q = (fiscal.get(name), quotes.get(name)) if name in active else (None,None)
         p = pos[name]
-        draw_ring(ax,p,s.profit if s else None,1e9,125e9,(.15,.24),PALETTE["sage"],signed=True)
-        draw_ring(ax,p,s.revenue if s else None,1e9,700e9,(.26,.37),PALETTE["lavender"])
-        draw_ring(ax,p,q.pe_ratio if q else None,1.,90.,(.40,RING_MAX),PALETTE["primary"])
-        ax.add_patch(Circle(p,.08 if name in anchors else .048,facecolor=PALETTE["ink"],edgecolor="none",zorder=6))
+        draw_ring(ax,p,s.profit if s else None,1e9,scales["profit"],(.15,.24),PALETTE["sage"],signed=True)
+        draw_ring(ax,p,s.revenue if s else None,1e9,scales["revenue"],(.26,.37),PALETTE["lavender"])
+        draw_ring(ax,p,q.pe_ratio if q else None,1.,scales["pe_ratio"],(.40,RING_MAX),PALETTE["primary"])
+        ax.add_patch(Circle(p,.08 if name in anchors else .048,facecolor=PALETTE["ink"] if name in active else PALETTE["soft"],edgecolor="none",zorder=6))
         x,y,ha,leader = labels[name]
+        x += p[0]-layout[name][0]
+        y += p[1]-layout[name][1]
         if leader:
             ax.plot((p[0],x),(p[1],y),lw=.45,alpha=.52,color=PALETTE["muted"],zorder=3)
         ax.text(x,y,companies[name].name,fontsize=LABEL_PT,ha=ha,va="center",zorder=8,
@@ -252,20 +329,44 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, *,
         added.append(fig.text(*args, **kwargs))
     text(.06,.95,"U.S. enterprise lineages",fontsize=32,weight="bold")
     text(.06,.921,"Selected documented transactions · largest observed revenue toward the center",fontsize=16,color=PALETTE["muted"])
-    text(.94,.949,str(day.year) if not overview else day.isoformat(),fontsize=27,ha="right",weight="bold")
-    text(.94,.921,f"{len(active)} entities  ·  {len(subset)} relationships",fontsize=14,ha="right",color=PALETTE["muted"])
+    text(.94,.949,day.isoformat() if overview or day.month!=12 or day.day!=31 else str(day.year),fontsize=27,ha="right",weight="bold")
+    count_year = day.year
+    display = counts.get(count_year, []) if day.month==12 and day.day==31 else []
+    if not display and overview and counts:
+        count_year = max(counts)
+        display = counts[count_year]
+    count_str = " | ".join(f"{value:,} {label}" for label,value in display) if display else "No comparable firm total in this source year"
+    text(.06,.895,f"Count reference year {count_year}   ·   {count_str}",fontsize=13,color=PALETTE["muted"])
+    if overview and registry:
+        inset=fig.add_axes([.928,.37,.047,.33],facecolor="white",zorder=1)
+        inset.set_axis_off()
+        cols=34
+        items=range(registry[0])
+        inset.scatter([i%cols for i in items],[i//cols for i in items],s=.10,linewidth=0,
+                      c=["#697780" if i<registry[2] else "#CBD1D5" for i in items],alpha=.58)
+        inset.set(xlim=(-1,cols),ylim=(-2,math.ceil(registry[0]/cols)+1))
+        added.append(inset)
+        text(.9515,.35, "One dot per filer",fontsize=8.4,ha="center",color=PALETTE["muted"])
+        text(.94,.895, f"SEC directory · {registry[2]:,} filer IDs associated with named national exchanges",
+             fontsize=12,ha="right",color=PALETTE["muted"])
+    if day.year in factory_counts and day.month==12 and day.day==31:
+        entries = " / ".join(f"{v:,}" for _,v in factory_counts[day.year])
+        text(.94,.895,f"Census manufacturing establishments (different unit): {entries}",
+             fontsize=11,ha="right",color=PALETTE["muted"])
+    text(.94,.921,f"{len(active)} visible entities  ·  {len(subset)} recorded links to date",fontsize=14,ha="right",color=PALETTE["muted"])
     added.append(fig.legend(handles=[Line2D([0],[0],color=PALETTE[color],ls=style,lw=2.4,label=label)
                            for label,color,style in RINGS],
                            bbox_to_anchor=(.5,.146),loc="center",ncol=3,frameon=False,fontsize=12))
     edge_labels = [("Acquisition", "acquisition"), ("Merger", "merger"),
-                   ("Formation, reorganization or spin-off", "reorganization"), ("Selected assets", "assets")]
+                   ("Formation, reorganization or divestiture", "reorganization"), ("Selected assets", "assets")]
     added.append(fig.legend(handles=[Line2D([0],[0],color=TX_STYLES[k][1],ls=TX_STYLES[k][0],lw=1.6,label=l)
                            for l,k in edge_labels],
                            bbox_to_anchor=(.5,.117),loc="center",ncol=4,frameon=False,fontsize=11))
     q_text = f"{len(quotes)} dated P/E observations" if quotes else "No verified market close with then-available annual EPS"
     text(.5,.087,f"{q_text}  ·  {len(fiscal)} current-in-window annual filings  ·  Missing values leave their rings absent",
          ha="center",fontsize=13,color=PALETTE["muted"])
-    text(.5,.063,"Edges point from predecessor or asset to the recorded successor. Independent ring scales are logarithmic.",
+    moments = len(event_edges) + sum(when==day for refs in history.values() for when,_,_ in refs)
+    text(.5,.063,f"{moments} archived events on this date; see the frame register." if moments else "Arrows point to recorded successors; confirmed dissolved entities leave the active view.",
          ha="center",fontsize=11,color=PALETTE["muted"])
     left, right, y0 = .12,.88,.039
     def timeline_x(when):
@@ -275,19 +376,52 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, *,
         fig.add_artist(artist)
         added.append(artist)
     timeline_line(left,right,PALETTE["soft"],3)
-    if subset:
-        timeline_line(timeline_x(txs[0].date),timeline_x(day),PALETTE["lavender"],3)
+    first_evidence = min([txs[0].date]+[when for refs in history.values() for when, _, _ in refs])
+    if day >= first_evidence:
+        timeline_line(timeline_x(first_evidence),timeline_x(day),PALETTE["lavender"],3)
     active_x = timeline_x(day)
     artist = Line2D([active_x],[y0],transform=fig.transFigure,marker="o",color=PALETTE["primary"],ms=5)
     fig.add_artist(artist)
     added.append(artist)
     text(left,.014,"1776",ha="center",fontsize=10,color=PALETTE["muted"])
     text(right,.014,f"As of {AS_OF.isoformat()}",ha="center",fontsize=10,color=PALETTE["muted"])
-    text(.5,.014,f"First included relationship: {txs[0].date.year}  ·  Pale span means no observations in this sample",
+    text(.5,.014,f"First dated company evidence: {first_evidence.year}  ·  Pale span means no company observations in this sample",
          ha="center",fontsize=10,color=PALETTE["muted"])
-    fig.savefig(out,dpi=fig.dpi,facecolor=PALETTE["bg"],format="png")
+    fig.savefig(out,dpi=raster_dpi or fig.dpi,facecolor=PALETTE["bg"],format="png")
     for item in added:
         item.remove()
+
+
+def integrations(root):
+    counts = defaultdict(list)
+    with (root / "counts/firm-counts.csv").open(newline="",encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["geography_id"] not in {"US","US48"} or not row["firms"]:
+                continue
+            lab = {"bds_employer_firms":"U.S. employer firms (Census BDS)",
+                   "obe_historical_national":"national firms (OBE estimate)",
+                   "obe_1954_state_headquarters":"continental firms (headquarters estimate)"}[row["series"]]
+            counts[int(row["year"])].append((lab,int(row["firms"])))
+    factory_counts=defaultdict(list)
+    factories=root/"counts/manufactures/national-manufacturing-establishments.csv"
+    if factories.exists():
+        with factories.open(newline="",encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                year_key=next(c for c in row if c in {"year","reporting_year","reference_year"})
+                value_key=next(c for c in row if c in {"establishments","count","establishment_count"})
+                factory_counts[int(row[year_key])].append((row.get("series",""),int(row[value_key])))
+    listed = sorted((root/"listings").glob("*.csv.gz"))
+    registry = None
+    if listed:
+        with gzip.open(listed[0],"rt",newline="",encoding="utf-8") as f:
+            links = list(csv.DictReader(f))
+        code = next((name for name in links[0] if name.lower() in {"cik","cik_str","filer_cik"}), None)
+        if code is None:
+            raise ValueError("Expected a CIK field in the SEC directory")
+        exchanges={"Nasdaq","NYSE","CBOE","TXSE"}
+        registry = (len({int(item[code]) for item in links}),len(links),
+                    len({int(item[code]) for item in links if item["exchange"] in exchanges}))
+    return counts,factory_counts,registry
 
 
 def main():
@@ -298,28 +432,30 @@ def main():
     args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     thesis_font()
-    companies, txs, filings, graph = raw_data(args.data)
+    companies, txs, filings, graph, history = raw_data(args.data)
+    counts,factory_counts,registry=integrations(args.data)
+    scales={name:max([1.,*(abs(float(value)) for f in filings if (value:=getattr(f,name)) is not None)])
+            for name in ("profit","revenue","pe_ratio")}
     current, _ = asof_metrics(filings, AS_OF, overview=True)
     # Rank known active issuers by latest comparable reported revenue; no estimates for private firms.
     scores = {node: float(filing.revenue or 0) for node,filing in current.items()}
     pos, anchors = make_layout(graph, scores)
-    fig, ax, labels = make_figure(pos, companies, anchors)
+    fig, ax, labels = make_figure(pos, companies, anchors, {f.company_id for f in filings})
     for name,(x,y) in pos.items():
         person=companies[name]
         graph.nodes[name].update(name=person.name,state=person.state,state_basis=person.state_basis,
                                  source_url=person.source_url,x=x,y=y,label_x=labels[name][0],label_y=labels[name][1])
     nx.write_graphml(graph,args.out / "enterprises.graphml")
-    draw(AS_OF,args.out/"enterprises.png",fig,ax,pos,labels,companies,txs,filings,anchors,overview=True)
-    years = sorted({tx.date.year for tx in txs}|{f.as_of.year for f in filings}|{US_START.year,AS_OF.year})
+    draw(AS_OF,args.out/"enterprises.png",fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry),scales,history,overview=True)
+    calendar = frame_calendar(txs,history)
     if not args.no_gif:
         images=[]
-        for year in years:
-            day=min(AS_OF,date(year,12,31))
+        for day in calendar:
             out=BytesIO()
-            draw(day,out,fig,ax,pos,labels,companies,txs,filings,anchors)
+            draw(day,out,fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry),scales,history,overview=day==AS_OF,raster_dpi=64)
             with Image.open(out) as im:
                 image=im.convert("RGB")
-                image.thumbnail((1390,1043),Image.Resampling.LANCZOS)
+                image.thumbnail((1320,990),Image.Resampling.LANCZOS)
                 images.append(image.quantize(colors=128,dither=Image.Dither.NONE))
         delays=[500]*(len(images)-1)+[5000]
         gif=args.out/"enterprises.gif"
@@ -352,12 +488,25 @@ def main():
             "pe_ratio":str(total.pe_ratio) if total.pe_ratio is not None else None,
         })
     (args.out/"illustrative-combinations.json").write_text(json.dumps(combinations_audit,indent=2)+'\n')
+    with (args.out/"frame-coverage.csv").open("w",newline="",encoding="utf-8") as stream:
+        writer=csv.writer(stream,lineterminator="\n")
+        writer.writerow(["year","plotted_cutoff","transactions_accumulated","companies_with_dated_archival_evidence",
+                         "annual_filings_in_window","dated_market_pe","firm_count_series","manufacturing_count_rows","sec_directory_on_frame",
+                         "formation_markers_today","closure_markers_today"])
+        for day in calendar:
+            annual,quotes=asof_metrics(filings,day,overview=day==AS_OF)
+            born, closed, obs=lifecycle(history,day)
+            writer.writerow([day.year,day.isoformat(),sum(t.date<=day for t in txs),
+                             sum(any(v[0]<=day for v in listed) for listed in history.values()),
+                             len(annual),len(quotes),len(counts.get(day.year,[])) if day.month==12 and day.day==31 else 0,
+                             len(factory_counts.get(day.year,[])) if day.month==12 and day.day==31 else 0,bool(day==AS_OF and registry),sum(v==day for v in born.values()),sum(v==day for v in closed.values())])
     f,pes=asof_metrics(filings,AS_OF,overview=True)
     (args.out/"graph-audit.json").write_text(json.dumps({
-        "as_of":AS_OF.isoformat(),"entities":len(companies),"transactions":len(txs),
+        "as_of":AS_OF.isoformat(),"entities":len(companies),"transactions":len(txs),"archival_company_entities":len(history),
         "first_dated_transaction":txs[0].date.isoformat(),"last_dated_transaction":txs[-1].date.isoformat(),
         "fixed_node_label_size_pt":LABEL_PT,"label_overlaps":0,"financial_count_as_of":len(f),
-        "market_count_in_550_day_window":len(pes),"frame_years":years,
+        "market_count_in_550_day_window":len(pes),"calendar_years":len({d.year for d in calendar}),"animation_frames":len(calendar),
+        "count_reference_years":sorted(counts),"latest_sec_directory_counts":registry,"ring_scale_maxima":scales,
     },indent=2)+'\n')
     plt.close(fig)
 

@@ -38,3 +38,20 @@ class ComparableTotalsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             a+val("b",10,10,60,currency="EUR")
         self.assertIsNone((a+val("b",10,10,60,date(2024,12,30))).pe_ratio)
+
+
+class TimelineTest(unittest.TestCase):
+    def test_formation_and_expiration_are_distinct(self):
+        from build import lifecycle, frame_calendar
+        formation=date(1791,2,25)
+        retirement=date(1811,3,4)
+        records={"first-bank-of-us":[(formation,"issuer-formation","https://example.org/charter"),
+                                     (retirement,"expired-charter","https://example.org/expiration")]}
+        before=lifecycle(records,date(1790,12,31))
+        self.assertEqual(before[0]["first-bank-of-us"],formation)
+        self.assertNotIn("first-bank-of-us",before[2])
+        self.assertIn("first-bank-of-us",lifecycle(records,formation)[2])
+        self.assertEqual(lifecycle(records,retirement)[1]["first-bank-of-us"],retirement)
+        self.assertIn(formation,frame_calendar([],records))
+        self.assertIn(retirement,frame_calendar([],records))
+        self.assertEqual(len({d.year for d in frame_calendar([],records)}),251)

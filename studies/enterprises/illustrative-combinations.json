@@ -1,5 +1,17 @@
 [
   {
+    "date": "1892-04-15",
+    "from": "edison-general-electric",
+    "to": "general-electric-1892",
+    "status": "not computed; standalone financials missing"
+  },
+  {
+    "date": "1892-04-15",
+    "from": "thomson-houston-electric",
+    "to": "general-electric-1892",
+    "status": "not computed; standalone financials missing"
+  },
+  {
     "date": "1955-03-31",
     "from": "bank-of-manhattan-company",
     "to": "chase-manhattan-bank",
