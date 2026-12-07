@@ -22,10 +22,10 @@ MIN_POP_COVERAGE = 0.95
 PAPER = "https://doi.org/10.1007/s10887-020-09180-9"
 REPLICATION = "https://drive.google.com/file/d/1hVtPex3hVQWjWD_RzQW8Xk0zMV-7QmYK/view?usp=sharing"
 MEMBER = "Replication/AV_GDP_panel.dta"
-PANEL_META = {"state_house": ("State House / Assembly", "#386a7a"),
-              "state_upper": ("State Senate / NE unicameral", "#386a7a"),
-              "federal_house": ("U.S. House", "#7d56a0"),
-              "federal_senate": ("U.S. Senate · full state per senator", "#7d56a0")}
+PANEL_META = {"state_house": ("State House / Assembly", "#3e7076"),
+              "state_upper": ("State Senate / NE unicameral", "#3e7076"),
+              "federal_house": ("U.S. House", "#355b82"),
+              "federal_senate": ("U.S. Senate · full state per senator", "#355b82")}
 
 
 def file_hash(path):
@@ -139,8 +139,10 @@ def build_panel():
 
 def render(panel, stats):
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
+                         "figure.facecolor": "white", "axes.facecolor": "white",
+                         "axes.edgecolor": "#344554", "text.color": "#1f2d38",
                          "axes.spines.right": False, "font.size": 9})
-    fig = plt.figure(figsize=(11.4, 8.6), dpi=100, facecolor="#fbfaf7")
+    fig = plt.figure(figsize=(11.4, 8.6), dpi=100, facecolor="#ffffff")
     gs = fig.add_gridspec(3, 2, height_ratios=(3, 3, 1.2), hspace=.68, wspace=.28,
                           left=.09, right=.96, top=.858, bottom=.175)
     axes = [fig.add_subplot(gs[i, j]) for i in range(2) for j in range(2)]
@@ -164,7 +166,7 @@ def render(panel, stats):
     for key in PANEL_META:
         v = [gdp.number(r[key + "_equivalent_per_million"]) for a in panel.values() for r in a if r[key + "_equivalent_per_million"]]
         bounds[key] = (min(v) / 1.3, max(v) * 1.3) if v else (1, 1000)
-    colors = {"not_admitted": "#596271", "plotted_economy": "#356b70", "insufficient_economic_coverage": "#ae792f"}
+    colors = {"not_admitted": "#626c75", "plotted_economy": "#3e7076", "insufficient_economic_coverage": "#8f6a37"}
     timeline = fig.add_axes([.09, .137, .87, .031])
     frames = []
     for y in YEARS:
@@ -183,7 +185,7 @@ def render(panel, stats):
             ax.set_yscale("log")
             ax.set_xlabel("Reconstructed real GDP per resident · thousands")
             ax.set_ylabel("Seats per 1M people\n(log scale)" if key != "federal_senate" else "1M / full state pop.\n(log scale)")
-            ax.grid(alpha=.2)
+            ax.grid(color="#e8edf0", linewidth=.8)
             gdp.add_trails(ax, histories[key], y, col, step=10)
             ax.scatter(x[mask], z[mask], color=col, s=20, zorder=4, alpha=.8)
             v = stats[y][key + "_pearson_r"]
@@ -199,7 +201,7 @@ def render(panel, stats):
         strip.set_xlim(0, 25)
         strip.set_ylim(-.3, 2.7)
         strip.text(0, 2.38, "Fixed set of 50 states:   ", fontsize=9, color="#334155", weight="bold")
-        for xp, col, label in [(5.5,"#356b70","usable GDP"),(10,"#ae792f","economic gap"),(15,"#596271","not yet a state")]:
+        for xp, col, label in [(5.5,"#3e7076","usable GDP"),(10,"#8f6a37","economic gap"),(15,"#626c75","not yet a state")]:
             strip.text(xp, 2.38, label, fontsize=9, color=col, weight="bold")
         for i, row in enumerate(group):
             pos, line = i % 25 + .34, 1.15 - (i // 25)

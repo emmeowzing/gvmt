@@ -15,6 +15,8 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "gvmt-gd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams.update({"figure.facecolor": "white", "axes.facecolor": "white",
+                     "axes.edgecolor": "#344554", "text.color": "#1f2d38"})
 from matplotlib.collections import LineCollection
 from matplotlib.ticker import FuncFormatter
 import numpy as np
@@ -28,7 +30,7 @@ QUARTERS = ("2026:Q1", "2026:Q2")
 POSTAL = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
 METRICS = (("lower","State lower chamber"), ("upper","State upper / NE unicameral"),
            ("house","U.S. House"), ("senate","U.S. Senate · full state per senator"))
-BLUE, GRAY, ORANGE, RED = "#2b7696", "#dae2e6", "#a85d26", "#b25651"
+BLUE, GRAY, ORANGE, RED = "#355b82", "#e4e9ee", "#8f6a37", "#586f89"
 
 
 def contents(path, member):
@@ -126,11 +128,11 @@ def snap(src, benchmark):
 def show_coverage(ax):
     ax.set_xlim(1776,2027)
     ax.set_ylim(-0.4,1.45)
-    for start, end, col in [(1776,1850,GRAY),(1850,1950,"#d5a56b"),(1950,1963,GRAY),
-                            (1963,1997,"#719e87"),(1997,2026,BLUE)]:
+    for start, end, col in [(1776,1850,GRAY),(1850,1950,"#b4c3cf"),(1950,1963,GRAY),
+                            (1963,1997,"#78999d"),(1997,2026,BLUE)]:
         ax.barh(0.42,end-start,left=start,height=.3,color=col,linewidth=0)
     # Tick/marker is symbolic: a half year cannot be resolved clearly on 251-year axes.
-    ax.scatter([1960],[.42],marker="D",color="#a17c67",s=22,zorder=4)
+    ax.scatter([1960],[.42],marker="D",color="#6b727b",s=22,zorder=4)
     ax.scatter([2026.5],[.42],marker="D",color=RED,s=25,zorder=4,clip_on=False)
     ax.set_xticks([1776,1850,1950,1963,1997,2026],["1776","1850","1950","1963","1997","2026"])
     ax.set_yticks([])
@@ -141,8 +143,8 @@ def show_coverage(ax):
     ax.text(1900,.77,"Decennial research estimates",ha="center",fontsize=8)
     ax.text(1979,.77,"BEA SIC",ha="center",fontsize=8)
     ax.text(2012,.77,"BEA NAICS",ha="center",fontsize=8)
-    ax.text(1945,-.30,"◆ 1960 separate income proxy",ha="right",color="#6a5346",fontsize=8)
-    ax.text(2027,-.30,"◆ 2026 quarterly extension · Q3 state GDP not released",ha="right",color="#6e403d",fontsize=8)
+    ax.text(1945,-.30,"◆ 1960 separate income proxy",ha="right",color="#52606c",fontsize=8)
+    ax.text(2027,-.30,"◆ 2026 quarterly extension · Q3 state GDP not released",ha="right",color="#52606c",fontsize=8)
 
 
 def pearson_or_null(a,b):
@@ -174,7 +176,7 @@ def render():
         within = sum(float(r["state_gdp_current_millions_saar"]) for r in rows)
         national_gdp = float(now["us_gdp_current_billions_saar"])
         tv = .5*sum(abs(int(r["house"])/435-float(r["state_gdp_current_millions_saar"])/within) for r in rows)*100
-        f,axs=plt.subplots(2,2,figsize=(13,10.4),dpi=120)
+        f,axs=plt.subplots(2,2,figsize=(13,10.4),dpi=120,facecolor="white")
         f.subplots_adjust(left=.10,right=.93,top=.76,bottom=.23,wspace=.32,hspace=.45)
         f.suptitle(f"{qi.replace(':',' ')} · Representation and economic output",y=.974,fontsize=23,weight="semibold")
         f.text(.5,.931,f"U.S. GDP ${national_gdp/1000:.2f}T · {growth:+.1f}% real growth, annualized · House seat–GDP share gap {tv:.2f} pts",
@@ -203,7 +205,7 @@ def render():
             ax.set_xlabel("State GDP per resident, annualized")
             ax.set_ylabel("Representation per million residents" if key!="senate" else "Full-state constituent base, inverse per million")
             ax.set_title(f"{title}  ·  r={covariance:+.3f}, n={len(use)}",loc="left",fontsize=11)
-            ax.grid(alpha=.2)
+            ax.grid(color="#e8edf0", linewidth=.8)
             for r in use:
                 if r["postal"] in {"CA","WY","NY","TX","NH","ND"}:
                     ax.annotate(r["postal"],(gdp(r),rep(r,key)),xytext=(3,2),textcoords="offset points",fontsize=7,color="#263c4c")

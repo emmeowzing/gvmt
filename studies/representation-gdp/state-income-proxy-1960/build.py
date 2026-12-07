@@ -14,6 +14,8 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "gvmt-gd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams.update({"figure.facecolor": "white", "axes.facecolor": "white",
+                     "axes.edgecolor": "#344554", "text.color": "#1f2d38"})
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 
@@ -86,22 +88,22 @@ def normalize(archive, seats, benchmark):
 def render():
     source=read(ROOT/"source-panel.csv")
     assert len(source)==50
-    f,axs=plt.subplots(2,2,figsize=(13,10.4),dpi=120)
+    f,axs=plt.subplots(2,2,figsize=(13,10.4),dpi=120,facecolor="white")
     f.subplots_adjust(left=.10,right=.93,top=.75,bottom=.17,wspace=.30,hspace=.47)
     f.suptitle("1960 · GDP proxy projected from household income",fontsize=22,weight="semibold",y=.975)
-    f.text(.5,.924,"One research comparison. Not reported GDP and not part of the BEA series.",ha="center",fontsize=12,color="#88512b")
+    f.text(.5,.924,"One research comparison. Not reported GDP and not part of the BEA series.",ha="center",fontsize=12,color="#52606c")
     ax=f.add_axes([.10,.805,.81,.083])
     ax.set_xlim(1776,2027);ax.set_ylim(-.25,1.5)
-    for a,b,color in ((1776,1850,"#dae2e6"),(1850,1950,"#d5a56b"),(1950,1963,"#dae2e6"),
-                      (1963,1997,"#719e87"),(1997,2026,"#2b7696")):
+    for a,b,color in ((1776,1850,"#e4e9ee"),(1850,1950,"#b4c3cf"),(1950,1963,"#e4e9ee"),
+                      (1963,1997,"#78999d"),(1997,2026,"#355b82")):
         ax.barh(.36,b-a,left=a,height=.27,color=color)
-    ax.scatter(1960,.36,marker="D",s=72,color="#ae5d4f",zorder=3)
+    ax.scatter(1960,.36,marker="D",s=72,color="#586f89",zorder=3)
     ax.text(1776,1.24,"Full timeline · metric coverage by era",fontsize=10,weight="semibold")
     ax.text(1813,.75,"No comparable state GDP",ha="center",fontsize=8)
     ax.text(1900,.75,"Decennial research estimates",ha="center",fontsize=8)
     ax.text(1979,.75,"BEA SIC",ha="center",fontsize=8)
     ax.text(2012,.75,"BEA NAICS",ha="center",fontsize=8)
-    ax.text(1960,-.18,"◆ 1960 proxy shown here",ha="center",fontsize=8,color="#88512b")
+    ax.text(1960,-.18,"◆ 1960 proxy shown here",ha="center",fontsize=8,color="#52606c")
     ax.set_xticks([1776,1850,1950,1963,1997,2026],["1776","1850","1950","1963","1997","2026"])
     ax.set_yticks([]);ax.tick_params(axis="x",length=0,pad=2,labelsize=8)
     for spine in ax.spines.values():spine.set_visible(False)
@@ -114,14 +116,14 @@ def render():
         y=[(1.0 if m=="federal_senate" else float(r[m]))*1e6/float(r["source_group_population"]) for r in rows]
         corr=float(np.corrcoef(x,y)[0,1])
         stats.append({"metric":m,"states_with_both_inputs":len(rows),"pearson_r":round(corr,8)})
-        ax.scatter(x,y,s=29,alpha=.76,color="#ad6834",edgecolors="white",linewidth=.3)
+        ax.scatter(x,y,s=29,alpha=.76,color="#355b82",edgecolors="white",linewidth=.3)
         ax.set_yscale("log")
         ax.set_xlim(min(limits)*.91,max(limits)*1.09)
         ax.set_xlabel("Income-projected GDP per covered resident (1996 $)",fontsize=10)
         ax.set_ylabel("Representation per million residents",fontsize=10)
         ax.xaxis.set_major_formatter(FuncFormatter(lambda x,_:f"${x/1000:.0f}k"))
         ax.set_title(f"{title} · r={corr:+.3f}, n={len(rows)}",loc="left",fontsize=11)
-        ax.grid(alpha=.2)
+        ax.grid(color="#e8edf0", linewidth=.8)
         for r,xi,yi in zip(rows,x,y,strict=True):
             if r["postal"] in {"CA","WY","NY","NH","NE"}:
                 ax.annotate(r["postal"],(xi,yi),xytext=(3,2),textcoords="offset points",fontsize=7)

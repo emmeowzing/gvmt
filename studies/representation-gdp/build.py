@@ -33,10 +33,10 @@ SOURCES = {
 }
 LOCAL_SOURCE = {"gdp": "SAGDP.zip", "population": "bea-pop.zip", "national_nominal": "GDPA.csv", "national_real": "GDPCA.csv"}
 COLS = (
-    ("state_house_seats", "State House / Assembly", "#386a7a"),
-    ("state_senate_or_unicameral_seats", "State Senate / NE unicameral", "#386a7a"),
-    ("us_house_seats", "U.S. House", "#7d56a0"),
-    ("us_senate_constituent_base", "U.S. Senate · full state per senator", "#7d56a0"),
+    ("state_house_seats", "State House / Assembly", "#3e7076"),
+    ("state_senate_or_unicameral_seats", "State Senate / NE unicameral", "#3e7076"),
+    ("us_house_seats", "U.S. House", "#355b82"),
+    ("us_senate_constituent_base", "U.S. Senate · full state per senator", "#355b82"),
 )
 POSTAL = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
 
@@ -262,15 +262,15 @@ def coverage_strip(ax, observation_years, current, discrete=False):
     ax.clear()
     ax.set_axis_off()
     ax.set(xlim=(1776, cutoff), ylim=(0, 1))
-    ax.plot([1776, cutoff], [.72, .72], color="#c6ccd0", lw=2, solid_capstyle="round",
+    ax.plot([1776, cutoff], [.72, .72], color="#cbd3d9", lw=2, solid_capstyle="round",
             clip_on=False, zorder=1)
     if discrete:
         ax.scatter(observation_years, [.72] * len(observation_years), s=10,
-                   color="#386a7a", zorder=2, linewidths=0)
+                   color="#3e7076", zorder=2, linewidths=0)
     else:
         ax.plot([min(observation_years), max(observation_years)], [.72, .72],
-                color="#386a7a", lw=3, solid_capstyle="round", zorder=2)
-    ax.scatter([current], [.72], color="#255564", edgecolor="#fbfaf7", linewidth=.6,
+                color="#3e7076", lw=3, solid_capstyle="round", zorder=2)
+    ax.scatter([current], [.72], color="#22485d", edgecolor="#ffffff", linewidth=.6,
                s=25, zorder=3)
     ax.text(1776, .04, "1776", fontsize=7.5, ha="left", va="bottom", color="#43505c")
     ax.text(cutoff, .04, "Dec 7, 2026", fontsize=7.5, ha="right", va="bottom", color="#43505c")
@@ -283,6 +283,8 @@ def animate(groups, metrics, root=ROOT, legacy=False):
     national_nominal_key = f"us_nominal_{national_kind.lower()}_billions"
     national_growth_key = f"us_real_{national_kind.lower()}_yoy_pct"
     plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans",
+                         "figure.facecolor": "white", "axes.facecolor": "white",
+                         "axes.edgecolor": "#344554", "text.color": "#1f2d38",
                          "axes.spines.right": False, "axes.spines.top": False})
     years = list(groups)
     histories = {key: {year: {row["state"]: (row["gdp_per_resident_k"], row[key])
@@ -292,7 +294,7 @@ def animate(groups, metrics, root=ROOT, legacy=False):
     for key, _, _ in COLS:
         vals = [p[key] for rows in groups.values() for p in rows if np.isfinite(p[key])]
         yl[key] = (min(vals) / 1.22, max(vals) * 1.22) if vals else (0.1, 10000)
-    fig = plt.figure(figsize=(11.4, 8.6), dpi=100, facecolor="#fbfaf7")
+    fig = plt.figure(figsize=(11.4, 8.6), dpi=100, facecolor="#ffffff")
     gs = fig.add_gridspec(3, 2, height_ratios=(3, 3, 1.7), hspace=.82, wspace=.23,
                           left=.089, right=.955, top=.855, bottom=.188)
     ax_list = [fig.add_subplot(gs[i, j]) for i in range(2) for j in range(2)]
@@ -328,7 +330,7 @@ def animate(groups, metrics, root=ROOT, legacy=False):
             ax.yaxis.set_major_formatter(FuncFormatter(lambda val, _: f"{val:g}"))
             ax.set_xlabel("State GDP per resident  ·  current $ thousands")
             ax.set_ylabel("Seats per 1M people\n(log scale)" if not key.endswith("constituent_base") else "1M / full state population\n(log scale)")
-            ax.grid(color="#e9e7e2", zorder=0)
+            ax.grid(color="#e8edf0", zorder=0)
             add_trails(ax, histories[key], y, color)
             if ok.any():
                 ax.scatter(x[ok], v[ok], color=color, alpha=.78, s=16, linewidths=0, zorder=4)
@@ -346,12 +348,12 @@ def animate(groups, metrics, root=ROOT, legacy=False):
         gap.clear()
         bars.axhline(0, color="#a8afb3", linewidth=.6, zorder=0)
         bars.bar(available, [metrics[i][national_growth_key] for i in available],
-                 color=["#b5c2ca" if i != y else "#277c7d" for i in available], width=.8)
+                 color=["#c9d2d9" if i != y else "#3e7076" for i in available], width=.8)
         bars.set(xlim=(years[0] - .6, years[-1] + .6), ylim=(-4, 9) if legacy else (-4, 7),
                  title=f"National real {national_kind} growth  ·  % year over year")
         d = [metrics[i]["house_seat_gdp_share_gap_pp"] for i in years]
-        gap.plot(available, [metrics[i]["house_seat_gdp_share_gap_pp"] for i in available], color="#7d56a0")
-        gap.scatter(y, metrics[y]["house_seat_gdp_share_gap_pp"], color="#7d56a0", s=20)
+        gap.plot(available, [metrics[i]["house_seat_gdp_share_gap_pp"] for i in available], color="#355b82")
+        gap.scatter(y, metrics[y]["house_seat_gdp_share_gap_pp"], color="#355b82", s=20)
         gap.set(xlim=(years[0] - .6, years[-1] + .6), ylim=(min(d) - .8, max(d) + .8),
                 title="U.S. House vs. state GDP share gap  ·  pp")
         for a in (bars, gap):
