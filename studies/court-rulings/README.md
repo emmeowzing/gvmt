@@ -1,5 +1,7 @@
 # Federal Court rulings pilot: 3 Supreme Court cases, 2024
 
+**[Historical Supreme Court judgments, 1776–December 7, 2026](history/README.md)**: a much broader historical matrix of coded disputes, with recent official opinions shown separately. The three-case justice-position pilot below is retained because it measures a different thing.
+
 This is a real, bounded, hand-reviewed primary-source pilot, not whole-history federal-court coverage or automated ideology classification. No district/circuit court vote datasets collected.
 
 ## Reproduce
