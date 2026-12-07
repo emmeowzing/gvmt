@@ -1,4 +1,5 @@
 """Verify the civic-only artifact and install the GitHub Pages SPA fallback."""
+
 import json
 import shutil
 import sys
@@ -15,10 +16,18 @@ for file in root.rglob("*"):
         assert not name.startswith("data/"), name
         assert not any(s in name for s in ("enterprise", "registry", "ownership")), name
 for route in (
-    "sources", "studies", "enterprises", "enterprises/network",
-    "enterprises/issuers", "enterprises/registries", "enterprise",
-    "studies/enterprises-annual", "studies/enterprises-monthly",
-    "studies/enterprise-firms", "studies/enterprise-cluster", "studies/group-enterprises",
+    "sources",
+    "studies",
+    "enterprises",
+    "enterprises/network",
+    "enterprises/issuers",
+    "enterprises/registries",
+    "enterprise",
+    "studies/enterprises-annual",
+    "studies/enterprises-monthly",
+    "studies/enterprise-firms",
+    "studies/enterprise-cluster",
+    "studies/group-enterprises",
 ):
     target = root / route / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
