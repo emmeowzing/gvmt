@@ -1,12 +1,11 @@
 """Rebuild the decadal, modeled GDP companion without modifying the BEA studies."""
 
 import argparse
-import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from zipfile import ZipFile
 
 # Reuse the checked GDP study's sources and correlation helpers.
@@ -22,10 +21,12 @@ MIN_POP_COVERAGE = 0.95
 PAPER = "https://doi.org/10.1007/s10887-020-09180-9"
 REPLICATION = "https://drive.google.com/file/d/1hVtPex3hVQWjWD_RzQW8Xk0zMV-7QmYK/view?usp=sharing"
 MEMBER = "Replication/AV_GDP_panel.dta"
-PANEL_META = {"state_house": ("State House / Assembly", "#3e7076"),
-              "state_upper": ("State Senate / NE unicameral", "#3e7076"),
-              "federal_house": ("U.S. House", "#355b82"),
-              "federal_senate": ("U.S. Senate · full state per senator", "#355b82")}
+PANEL_META = {
+    "state_house": ("State House / Assembly", "#3e7076"),
+    "state_upper": ("State Senate / NE unicameral", "#3e7076"),
+    "federal_house": ("U.S. House", "#355b82"),
+    "federal_senate": ("U.S. Senate · full state per senator", "#355b82"),
+}
 
 
 def file_hash(path):
@@ -42,8 +43,9 @@ def refresh(archive, seat_source):
 
     with ZipFile(archive) as f:
         raw = f.read(MEMBER)
-    df = pd.read_stata(io.BytesIO(raw), columns=["year", "state", "countygroup", "population", "emp", "inc_pw_r"],
-                       convert_categoricals=False)
+    df = pd.read_stata(
+        io.BytesIO(raw), columns=["year", "state", "countygroup", "population", "emp", "inc_pw_r"], convert_categoricals=False
+    )
     df = df[df["year"].isin(YEARS) & df["state"].notna() & df["countygroup"].notna()].copy()
     assert not df.duplicated(["year", "countygroup"]).any()
     assert (df["countygroup"] // 100 == df["state"]).all()
@@ -56,15 +58,22 @@ def refresh(archive, seat_source):
         sf = int(state["state_fips"])
         for y in YEARS:
             k = df[(df["year"] == y) & (df["state"] == sf)]
-            rows.append(dict(year=y, state=state["state"], postal=postal,
-                             source_group_population=round(float(k["population"].sum()), 6),
-                             covered_group_population=round(float(k["covered_population"].sum()), 6),
-                             modeled_real_gdp=gdp.fmt(k["real_value_added"].sum(min_count=1), 6),
-                             eligible_groups=int(k["real_value_added"].notna().sum()),
-                             groups_with_positive_population=int((k["population"] > 0).sum())))
+            rows.append(
+                dict(
+                    year=y,
+                    state=state["state"],
+                    postal=postal,
+                    source_group_population=round(float(k["population"].sum()), 6),
+                    covered_group_population=round(float(k["covered_population"].sum()), 6),
+                    modeled_real_gdp=gdp.fmt(k["real_value_added"].sum(min_count=1), 6),
+                    eligible_groups=int(k["real_value_added"].notna().sum()),
+                    groups_with_positive_population=int((k["population"] > 0).sum()),
+                )
+            )
     gdp.write(ROOT / "source-panel.csv", sorted(rows, key=lambda r: (r["year"], r["state"])))
     seats = [
-        r for r in gdp.read(seat_source)
+        r
+        for r in gdp.read(seat_source)
         if r["date"][:4] <= "1950" and r["metric"] in ["admission", "state_house", "state_upper", "federal_house"]
     ]
     assert len({r["state"] for r in seats if r["metric"] == "admission"}) == 48
@@ -104,10 +113,15 @@ def build_panel():
         output = gdp.number(r["modeled_real_gdp"])
         used = admitted and coverage >= MIN_POP_COVERAGE and np.isfinite(output)
         economic = output / matched / 1000 if used else np.nan
-        item = dict(r, asof=asof, admission=admission, admitted=str(admitted).lower(),
-                    population_coverage=gdp.fmt(coverage, 8),
-                    gdp_per_covered_resident_k=gdp.fmt(economic, 8),
-                    status="not_admitted" if not admitted else ("plotted_economy" if used else "insufficient_economic_coverage"))
+        item = dict(
+            r,
+            asof=asof,
+            admission=admission,
+            admitted=str(admitted).lower(),
+            population_coverage=gdp.fmt(coverage, 8),
+            gdp_per_covered_resident_k=gdp.fmt(economic, 8),
+            status="not_admitted" if not admitted else ("plotted_economy" if used else "insufficient_economic_coverage"),
+        )
         for key in PANEL_META:
             obs = [v for v in seats.get((code, key), []) if v["date"] <= asof]
             hit = max(obs, key=lambda v: v["date"]) if obs else None
@@ -125,8 +139,11 @@ def build_panel():
     for y, group in panel.items():
         assert len(group) == 50 and len({r["postal"] for r in group}) == 50
         x = [gdp.number(r["gdp_per_covered_resident_k"]) for r in group]
-        m = dict(year=y, admitted_states=sum(r["admitted"] == "true" for r in group),
-                 eligible_gdp_states=sum(r["status"] == "plotted_economy" for r in group))
+        m = dict(
+            year=y,
+            admitted_states=sum(r["admitted"] == "true" for r in group),
+            eligible_gdp_states=sum(r["status"] == "plotted_economy" for r in group),
+        )
         for key in PANEL_META:
             z = [gdp.number(r[key + "_equivalent_per_million"]) for r in group]
             corr, n = gdp.corr(x, z)
@@ -138,41 +155,78 @@ def build_panel():
 
 
 def render(panel, stats):
-    plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
-                         "figure.facecolor": "white", "axes.facecolor": "white",
-                         "axes.edgecolor": "#344554", "text.color": "#1f2d38",
-                         "axes.spines.right": False, "font.size": 9})
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "axes.spines.top": False,
+            "figure.facecolor": "white",
+            "axes.facecolor": "white",
+            "axes.edgecolor": "#344554",
+            "text.color": "#1f2d38",
+            "axes.spines.right": False,
+            "font.size": 9,
+        }
+    )
     fig = plt.figure(figsize=(11.4, 8.6), dpi=100, facecolor="#ffffff")
-    gs = fig.add_gridspec(3, 2, height_ratios=(3, 3, 1.2), hspace=.68, wspace=.28,
-                          left=.09, right=.96, top=.858, bottom=.175)
+    gs = fig.add_gridspec(3, 2, height_ratios=(3, 3, 1.2), hspace=0.68, wspace=0.28, left=0.09, right=0.96, top=0.858, bottom=0.175)
     axes = [fig.add_subplot(gs[i, j]) for i in range(2) for j in range(2)]
     strip = fig.add_subplot(gs[2, :])
-    title = fig.text(.09, .947, "", fontsize=22, weight="bold", color="#1d2836")
-    subtitle = fig.text(.09, .914, "", fontsize=10, color="#334155")
-    fig.text(.09, .113, "Dots: current decade. Faint trails: each state through this decade, with breaks where data are missing.",
-             fontsize=8.5, color="#334155")
-    fig.text(.09, .088, "Modeled value added, not BEA observations. Population-weighted GDP across covered county groups; seat rates use full source population.",
-             fontsize=8.5, color="#334155")
-    fig.text(.09, .063, "Federal output or procurement can count where made; aid, transfers and grants are not automatic GDP. No direct attribution.",
-             fontsize=8.5, color="#334155")
-    fig.text(.09, .038, "Source: Fulford, Petkov & Schiantarelli (2020), §4 and replication files; authorized seats and admissions per representation history.",
-             fontsize=8.5, color="#334155")
-    xmax = 1.08 * max(gdp.number(r["gdp_per_covered_resident_k"]) for group in panel.values()
-                      for r in group if r["gdp_per_covered_resident_k"])
-    histories = {key: {year: {row["state"]: (gdp.number(row["gdp_per_covered_resident_k"]),
-                                             gdp.number(row[key + "_equivalent_per_million"])) for row in rows}
-                       for year, rows in panel.items()} for key in PANEL_META}
+    title = fig.text(0.09, 0.947, "", fontsize=22, weight="bold", color="#1d2836")
+    subtitle = fig.text(0.09, 0.914, "", fontsize=10, color="#334155")
+    fig.text(
+        0.09,
+        0.113,
+        "Dots: current decade. Faint trails: each state through this decade, with breaks where data are missing.",
+        fontsize=8.5,
+        color="#334155",
+    )
+    fig.text(
+        0.09,
+        0.088,
+        "Modeled value added, not BEA observations. Population-weighted GDP across covered county groups; seat rates use full source population.",
+        fontsize=8.5,
+        color="#334155",
+    )
+    fig.text(
+        0.09,
+        0.063,
+        "Federal output or procurement can count where made; aid, transfers and grants are not automatic GDP. No direct attribution.",
+        fontsize=8.5,
+        color="#334155",
+    )
+    fig.text(
+        0.09,
+        0.038,
+        "Source: Fulford, Petkov & Schiantarelli (2020), §4 and replication files; authorized seats and admissions per representation history.",
+        fontsize=8.5,
+        color="#334155",
+    )
+    xmax = 1.08 * max(
+        gdp.number(r["gdp_per_covered_resident_k"]) for group in panel.values() for r in group if r["gdp_per_covered_resident_k"]
+    )
+    histories = {
+        key: {
+            year: {
+                row["state"]: (gdp.number(row["gdp_per_covered_resident_k"]), gdp.number(row[key + "_equivalent_per_million"]))
+                for row in rows
+            }
+            for year, rows in panel.items()
+        }
+        for key in PANEL_META
+    }
     bounds = {}
     for key in PANEL_META:
         v = [gdp.number(r[key + "_equivalent_per_million"]) for a in panel.values() for r in a if r[key + "_equivalent_per_million"]]
         bounds[key] = (min(v) / 1.3, max(v) * 1.3) if v else (1, 1000)
     colors = {"not_admitted": "#626c75", "plotted_economy": "#3e7076", "insufficient_economic_coverage": "#8f6a37"}
-    timeline = fig.add_axes([.09, .137, .87, .031])
+    timeline = fig.add_axes([0.09, 0.137, 0.87, 0.031])
     frames = []
     for y in YEARS:
         gdp.coverage_strip(timeline, YEARS, y, discrete=True)
         title.set_text(f"Representation and reconstructed GDP  ·  {y}")
-        subtitle.set_text(f"Research estimates, decadal observations only  |  {stats[y]['eligible_gdp_states']} states with usable GDP  |  no splice into BEA")
+        subtitle.set_text(
+            f"Research estimates, decadal observations only  |  {stats[y]['eligible_gdp_states']} states with usable GDP  |  no splice into BEA"
+        )
         group = panel[y]
         x = np.array([gdp.number(r["gdp_per_covered_resident_k"]) for r in group])
         for ax, (key, (label, col)) in zip(axes, PANEL_META.items()):
@@ -185,26 +239,32 @@ def render(panel, stats):
             ax.set_yscale("log")
             ax.set_xlabel("Reconstructed real GDP per resident · thousands")
             ax.set_ylabel("Seats per 1M people\n(log scale)" if key != "federal_senate" else "1M / full state pop.\n(log scale)")
-            ax.grid(color="#e8edf0", linewidth=.8)
+            ax.grid(color="#e8edf0", linewidth=0.8)
             gdp.add_trails(ax, histories[key], y, col, step=10)
-            ax.scatter(x[mask], z[mask], color=col, s=20, zorder=4, alpha=.8)
+            ax.scatter(x[mask], z[mask], color=col, s=20, zorder=4, alpha=0.8)
             v = stats[y][key + "_pearson_r"]
             rho = stats[y][key + "_spearman_rho"]
             label = f"r {float(v):+.2f} · ρ {float(rho):+.2f} · n={mask.sum()}" if v else f"n={mask.sum()} · correlation not available"
-            ax.text(.021, .965, label, transform=ax.transAxes, va="top", fontsize=8,
-                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": .87})
+            ax.text(
+                0.021,
+                0.965,
+                label,
+                transform=ax.transAxes,
+                va="top",
+                fontsize=8,
+                bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.87},
+            )
             if not mask.any():
-                ax.text(.5, .52, "No matched chamber-seat records", color="#536170",
-                        transform=ax.transAxes, ha="center")
+                ax.text(0.5, 0.52, "No matched chamber-seat records", color="#536170", transform=ax.transAxes, ha="center")
         strip.clear()
         strip.set_axis_off()
         strip.set_xlim(0, 25)
-        strip.set_ylim(-.3, 2.7)
+        strip.set_ylim(-0.3, 2.7)
         strip.text(0, 2.38, "Fixed set of 50 states:   ", fontsize=9, color="#334155", weight="bold")
-        for xp, col, label in [(5.5,"#3e7076","usable GDP"),(10,"#8f6a37","economic gap"),(15,"#626c75","not yet a state")]:
+        for xp, col, label in [(5.5, "#3e7076", "usable GDP"), (10, "#8f6a37", "economic gap"), (15, "#626c75", "not yet a state")]:
             strip.text(xp, 2.38, label, fontsize=9, color=col, weight="bold")
         for i, row in enumerate(group):
-            pos, line = i % 25 + .34, 1.15 - (i // 25)
+            pos, line = i % 25 + 0.34, 1.15 - (i // 25)
             strip.text(pos, line, row["postal"], fontsize=8, weight="bold", ha="center", color=colors[row["status"]])
         fig.canvas.draw()
         rgba = np.asarray(fig.canvas.buffer_rgba())
