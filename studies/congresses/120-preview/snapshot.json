@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-07",
+  "status": "election-call snapshot; not a certified or seated roster",
+  "expected_term_start": "2027-01-03",
+  "house": {
+    "authorized": 435,
+    "majority_full_chamber": 218,
+    "called_democratic": 260,
+    "called_republican": 173,
+    "unresolved": ["LA-05", "LA-06"],
+    "runoff_date": "2026-12-12"
+  },
+  "senate": {
+    "authorized": 100,
+    "majority_full_chamber": 51,
+    "reported_democratic": 54,
+    "reported_independent_caucusing_with_democrats": 2,
+    "reported_republican": 44
+  },
+  "roll_calls_observed": 0,
+  "apportionment": "2020 Census; no change from the 119th Congress due to the election",
+  "sources": [
+    "https://apnews.com/article/82cf2d0c9ab5acfe11a800e54cb0e369",
+    "https://apnews.com/article/aa623c1c32cb493c21633a1a6a140578",
+    "https://www.sos.la.gov/elections-voting/election-dates",
+    "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
+    "https://clerk.house.gov/Members/ViewElectionInformation"
+  ]
+}
