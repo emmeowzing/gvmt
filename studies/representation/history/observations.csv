@@ -1,0 +1,2103 @@
+date,state,metric,value,source,precision,note
+1787-12-07,DE,admission,1,CRS,day,
+1787-12-12,PA,admission,2,CRS,day,
+1787-12-18,NJ,admission,3,CRS,day,
+1788-01-02,GA,admission,4,CRS,day,
+1788-01-09,CT,admission,5,CRS,day,
+1788-02-06,MA,admission,6,CRS,day,
+1788-04-28,MD,admission,7,CRS,day,
+1788-05-23,SC,admission,8,CRS,day,
+1788-06-21,NH,admission,9,CRS,day,
+1788-06-25,VA,admission,10,CRS,day,
+1788-07-26,NY,admission,11,CRS,day,
+1789-03-04,CT,federal_house,5,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,DE,federal_house,1,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,GA,federal_house,3,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,MD,federal_house,6,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,MA,federal_house,8,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,NH,federal_house,3,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,NJ,federal_house,4,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,NY,federal_house,6,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,PA,federal_house,8,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,SC,federal_house,5,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,VA,federal_house,10,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-11-21,NC,admission,12,CRS,day,
+1789-11-21,NC,federal_house,5,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1790-05-29,RI,admission,13,CRS,day,
+1790-05-29,RI,federal_house,1,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1790-08-02,CT,population,237946,CENSUS_TABLE12,day,
+1790-08-02,DE,population,59096,CENSUS_TABLE12,day,
+1790-08-02,GA,population,82548,CENSUS_TABLE12,day,
+1790-08-02,MD,population,319728,CENSUS_TABLE12,day,
+1790-08-02,MA,population,378787,CENSUS_TABLE12,day,
+1790-08-02,NH,population,141885,CENSUS_TABLE12,day,
+1790-08-02,NJ,population,184139,CENSUS_TABLE12,day,
+1790-08-02,NY,population,340120,CENSUS_TABLE12,day,
+1790-08-02,NC,population,393751,CENSUS_TABLE12,day,
+1790-08-02,PA,population,434373,CENSUS_TABLE12,day,
+1790-08-02,RI,population,68825,CENSUS_TABLE12,day,
+1790-08-02,SC,population,249073,CENSUS_TABLE12,day,
+1790-08-02,VA,population,691737,CENSUS_TABLE12,day,
+1791-03-04,VT,admission,14,CRS,day,
+1792-06-01,KY,admission,15,CRS,day,
+1793-03-04,CT,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,GA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,KY,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,MD,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,MA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NH,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NJ,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NC,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,PA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,RI,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,SC,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,VT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,VA,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1796-06-01,TN,admission,16,CRS,day,
+1800-08-04,CT,population,251002,CENSUS_TABLE12,day,
+1800-08-04,DE,population,64273,CENSUS_TABLE12,day,
+1800-08-04,GA,population,162686,CENSUS_TABLE12,day,
+1800-08-04,KY,population,220955,CENSUS_TABLE12,day,
+1800-08-04,MD,population,341548,CENSUS_TABLE12,day,
+1800-08-04,MA,population,422845,CENSUS_TABLE12,day,
+1800-08-04,NH,population,183858,CENSUS_TABLE12,day,
+1800-08-04,NJ,population,211149,CENSUS_TABLE12,day,
+1800-08-04,NY,population,589051,CENSUS_TABLE12,day,
+1800-08-04,NC,population,478103,CENSUS_TABLE12,day,
+1800-08-04,PA,population,602365,CENSUS_TABLE12,day,
+1800-08-04,RI,population,69122,CENSUS_TABLE12,day,
+1800-08-04,SC,population,345591,CENSUS_TABLE12,day,
+1800-08-04,TN,population,105602,CENSUS_TABLE12,day,
+1800-08-04,VT,population,154465,CENSUS_TABLE12,day,
+1800-08-04,VA,population,807557,CENSUS_TABLE12,day,
+1803-03-01,OH,admission,17,CRS,day,
+1803-03-04,GA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,KY,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,MD,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,MA,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NH,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NJ,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NY,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NC,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,PA,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,SC,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,TN,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,VT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,VA,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1810-08-06,CT,population,261942,CENSUS_TABLE12,day,
+1810-08-06,DE,population,72674,CENSUS_TABLE12,day,
+1810-08-06,GA,population,251407,CENSUS_TABLE12,day,
+1810-08-06,KY,population,406511,CENSUS_TABLE12,day,
+1810-08-06,MD,population,380546,CENSUS_TABLE12,day,
+1810-08-06,MA,population,472040,CENSUS_TABLE12,day,
+1810-08-06,NH,population,214460,CENSUS_TABLE12,day,
+1810-08-06,NJ,population,245562,CENSUS_TABLE12,day,
+1810-08-06,NY,population,959049,CENSUS_TABLE12,day,
+1810-08-06,NC,population,556526,CENSUS_TABLE12,day,
+1810-08-06,OH,population,230760,CENSUS_TABLE12,day,
+1810-08-06,PA,population,810091,CENSUS_TABLE12,day,
+1810-08-06,RI,population,76931,CENSUS_TABLE12,day,
+1810-08-06,SC,population,415115,CENSUS_TABLE12,day,
+1810-08-06,TN,population,261727,CENSUS_TABLE12,day,
+1810-08-06,VT,population,217895,CENSUS_TABLE12,day,
+1810-08-06,VA,population,877683,CENSUS_TABLE12,day,
+1812-04-30,LA,admission,18,CRS,day,
+1813-03-04,DE,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,GA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,KY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,MA,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,NH,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,NY,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,NC,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,OH,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,PA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,SC,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,TN,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,VT,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,VA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1816-12-11,IN,admission,19,CRS,day,
+1817-12-10,MS,admission,20,CRS,day,
+1818-12-03,IL,admission,21,CRS,day,
+1819-12-14,AL,admission,22,CRS,day,
+1820-03-15,ME,admission,23,CRS,day,
+1820-03-15,ME,federal_house,1,HOUSE_APPORTIONMENT,day,Footnote 6: temporary at-large seat at statehood
+1820-08-07,AL,population,127901,CENSUS_TABLE12,day,
+1820-08-07,CT,population,275248,CENSUS_TABLE12,day,
+1820-08-07,DE,population,72749,CENSUS_TABLE12,day,
+1820-08-07,GA,population,340989,CENSUS_TABLE12,day,
+1820-08-07,IL,population,55211,CENSUS_TABLE12,day,
+1820-08-07,IN,population,147178,CENSUS_TABLE12,day,
+1820-08-07,KY,population,564317,CENSUS_TABLE12,day,
+1820-08-07,LA,population,153407,CENSUS_TABLE12,day,
+1820-08-07,ME,population,298335,CENSUS_TABLE12,day,
+1820-08-07,MD,population,407350,CENSUS_TABLE12,day,
+1820-08-07,MA,population,523287,CENSUS_TABLE12,day,
+1820-08-07,MS,population,75448,CENSUS_TABLE12,day,
+1820-08-07,NH,population,244161,CENSUS_TABLE12,day,
+1820-08-07,NJ,population,277575,CENSUS_TABLE12,day,
+1820-08-07,NY,population,1372812,CENSUS_TABLE12,day,
+1820-08-07,NC,population,638829,CENSUS_TABLE12,day,
+1820-08-07,OH,population,581434,CENSUS_TABLE12,day,
+1820-08-07,PA,population,1049458,CENSUS_TABLE12,day,
+1820-08-07,RI,population,83059,CENSUS_TABLE12,day,
+1820-08-07,SC,population,502741,CENSUS_TABLE12,day,
+1820-08-07,TN,population,422823,CENSUS_TABLE12,day,
+1820-08-07,VT,population,235981,CENSUS_TABLE12,day,
+1820-08-07,VA,population,938261,CENSUS_TABLE12,day,
+1821-03-04,ME,federal_house,7,HOUSE_APPORTIONMENT,day,Footnote 6: seats reassigned from Massachusetts in 17th Congress
+1821-03-04,MA,federal_house,13,HOUSE_APPORTIONMENT,day,Footnote 6: seats reassigned to Maine in 17th Congress
+1821-08-10,MO,admission,24,CRS,day,
+1823-03-04,AL,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,CT,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,DE,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,GA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,IL,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,IN,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,KY,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,LA,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,ME,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,MA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,MS,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,MO,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,OH,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,PA,federal_house,26,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,TN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,VT,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,VA,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1830-06-01,AL,population,309527,CENSUS_TABLE12,day,
+1830-06-01,CT,population,297675,CENSUS_TABLE12,day,
+1830-06-01,DE,population,76748,CENSUS_TABLE12,day,
+1830-06-01,GA,population,516823,CENSUS_TABLE12,day,
+1830-06-01,IL,population,157445,CENSUS_TABLE12,day,
+1830-06-01,IN,population,343031,CENSUS_TABLE12,day,
+1830-06-01,KY,population,687917,CENSUS_TABLE12,day,
+1830-06-01,LA,population,215739,CENSUS_TABLE12,day,
+1830-06-01,ME,population,399455,CENSUS_TABLE12,day,
+1830-06-01,MD,population,447040,CENSUS_TABLE12,day,
+1830-06-01,MA,population,610408,CENSUS_TABLE12,day,
+1830-06-01,MS,population,136621,CENSUS_TABLE12,day,
+1830-06-01,MO,population,140455,CENSUS_TABLE12,day,
+1830-06-01,NH,population,269328,CENSUS_TABLE12,day,
+1830-06-01,NJ,population,320823,CENSUS_TABLE12,day,
+1830-06-01,NY,population,1918608,CENSUS_TABLE12,day,
+1830-06-01,NC,population,737987,CENSUS_TABLE12,day,
+1830-06-01,OH,population,937903,CENSUS_TABLE12,day,
+1830-06-01,PA,population,1348233,CENSUS_TABLE12,day,
+1830-06-01,RI,population,97199,CENSUS_TABLE12,day,
+1830-06-01,SC,population,581185,CENSUS_TABLE12,day,
+1830-06-01,TN,population,681904,CENSUS_TABLE12,day,
+1830-06-01,VT,population,280652,CENSUS_TABLE12,day,
+1830-06-01,VA,population,1044054,CENSUS_TABLE12,day,
+1833-03-04,AL,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,GA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,IL,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,IN,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,KY,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,ME,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MD,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MS,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MO,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,NH,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,NY,federal_house,40,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,OH,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,PA,federal_house,28,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,TN,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,VA,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1836-06-15,AR,admission,25,CRS,day,
+1837-01-26,MI,admission,26,CRS,day,
+1840-06-01,AL,population,590756,CENSUS_TABLE12,day,
+1840-06-01,AR,population,97574,CENSUS_TABLE12,day,
+1840-06-01,CT,population,309978,CENSUS_TABLE12,day,
+1840-06-01,DE,population,78085,CENSUS_TABLE12,day,
+1840-06-01,GA,population,691392,CENSUS_TABLE12,day,
+1840-06-01,IL,population,476183,CENSUS_TABLE12,day,
+1840-06-01,IN,population,685866,CENSUS_TABLE12,day,
+1840-06-01,KY,population,779828,CENSUS_TABLE12,day,
+1840-06-01,LA,population,352411,CENSUS_TABLE12,day,
+1840-06-01,ME,population,501793,CENSUS_TABLE12,day,
+1840-06-01,MD,population,470019,CENSUS_TABLE12,day,
+1840-06-01,MA,population,737699,CENSUS_TABLE12,day,
+1840-06-01,MI,population,212267,CENSUS_TABLE12,day,
+1840-06-01,MS,population,375651,CENSUS_TABLE12,day,
+1840-06-01,MO,population,383702,CENSUS_TABLE12,day,
+1840-06-01,NH,population,284574,CENSUS_TABLE12,day,
+1840-06-01,NJ,population,373306,CENSUS_TABLE12,day,
+1840-06-01,NY,population,2428921,CENSUS_TABLE12,day,
+1840-06-01,NC,population,753419,CENSUS_TABLE12,day,
+1840-06-01,OH,population,1519467,CENSUS_TABLE12,day,
+1840-06-01,PA,population,1724033,CENSUS_TABLE12,day,
+1840-06-01,RI,population,108830,CENSUS_TABLE12,day,
+1840-06-01,SC,population,594398,CENSUS_TABLE12,day,
+1840-06-01,TN,population,829210,CENSUS_TABLE12,day,
+1840-06-01,VT,population,291948,CENSUS_TABLE12,day,
+1840-06-01,VA,population,1025227,CENSUS_TABLE12,day,
+1843-03-04,AL,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,AR,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,CT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,GA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,IL,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,IN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,KY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,LA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,ME,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MD,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MI,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MS,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MO,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NH,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NJ,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NC,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,OH,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,PA,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,SC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,TN,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,VT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,VA,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1845-03-03,FL,admission,27,CRS,day,
+1845-12-29,TX,admission,28,CRS,day,
+1846-12-28,IA,admission,29,CRS,day,
+1848-05-29,WI,admission,30,CRS,day,
+1850-06-01,AL,population,771623,CENSUS_TABLE12,day,
+1850-06-01,AR,population,209897,CENSUS_TABLE12,day,
+1850-06-01,CT,population,370792,CENSUS_TABLE12,day,
+1850-06-01,DE,population,91532,CENSUS_TABLE12,day,
+1850-06-01,FL,population,87445,CENSUS_TABLE12,day,
+1850-06-01,GA,population,906185,CENSUS_TABLE12,day,
+1850-06-01,IL,population,851470,CENSUS_TABLE12,day,
+1850-06-01,IN,population,988416,CENSUS_TABLE12,day,
+1850-06-01,IA,population,192214,CENSUS_TABLE12,day,
+1850-06-01,KY,population,982405,CENSUS_TABLE12,day,
+1850-06-01,LA,population,517762,CENSUS_TABLE12,day,
+1850-06-01,ME,population,583169,CENSUS_TABLE12,day,
+1850-06-01,MD,population,583034,CENSUS_TABLE12,day,
+1850-06-01,MA,population,994514,CENSUS_TABLE12,day,
+1850-06-01,MI,population,397654,CENSUS_TABLE12,day,
+1850-06-01,MS,population,606526,CENSUS_TABLE12,day,
+1850-06-01,MO,population,682044,CENSUS_TABLE12,day,
+1850-06-01,NH,population,317976,CENSUS_TABLE12,day,
+1850-06-01,NJ,population,489555,CENSUS_TABLE12,day,
+1850-06-01,NY,population,3097394,CENSUS_TABLE12,day,
+1850-06-01,NC,population,869039,CENSUS_TABLE12,day,
+1850-06-01,OH,population,1980329,CENSUS_TABLE12,day,
+1850-06-01,PA,population,2311786,CENSUS_TABLE12,day,
+1850-06-01,RI,population,147545,CENSUS_TABLE12,day,
+1850-06-01,SC,population,668507,CENSUS_TABLE12,day,
+1850-06-01,TN,population,1002717,CENSUS_TABLE12,day,
+1850-06-01,TX,population,212592,CENSUS_TABLE12,day,
+1850-06-01,VT,population,314120,CENSUS_TABLE12,day,
+1850-06-01,VA,population,1119348,CENSUS_TABLE12,day,
+1850-06-01,WI,population,305391,CENSUS_TABLE12,day,
+1850-09-09,CA,admission,31,CRS,day,
+1850-09-09,CA,federal_house,2,HOUSE_APPORTIONMENT,day,Footnote 5: Admission Act allocation
+1853-03-04,AR,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,CA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,FL,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,IL,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,IN,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,IA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,ME,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MI,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MS,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MO,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,NH,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,NY,federal_house,33,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,NC,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,PA,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,SC,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,TN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,TX,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,VT,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,VA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,WI,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1858-05-11,MN,admission,32,CRS,day,
+1859-02-14,OR,admission,33,CRS,day,
+1860-06-01,AL,population,964201,CENSUS_TABLE12,day,
+1860-06-01,AR,population,435450,CENSUS_TABLE12,day,
+1860-06-01,CA,population,379994,CENSUS_TABLE12,day,
+1860-06-01,CT,population,460147,CENSUS_TABLE12,day,
+1860-06-01,DE,population,112216,CENSUS_TABLE12,day,
+1860-06-01,FL,population,140424,CENSUS_TABLE12,day,
+1860-06-01,GA,population,1057286,CENSUS_TABLE12,day,
+1860-06-01,IL,population,1711951,CENSUS_TABLE12,day,
+1860-06-01,IN,population,1350428,CENSUS_TABLE12,day,
+1860-06-01,IA,population,674913,CENSUS_TABLE12,day,
+1860-06-01,KY,population,1155684,CENSUS_TABLE12,day,
+1860-06-01,LA,population,708002,CENSUS_TABLE12,day,
+1860-06-01,ME,population,628279,CENSUS_TABLE12,day,
+1860-06-01,MD,population,687049,CENSUS_TABLE12,day,
+1860-06-01,MA,population,1231066,CENSUS_TABLE12,day,
+1860-06-01,MI,population,749113,CENSUS_TABLE12,day,
+1860-06-01,MN,population,172023,CENSUS_TABLE12,day,
+1860-06-01,MS,population,791305,CENSUS_TABLE12,day,
+1860-06-01,MO,population,1182012,CENSUS_TABLE12,day,
+1860-06-01,NH,population,326073,CENSUS_TABLE12,day,
+1860-06-01,NJ,population,672035,CENSUS_TABLE12,day,
+1860-06-01,NY,population,3880735,CENSUS_TABLE12,day,
+1860-06-01,NC,population,992622,CENSUS_TABLE12,day,
+1860-06-01,OH,population,2339511,CENSUS_TABLE12,day,
+1860-06-01,OR,population,52465,CENSUS_TABLE12,day,
+1860-06-01,PA,population,2906215,CENSUS_TABLE12,day,
+1860-06-01,RI,population,174620,CENSUS_TABLE12,day,
+1860-06-01,SC,population,703708,CENSUS_TABLE12,day,
+1860-06-01,TN,population,1109801,CENSUS_TABLE12,day,
+1860-06-01,TX,population,604215,CENSUS_TABLE12,day,
+1860-06-01,VT,population,315098,CENSUS_TABLE12,day,
+1860-06-01,VA,population,1219630,CENSUS_TABLE12,day,
+1860-06-01,WI,population,775881,CENSUS_TABLE12,day,
+1861-01-29,KS,admission,34,CRS,day,
+1861-03-04,CA,federal_house,3,HOUSE_APPORTIONMENT,day,Footnote 5: interim third seat in 37th Congress
+1863-03-04,AL,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,AR,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,CA,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,GA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,IL,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,IA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,KS,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,KY,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,LA,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,ME,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MD,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MI,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MN,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MO,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,NY,federal_house,31,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,NC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,OH,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,OR,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,PA,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,SC,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,TN,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,TX,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,VA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,WI,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-06-20,WV,admission,35,CRS,day,
+1863-06-20,WV,federal_house,3,HOUSE_APPORTIONMENT,day,Footnote 7: seats assigned at statehood
+1864-10-31,NV,admission,36,CRS,day,
+1867-03-01,NE,admission,37,CRS,day,
+1870-06-01,AL,population,996992,CENSUS_TABLE12,day,
+1870-06-01,AR,population,484471,CENSUS_TABLE12,day,
+1870-06-01,CA,population,560247,CENSUS_TABLE12,day,
+1870-06-01,CT,population,537454,CENSUS_TABLE12,day,
+1870-06-01,DE,population,125015,CENSUS_TABLE12,day,
+1870-06-01,FL,population,187748,CENSUS_TABLE12,day,
+1870-06-01,GA,population,1184109,CENSUS_TABLE12,day,
+1870-06-01,IL,population,2539891,CENSUS_TABLE12,day,
+1870-06-01,IN,population,1680637,CENSUS_TABLE12,day,
+1870-06-01,IA,population,1194020,CENSUS_TABLE12,day,
+1870-06-01,KS,population,364399,CENSUS_TABLE12,day,
+1870-06-01,KY,population,1321011,CENSUS_TABLE12,day,
+1870-06-01,LA,population,726915,CENSUS_TABLE12,day,
+1870-06-01,ME,population,626915,CENSUS_TABLE12,day,
+1870-06-01,MD,population,780894,CENSUS_TABLE12,day,
+1870-06-01,MA,population,1457351,CENSUS_TABLE12,day,
+1870-06-01,MI,population,1184059,CENSUS_TABLE12,day,
+1870-06-01,MN,population,439706,CENSUS_TABLE12,day,
+1870-06-01,MS,population,827922,CENSUS_TABLE12,day,
+1870-06-01,MO,population,1721295,CENSUS_TABLE12,day,
+1870-06-01,NE,population,122993,CENSUS_TABLE12,day,
+1870-06-01,NV,population,42941,CENSUS_TABLE12,day,
+1870-06-01,NH,population,318300,CENSUS_TABLE12,day,
+1870-06-01,NJ,population,906096,CENSUS_TABLE12,day,
+1870-06-01,NY,population,4382759,CENSUS_TABLE12,day,
+1870-06-01,NC,population,1071361,CENSUS_TABLE12,day,
+1870-06-01,OH,population,2665260,CENSUS_TABLE12,day,
+1870-06-01,OR,population,90923,CENSUS_TABLE12,day,
+1870-06-01,PA,population,3521951,CENSUS_TABLE12,day,
+1870-06-01,RI,population,217353,CENSUS_TABLE12,day,
+1870-06-01,SC,population,705606,CENSUS_TABLE12,day,
+1870-06-01,TN,population,1258520,CENSUS_TABLE12,day,
+1870-06-01,TX,population,818579,CENSUS_TABLE12,day,
+1870-06-01,VT,population,330551,CENSUS_TABLE12,day,
+1870-06-01,VA,population,1225163,CENSUS_TABLE12,day,
+1870-06-01,WV,population,442014,CENSUS_TABLE12,day,
+1870-06-01,WI,population,1054670,CENSUS_TABLE12,day,
+1873-03-04,AL,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,AR,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,CA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,FL,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,GA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,IL,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,IN,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,IA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,KS,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,KY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,LA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MD,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MI,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MN,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MS,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MO,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NE,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NV,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NJ,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NY,federal_house,33,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NC,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,OH,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,PA,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,SC,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,TN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,TX,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,VA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,WV,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,WI,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1876-08-01,CO,admission,38,CRS,day,
+1880-06-01,AL,population,1262505,CENSUS_TABLE12,day,
+1880-06-01,AR,population,802525,CENSUS_TABLE12,day,
+1880-06-01,CA,population,864694,CENSUS_TABLE12,day,
+1880-06-01,CO,population,194327,CENSUS_TABLE12,day,
+1880-06-01,CT,population,622700,CENSUS_TABLE12,day,
+1880-06-01,DE,population,146608,CENSUS_TABLE12,day,
+1880-06-01,FL,population,269493,CENSUS_TABLE12,day,
+1880-06-01,GA,population,1542180,CENSUS_TABLE12,day,
+1880-06-01,IL,population,3077871,CENSUS_TABLE12,day,
+1880-06-01,IN,population,1978301,CENSUS_TABLE12,day,
+1880-06-01,IA,population,1624615,CENSUS_TABLE12,day,
+1880-06-01,KS,population,996096,CENSUS_TABLE12,day,
+1880-06-01,KY,population,1648690,CENSUS_TABLE12,day,
+1880-06-01,LA,population,939946,CENSUS_TABLE12,day,
+1880-06-01,ME,population,648936,CENSUS_TABLE12,day,
+1880-06-01,MD,population,934943,CENSUS_TABLE12,day,
+1880-06-01,MA,population,1783085,CENSUS_TABLE12,day,
+1880-06-01,MI,population,1636937,CENSUS_TABLE12,day,
+1880-06-01,MN,population,780773,CENSUS_TABLE12,day,
+1880-06-01,MS,population,1131597,CENSUS_TABLE12,day,
+1880-06-01,MO,population,2168380,CENSUS_TABLE12,day,
+1880-06-01,NE,population,452402,CENSUS_TABLE12,day,
+1880-06-01,NV,population,62266,CENSUS_TABLE12,day,
+1880-06-01,NH,population,346991,CENSUS_TABLE12,day,
+1880-06-01,NJ,population,1131116,CENSUS_TABLE12,day,
+1880-06-01,NY,population,5082871,CENSUS_TABLE12,day,
+1880-06-01,NC,population,1399750,CENSUS_TABLE12,day,
+1880-06-01,OH,population,3198062,CENSUS_TABLE12,day,
+1880-06-01,OR,population,174768,CENSUS_TABLE12,day,
+1880-06-01,PA,population,4282891,CENSUS_TABLE12,day,
+1880-06-01,RI,population,276531,CENSUS_TABLE12,day,
+1880-06-01,SC,population,995577,CENSUS_TABLE12,day,
+1880-06-01,TN,population,1542359,CENSUS_TABLE12,day,
+1880-06-01,TX,population,1591749,CENSUS_TABLE12,day,
+1880-06-01,VT,population,332286,CENSUS_TABLE12,day,
+1880-06-01,VA,population,1512565,CENSUS_TABLE12,day,
+1880-06-01,WV,population,618457,CENSUS_TABLE12,day,
+1880-06-01,WI,population,1315497,CENSUS_TABLE12,day,
+1883-03-04,AR,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,CA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,CO,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,GA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,IL,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,IA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,KS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,KY,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,ME,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MI,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MN,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MO,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NE,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NH,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NC,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,OH,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,PA,federal_house,28,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,SC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,TX,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,VT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,VA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,WV,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,WI,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1889-11-02,ND,admission,39,CRS,day,
+1889-11-02,SD,admission,40,CRS,day,
+1889-11-08,MT,admission,41,CRS,day,
+1889-11-11,WA,admission,42,CRS,day,
+1890-06-02,AL,population,1513401,CENSUS_TABLE12,day,
+1890-06-02,AR,population,1128211,CENSUS_TABLE12,day,
+1890-06-02,CA,population,1213398,CENSUS_TABLE12,day,
+1890-06-02,CO,population,413249,CENSUS_TABLE12,day,
+1890-06-02,CT,population,746258,CENSUS_TABLE12,day,
+1890-06-02,DE,population,168493,CENSUS_TABLE12,day,
+1890-06-02,FL,population,391422,CENSUS_TABLE12,day,
+1890-06-02,GA,population,1837353,CENSUS_TABLE12,day,
+1890-06-02,IL,population,3826352,CENSUS_TABLE12,day,
+1890-06-02,IN,population,2192404,CENSUS_TABLE12,day,
+1890-06-02,IA,population,1912297,CENSUS_TABLE12,day,
+1890-06-02,KS,population,1428108,CENSUS_TABLE12,day,
+1890-06-02,KY,population,1858635,CENSUS_TABLE12,day,
+1890-06-02,LA,population,1118588,CENSUS_TABLE12,day,
+1890-06-02,ME,population,661086,CENSUS_TABLE12,day,
+1890-06-02,MD,population,1042390,CENSUS_TABLE12,day,
+1890-06-02,MA,population,2238947,CENSUS_TABLE12,day,
+1890-06-02,MI,population,2093890,CENSUS_TABLE12,day,
+1890-06-02,MN,population,1310283,CENSUS_TABLE12,day,
+1890-06-02,MS,population,1289600,CENSUS_TABLE12,day,
+1890-06-02,MO,population,2679185,CENSUS_TABLE12,day,
+1890-06-02,MT,population,142924,CENSUS_TABLE12,day,
+1890-06-02,NE,population,1062656,CENSUS_TABLE12,day,
+1890-06-02,NV,population,47355,CENSUS_TABLE12,day,
+1890-06-02,NH,population,376530,CENSUS_TABLE12,day,
+1890-06-02,NJ,population,1444933,CENSUS_TABLE12,day,
+1890-06-02,NY,population,6003174,CENSUS_TABLE12,day,
+1890-06-02,NC,population,1617949,CENSUS_TABLE12,day,
+1890-06-02,ND,population,190983,CENSUS_TABLE12,day,
+1890-06-02,OH,population,3672329,CENSUS_TABLE12,day,
+1890-06-02,OR,population,317704,CENSUS_TABLE12,day,
+1890-06-02,PA,population,5258113,CENSUS_TABLE12,day,
+1890-06-02,RI,population,345506,CENSUS_TABLE12,day,
+1890-06-02,SC,population,1151149,CENSUS_TABLE12,day,
+1890-06-02,SD,population,348600,CENSUS_TABLE12,day,
+1890-06-02,TN,population,1767518,CENSUS_TABLE12,day,
+1890-06-02,TX,population,2235527,CENSUS_TABLE12,day,
+1890-06-02,VT,population,332422,CENSUS_TABLE12,day,
+1890-06-02,VA,population,1655980,CENSUS_TABLE12,day,
+1890-06-02,WA,population,357232,CENSUS_TABLE12,day,
+1890-06-02,WV,population,762794,CENSUS_TABLE12,day,
+1890-06-02,WI,population,1693330,CENSUS_TABLE12,day,
+1890-07-03,ID,admission,43,CRS,day,
+1890-07-10,WY,admission,44,CRS,day,
+1890-11-12,WY,state_house,33,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1890-11-12,WY,state_upper,16,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1893-03-04,AL,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,AR,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,CA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,CO,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,GA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,ID,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,IL,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,KS,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MI,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MN,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MO,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,NE,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,NJ,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,ND,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,OR,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,PA,federal_house,30,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,SD,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,TX,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,WA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,WI,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,WY,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1895-01-08,WY,state_house,37,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1895-01-08,WY,state_upper,18,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1896-01-04,UT,admission,45,CRS,day,
+1897-01-12,WY,state_house,38,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1897-01-12,WY,state_upper,19,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1900-06-01,AL,population,1828697,CENSUS_TABLE12,day,
+1900-06-01,AR,population,1311564,CENSUS_TABLE12,day,
+1900-06-01,CA,population,1485053,CENSUS_TABLE12,day,
+1900-06-01,CO,population,539700,CENSUS_TABLE12,day,
+1900-06-01,CT,population,908420,CENSUS_TABLE12,day,
+1900-06-01,DE,population,184735,CENSUS_TABLE12,day,
+1900-06-01,FL,population,528542,CENSUS_TABLE12,day,
+1900-06-01,GA,population,2216331,CENSUS_TABLE12,day,
+1900-06-01,ID,population,161772,CENSUS_TABLE12,day,
+1900-06-01,IL,population,4821550,CENSUS_TABLE12,day,
+1900-06-01,IN,population,2516462,CENSUS_TABLE12,day,
+1900-06-01,IA,population,2231853,CENSUS_TABLE12,day,
+1900-06-01,KS,population,1470495,CENSUS_TABLE12,day,
+1900-06-01,KY,population,2147174,CENSUS_TABLE12,day,
+1900-06-01,LA,population,1381625,CENSUS_TABLE12,day,
+1900-06-01,ME,population,694466,CENSUS_TABLE12,day,
+1900-06-01,MD,population,1188044,CENSUS_TABLE12,day,
+1900-06-01,MA,population,2805346,CENSUS_TABLE12,day,
+1900-06-01,MI,population,2420982,CENSUS_TABLE12,day,
+1900-06-01,MN,population,1751394,CENSUS_TABLE12,day,
+1900-06-01,MS,population,1551270,CENSUS_TABLE12,day,
+1900-06-01,MO,population,3106665,CENSUS_TABLE12,day,
+1900-06-01,MT,population,243329,CENSUS_TABLE12,day,
+1900-06-01,NE,population,1066300,CENSUS_TABLE12,day,
+1900-06-01,NV,population,42335,CENSUS_TABLE12,day,
+1900-06-01,NH,population,411588,CENSUS_TABLE12,day,
+1900-06-01,NJ,population,1883669,CENSUS_TABLE12,day,
+1900-06-01,NY,population,7268894,CENSUS_TABLE12,day,
+1900-06-01,NC,population,1893810,CENSUS_TABLE12,day,
+1900-06-01,ND,population,319146,CENSUS_TABLE12,day,
+1900-06-01,OH,population,4157545,CENSUS_TABLE12,day,
+1900-06-01,OR,population,413536,CENSUS_TABLE12,day,
+1900-06-01,PA,population,6302115,CENSUS_TABLE12,day,
+1900-06-01,RI,population,428556,CENSUS_TABLE12,day,
+1900-06-01,SC,population,1340316,CENSUS_TABLE12,day,
+1900-06-01,SD,population,401570,CENSUS_TABLE12,day,
+1900-06-01,TN,population,2020616,CENSUS_TABLE12,day,
+1900-06-01,TX,population,3048710,CENSUS_TABLE12,day,
+1900-06-01,UT,population,276749,CENSUS_TABLE12,day,
+1900-06-01,VT,population,343641,CENSUS_TABLE12,day,
+1900-06-01,VA,population,1854184,CENSUS_TABLE12,day,
+1900-06-01,WA,population,518103,CENSUS_TABLE12,day,
+1900-06-01,WV,population,958800,CENSUS_TABLE12,day,
+1900-06-01,WI,population,2069042,CENSUS_TABLE12,day,
+1900-06-01,WY,population,92531,CENSUS_TABLE12,day,
+1903-01-13,WY,state_house,50,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-01-13,WY,state_upper,23,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-03-04,AR,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,CA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,CO,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,CT,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,FL,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,IL,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,LA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MS,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MO,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,NJ,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,NY,federal_house,37,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,NC,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,ND,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,PA,federal_house,32,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,TX,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,UT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,WA,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,WV,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,WI,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1907-11-16,OK,admission,46,CRS,day,
+1909-01-12,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1909-01-12,WY,state_upper,27,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1910-04-15,AL,population,2138093,CENSUS_TABLE12,day,
+1910-04-15,AR,population,1574449,CENSUS_TABLE12,day,
+1910-04-15,CA,population,2377549,CENSUS_TABLE12,day,
+1910-04-15,CO,population,799024,CENSUS_TABLE12,day,
+1910-04-15,CT,population,1114756,CENSUS_TABLE12,day,
+1910-04-15,DE,population,202322,CENSUS_TABLE12,day,
+1910-04-15,FL,population,752619,CENSUS_TABLE12,day,
+1910-04-15,GA,population,2609121,CENSUS_TABLE12,day,
+1910-04-15,ID,population,325594,CENSUS_TABLE12,day,
+1910-04-15,IL,population,5638591,CENSUS_TABLE12,day,
+1910-04-15,IN,population,2700876,CENSUS_TABLE12,day,
+1910-04-15,IA,population,2224771,CENSUS_TABLE12,day,
+1910-04-15,KS,population,1690949,CENSUS_TABLE12,day,
+1910-04-15,KY,population,2289905,CENSUS_TABLE12,day,
+1910-04-15,LA,population,1656388,CENSUS_TABLE12,day,
+1910-04-15,ME,population,742371,CENSUS_TABLE12,day,
+1910-04-15,MD,population,1295346,CENSUS_TABLE12,day,
+1910-04-15,MA,population,3366416,CENSUS_TABLE12,day,
+1910-04-15,MI,population,2810173,CENSUS_TABLE12,day,
+1910-04-15,MN,population,2075708,CENSUS_TABLE12,day,
+1910-04-15,MS,population,1797114,CENSUS_TABLE12,day,
+1910-04-15,MO,population,3293335,CENSUS_TABLE12,day,
+1910-04-15,MT,population,376053,CENSUS_TABLE12,day,
+1910-04-15,NE,population,1192214,CENSUS_TABLE12,day,
+1910-04-15,NV,population,81875,CENSUS_TABLE12,day,
+1910-04-15,NH,population,430572,CENSUS_TABLE12,day,
+1910-04-15,NJ,population,2537167,CENSUS_TABLE12,day,
+1910-04-15,NY,population,9113614,CENSUS_TABLE12,day,
+1910-04-15,NC,population,2206287,CENSUS_TABLE12,day,
+1910-04-15,ND,population,577056,CENSUS_TABLE12,day,
+1910-04-15,OH,population,4767121,CENSUS_TABLE12,day,
+1910-04-15,OK,population,1657155,CENSUS_TABLE12,day,
+1910-04-15,OR,population,672765,CENSUS_TABLE12,day,
+1910-04-15,PA,population,7665111,CENSUS_TABLE12,day,
+1910-04-15,RI,population,542610,CENSUS_TABLE12,day,
+1910-04-15,SC,population,1515400,CENSUS_TABLE12,day,
+1910-04-15,SD,population,583888,CENSUS_TABLE12,day,
+1910-04-15,TN,population,2184789,CENSUS_TABLE12,day,
+1910-04-15,TX,population,3896542,CENSUS_TABLE12,day,
+1910-04-15,UT,population,373351,CENSUS_TABLE12,day,
+1910-04-15,VT,population,355956,CENSUS_TABLE12,day,
+1910-04-15,VA,population,2061612,CENSUS_TABLE12,day,
+1910-04-15,WA,population,1141990,CENSUS_TABLE12,day,
+1910-04-15,WV,population,1221119,CENSUS_TABLE12,day,
+1910-04-15,WI,population,2333860,CENSUS_TABLE12,day,
+1910-04-15,WY,population,145965,CENSUS_TABLE12,day,
+1912-01-06,NM,admission,47,CRS,day,
+1912-02-14,AZ,admission,48,CRS,day,
+1913-01-14,WY,state_house,57,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1913-03-04,AL,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,AZ,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,CA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,CO,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,FL,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,GA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,ID,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,IL,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,LA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MA,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MI,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,NJ,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,NM,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,NY,federal_house,43,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,ND,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,OH,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,OK,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,OR,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,PA,federal_house,36,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,RI,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,SD,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,TX,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,UT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,WA,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,WV,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1919-01-14,WY,state_house,54,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1920-01-01,AL,population,2348174,CENSUS_TABLE12,day,
+1920-01-01,AZ,population,334162,CENSUS_TABLE12,day,
+1920-01-01,AR,population,1752204,CENSUS_TABLE12,day,
+1920-01-01,CA,population,3426861,CENSUS_TABLE12,day,
+1920-01-01,CO,population,939629,CENSUS_TABLE12,day,
+1920-01-01,CT,population,1380631,CENSUS_TABLE12,day,
+1920-01-01,DE,population,223003,CENSUS_TABLE12,day,
+1920-01-01,FL,population,968470,CENSUS_TABLE12,day,
+1920-01-01,GA,population,2895832,CENSUS_TABLE12,day,
+1920-01-01,ID,population,431866,CENSUS_TABLE12,day,
+1920-01-01,IL,population,6485280,CENSUS_TABLE12,day,
+1920-01-01,IN,population,2930390,CENSUS_TABLE12,day,
+1920-01-01,IA,population,2404021,CENSUS_TABLE12,day,
+1920-01-01,KS,population,1769257,CENSUS_TABLE12,day,
+1920-01-01,KY,population,2416630,CENSUS_TABLE12,day,
+1920-01-01,LA,population,1798509,CENSUS_TABLE12,day,
+1920-01-01,ME,population,768014,CENSUS_TABLE12,day,
+1920-01-01,MD,population,1449661,CENSUS_TABLE12,day,
+1920-01-01,MA,population,3852356,CENSUS_TABLE12,day,
+1920-01-01,MI,population,3668412,CENSUS_TABLE12,day,
+1920-01-01,MN,population,2387125,CENSUS_TABLE12,day,
+1920-01-01,MS,population,1790618,CENSUS_TABLE12,day,
+1920-01-01,MO,population,3404055,CENSUS_TABLE12,day,
+1920-01-01,MT,population,548889,CENSUS_TABLE12,day,
+1920-01-01,NE,population,1296372,CENSUS_TABLE12,day,
+1920-01-01,NV,population,77407,CENSUS_TABLE12,day,
+1920-01-01,NH,population,443083,CENSUS_TABLE12,day,
+1920-01-01,NJ,population,3155900,CENSUS_TABLE12,day,
+1920-01-01,NM,population,360350,CENSUS_TABLE12,day,
+1920-01-01,NY,population,10385227,CENSUS_TABLE12,day,
+1920-01-01,NC,population,2559123,CENSUS_TABLE12,day,
+1920-01-01,ND,population,646872,CENSUS_TABLE12,day,
+1920-01-01,OH,population,5759394,CENSUS_TABLE12,day,
+1920-01-01,OK,population,2028283,CENSUS_TABLE12,day,
+1920-01-01,OR,population,783389,CENSUS_TABLE12,day,
+1920-01-01,PA,population,8720017,CENSUS_TABLE12,day,
+1920-01-01,RI,population,604397,CENSUS_TABLE12,day,
+1920-01-01,SC,population,1683724,CENSUS_TABLE12,day,
+1920-01-01,SD,population,636547,CENSUS_TABLE12,day,
+1920-01-01,TN,population,2337885,CENSUS_TABLE12,day,
+1920-01-01,TX,population,4663228,CENSUS_TABLE12,day,
+1920-01-01,UT,population,449396,CENSUS_TABLE12,day,
+1920-01-01,VT,population,352428,CENSUS_TABLE12,day,
+1920-01-01,VA,population,2309187,CENSUS_TABLE12,day,
+1920-01-01,WA,population,1356621,CENSUS_TABLE12,day,
+1920-01-01,WV,population,1463701,CENSUS_TABLE12,day,
+1920-01-01,WI,population,2632067,CENSUS_TABLE12,day,
+1920-01-01,WY,population,194402,CENSUS_TABLE12,day,
+1921-01-11,WY,state_upper,25,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1923-01-09,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1925-01-13,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1925-01-13,WY,state_upper,27,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1930-04-01,AL,population,2646248,CENSUS_TABLE12,day,
+1930-04-01,AZ,population,435573,CENSUS_TABLE12,day,
+1930-04-01,AR,population,1854482,CENSUS_TABLE12,day,
+1930-04-01,CA,population,5677251,CENSUS_TABLE12,day,
+1930-04-01,CO,population,1035791,CENSUS_TABLE12,day,
+1930-04-01,CT,population,1606903,CENSUS_TABLE12,day,
+1930-04-01,DE,population,238380,CENSUS_TABLE12,day,
+1930-04-01,FL,population,1468211,CENSUS_TABLE12,day,
+1930-04-01,GA,population,2908506,CENSUS_TABLE12,day,
+1930-04-01,ID,population,445032,CENSUS_TABLE12,day,
+1930-04-01,IL,population,7630654,CENSUS_TABLE12,day,
+1930-04-01,IN,population,3238503,CENSUS_TABLE12,day,
+1930-04-01,IA,population,2470939,CENSUS_TABLE12,day,
+1930-04-01,KS,population,1880999,CENSUS_TABLE12,day,
+1930-04-01,KY,population,2614589,CENSUS_TABLE12,day,
+1930-04-01,LA,population,2101593,CENSUS_TABLE12,day,
+1930-04-01,ME,population,797423,CENSUS_TABLE12,day,
+1930-04-01,MD,population,1631526,CENSUS_TABLE12,day,
+1930-04-01,MA,population,4249614,CENSUS_TABLE12,day,
+1930-04-01,MI,population,4842325,CENSUS_TABLE12,day,
+1930-04-01,MN,population,2563953,CENSUS_TABLE12,day,
+1930-04-01,MS,population,2009821,CENSUS_TABLE12,day,
+1930-04-01,MO,population,3629367,CENSUS_TABLE12,day,
+1930-04-01,MT,population,537606,CENSUS_TABLE12,day,
+1930-04-01,NE,population,1377963,CENSUS_TABLE12,day,
+1930-04-01,NV,population,91058,CENSUS_TABLE12,day,
+1930-04-01,NH,population,465293,CENSUS_TABLE12,day,
+1930-04-01,NJ,population,4041334,CENSUS_TABLE12,day,
+1930-04-01,NM,population,423317,CENSUS_TABLE12,day,
+1930-04-01,NY,population,12588066,CENSUS_TABLE12,day,
+1930-04-01,NC,population,3170276,CENSUS_TABLE12,day,
+1930-04-01,ND,population,680845,CENSUS_TABLE12,day,
+1930-04-01,OH,population,6646697,CENSUS_TABLE12,day,
+1930-04-01,OK,population,2396040,CENSUS_TABLE12,day,
+1930-04-01,OR,population,953786,CENSUS_TABLE12,day,
+1930-04-01,PA,population,9631350,CENSUS_TABLE12,day,
+1930-04-01,RI,population,687497,CENSUS_TABLE12,day,
+1930-04-01,SC,population,1738765,CENSUS_TABLE12,day,
+1930-04-01,SD,population,692849,CENSUS_TABLE12,day,
+1930-04-01,TN,population,2616556,CENSUS_TABLE12,day,
+1930-04-01,TX,population,5824715,CENSUS_TABLE12,day,
+1930-04-01,UT,population,507847,CENSUS_TABLE12,day,
+1930-04-01,VT,population,359611,CENSUS_TABLE12,day,
+1930-04-01,VA,population,2421851,CENSUS_TABLE12,day,
+1930-04-01,WA,population,1563396,CENSUS_TABLE12,day,
+1930-04-01,WV,population,1729205,CENSUS_TABLE12,day,
+1930-04-01,WI,population,2939006,CENSUS_TABLE12,day,
+1930-04-01,WY,population,225565,CENSUS_TABLE12,day,
+1933-03-04,AL,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,CA,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,CT,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,FL,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,GA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,IN,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,IA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,KS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,KY,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,ME,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MA,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MI,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MO,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NE,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NJ,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NY,federal_house,45,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NC,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,ND,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,OH,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,OK,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,PA,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,RI,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,SC,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,SD,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,TN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,TX,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,VT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,VA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,WA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,WI,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1935-01-08,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1937-01-05,NE,state_upper,43,NEBRASKA_1937,day,43 districts enacted in 1935; first unicameral legislature convened on this date
+1940-04-01,AL,population,2832961,CENSUS_TABLE12,day,
+1940-04-01,AZ,population,499261,CENSUS_TABLE12,day,
+1940-04-01,AR,population,1949387,CENSUS_TABLE12,day,
+1940-04-01,CA,population,6907387,CENSUS_TABLE12,day,
+1940-04-01,CO,population,1123296,CENSUS_TABLE12,day,
+1940-04-01,CT,population,1709242,CENSUS_TABLE12,day,
+1940-04-01,DE,population,266505,CENSUS_TABLE12,day,
+1940-04-01,FL,population,1897414,CENSUS_TABLE12,day,
+1940-04-01,GA,population,3123723,CENSUS_TABLE12,day,
+1940-04-01,ID,population,524873,CENSUS_TABLE12,day,
+1940-04-01,IL,population,7897241,CENSUS_TABLE12,day,
+1940-04-01,IN,population,3427796,CENSUS_TABLE12,day,
+1940-04-01,IA,population,2538268,CENSUS_TABLE12,day,
+1940-04-01,KS,population,1801028,CENSUS_TABLE12,day,
+1940-04-01,KY,population,2845627,CENSUS_TABLE12,day,
+1940-04-01,LA,population,2363880,CENSUS_TABLE12,day,
+1940-04-01,ME,population,847226,CENSUS_TABLE12,day,
+1940-04-01,MD,population,1821244,CENSUS_TABLE12,day,
+1940-04-01,MA,population,4316721,CENSUS_TABLE12,day,
+1940-04-01,MI,population,5256106,CENSUS_TABLE12,day,
+1940-04-01,MN,population,2792300,CENSUS_TABLE12,day,
+1940-04-01,MS,population,2183796,CENSUS_TABLE12,day,
+1940-04-01,MO,population,3784664,CENSUS_TABLE12,day,
+1940-04-01,MT,population,559456,CENSUS_TABLE12,day,
+1940-04-01,NE,population,1315834,CENSUS_TABLE12,day,
+1940-04-01,NV,population,110247,CENSUS_TABLE12,day,
+1940-04-01,NH,population,491524,CENSUS_TABLE12,day,
+1940-04-01,NJ,population,4160165,CENSUS_TABLE12,day,
+1940-04-01,NM,population,531818,CENSUS_TABLE12,day,
+1940-04-01,NY,population,13479142,CENSUS_TABLE12,day,
+1940-04-01,NC,population,3571623,CENSUS_TABLE12,day,
+1940-04-01,ND,population,641935,CENSUS_TABLE12,day,
+1940-04-01,OH,population,6907612,CENSUS_TABLE12,day,
+1940-04-01,OK,population,2336434,CENSUS_TABLE12,day,
+1940-04-01,OR,population,1089684,CENSUS_TABLE12,day,
+1940-04-01,PA,population,9900180,CENSUS_TABLE12,day,
+1940-04-01,RI,population,713346,CENSUS_TABLE12,day,
+1940-04-01,SC,population,1899804,CENSUS_TABLE12,day,
+1940-04-01,SD,population,642961,CENSUS_TABLE12,day,
+1940-04-01,TN,population,2915841,CENSUS_TABLE12,day,
+1940-04-01,TX,population,6414824,CENSUS_TABLE12,day,
+1940-04-01,UT,population,550310,CENSUS_TABLE12,day,
+1940-04-01,VT,population,359231,CENSUS_TABLE12,day,
+1940-04-01,VA,population,2677773,CENSUS_TABLE12,day,
+1940-04-01,WA,population,1736191,CENSUS_TABLE12,day,
+1940-04-01,WV,population,1901974,CENSUS_TABLE12,day,
+1940-04-01,WI,population,3137587,CENSUS_TABLE12,day,
+1940-04-01,WY,population,250742,CENSUS_TABLE12,day,
+1943-01-03,AZ,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,CA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,FL,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,IL,federal_house,26,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,IN,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,IA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,KS,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,MA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,NE,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,NM,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,NC,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,OH,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,OK,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,OR,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,PA,federal_house,33,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,TN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1945-01-09,WY,state_house,55,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1947-01-14,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1950-04-01,AL,population,3061743,CENSUS_TABLE12,day,
+1950-04-01,AZ,population,749587,CENSUS_TABLE12,day,
+1950-04-01,AR,population,1909511,CENSUS_TABLE12,day,
+1950-04-01,CA,population,10586223,CENSUS_TABLE12,day,
+1950-04-01,CO,population,1325089,CENSUS_TABLE12,day,
+1950-04-01,CT,population,2007280,CENSUS_TABLE12,day,
+1950-04-01,DE,population,318085,CENSUS_TABLE12,day,
+1950-04-01,FL,population,2771305,CENSUS_TABLE12,day,
+1950-04-01,GA,population,3444578,CENSUS_TABLE12,day,
+1950-04-01,ID,population,588637,CENSUS_TABLE12,day,
+1950-04-01,IL,population,8712176,CENSUS_TABLE12,day,
+1950-04-01,IN,population,3934224,CENSUS_TABLE12,day,
+1950-04-01,IA,population,2621073,CENSUS_TABLE12,day,
+1950-04-01,KS,population,1905299,CENSUS_TABLE12,day,
+1950-04-01,KY,population,2944806,CENSUS_TABLE12,day,
+1950-04-01,LA,population,2683516,CENSUS_TABLE12,day,
+1950-04-01,ME,population,913774,CENSUS_TABLE12,day,
+1950-04-01,MD,population,2343001,CENSUS_TABLE12,day,
+1950-04-01,MA,population,4690514,CENSUS_TABLE12,day,
+1950-04-01,MI,population,6371766,CENSUS_TABLE12,day,
+1950-04-01,MN,population,2982483,CENSUS_TABLE12,day,
+1950-04-01,MS,population,2178914,CENSUS_TABLE12,day,
+1950-04-01,MO,population,3954653,CENSUS_TABLE12,day,
+1950-04-01,MT,population,591024,CENSUS_TABLE12,day,
+1950-04-01,NE,population,1325510,CENSUS_TABLE12,day,
+1950-04-01,NV,population,160083,CENSUS_TABLE12,day,
+1950-04-01,NH,population,533242,CENSUS_TABLE12,day,
+1950-04-01,NJ,population,4835329,CENSUS_TABLE12,day,
+1950-04-01,NM,population,681187,CENSUS_TABLE12,day,
+1950-04-01,NY,population,14830192,CENSUS_TABLE12,day,
+1950-04-01,NC,population,4061929,CENSUS_TABLE12,day,
+1950-04-01,ND,population,619636,CENSUS_TABLE12,day,
+1950-04-01,OH,population,7946627,CENSUS_TABLE12,day,
+1950-04-01,OK,population,2233351,CENSUS_TABLE12,day,
+1950-04-01,OR,population,1521341,CENSUS_TABLE12,day,
+1950-04-01,PA,population,10498012,CENSUS_TABLE12,day,
+1950-04-01,RI,population,791896,CENSUS_TABLE12,day,
+1950-04-01,SC,population,2117027,CENSUS_TABLE12,day,
+1950-04-01,SD,population,652740,CENSUS_TABLE12,day,
+1950-04-01,TN,population,3291718,CENSUS_TABLE12,day,
+1950-04-01,TX,population,7711194,CENSUS_TABLE12,day,
+1950-04-01,UT,population,688862,CENSUS_TABLE12,day,
+1950-04-01,VT,population,377747,CENSUS_TABLE12,day,
+1950-04-01,VA,population,3318680,CENSUS_TABLE12,day,
+1950-04-01,WA,population,2378963,CENSUS_TABLE12,day,
+1950-04-01,WV,population,2005552,CENSUS_TABLE12,day,
+1950-04-01,WI,population,3434575,CENSUS_TABLE12,day,
+1950-04-01,WY,population,290529,CENSUS_TABLE12,day,
+1953-01-03,AR,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,CA,federal_house,30,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,FL,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,IL,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,KY,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,MD,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,MI,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,MS,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,MO,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,NY,federal_house,43,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,OK,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,PA,federal_house,30,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,TN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,TX,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,VA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1953-01-03,WA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1950
+1959-01-03,AK,admission,49,CRS,day,
+1959-01-03,AK,federal_house,1,CENSUS_HOUSE_TABLE3,day,Temporary seat at statehood
+1959-08-21,HI,admission,50,CRS,day,
+1959-08-21,HI,federal_house,1,CENSUS_HOUSE_TABLE3,day,Temporary seat at statehood
+1960-01-01,AL,state_house,106,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AL,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AK,state_house,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AK,state_upper,20,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AZ,state_house,80,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AZ,state_upper,28,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AR,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,AR,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CA,state_house,80,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CA,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CO,state_house,65,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CO,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CT,state_house,294,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,CT,state_upper,36,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,DE,state_house,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,DE,state_upper,17,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,FL,state_house,95,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,FL,state_upper,38,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,GA,state_house,205,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,GA,state_upper,54,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,HI,state_house,51,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,HI,state_upper,25,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ID,state_house,59,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ID,state_upper,44,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IL,state_house,177,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IL,state_upper,58,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IN,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IN,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IA,state_house,108,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,IA,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KS,state_house,125,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KS,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KY,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,KY,state_upper,38,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,LA,state_house,105,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,LA,state_upper,39,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ME,state_house,151,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ME,state_upper,33,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MD,state_house,123,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MD,state_upper,29,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MA,state_house,240,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MA,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MI,state_house,110,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MI,state_upper,34,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MN,state_house,135,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MN,state_upper,67,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MS,state_house,140,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MS,state_upper,49,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MO,state_house,157,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MO,state_upper,34,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MT,state_house,94,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,MT,state_upper,56,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NE,state_upper,43,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NV,state_house,47,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NV,state_upper,17,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NH,state_house,400,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NH,state_upper,24,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NJ,state_house,60,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NJ,state_upper,21,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NM,state_house,66,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NM,state_upper,32,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NY,state_house,150,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NY,state_upper,58,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NC,state_house,120,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,NC,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ND,state_house,115,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,ND,state_upper,49,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OK,state_house,121,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OK,state_upper,44,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OR,state_house,60,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,OR,state_upper,30,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,PA,state_house,210,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,PA,state_upper,50,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,RI,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,RI,state_upper,44,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SC,state_house,124,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SC,state_upper,46,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SD,state_house,75,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,SD,state_upper,35,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TN,state_house,99,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TN,state_upper,33,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TX,state_house,150,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,TX,state_upper,31,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,UT,state_house,64,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,UT,state_upper,25,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VT,state_house,246,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VT,state_upper,30,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VA,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,VA,state_upper,40,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WA,state_house,99,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WA,state_upper,49,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WV,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WV,state_upper,32,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WI,state_house,100,NCSL_HISTORY,year,1960 reference-year baseline
+1960-01-01,WI,state_upper,33,NCSL_HISTORY,year,1960 reference-year baseline
+1960-04-01,AL,population,3266740,CENSUS_TABLE12,day,
+1960-04-01,AK,population,226167,CENSUS_TABLE12,day,
+1960-04-01,AZ,population,1302161,CENSUS_TABLE12,day,
+1960-04-01,AR,population,1786272,CENSUS_TABLE12,day,
+1960-04-01,CA,population,15717204,CENSUS_TABLE12,day,
+1960-04-01,CO,population,1753947,CENSUS_TABLE12,day,
+1960-04-01,CT,population,2535234,CENSUS_TABLE12,day,
+1960-04-01,DE,population,446292,CENSUS_TABLE12,day,
+1960-04-01,FL,population,4951560,CENSUS_TABLE12,day,
+1960-04-01,GA,population,3943116,CENSUS_TABLE12,day,
+1960-04-01,HI,population,632772,CENSUS_TABLE12,day,
+1960-04-01,ID,population,667191,CENSUS_TABLE12,day,
+1960-04-01,IL,population,10081158,CENSUS_TABLE12,day,
+1960-04-01,IN,population,4662498,CENSUS_TABLE12,day,
+1960-04-01,IA,population,2757537,CENSUS_TABLE12,day,
+1960-04-01,KS,population,2178611,CENSUS_TABLE12,day,
+1960-04-01,KY,population,3038156,CENSUS_TABLE12,day,
+1960-04-01,LA,population,3257022,CENSUS_TABLE12,day,
+1960-04-01,ME,population,969265,CENSUS_TABLE12,day,
+1960-04-01,MD,population,3100689,CENSUS_TABLE12,day,
+1960-04-01,MA,population,5148578,CENSUS_TABLE12,day,
+1960-04-01,MI,population,7823194,CENSUS_TABLE12,day,
+1960-04-01,MN,population,3413864,CENSUS_TABLE12,day,
+1960-04-01,MS,population,2178141,CENSUS_TABLE12,day,
+1960-04-01,MO,population,4319813,CENSUS_TABLE12,day,
+1960-04-01,MT,population,674767,CENSUS_TABLE12,day,
+1960-04-01,NE,population,1411330,CENSUS_TABLE12,day,
+1960-04-01,NV,population,285278,CENSUS_TABLE12,day,
+1960-04-01,NH,population,606921,CENSUS_TABLE12,day,
+1960-04-01,NJ,population,6066782,CENSUS_TABLE12,day,
+1960-04-01,NM,population,951023,CENSUS_TABLE12,day,
+1960-04-01,NY,population,16782304,CENSUS_TABLE12,day,
+1960-04-01,NC,population,4556155,CENSUS_TABLE12,day,
+1960-04-01,ND,population,632446,CENSUS_TABLE12,day,
+1960-04-01,OH,population,9706397,CENSUS_TABLE12,day,
+1960-04-01,OK,population,2328284,CENSUS_TABLE12,day,
+1960-04-01,OR,population,1768687,CENSUS_TABLE12,day,
+1960-04-01,PA,population,11319366,CENSUS_TABLE12,day,
+1960-04-01,RI,population,859488,CENSUS_TABLE12,day,
+1960-04-01,SC,population,2382594,CENSUS_TABLE12,day,
+1960-04-01,SD,population,680514,CENSUS_TABLE12,day,
+1960-04-01,TN,population,3567089,CENSUS_TABLE12,day,
+1960-04-01,TX,population,9579677,CENSUS_TABLE12,day,
+1960-04-01,UT,population,890627,CENSUS_TABLE12,day,
+1960-04-01,VT,population,389881,CENSUS_TABLE12,day,
+1960-04-01,VA,population,3966949,CENSUS_TABLE12,day,
+1960-04-01,WA,population,2853214,CENSUS_TABLE12,day,
+1960-04-01,WV,population,1860421,CENSUS_TABLE12,day,
+1960-04-01,WI,population,3951777,CENSUS_TABLE12,day,
+1960-04-01,WY,population,330066,CENSUS_TABLE12,day,
+1962-12-31,FL,state_house,124,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,FL,state_upper,45,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,ID,state_house,63,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,ME,state_upper,34,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MD,state_house,142,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MS,state_house,122,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MS,state_upper,52,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,MO,state_house,163,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,NV,state_house,37,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,ND,state_house,113,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,OH,state_house,137,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1962-12-31,RI,state_upper,46,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1963-01-03,AL,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,AK,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,AZ,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,AR,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,CA,federal_house,38,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,FL,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,HI,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,IL,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,IA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,KS,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,KY,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,ME,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,MD,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,MA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,MI,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,MN,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,MS,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,MO,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,NE,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,NJ,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,NY,federal_house,41,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,NC,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,OH,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,PA,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,TX,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1963-01-03,WV,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1960
+1964-12-31,DE,state_upper,18,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,FL,state_house,112,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,FL,state_upper,44,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,ID,state_house,79,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,IA,state_house,124,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,IA,state_upper,59,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,NE,state_upper,49,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,NM,state_house,77,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,NY,state_house,151,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,ND,state_house,109,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,OH,state_upper,32,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,OK,state_house,99,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,OK,state_upper,48,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,PA,state_house,209,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,UT,state_house,69,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,UT,state_upper,27,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1964-12-31,WV,state_upper,34,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1965-01-01,MI,state_upper,38,MI_CONST,day,Corrects conflicting NCSL detail year using transitional term start in 1963 constitution
+1965-01-12,WY,state_house,61,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1965-01-12,WY,state_upper,25,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1966-12-31,AZ,state_house,60,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,AZ,state_upper,30,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,CT,state_house,177,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,FL,state_house,119,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,FL,state_upper,48,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,ID,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,ID,state_upper,35,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,IA,state_upper,61,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,MD,state_upper,43,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,MT,state_house,104,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,MT,state_upper,55,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NV,state_house,40,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NV,state_upper,20,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NJ,state_upper,29,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NM,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NM,state_upper,42,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NY,state_house,150,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,NY,state_upper,57,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,ND,state_house,98,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,OH,state_house,99,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,OH,state_upper,33,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,PA,state_house,203,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,RI,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,UT,state_upper,28,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1966-12-31,VT,state_house,150,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1967-01-10,WY,state_upper,30,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1968-12-31,DE,state_house,39,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,DE,state_upper,19,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,GA,state_house,195,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,GA,state_upper,56,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,ME,state_upper,32,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,NJ,state_house,80,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1968-12-31,NJ,state_upper,40,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1970-04-01,AL,population,3444354,CENSUS_TABLE12,day,
+1970-04-01,AK,population,302583,CENSUS_TABLE12,day,
+1970-04-01,AZ,population,1775399,CENSUS_TABLE12,day,
+1970-04-01,AR,population,1923322,CENSUS_TABLE12,day,
+1970-04-01,CA,population,19971069,CENSUS_TABLE12,day,
+1970-04-01,CO,population,2209596,CENSUS_TABLE12,day,
+1970-04-01,CT,population,3032217,CENSUS_TABLE12,day,
+1970-04-01,DE,population,548104,CENSUS_TABLE12,day,
+1970-04-01,FL,population,6791418,CENSUS_TABLE12,day,
+1970-04-01,GA,population,4587930,CENSUS_TABLE12,day,
+1970-04-01,HI,population,769913,CENSUS_TABLE12,day,
+1970-04-01,ID,population,713015,CENSUS_TABLE12,day,
+1970-04-01,IL,population,11110285,CENSUS_TABLE12,day,
+1970-04-01,IN,population,5195392,CENSUS_TABLE12,day,
+1970-04-01,IA,population,2825368,CENSUS_TABLE12,day,
+1970-04-01,KS,population,2249071,CENSUS_TABLE12,day,
+1970-04-01,KY,population,3220711,CENSUS_TABLE12,day,
+1970-04-01,LA,population,3644637,CENSUS_TABLE12,day,
+1970-04-01,ME,population,993722,CENSUS_TABLE12,day,
+1970-04-01,MD,population,3923897,CENSUS_TABLE12,day,
+1970-04-01,MA,population,5689170,CENSUS_TABLE12,day,
+1970-04-01,MI,population,8881826,CENSUS_TABLE12,day,
+1970-04-01,MN,population,3806103,CENSUS_TABLE12,day,
+1970-04-01,MS,population,2216994,CENSUS_TABLE12,day,
+1970-04-01,MO,population,4677623,CENSUS_TABLE12,day,
+1970-04-01,MT,population,694409,CENSUS_TABLE12,day,
+1970-04-01,NE,population,1485333,CENSUS_TABLE12,day,
+1970-04-01,NV,population,488738,CENSUS_TABLE12,day,
+1970-04-01,NH,population,737681,CENSUS_TABLE12,day,
+1970-04-01,NJ,population,7171112,CENSUS_TABLE12,day,
+1970-04-01,NM,population,1017055,CENSUS_TABLE12,day,
+1970-04-01,NY,population,18241391,CENSUS_TABLE12,day,
+1970-04-01,NC,population,5084411,CENSUS_TABLE12,day,
+1970-04-01,ND,population,617792,CENSUS_TABLE12,day,
+1970-04-01,OH,population,10657423,CENSUS_TABLE12,day,
+1970-04-01,OK,population,2559463,CENSUS_TABLE12,day,
+1970-04-01,OR,population,2091533,CENSUS_TABLE12,day,
+1970-04-01,PA,population,11800766,CENSUS_TABLE12,day,
+1970-04-01,RI,population,949723,CENSUS_TABLE12,day,
+1970-04-01,SC,population,2590713,CENSUS_TABLE12,day,
+1970-04-01,SD,population,666257,CENSUS_TABLE12,day,
+1970-04-01,TN,population,3926018,CENSUS_TABLE12,day,
+1970-04-01,TX,population,11198655,CENSUS_TABLE12,day,
+1970-04-01,UT,population,1059273,CENSUS_TABLE12,day,
+1970-04-01,VT,population,444732,CENSUS_TABLE12,day,
+1970-04-01,VA,population,4651448,CENSUS_TABLE12,day,
+1970-04-01,WA,population,3413244,CENSUS_TABLE12,day,
+1970-04-01,WV,population,1744237,CENSUS_TABLE12,day,
+1970-04-01,WI,population,4417821,CENSUS_TABLE12,day,
+1970-04-01,WY,population,332416,CENSUS_TABLE12,day,
+1970-12-31,IA,state_house,100,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1970-12-31,IA,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,CT,state_house,151,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,DE,state_house,41,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,DE,state_upper,21,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,FL,state_house,120,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,FL,state_upper,40,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,GA,state_house,180,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,IL,state_upper,59,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,ME,state_upper,33,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,MN,state_house,134,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,MT,state_house,100,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,MT,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,NY,state_upper,60,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,ND,state_house,102,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,ND,state_upper,51,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,OK,state_house,101,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,SD,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,UT,state_house,75,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,UT,state_upper,29,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,WA,state_house,98,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1972-12-31,WI,state_house,99,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1973-01-03,AL,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,AZ,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,CA,federal_house,43,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,CO,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,FL,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,IA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,NY,federal_house,39,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,ND,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,OH,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,PA,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,TN,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,TX,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,WV,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-03,WI,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1970
+1973-01-09,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1974-12-31,AL,state_house,105,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1974-12-31,MD,state_house,141,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1974-12-31,MD,state_upper,47,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1976-12-31,ND,state_house,100,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1976-12-31,ND,state_upper,50,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1978-12-31,MA,state_house,160,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1980-04-01,AL,population,3894025,CENSUS_TABLE12,day,
+1980-04-01,AK,population,401851,CENSUS_TABLE12,day,
+1980-04-01,AZ,population,2716546,CENSUS_TABLE12,day,
+1980-04-01,AR,population,2286357,CENSUS_TABLE12,day,
+1980-04-01,CA,population,23667764,CENSUS_TABLE12,day,
+1980-04-01,CO,population,2889735,CENSUS_TABLE12,day,
+1980-04-01,CT,population,3107564,CENSUS_TABLE12,day,
+1980-04-01,DE,population,594338,CENSUS_TABLE12,day,
+1980-04-01,FL,population,9746961,CENSUS_TABLE12,day,
+1980-04-01,GA,population,5462982,CENSUS_TABLE12,day,
+1980-04-01,HI,population,964691,CENSUS_TABLE12,day,
+1980-04-01,ID,population,944127,CENSUS_TABLE12,day,
+1980-04-01,IL,population,11427409,CENSUS_TABLE12,day,
+1980-04-01,IN,population,5490210,CENSUS_TABLE12,day,
+1980-04-01,IA,population,2913808,CENSUS_TABLE12,day,
+1980-04-01,KS,population,2364236,CENSUS_TABLE12,day,
+1980-04-01,KY,population,3660324,CENSUS_TABLE12,day,
+1980-04-01,LA,population,4206116,CENSUS_TABLE12,day,
+1980-04-01,ME,population,1125043,CENSUS_TABLE12,day,
+1980-04-01,MD,population,4216933,CENSUS_TABLE12,day,
+1980-04-01,MA,population,5737093,CENSUS_TABLE12,day,
+1980-04-01,MI,population,9262044,CENSUS_TABLE12,day,
+1980-04-01,MN,population,4075970,CENSUS_TABLE12,day,
+1980-04-01,MS,population,2520770,CENSUS_TABLE12,day,
+1980-04-01,MO,population,4916766,CENSUS_TABLE12,day,
+1980-04-01,MT,population,786690,CENSUS_TABLE12,day,
+1980-04-01,NE,population,1569825,CENSUS_TABLE12,day,
+1980-04-01,NV,population,800508,CENSUS_TABLE12,day,
+1980-04-01,NH,population,920610,CENSUS_TABLE12,day,
+1980-04-01,NJ,population,7365011,CENSUS_TABLE12,day,
+1980-04-01,NM,population,1303302,CENSUS_TABLE12,day,
+1980-04-01,NY,population,17558165,CENSUS_TABLE12,day,
+1980-04-01,NC,population,5880095,CENSUS_TABLE12,day,
+1980-04-01,ND,population,652717,CENSUS_TABLE12,day,
+1980-04-01,OH,population,10797603,CENSUS_TABLE12,day,
+1980-04-01,OK,population,3025487,CENSUS_TABLE12,day,
+1980-04-01,OR,population,2633156,CENSUS_TABLE12,day,
+1980-04-01,PA,population,11864720,CENSUS_TABLE12,day,
+1980-04-01,RI,population,947154,CENSUS_TABLE12,day,
+1980-04-01,SC,population,3120729,CENSUS_TABLE12,day,
+1980-04-01,SD,population,690768,CENSUS_TABLE12,day,
+1980-04-01,TN,population,4591023,CENSUS_TABLE12,day,
+1980-04-01,TX,population,14225513,CENSUS_TABLE12,day,
+1980-04-01,UT,population,1461037,CENSUS_TABLE12,day,
+1980-04-01,VT,population,511456,CENSUS_TABLE12,day,
+1980-04-01,VA,population,5346797,CENSUS_TABLE12,day,
+1980-04-01,WA,population,4132353,CENSUS_TABLE12,day,
+1980-04-01,WV,population,1950186,CENSUS_TABLE12,day,
+1980-04-01,WI,population,4705642,CENSUS_TABLE12,day,
+1980-04-01,WY,population,469557,CENSUS_TABLE12,day,
+1982-12-31,IL,state_house,118,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,NV,state_house,42,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,NV,state_upper,21,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,NY,state_upper,61,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,ND,state_house,106,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1982-12-31,ND,state_upper,53,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1983-01-03,AZ,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,CA,federal_house,45,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,CO,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,FL,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,IL,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,IN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,MA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,MI,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,MO,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,NV,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,NJ,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,NM,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,OH,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,OR,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,PA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,SD,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,TN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,TX,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,UT,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-03,WA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1980
+1983-01-11,WY,state_house,64,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1984-12-31,ID,state_house,84,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1984-12-31,ID,state_upper,42,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1984-12-31,ME,state_upper,35,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1990-04-01,AL,population,4040389,CENSUS_TABLE12,day,
+1990-04-01,AK,population,550043,CENSUS_TABLE12,day,
+1990-04-01,AZ,population,3665339,CENSUS_TABLE12,day,
+1990-04-01,AR,population,2350624,CENSUS_TABLE12,day,
+1990-04-01,CA,population,29758213,CENSUS_TABLE12,day,
+1990-04-01,CO,population,3294473,CENSUS_TABLE12,day,
+1990-04-01,CT,population,3287116,CENSUS_TABLE12,day,
+1990-04-01,DE,population,666168,CENSUS_TABLE12,day,
+1990-04-01,FL,population,12938071,CENSUS_TABLE12,day,
+1990-04-01,GA,population,6478149,CENSUS_TABLE12,day,
+1990-04-01,HI,population,1108229,CENSUS_TABLE12,day,
+1990-04-01,ID,population,1006734,CENSUS_TABLE12,day,
+1990-04-01,IL,population,11430602,CENSUS_TABLE12,day,
+1990-04-01,IN,population,5544156,CENSUS_TABLE12,day,
+1990-04-01,IA,population,2776831,CENSUS_TABLE12,day,
+1990-04-01,KS,population,2477588,CENSUS_TABLE12,day,
+1990-04-01,KY,population,3686892,CENSUS_TABLE12,day,
+1990-04-01,LA,population,4220164,CENSUS_TABLE12,day,
+1990-04-01,ME,population,1227928,CENSUS_TABLE12,day,
+1990-04-01,MD,population,4780753,CENSUS_TABLE12,day,
+1990-04-01,MA,population,6016425,CENSUS_TABLE12,day,
+1990-04-01,MI,population,9295287,CENSUS_TABLE12,day,
+1990-04-01,MN,population,4375665,CENSUS_TABLE12,day,
+1990-04-01,MS,population,2575475,CENSUS_TABLE12,day,
+1990-04-01,MO,population,5116901,CENSUS_TABLE12,day,
+1990-04-01,MT,population,799065,CENSUS_TABLE12,day,
+1990-04-01,NE,population,1578417,CENSUS_TABLE12,day,
+1990-04-01,NV,population,1201675,CENSUS_TABLE12,day,
+1990-04-01,NH,population,1109252,CENSUS_TABLE12,day,
+1990-04-01,NJ,population,7730188,CENSUS_TABLE12,day,
+1990-04-01,NM,population,1515069,CENSUS_TABLE12,day,
+1990-04-01,NY,population,17990778,CENSUS_TABLE12,day,
+1990-04-01,NC,population,6632448,CENSUS_TABLE12,day,
+1990-04-01,ND,population,638800,CENSUS_TABLE12,day,
+1990-04-01,OH,population,10847115,CENSUS_TABLE12,day,
+1990-04-01,OK,population,3145576,CENSUS_TABLE12,day,
+1990-04-01,OR,population,2842337,CENSUS_TABLE12,day,
+1990-04-01,PA,population,11882842,CENSUS_TABLE12,day,
+1990-04-01,RI,population,1003464,CENSUS_TABLE12,day,
+1990-04-01,SC,population,3486310,CENSUS_TABLE12,day,
+1990-04-01,SD,population,696004,CENSUS_TABLE12,day,
+1990-04-01,TN,population,4877203,CENSUS_TABLE12,day,
+1990-04-01,TX,population,16986335,CENSUS_TABLE12,day,
+1990-04-01,UT,population,1722850,CENSUS_TABLE12,day,
+1990-04-01,VT,population,562758,CENSUS_TABLE12,day,
+1990-04-01,VA,population,6189197,CENSUS_TABLE12,day,
+1990-04-01,WA,population,4866669,CENSUS_TABLE12,day,
+1990-04-01,WV,population,1793477,CENSUS_TABLE12,day,
+1990-04-01,WI,population,4891769,CENSUS_TABLE12,day,
+1990-04-01,WY,population,453589,CENSUS_TABLE12,day,
+1992-12-31,ID,state_house,70,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ID,state_upper,35,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ND,state_house,98,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1992-12-31,ND,state_upper,49,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+1993-01-03,AZ,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,CA,federal_house,52,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,FL,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,GA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,IL,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,IA,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,KS,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,KY,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,LA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,MA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,MI,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,MT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,NJ,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,NY,federal_house,31,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,NC,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,OH,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,PA,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,TX,federal_house,30,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,VA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,WA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-03,WV,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1990
+1993-01-12,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1995-01-10,WY,state_house,64,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1997-01-14,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+2000-04-01,AL,population,4447351,CENSUS_TABLE12,day,
+2000-04-01,AK,population,626931,CENSUS_TABLE12,day,
+2000-04-01,AZ,population,5130632,CENSUS_TABLE12,day,
+2000-04-01,AR,population,2673400,CENSUS_TABLE12,day,
+2000-04-01,CA,population,33871653,CENSUS_TABLE12,day,
+2000-04-01,CO,population,4302015,CENSUS_TABLE12,day,
+2000-04-01,CT,population,3405602,CENSUS_TABLE12,day,
+2000-04-01,DE,population,783600,CENSUS_TABLE12,day,
+2000-04-01,FL,population,15982824,CENSUS_TABLE12,day,
+2000-04-01,GA,population,8186816,CENSUS_TABLE12,day,
+2000-04-01,HI,population,1211537,CENSUS_TABLE12,day,
+2000-04-01,ID,population,1293956,CENSUS_TABLE12,day,
+2000-04-01,IL,population,12419647,CENSUS_TABLE12,day,
+2000-04-01,IN,population,6080517,CENSUS_TABLE12,day,
+2000-04-01,IA,population,2926382,CENSUS_TABLE12,day,
+2000-04-01,KS,population,2688824,CENSUS_TABLE12,day,
+2000-04-01,KY,population,4042285,CENSUS_TABLE12,day,
+2000-04-01,LA,population,4468958,CENSUS_TABLE12,day,
+2000-04-01,ME,population,1274923,CENSUS_TABLE12,day,
+2000-04-01,MD,population,5296507,CENSUS_TABLE12,day,
+2000-04-01,MA,population,6349105,CENSUS_TABLE12,day,
+2000-04-01,MI,population,9938480,CENSUS_TABLE12,day,
+2000-04-01,MN,population,4919492,CENSUS_TABLE12,day,
+2000-04-01,MS,population,2844656,CENSUS_TABLE12,day,
+2000-04-01,MO,population,5596683,CENSUS_TABLE12,day,
+2000-04-01,MT,population,902195,CENSUS_TABLE12,day,
+2000-04-01,NE,population,1711265,CENSUS_TABLE12,day,
+2000-04-01,NV,population,1998257,CENSUS_TABLE12,day,
+2000-04-01,NH,population,1235786,CENSUS_TABLE12,day,
+2000-04-01,NJ,population,8414347,CENSUS_TABLE12,day,
+2000-04-01,NM,population,1819046,CENSUS_TABLE12,day,
+2000-04-01,NY,population,18976821,CENSUS_TABLE12,day,
+2000-04-01,NC,population,8046485,CENSUS_TABLE12,day,
+2000-04-01,ND,population,642200,CENSUS_TABLE12,day,
+2000-04-01,OH,population,11353145,CENSUS_TABLE12,day,
+2000-04-01,OK,population,3450652,CENSUS_TABLE12,day,
+2000-04-01,OR,population,3421436,CENSUS_TABLE12,day,
+2000-04-01,PA,population,12281054,CENSUS_TABLE12,day,
+2000-04-01,RI,population,1048319,CENSUS_TABLE12,day,
+2000-04-01,SC,population,4011816,CENSUS_TABLE12,day,
+2000-04-01,SD,population,754844,CENSUS_TABLE12,day,
+2000-04-01,TN,population,5689267,CENSUS_TABLE12,day,
+2000-04-01,TX,population,20851790,CENSUS_TABLE12,day,
+2000-04-01,UT,population,2233198,CENSUS_TABLE12,day,
+2000-04-01,VT,population,608827,CENSUS_TABLE12,day,
+2000-04-01,VA,population,7079030,CENSUS_TABLE12,day,
+2000-04-01,WA,population,5894141,CENSUS_TABLE12,day,
+2000-04-01,WV,population,1808350,CENSUS_TABLE12,day,
+2000-04-01,WI,population,5363715,CENSUS_TABLE12,day,
+2000-04-01,WY,population,493782,CENSUS_TABLE12,day,
+2003-01-03,AZ,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,CA,federal_house,53,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,CO,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,CT,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,FL,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,GA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,IL,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,IN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,MI,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,MS,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,NV,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,NY,federal_house,29,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,NC,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,OH,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,OK,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,PA,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,TX,federal_house,32,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2003-01-03,WI,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 2000
+2004-12-31,NY,state_upper,62,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,ND,state_house,94,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,ND,state_upper,47,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,RI,state_house,75,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2004-12-31,RI,state_upper,38,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2010-04-01,AL,population,4779736,CENSUS_TABLE12,day,
+2010-04-01,AK,population,710231,CENSUS_TABLE12,day,
+2010-04-01,AZ,population,6392017,CENSUS_TABLE12,day,
+2010-04-01,AR,population,2915918,CENSUS_TABLE12,day,
+2010-04-01,CA,population,37253956,CENSUS_TABLE12,day,
+2010-04-01,CO,population,5029196,CENSUS_TABLE12,day,
+2010-04-01,CT,population,3574097,CENSUS_TABLE12,day,
+2010-04-01,DE,population,897934,CENSUS_TABLE12,day,
+2010-04-01,FL,population,18801310,CENSUS_TABLE12,day,
+2010-04-01,GA,population,9687653,CENSUS_TABLE12,day,
+2010-04-01,HI,population,1360301,CENSUS_TABLE12,day,
+2010-04-01,ID,population,1567582,CENSUS_TABLE12,day,
+2010-04-01,IL,population,12830632,CENSUS_TABLE12,day,
+2010-04-01,IN,population,6483802,CENSUS_TABLE12,day,
+2010-04-01,IA,population,3046355,CENSUS_TABLE12,day,
+2010-04-01,KS,population,2853118,CENSUS_TABLE12,day,
+2010-04-01,KY,population,4339367,CENSUS_TABLE12,day,
+2010-04-01,LA,population,4533372,CENSUS_TABLE12,day,
+2010-04-01,ME,population,1328361,CENSUS_TABLE12,day,
+2010-04-01,MD,population,5773552,CENSUS_TABLE12,day,
+2010-04-01,MA,population,6547629,CENSUS_TABLE12,day,
+2010-04-01,MI,population,9883640,CENSUS_TABLE12,day,
+2010-04-01,MN,population,5303925,CENSUS_TABLE12,day,
+2010-04-01,MS,population,2967297,CENSUS_TABLE12,day,
+2010-04-01,MO,population,5988927,CENSUS_TABLE12,day,
+2010-04-01,MT,population,989415,CENSUS_TABLE12,day,
+2010-04-01,NE,population,1826341,CENSUS_TABLE12,day,
+2010-04-01,NV,population,2700551,CENSUS_TABLE12,day,
+2010-04-01,NH,population,1316470,CENSUS_TABLE12,day,
+2010-04-01,NJ,population,8791894,CENSUS_TABLE12,day,
+2010-04-01,NM,population,2059179,CENSUS_TABLE12,day,
+2010-04-01,NY,population,19378102,CENSUS_TABLE12,day,
+2010-04-01,NC,population,9535483,CENSUS_TABLE12,day,
+2010-04-01,ND,population,672591,CENSUS_TABLE12,day,
+2010-04-01,OH,population,11536504,CENSUS_TABLE12,day,
+2010-04-01,OK,population,3751351,CENSUS_TABLE12,day,
+2010-04-01,OR,population,3831074,CENSUS_TABLE12,day,
+2010-04-01,PA,population,12702379,CENSUS_TABLE12,day,
+2010-04-01,RI,population,1052567,CENSUS_TABLE12,day,
+2010-04-01,SC,population,4625364,CENSUS_TABLE12,day,
+2010-04-01,SD,population,814180,CENSUS_TABLE12,day,
+2010-04-01,TN,population,6346105,CENSUS_TABLE12,day,
+2010-04-01,TX,population,25145561,CENSUS_TABLE12,day,
+2010-04-01,UT,population,2763885,CENSUS_TABLE12,day,
+2010-04-01,VT,population,625741,CENSUS_TABLE12,day,
+2010-04-01,VA,population,8001024,CENSUS_TABLE12,day,
+2010-04-01,WA,population,6724540,CENSUS_TABLE12,day,
+2010-04-01,WV,population,1852994,CENSUS_TABLE12,day,
+2010-04-01,WI,population,5686986,CENSUS_TABLE12,day,
+2010-04-01,WY,population,563626,CENSUS_TABLE12,day,
+2012-12-31,NY,state_upper,63,NCSL_HISTORY,year,Election year; shown at year end rather than asserting exact installation date
+2013-01-03,AZ,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,FL,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,GA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,IL,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,IA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,LA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,MA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,MI,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,MO,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,NV,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,NJ,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,NY,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,OH,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,PA,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,SC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,TX,federal_house,36,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,UT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2013-01-03,WA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 2010
+2020-04-01,AL,population,5024279,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,AK,population,733391,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,AZ,population,7151502,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,AR,population,3011524,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,CA,population,39538223,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,CO,population,5773714,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,CT,population,3605944,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,DE,population,989948,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,FL,population,21538187,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,GA,population,10711908,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,HI,population,1455271,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,ID,population,1839106,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,IL,population,12812508,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,IN,population,6785528,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,IA,population,3190369,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,KS,population,2937880,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,KY,population,4505836,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,LA,population,4657757,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,ME,population,1362359,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MD,population,6177224,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MA,population,7029917,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MI,population,10077331,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MN,population,5706494,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MS,population,2961279,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MO,population,6154913,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,MT,population,1084225,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NE,population,1961504,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NV,population,3104614,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NH,population,1377529,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NJ,population,9288994,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NM,population,2117522,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NY,population,20201249,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,NC,population,10439388,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,ND,population,779094,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,OH,population,11799448,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,OK,population,3959353,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,OR,population,4237256,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,PA,population,13002700,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,RI,population,1097379,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,SC,population,5118425,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,SD,population,886667,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,TN,population,6910840,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,TX,population,29145505,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,UT,population,3271616,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,VT,population,643077,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,VA,population,8631393,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,WA,population,7705281,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,WV,population,1793716,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,WI,population,5893718,CENSUS_APPORTIONMENT_2020,day,
+2020-04-01,WY,population,576851,CENSUS_APPORTIONMENT_2020,day,
+2020-07-01,AL,population,5032962,CENSUS_POP_EST2025,day,
+2020-07-01,AK,population,732906,CENSUS_POP_EST2025,day,
+2020-07-01,AZ,population,7186647,CENSUS_POP_EST2025,day,
+2020-07-01,AR,population,3014399,CENSUS_POP_EST2025,day,
+2020-07-01,CA,population,39527808,CENSUS_POP_EST2025,day,
+2020-07-01,CO,population,5786873,CENSUS_POP_EST2025,day,
+2020-07-01,CT,population,3579643,CENSUS_POP_EST2025,day,
+2020-07-01,DE,population,991890,CENSUS_POP_EST2025,day,
+2020-07-01,FL,population,21591325,CENSUS_POP_EST2025,day,
+2020-07-01,GA,population,10732595,CENSUS_POP_EST2025,day,
+2020-07-01,HI,population,1451130,CENSUS_POP_EST2025,day,
+2020-07-01,ID,population,1849328,CENSUS_POP_EST2025,day,
+2020-07-01,IL,population,12795348,CENSUS_POP_EST2025,day,
+2020-07-01,IN,population,6790290,CENSUS_POP_EST2025,day,
+2020-07-01,IA,population,3191081,CENSUS_POP_EST2025,day,
+2020-07-01,KS,population,2938274,CENSUS_POP_EST2025,day,
+2020-07-01,KY,population,4508271,CENSUS_POP_EST2025,day,
+2020-07-01,LA,population,4652145,CENSUS_POP_EST2025,day,
+2020-07-01,ME,population,1364546,CENSUS_POP_EST2025,day,
+2020-07-01,MD,population,6178387,CENSUS_POP_EST2025,day,
+2020-07-01,MA,population,6985320,CENSUS_POP_EST2025,day,
+2020-07-01,MI,population,10072294,CENSUS_POP_EST2025,day,
+2020-07-01,MN,population,5710562,CENSUS_POP_EST2025,day,
+2020-07-01,MS,population,2958385,CENSUS_POP_EST2025,day,
+2020-07-01,MO,population,6155074,CENSUS_POP_EST2025,day,
+2020-07-01,MT,population,1087156,CENSUS_POP_EST2025,day,
+2020-07-01,NE,population,1963318,CENSUS_POP_EST2025,day,
+2020-07-01,NV,population,3116851,CENSUS_POP_EST2025,day,
+2020-07-01,NH,population,1378752,CENSUS_POP_EST2025,day,
+2020-07-01,NJ,population,9270476,CENSUS_POP_EST2025,day,
+2020-07-01,NM,population,2118446,CENSUS_POP_EST2025,day,
+2020-07-01,NY,population,20122262,CENSUS_POP_EST2025,day,
+2020-07-01,NC,population,10450215,CENSUS_POP_EST2025,day,
+2020-07-01,ND,population,779612,CENSUS_POP_EST2025,day,
+2020-07-01,OH,population,11798534,CENSUS_POP_EST2025,day,
+2020-07-01,OK,population,3965243,CENSUS_POP_EST2025,day,
+2020-07-01,OR,population,4243544,CENSUS_POP_EST2025,day,
+2020-07-01,PA,population,12995576,CENSUS_POP_EST2025,day,
+2020-07-01,RI,population,1096487,CENSUS_POP_EST2025,day,
+2020-07-01,SC,population,5131992,CENSUS_POP_EST2025,day,
+2020-07-01,SD,population,887808,CENSUS_POP_EST2025,day,
+2020-07-01,TN,population,6927736,CENSUS_POP_EST2025,day,
+2020-07-01,TX,population,29237895,CENSUS_POP_EST2025,day,
+2020-07-01,UT,population,3283970,CENSUS_POP_EST2025,day,
+2020-07-01,VT,population,642965,CENSUS_POP_EST2025,day,
+2020-07-01,VA,population,8637303,CENSUS_POP_EST2025,day,
+2020-07-01,WA,population,7726812,CENSUS_POP_EST2025,day,
+2020-07-01,WV,population,1791670,CENSUS_POP_EST2025,day,
+2020-07-01,WI,population,5897371,CENSUS_POP_EST2025,day,
+2020-07-01,WY,population,577669,CENSUS_POP_EST2025,day,
+2021-07-01,AL,population,5050058,CENSUS_POP_EST2025,day,
+2021-07-01,AK,population,734590,CENSUS_POP_EST2025,day,
+2021-07-01,AZ,population,7274022,CENSUS_POP_EST2025,day,
+2021-07-01,AR,population,3027127,CENSUS_POP_EST2025,day,
+2021-07-01,CA,population,39152927,CENSUS_POP_EST2025,day,
+2021-07-01,CO,population,5814368,CENSUS_POP_EST2025,day,
+2021-07-01,CT,population,3607765,CENSUS_POP_EST2025,day,
+2021-07-01,DE,population,1005130,CENSUS_POP_EST2025,day,
+2021-07-01,FL,population,21836698,CENSUS_POP_EST2025,day,
+2021-07-01,GA,population,10793038,CENSUS_POP_EST2025,day,
+2021-07-01,HI,population,1446909,CENSUS_POP_EST2025,day,
+2021-07-01,ID,population,1904855,CENSUS_POP_EST2025,day,
+2021-07-01,IL,population,12703354,CENSUS_POP_EST2025,day,
+2021-07-01,IN,population,6814223,CENSUS_POP_EST2025,day,
+2021-07-01,IA,population,3199037,CENSUS_POP_EST2025,day,
+2021-07-01,KS,population,2938966,CENSUS_POP_EST2025,day,
+2021-07-01,KY,population,4508348,CENSUS_POP_EST2025,day,
+2021-07-01,LA,population,4628595,CENSUS_POP_EST2025,day,
+2021-07-01,ME,population,1379009,CENSUS_POP_EST2025,day,
+2021-07-01,MD,population,6176035,CENSUS_POP_EST2025,day,
+2021-07-01,MA,population,6996721,CENSUS_POP_EST2025,day,
+2021-07-01,MI,population,10042362,CENSUS_POP_EST2025,day,
+2021-07-01,MN,population,5714055,CENSUS_POP_EST2025,day,
+2021-07-01,MS,population,2947603,CENSUS_POP_EST2025,day,
+2021-07-01,MO,population,6172551,CENSUS_POP_EST2025,day,
+2021-07-01,MT,population,1106416,CENSUS_POP_EST2025,day,
+2021-07-01,NE,population,1964697,CENSUS_POP_EST2025,day,
+2021-07-01,NV,population,3148472,CENSUS_POP_EST2025,day,
+2021-07-01,NH,population,1387907,CENSUS_POP_EST2025,day,
+2021-07-01,NJ,population,9266509,CENSUS_POP_EST2025,day,
+2021-07-01,NM,population,2117300,CENSUS_POP_EST2025,day,
+2021-07-01,NY,population,19835345,CENSUS_POP_EST2025,day,
+2021-07-01,NC,population,10565503,CENSUS_POP_EST2025,day,
+2021-07-01,ND,population,777977,CENSUS_POP_EST2025,day,
+2021-07-01,OH,population,11761443,CENSUS_POP_EST2025,day,
+2021-07-01,OK,population,3992760,CENSUS_POP_EST2025,day,
+2021-07-01,OR,population,4254691,CENSUS_POP_EST2025,day,
+2021-07-01,PA,population,13016628,CENSUS_POP_EST2025,day,
+2021-07-01,RI,population,1097381,CENSUS_POP_EST2025,day,
+2021-07-01,SC,population,5194346,CENSUS_POP_EST2025,day,
+2021-07-01,SD,population,896303,CENSUS_POP_EST2025,day,
+2021-07-01,TN,population,6966687,CENSUS_POP_EST2025,day,
+2021-07-01,TX,population,29572672,CENSUS_POP_EST2025,day,
+2021-07-01,UT,population,3339874,CENSUS_POP_EST2025,day,
+2021-07-01,VT,population,647238,CENSUS_POP_EST2025,day,
+2021-07-01,VA,population,8660007,CENSUS_POP_EST2025,day,
+2021-07-01,WA,population,7744316,CENSUS_POP_EST2025,day,
+2021-07-01,WV,population,1785921,CENSUS_POP_EST2025,day,
+2021-07-01,WI,population,5882128,CENSUS_POP_EST2025,day,
+2021-07-01,WY,population,579662,CENSUS_POP_EST2025,day,
+2022-07-01,AL,population,5076868,CENSUS_POP_EST2025,day,
+2022-07-01,AK,population,733659,CENSUS_POP_EST2025,day,
+2022-07-01,AZ,population,7370065,CENSUS_POP_EST2025,day,
+2022-07-01,AR,population,3047429,CENSUS_POP_EST2025,day,
+2022-07-01,CA,population,39125347,CENSUS_POP_EST2025,day,
+2022-07-01,CO,population,5853355,CENSUS_POP_EST2025,day,
+2022-07-01,CT,population,3618707,CENSUS_POP_EST2025,day,
+2022-07-01,DE,population,1020279,CENSUS_POP_EST2025,day,
+2022-07-01,FL,population,22413989,CENSUS_POP_EST2025,day,
+2022-07-01,GA,population,10929992,CENSUS_POP_EST2025,day,
+2022-07-01,HI,population,1437812,CENSUS_POP_EST2025,day,
+2022-07-01,ID,population,1942951,CENSUS_POP_EST2025,day,
+2022-07-01,IL,population,12609577,CENSUS_POP_EST2025,day,
+2022-07-01,IN,population,6841491,CENSUS_POP_EST2025,day,
+2022-07-01,IA,population,3201890,CENSUS_POP_EST2025,day,
+2022-07-01,KS,population,2938034,CENSUS_POP_EST2025,day,
+2022-07-01,KY,population,4521238,CENSUS_POP_EST2025,day,
+2022-07-01,LA,population,4600892,CENSUS_POP_EST2025,day,
+2022-07-01,ME,population,1391585,CENSUS_POP_EST2025,day,
+2022-07-01,MD,population,6183257,CENSUS_POP_EST2025,day,
+2022-07-01,MA,population,7025465,CENSUS_POP_EST2025,day,
+2022-07-01,MI,population,10043906,CENSUS_POP_EST2025,day,
+2022-07-01,MN,population,5727565,CENSUS_POP_EST2025,day,
+2022-07-01,MS,population,2941237,CENSUS_POP_EST2025,day,
+2022-07-01,MO,population,6179285,CENSUS_POP_EST2025,day,
+2022-07-01,MT,population,1121533,CENSUS_POP_EST2025,day,
+2022-07-01,NE,population,1972595,CENSUS_POP_EST2025,day,
+2022-07-01,NV,population,3177672,CENSUS_POP_EST2025,day,
+2022-07-01,NH,population,1396647,CENSUS_POP_EST2025,day,
+2022-07-01,NJ,population,9298402,CENSUS_POP_EST2025,day,
+2022-07-01,NM,population,2112859,CENSUS_POP_EST2025,day,
+2022-07-01,NY,population,19713025,CENSUS_POP_EST2025,day,
+2022-07-01,NC,population,10705768,CENSUS_POP_EST2025,day,
+2022-07-01,ND,population,780191,CENSUS_POP_EST2025,day,
+2022-07-01,OH,population,11764950,CENSUS_POP_EST2025,day,
+2022-07-01,OK,population,4025327,CENSUS_POP_EST2025,day,
+2022-07-01,OR,population,4245964,CENSUS_POP_EST2025,day,
+2022-07-01,PA,population,12984655,CENSUS_POP_EST2025,day,
+2022-07-01,RI,population,1098275,CENSUS_POP_EST2025,day,
+2022-07-01,SC,population,5288957,CENSUS_POP_EST2025,day,
+2022-07-01,SD,population,909156,CENSUS_POP_EST2025,day,
+2022-07-01,TN,population,7063325,CENSUS_POP_EST2025,day,
+2022-07-01,TX,population,30118002,CENSUS_POP_EST2025,day,
+2022-07-01,UT,population,3393928,CENSUS_POP_EST2025,day,
+2022-07-01,VT,population,647614,CENSUS_POP_EST2025,day,
+2022-07-01,VA,population,8681038,CENSUS_POP_EST2025,day,
+2022-07-01,WA,population,7786828,CENSUS_POP_EST2025,day,
+2022-07-01,WV,population,1774003,CENSUS_POP_EST2025,day,
+2022-07-01,WI,population,5903472,CENSUS_POP_EST2025,day,
+2022-07-01,WY,population,581742,CENSUS_POP_EST2025,day,
+2023-01-03,CA,federal_house,52,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,CO,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,FL,federal_house,28,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,IL,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,MI,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,MT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,NY,federal_house,26,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,NC,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,OH,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,OR,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,PA,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,TX,federal_house,38,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-03,WV,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 2020
+2023-01-10,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+2023-01-10,WY,state_upper,31,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+2023-07-01,AL,population,5117850,CENSUS_POP_EST2025,day,
+2023-07-01,AK,population,734654,CENSUS_POP_EST2025,day,
+2023-07-01,AZ,population,7452073,CENSUS_POP_EST2025,day,
+2023-07-01,AR,population,3069856,CENSUS_POP_EST2025,day,
+2023-07-01,CA,population,39181667,CENSUS_POP_EST2025,day,
+2023-07-01,CO,population,5912240,CENSUS_POP_EST2025,day,
+2023-07-01,CT,population,3641369,CENSUS_POP_EST2025,day,
+2023-07-01,DE,population,1035354,CENSUS_POP_EST2025,day,
+2023-07-01,FL,population,22929248,CENSUS_POP_EST2025,day,
+2023-07-01,GA,population,11063669,CENSUS_POP_EST2025,day,
+2023-07-01,HI,population,1434950,CENSUS_POP_EST2025,day,
+2023-07-01,ID,population,1970497,CENSUS_POP_EST2025,day,
+2023-07-01,IL,population,12633389,CENSUS_POP_EST2025,day,
+2023-07-01,IN,population,6881373,CENSUS_POP_EST2025,day,
+2023-07-01,IA,population,3214739,CENSUS_POP_EST2025,day,
+2023-07-01,KS,population,2949749,CENSUS_POP_EST2025,day,
+2023-07-01,KY,population,4549953,CENSUS_POP_EST2025,day,
+2023-07-01,LA,population,4598777,CENSUS_POP_EST2025,day,
+2023-07-01,ME,population,1401992,CENSUS_POP_EST2025,day,
+2023-07-01,MD,population,6204927,CENSUS_POP_EST2025,day,
+2023-07-01,MA,population,7073479,CENSUS_POP_EST2025,day,
+2023-07-01,MI,population,10062124,CENSUS_POP_EST2025,day,
+2023-07-01,MN,population,5752998,CENSUS_POP_EST2025,day,
+2023-07-01,MS,population,2942470,CENSUS_POP_EST2025,day,
+2023-07-01,MO,population,6205956,CENSUS_POP_EST2025,day,
+2023-07-01,MT,population,1130612,CENSUS_POP_EST2025,day,
+2023-07-01,NE,population,1988172,CENSUS_POP_EST2025,day,
+2023-07-01,NV,population,3211077,CENSUS_POP_EST2025,day,
+2023-07-01,NH,population,1401530,CENSUS_POP_EST2025,day,
+2023-07-01,NJ,population,9395315,CENSUS_POP_EST2025,day,
+2023-07-01,NM,population,2119349,CENSUS_POP_EST2025,day,
+2023-07-01,NY,population,19786543,CENSUS_POP_EST2025,day,
+2023-07-01,NC,population,10871849,CENSUS_POP_EST2025,day,
+2023-07-01,ND,population,787071,CENSUS_POP_EST2025,day,
+2023-07-01,OH,population,11808390,CENSUS_POP_EST2025,day,
+2023-07-01,OK,population,4062716,CENSUS_POP_EST2025,day,
+2023-07-01,OR,population,4250392,CENSUS_POP_EST2025,day,
+2023-07-01,PA,population,13009406,CENSUS_POP_EST2025,day,
+2023-07-01,RI,population,1101183,CENSUS_POP_EST2025,day,
+2023-07-01,SC,population,5390798,CENSUS_POP_EST2025,day,
+2023-07-01,SD,population,917739,CENSUS_POP_EST2025,day,
+2023-07-01,TN,population,7153029,CENSUS_POP_EST2025,day,
+2023-07-01,TX,population,30719247,CENSUS_POP_EST2025,day,
+2023-07-01,UT,population,3449259,CENSUS_POP_EST2025,day,
+2023-07-01,VT,population,647722,CENSUS_POP_EST2025,day,
+2023-07-01,VA,population,8732034,CENSUS_POP_EST2025,day,
+2023-07-01,WA,population,7838655,CENSUS_POP_EST2025,day,
+2023-07-01,WV,population,1770036,CENSUS_POP_EST2025,day,
+2023-07-01,WI,population,5930350,CENSUS_POP_EST2025,day,
+2023-07-01,WY,population,584666,CENSUS_POP_EST2025,day,
+2024-07-01,AL,population,5163055,CENSUS_POP_EST2025,day,
+2024-07-01,AK,population,736537,CENSUS_POP_EST2025,day,
+2024-07-01,AZ,population,7556424,CENSUS_POP_EST2025,day,
+2024-07-01,AR,population,3096080,CENSUS_POP_EST2025,day,
+2024-07-01,CA,population,39364774,CENSUS_POP_EST2025,day,
+2024-07-01,CO,population,5988502,CENSUS_POP_EST2025,day,
+2024-07-01,CT,population,3674449,CENSUS_POP_EST2025,day,
+2024-07-01,DE,population,1050123,CENSUS_POP_EST2025,day,
+2024-07-01,FL,population,23265838,CENSUS_POP_EST2025,day,
+2024-07-01,GA,population,11204208,CENSUS_POP_EST2025,day,
+2024-07-01,HI,population,1434952,CENSUS_POP_EST2025,day,
+2024-07-01,ID,population,2000872,CENSUS_POP_EST2025,day,
+2024-07-01,IL,population,12703033,CENSUS_POP_EST2025,day,
+2024-07-01,IN,population,6934754,CENSUS_POP_EST2025,day,
+2024-07-01,IA,population,3230454,CENSUS_POP_EST2025,day,
+2024-07-01,KS,population,2965252,CENSUS_POP_EST2025,day,
+2024-07-01,KY,population,4584046,CENSUS_POP_EST2025,day,
+2024-07-01,LA,population,4614878,CENSUS_POP_EST2025,day,
+2024-07-01,ME,population,1408438,CENSUS_POP_EST2025,day,
+2024-07-01,MD,population,6245314,CENSUS_POP_EST2025,day,
+2024-07-01,MA,population,7138560,CENSUS_POP_EST2025,day,
+2024-07-01,MI,population,10099962,CENSUS_POP_EST2025,day,
+2024-07-01,MN,population,5797405,CENSUS_POP_EST2025,day,
+2024-07-01,MS,population,2950172,CENSUS_POP_EST2025,day,
+2024-07-01,MO,population,6243544,CENSUS_POP_EST2025,day,
+2024-07-01,MT,population,1137557,CENSUS_POP_EST2025,day,
+2024-07-01,NE,population,2005591,CENSUS_POP_EST2025,day,
+2024-07-01,NV,population,3253543,CENSUS_POP_EST2025,day,
+2024-07-01,NH,population,1408518,CENSUS_POP_EST2025,day,
+2024-07-01,NJ,population,9506354,CENSUS_POP_EST2025,day,
+2024-07-01,NM,population,2126774,CENSUS_POP_EST2025,day,
+2024-07-01,NY,population,20001419,CENSUS_POP_EST2025,day,
+2024-07-01,NC,population,11052061,CENSUS_POP_EST2025,day,
+2024-07-01,ND,population,793387,CENSUS_POP_EST2025,day,
+2024-07-01,OH,population,11860621,CENSUS_POP_EST2025,day,
+2024-07-01,OK,population,4097758,CENSUS_POP_EST2025,day,
+2024-07-01,OR,population,4265324,CENSUS_POP_EST2025,day,
+2024-07-01,PA,population,13045848,CENSUS_POP_EST2025,day,
+2024-07-01,RI,population,1110415,CENSUS_POP_EST2025,day,
+2024-07-01,SC,population,5490316,CENSUS_POP_EST2025,day,
+2024-07-01,SD,population,927110,CENSUS_POP_EST2025,day,
+2024-07-01,TN,population,7251291,CENSUS_POP_EST2025,day,
+2024-07-01,TX,population,31318578,CENSUS_POP_EST2025,day,
+2024-07-01,UT,population,3502983,CENSUS_POP_EST2025,day,
+2024-07-01,VT,population,646521,CENSUS_POP_EST2025,day,
+2024-07-01,VA,population,8819642,CENSUS_POP_EST2025,day,
+2024-07-01,WA,population,7927958,CENSUS_POP_EST2025,day,
+2024-07-01,WV,population,1767402,CENSUS_POP_EST2025,day,
+2024-07-01,WI,population,5957168,CENSUS_POP_EST2025,day,
+2024-07-01,WY,population,586722,CENSUS_POP_EST2025,day,
+2025-07-01,AL,population,5193088,CENSUS_POP_EST2025,day,
+2025-07-01,AK,population,737270,CENSUS_POP_EST2025,day,
+2025-07-01,AZ,population,7623818,CENSUS_POP_EST2025,day,
+2025-07-01,AR,population,3114791,CENSUS_POP_EST2025,day,
+2025-07-01,CA,population,39355309,CENSUS_POP_EST2025,day,
+2025-07-01,CO,population,6012561,CENSUS_POP_EST2025,day,
+2025-07-01,CT,population,3688496,CENSUS_POP_EST2025,day,
+2025-07-01,DE,population,1059952,CENSUS_POP_EST2025,day,
+2025-07-01,FL,population,23462518,CENSUS_POP_EST2025,day,
+2025-07-01,GA,population,11302748,CENSUS_POP_EST2025,day,
+2025-07-01,HI,population,1432820,CENSUS_POP_EST2025,day,
+2025-07-01,ID,population,2029733,CENSUS_POP_EST2025,day,
+2025-07-01,IL,population,12719141,CENSUS_POP_EST2025,day,
+2025-07-01,IN,population,6973333,CENSUS_POP_EST2025,day,
+2025-07-01,IA,population,3238387,CENSUS_POP_EST2025,day,
+2025-07-01,KS,population,2977220,CENSUS_POP_EST2025,day,
+2025-07-01,KY,population,4606864,CENSUS_POP_EST2025,day,
+2025-07-01,LA,population,4618189,CENSUS_POP_EST2025,day,
+2025-07-01,ME,population,1414874,CENSUS_POP_EST2025,day,
+2025-07-01,MD,population,6265347,CENSUS_POP_EST2025,day,
+2025-07-01,MA,population,7154084,CENSUS_POP_EST2025,day,
+2025-07-01,MI,population,10127884,CENSUS_POP_EST2025,day,
+2025-07-01,MN,population,5830405,CENSUS_POP_EST2025,day,
+2025-07-01,MS,population,2954160,CENSUS_POP_EST2025,day,
+2025-07-01,MO,population,6270541,CENSUS_POP_EST2025,day,
+2025-07-01,MT,population,1144694,CENSUS_POP_EST2025,day,
+2025-07-01,NE,population,2018006,CENSUS_POP_EST2025,day,
+2025-07-01,NV,population,3282188,CENSUS_POP_EST2025,day,
+2025-07-01,NH,population,1415342,CENSUS_POP_EST2025,day,
+2025-07-01,NJ,population,9548215,CENSUS_POP_EST2025,day,
+2025-07-01,NM,population,2125498,CENSUS_POP_EST2025,day,
+2025-07-01,NY,population,20002427,CENSUS_POP_EST2025,day,
+2025-07-01,NC,population,11197968,CENSUS_POP_EST2025,day,
+2025-07-01,ND,population,799358,CENSUS_POP_EST2025,day,
+2025-07-01,OH,population,11900510,CENSUS_POP_EST2025,day,
+2025-07-01,OK,population,4123288,CENSUS_POP_EST2025,day,
+2025-07-01,OR,population,4273586,CENSUS_POP_EST2025,day,
+2025-07-01,PA,population,13059432,CENSUS_POP_EST2025,day,
+2025-07-01,RI,population,1114521,CENSUS_POP_EST2025,day,
+2025-07-01,SC,population,5570274,CENSUS_POP_EST2025,day,
+2025-07-01,SD,population,935094,CENSUS_POP_EST2025,day,
+2025-07-01,TN,population,7315076,CENSUS_POP_EST2025,day,
+2025-07-01,TX,population,31709821,CENSUS_POP_EST2025,day,
+2025-07-01,UT,population,3538904,CENSUS_POP_EST2025,day,
+2025-07-01,VT,population,644663,CENSUS_POP_EST2025,day,
+2025-07-01,VA,population,8880107,CENSUS_POP_EST2025,day,
+2025-07-01,WA,population,8001020,CENSUS_POP_EST2025,day,
+2025-07-01,WV,population,1766147,CENSUS_POP_EST2025,day,
+2025-07-01,WI,population,5972787,CENSUS_POP_EST2025,day,
+2025-07-01,WY,population,588753,CENSUS_POP_EST2025,day,
+2025-08-29,AL,state_house,105,NCSL_2025,day,
+2025-08-29,AL,state_upper,35,NCSL_2025,day,
+2025-08-29,AK,state_house,40,NCSL_2025,day,
+2025-08-29,AK,state_upper,20,NCSL_2025,day,
+2025-08-29,AZ,state_house,60,NCSL_2025,day,
+2025-08-29,AZ,state_upper,30,NCSL_2025,day,
+2025-08-29,AR,state_house,100,NCSL_2025,day,
+2025-08-29,AR,state_upper,35,NCSL_2025,day,
+2025-08-29,CA,state_house,80,NCSL_2025,day,
+2025-08-29,CA,state_upper,40,NCSL_2025,day,
+2025-08-29,CO,state_house,65,NCSL_2025,day,
+2025-08-29,CO,state_upper,35,NCSL_2025,day,
+2025-08-29,CT,state_house,151,NCSL_2025,day,
+2025-08-29,CT,state_upper,36,NCSL_2025,day,
+2025-08-29,DE,state_house,41,NCSL_2025,day,
+2025-08-29,DE,state_upper,21,NCSL_2025,day,
+2025-08-29,FL,state_house,120,NCSL_2025,day,
+2025-08-29,FL,state_upper,40,NCSL_2025,day,
+2025-08-29,GA,state_house,180,NCSL_2025,day,
+2025-08-29,GA,state_upper,56,NCSL_2025,day,
+2025-08-29,HI,state_house,51,NCSL_2025,day,
+2025-08-29,HI,state_upper,25,NCSL_2025,day,
+2025-08-29,ID,state_house,70,NCSL_2025,day,
+2025-08-29,ID,state_upper,35,NCSL_2025,day,
+2025-08-29,IL,state_house,118,NCSL_2025,day,
+2025-08-29,IL,state_upper,59,NCSL_2025,day,
+2025-08-29,IN,state_house,100,NCSL_2025,day,
+2025-08-29,IN,state_upper,50,NCSL_2025,day,
+2025-08-29,IA,state_house,100,NCSL_2025,day,
+2025-08-29,IA,state_upper,50,NCSL_2025,day,
+2025-08-29,KS,state_house,125,NCSL_2025,day,
+2025-08-29,KS,state_upper,40,NCSL_2025,day,
+2025-08-29,KY,state_house,100,NCSL_2025,day,
+2025-08-29,KY,state_upper,38,NCSL_2025,day,
+2025-08-29,LA,state_house,105,NCSL_2025,day,
+2025-08-29,LA,state_upper,39,NCSL_2025,day,
+2025-08-29,ME,state_house,151,NCSL_2025,day,
+2025-08-29,ME,state_upper,35,NCSL_2025,day,
+2025-08-29,MD,state_house,141,NCSL_2025,day,
+2025-08-29,MD,state_upper,47,NCSL_2025,day,
+2025-08-29,MA,state_house,160,NCSL_2025,day,
+2025-08-29,MA,state_upper,40,NCSL_2025,day,
+2025-08-29,MI,state_house,110,NCSL_2025,day,
+2025-08-29,MI,state_upper,38,NCSL_2025,day,
+2025-08-29,MN,state_house,134,NCSL_2025,day,
+2025-08-29,MN,state_upper,67,NCSL_2025,day,
+2025-08-29,MS,state_house,122,NCSL_2025,day,
+2025-08-29,MS,state_upper,52,NCSL_2025,day,
+2025-08-29,MO,state_house,163,NCSL_2025,day,
+2025-08-29,MO,state_upper,34,NCSL_2025,day,
+2025-08-29,MT,state_house,100,NCSL_2025,day,
+2025-08-29,MT,state_upper,50,NCSL_2025,day,
+2025-08-29,NE,state_upper,49,NCSL_2025,day,
+2025-08-29,NV,state_house,42,NCSL_2025,day,
+2025-08-29,NV,state_upper,21,NCSL_2025,day,
+2025-08-29,NH,state_house,400,NCSL_2025,day,
+2025-08-29,NH,state_upper,24,NCSL_2025,day,
+2025-08-29,NJ,state_house,80,NCSL_2025,day,
+2025-08-29,NJ,state_upper,40,NCSL_2025,day,
+2025-08-29,NM,state_house,70,NCSL_2025,day,
+2025-08-29,NM,state_upper,42,NCSL_2025,day,
+2025-08-29,NY,state_house,150,NCSL_2025,day,
+2025-08-29,NY,state_upper,63,NCSL_2025,day,
+2025-08-29,NC,state_house,120,NCSL_2025,day,
+2025-08-29,NC,state_upper,50,NCSL_2025,day,
+2025-08-29,ND,state_house,94,NCSL_2025,day,
+2025-08-29,ND,state_upper,47,NCSL_2025,day,
+2025-08-29,OH,state_house,99,NCSL_2025,day,
+2025-08-29,OH,state_upper,33,NCSL_2025,day,
+2025-08-29,OK,state_house,101,NCSL_2025,day,
+2025-08-29,OK,state_upper,48,NCSL_2025,day,
+2025-08-29,OR,state_house,60,NCSL_2025,day,
+2025-08-29,OR,state_upper,30,NCSL_2025,day,
+2025-08-29,PA,state_house,203,NCSL_2025,day,
+2025-08-29,PA,state_upper,50,NCSL_2025,day,
+2025-08-29,RI,state_house,75,NCSL_2025,day,
+2025-08-29,RI,state_upper,38,NCSL_2025,day,
+2025-08-29,SC,state_house,124,NCSL_2025,day,
+2025-08-29,SC,state_upper,46,NCSL_2025,day,
+2025-08-29,SD,state_house,70,NCSL_2025,day,
+2025-08-29,SD,state_upper,35,NCSL_2025,day,
+2025-08-29,TN,state_house,99,NCSL_2025,day,
+2025-08-29,TN,state_upper,33,NCSL_2025,day,
+2025-08-29,TX,state_house,150,NCSL_2025,day,
+2025-08-29,TX,state_upper,31,NCSL_2025,day,
+2025-08-29,UT,state_house,75,NCSL_2025,day,
+2025-08-29,UT,state_upper,29,NCSL_2025,day,
+2025-08-29,VT,state_house,150,NCSL_2025,day,
+2025-08-29,VT,state_upper,30,NCSL_2025,day,
+2025-08-29,VA,state_house,100,NCSL_2025,day,
+2025-08-29,VA,state_upper,40,NCSL_2025,day,
+2025-08-29,WA,state_house,98,NCSL_2025,day,
+2025-08-29,WA,state_upper,49,NCSL_2025,day,
+2025-08-29,WV,state_house,100,NCSL_2025,day,
+2025-08-29,WV,state_upper,34,NCSL_2025,day,
+2025-08-29,WI,state_house,99,NCSL_2025,day,
+2025-08-29,WI,state_upper,33,NCSL_2025,day,
+2025-08-29,WY,state_house,62,NCSL_2025,day,
+2025-08-29,WY,state_upper,31,NCSL_2025,day,
