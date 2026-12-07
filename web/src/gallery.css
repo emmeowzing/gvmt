@@ -23,3 +23,23 @@
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,31rem),1fr));align-items:start;gap:1rem}
 .gallery-grid-slot{min-width:0}
 .gallery-grid-placeholder{min-height:26rem;border:1px solid var(--line);padding:clamp(.65rem,2vw,1.2rem);background:var(--lv-purple-25)}
+
+/* Keep reading lines narrower than the chart canvas. */
+.library.studies-library{width:100%;max-width:none;padding:clamp(1rem,3vw,3rem) 0}
+.studies-library .study-copy{width:60%;max-width:none;margin-inline:auto}
+.studies-library .gallery-panel,.studies-library .gallery-grid{width:80%;margin-inline:auto}
+.studies-library .gallery-panel>.gallery-card-copy,
+.studies-library .gallery-panel>p,
+.studies-library .study-figure>figcaption{width:75%;margin-inline:auto}
+.studies-library .gallery-grid .gallery-panel,
+.studies-library .gallery-grid .gallery-card-copy,
+.studies-library .gallery-grid .gallery-panel>p,
+.studies-library .gallery-grid figcaption{width:100%}
+.studies-library .gallery-panel>p:last-child{margin-inline:auto}
+.studies-library .gallery-scrubber{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65rem}
+.studies-library .gallery-scrubber input{min-width:0;margin:0;accent-color:var(--accent)}
+@media(max-width:680px){
+  .studies-library .study-copy,.studies-library .gallery-panel,.studies-library .gallery-grid{width:calc(100% - 2rem)}
+  .studies-library .gallery-panel>.gallery-card-copy,.studies-library .gallery-panel>p,.studies-library .study-figure>figcaption{width:100%}
+  .studies-library .gallery-grid .gallery-panel{width:100%}
+}

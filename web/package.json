@@ -7,7 +7,7 @@
     "predev": "node scripts/export_concentration.mjs",
     "dev": "vite",
     "prebuild": "node scripts/export_concentration.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/materialize_routes.mjs",
     "preview": "vite preview",
     "test": "node --test",
     "test:browser": "playwright test"

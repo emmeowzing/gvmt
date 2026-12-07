@@ -20,10 +20,14 @@ function chartColors(el){
     ring:Object.fromEntries(RING_METRICS.map(metric=>[metric.id,token("--chart-"+metric.id)]))};
 }
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
-export default function Network({data,view,day,selected,onSelect,showNames,ringScale="sqrt",onPlotScale,follow=false}){
+export default function Network({data,view,day,selected,onSelect,showNames,ringScale="sqrt",onPlotScale,follow=false,viewOptions={},onViewOptions}){
   const host=useRef(null),select=useRef(onSelect),ready=useRef(null),[error,setError]=useState(null);
-  const [concentrationVisible,setConcentrationVisible]=useState(true),[rotation,setRotation]=useState(0);
-  const [concentrationMetric,setConcentrationMetric]=useState("revenue");
+  const concentrationVisible=viewOptions.shading!=="off";
+  const rotation=Math.max(-90,Math.min(90,Number(viewOptions.rotation)||0));
+  const concentrationMetric=Object.hasOwn(CONCENTRATION_METRICS,viewOptions.metric)?viewOptions.metric:"revenue";
+  const setConcentrationVisible=checked=>onViewOptions?.({shading:checked?"":"off"});
+  const setRotation=value=>onViewOptions?.({rotation:value?String(value):""},true);
+  const setConcentrationMetric=metric=>onViewOptions?.({metric});
   const snapshot=concentrationAt(data.concentration?.[concentrationMetric],day), concentration=snapshot?.fit;
   const concentrationLayer=useMemo(()=>concentrationVisible?gaussianShapes(concentration,rotation):[],
     [concentrationVisible,concentration,rotation]);

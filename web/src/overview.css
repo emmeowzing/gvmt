@@ -8,3 +8,5 @@
 .overview-next .study h3 a{color:var(--ink)}
 .overview-resources{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem}
 @media(max-width:680px){.view-links{flex-wrap:wrap;gap:.1rem clamp(.05rem,2vw,.7rem)}.view-links a{padding-inline:.39rem}}
+
+.static-share{width:min(60%,65rem);margin:.65rem auto 0;display:flex;justify-content:flex-end;align-items:center;gap:.65rem}

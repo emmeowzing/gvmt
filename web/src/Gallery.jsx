@@ -7,6 +7,7 @@ import PlaybackSpeed from "./PlaybackSpeed.jsx";
 import {playbackDelay} from "./playback-speed.mjs";
 import {followRanges} from "./playback-camera.mjs";
 import {attachPlotPinch} from "./plot-pinch.mjs";
+import {DEFAULT_FIGURE,figurePath,groupPath,playbackRate,recordedFrame,viewPath} from "./routes.mjs";
 
 const Network=lazy(()=>import("./Network.jsx"));
 const base=import.meta.env.BASE_URL;
@@ -108,15 +109,15 @@ function FigureModel({model,title,reset,follow}){
     {model.upstream&&<p><a href={usableLink(model.upstream)} target="_blank" rel="noopener noreferrer">Pinned committee inputs</a></p>}
   </>;
 }
-function EnterpriseFrame({day,follow}){
+function EnterpriseFrame({day,follow,viewOptions,setView}){
   const {body:archive,error}=useJSON(base+"data/archive.json");
-  const [selected,select]=useState("");
+  const selected=viewOptions.entity??"",select=entity=>setView({entity});
   const view=useMemo(()=>archive?observed(archive,day):null,[archive,day]);
   const current=archive?.nodes.find(n=>n.id===selected);
   if(error)return <p role="status">The documented enterprise layer could not load.</p>;
   if(!archive||!view)return <p role="status" className="hint">Loading dated enterprise records…</p>;
   return <><Suspense fallback={<p role="status" className="hint">Loading native Plotly graph…</p>}>
-    <Network data={archive} view={view} day={day} selected={selected} onSelect={select} showNames follow={follow}/>
+    <Network data={archive} view={view} day={day} selected={selected} onSelect={select} showNames follow={follow} viewOptions={viewOptions} onViewOptions={setView}/>
   </Suspense>
   <p className="hint">{view.nodes.length} named nodes with documented records by this frame. The full Enterprises workspace includes an evidence sidebar and separate source-population lanes.</p>
   {current&&<p><strong>{current.name}</strong>{" "}
@@ -129,23 +130,28 @@ function Controls({frames,index,jump,play,playing,follow,setFollow,speed,setSpee
   return <>
     <div className="gallery-controls" aria-label="Observation playback controls">
       <PlotIcon className="action" name={playing?"pause":"play"} label={playing?"Pause":"Play observations"} onClick={play}/>
-      <PlotIcon name="back" label="Previous observation" onClick={()=>jump(index-1)} disabled={index===0}/>
-      <PlotIcon name="forward" label="Next observation" onClick={()=>jump(index+1)} disabled={index===frames.length-1}/>
+      <output className="hint" aria-label={`Observation ${index+1} of ${frames.length}`}>{index+1} / {frames.length.toLocaleString("en-US")}</output>
       <PlaybackSpeed speed={speed} onSpeed={setSpeed}/>
       {setFollow&&<label><input type="checkbox" checked={follow} onChange={e=>setFollow(e.target.checked)}/> Auto-fit during playback</label>}
-      <output className="hint">Observation {index+1} of {frames.length.toLocaleString("en-US")}</output>
     </div>
-    <label className="gallery-range"><span>Recorded observation <strong>{current}</strong></span>
-      <input type="range" aria-label="Select recorded observation" aria-valuetext={current}
-        min={0} max={frames.length-1} step={1} value={index} onChange={event=>jump(Number(event.target.value))}/>
-      <span className="hint">Use arrow keys to step through records, or Home and End for the first and last. No interpolation.</span>
-    </label>
+    <div className="gallery-range">
+      <span>Recorded observation <strong>{current}</strong></span>
+      <div className="gallery-scrubber">
+        <PlotIcon name="back" label="Previous observation" onClick={()=>jump(index-1)} disabled={index===0}/>
+        <input type="range" aria-label="Select recorded observation" aria-valuetext={String(current)}
+          min={0} max={frames.length-1} step={1} value={index} onChange={event=>jump(Number(event.target.value),true)}/>
+        <PlotIcon name="forward" label="Next observation" onClick={()=>jump(index+1)} disabled={index===frames.length-1}/>
+      </div>
+    </div>
   </>;
 }
-function PlotExplorer({spec,figure}){
+function PlotExplorer({spec,figure,view,day,setView,navigation}){
   const frames=useMemo(()=>framesOf(spec),[spec]);
-  const [index,setIndex]=useState(Math.max(0,frames.length-1)),[playing,setPlaying]=useState(false),[option,setOption]=useState("");
-  const [disabled,setDisabled]=useState([]),[follow,setFollow]=useState(true),[speed,setSpeed]=useState(1);
+  const index=recordedFrame(frames,view,day),[playing,setPlaying]=useState(false);
+  const option=view.option??"",follow=view.fit!=="off",speed=playbackRate(view.speed);
+  const disabled=useMemo(()=>String(view.hidden??"").split(",").filter(value=>/^\d+$/.test(value)).map(Number),[view.hidden]);
+  const setIndex=(i,replace=false)=>setView({frame:String(frames[i])},replace);
+  useEffect(()=>setPlaying(false),[navigation]);
   const options=optionsOf(spec,index);
   const selected=options.includes(option)?option:options[0];
   const current=frames[index];
@@ -155,44 +161,44 @@ function PlotExplorer({spec,figure}){
   const delay=playbackDelay({last:finish,kind:spec.kind,cadence:spec.cadence,speed});
   useEffect(()=>{
     if(!playing||(spec.kind==="congress"&&!extra))return;
-    const timer=setTimeout(()=>{if(finish)setPlaying(false);else setIndex(i=>i+1);},delay);
+    const timer=setTimeout(()=>{if(finish)setPlaying(false);else setIndex(index+1,true);},delay);
     return()=>clearTimeout(timer);
   },[delay,extra,finish,index,playing,spec.kind]);
   const computed=useMemo(()=>spec.kind!=="network"?buildPlot(spec,index,selected,extra,disabled):null,
     [spec,index,selected,extra,disabled]);
-  const jump=i=>{setPlaying(false);setIndex(i);};
+  const jump=(i,replace=false)=>{setPlaying(false);setIndex(i,replace);};
   const play=()=>{if(!playing&&index===frames.length-1)setIndex(0);setPlaying(!playing);};
   const selectionLabel=spec.kind==="matrix"||spec.kind==="scatterFrame"||spec.kind==="congress"?"Choose chamber / metric":"Series / cohort";
   return <figure className="study-figure">
     <div className="native-selections">
       {options.length>0&&<label className="figure-selection">{selectionLabel}
-        <select value={selected} onChange={e=>setOption(e.target.value)}>
+        <select value={selected} onChange={e=>setView({option:e.target.value})}>
           {options.map(value=><option key={value} value={value}>{value}</option>)}
         </select></label>}
       {spec.kind==="series"&&spec.columns?.length>1&&<fieldset className="gallery-series"><legend>Displayed series</legend>
         {spec.columns.map((col,i)=><label key={col}><input type="checkbox" checked={!disabled.includes(i)}
-          onChange={()=>setDisabled(v=>v.includes(i)?v.filter(k=>k!==i):[...v,i])}/>{col}</label>)}</fieldset>}
+          onChange={()=>setView({hidden:(disabled.includes(i)?disabled.filter(k=>k!==i):[...disabled,i]).join(",")})}/>{col}</label>)}</fieldset>}
     </div>
-    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:setFollow} speed={speed} setSpeed={setSpeed}/>
+    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:v=>setView({fit:v?"":"off"})} speed={speed} setSpeed={v=>setView({speed:String(v)})}/>
     <div className="plot-screen">
       {error?<p role="status">The selected term could not load.</p>:spec.kind==="network"?
-        <EnterpriseFrame day={current??spec.frames[0]} follow={playing&&follow}/>:<FigureModel model={computed} title={figure.title} reset={selected} follow={playing&&follow}/>}
+        <EnterpriseFrame day={current??spec.frames[0]} follow={playing&&follow} viewOptions={view} setView={setView}/>:<FigureModel model={computed} title={figure.title} reset={selected} follow={playing&&follow}/>}
     </div>
     <figcaption>{figure.caption}</figcaption>
   </figure>;
 }
-function PlotEntry({figure,onSwitch}){
+function PlotEntry({figure,onSwitch,view,day,setView,direct,navigation}){
   const {body,error}=useJSON(figure.data?galleryPath(figure.data):null);
   return <article aria-label={figure.title} className="gallery-panel">
-    <p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>
+    <div className="gallery-card-copy"><p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>{direct&&<a href={direct}>Open this plot</a>}</div>
     {!figure.data?<><p>{figure.caption}</p><p className="hint" role="status">{figure.note}</p>
       {figure.related&&<button onClick={()=>onSwitch(figure.related)}>Open related native observations</button>}</>:
       error?<p role="status">The archived numerical records could not load. No image is substituted.</p>:
-      body?<PlotExplorer key={figure.id} spec={body} figure={figure}/>:<p className="hint" role="status">Loading native plot data…</p>}
+      body?<PlotExplorer key={figure.id} spec={body} figure={figure} view={view} day={day} setView={setView} navigation={navigation}/>:<p className="hint" role="status">Loading native plot data…</p>}
     <p><a href={usableLink(figure.source)} target="_blank" rel="noopener noreferrer">Original study evidence</a></p>
   </article>;
 }
-function GridCard({figure,onSwitch}){
+function GridCard({figure,onSwitch,...props}){
   const slot=useRef(null);
   const [visible,setVisible]=useState(false);
   const [height,setHeight]=useState(0);
@@ -213,40 +219,52 @@ function GridCard({figure,onSwitch}){
     return()=>observer.disconnect();
   },[]);
   return <div ref={slot} className="gallery-grid-slot" style={{minHeight:height||undefined}}>
-    {visible||!figure.data?<PlotEntry figure={figure} onSwitch={onSwitch}/>:
+    {visible||!figure.data?<PlotEntry figure={figure} onSwitch={onSwitch} {...props}/>:
       <article className="gallery-grid-placeholder" aria-label={figure.title}>
         <p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>
-        <p className="hint">Plot loads as you scroll.</p>
+        <p className="hint">Plot loads as you scroll.</p><a href={props.direct}>Open this plot</a>
       </article>}
   </div>;
 }
 const groupPrefix="all:";
-export default function Gallery({initialFigure}={}){
+export default function Gallery({state,setRoute}){
   const {body:manifest,error}=useJSON(galleryPath("index.json"));
-  const [id,setId]=useState(()=>initialFigure??new URLSearchParams(location.hash.slice(1)).get("figure"));
+  const id=state.figure??DEFAULT_FIGURE;
+  const [navigation,setNavigation]=useState(0);
+  useEffect(()=>{
+    const stop=()=>setNavigation(n=>n+1);
+    window.addEventListener("popstate",stop);
+    window.addEventListener("hashchange",stop);
+    return()=>{window.removeEventListener("popstate",stop);window.removeEventListener("hashchange",stop);};
+  },[]);
+  const setId=value=>setRoute({figure:figurePath(value)});
+  const propsFor=figure=>({
+    view:state.plots?.[figure.id]??{},day:state.day,navigation,
+    setView:(patch,replace=false)=>setRoute(prev=>({plots:{...prev.plots,[figure.id]:{...prev.plots?.[figure.id],...patch}}}),replace),
+  });
   if(error||(manifest&&manifest.version!==2))return <p className="hint" role="status">The native study register is unavailable. Research source links remain below.</p>;
   if(!manifest)return <p className="hint" role="status">Loading the study register…</p>;
   const groups=Map.groupBy(manifest.figures,record=>record.group);
-  const group=id?.startsWith(groupPrefix)?id.slice(groupPrefix.length):null;
+  const group=[...groups.keys()].find(label=>groupPath(label)===id);
   const selection=groups.get(group);
   const figure=manifest.figures.find(record=>record.id===id)||manifest.figures.find(record=>record.id==="congresses")||manifest.figures[0];
   const native=manifest.figures.filter(record=>record.data).length;
   return <section className="gallery" aria-labelledby="figures-heading">
-    <h2 id="figures-heading">Explore the figures</h2>
+    <div className="study-copy"><h2 id="figures-heading">Explore the figures</h2>
     <p>Explore documented records in the browser. The chart updates from the study’s data, not a saved image or video.</p>
     <label className="figure-selection">Study figure
-      <select value={selection?id:figure.id} onChange={e=>setId(e.target.value)}>
+      <select value={selection?groupPrefix+group:figure.id} onChange={e=>setId(e.target.value)}>
         {[...groups].map(([group,list])=><optgroup key={group} label={group}>
           <option value={groupPrefix+group}>All {group} plots</option>
           {list.map(f=><option key={f.id} value={f.id}>{f.title}{!f.data?" (source only)":""}</option>)}</optgroup>)}
       </select>
     </label>
-    <p className="gallery-count hint">{native} native views in {groups.size} study groups. Playback starts only when requested.</p>
+    <p className="gallery-count hint">{native} native views in {groups.size} study groups. Playback starts only when requested.</p></div>
     {selection?<section aria-label={"All "+group+" plots"}>
-      <p className="hint">{selection.length} figures. Charts load as you scroll; source-only figures are labeled.</p>
+      <p className="hint study-copy">{selection.length} figures. Charts load as you scroll; source-only figures are labeled.</p>
       <div className="gallery-grid">
-        {selection.map(item=><GridCard key={item.id} figure={item} onSwitch={setId}/>)}
+        {selection.map(item=><GridCard key={item.id} figure={item} onSwitch={setId} direct={viewPath({...state,figure:item.id})} {...propsFor(item)}/>)}
       </div>
-    </section>:<PlotEntry key={figure.id} figure={figure} onSwitch={setId}/>}
+    </section>:<PlotEntry key={figure.id} figure={figure} onSwitch={setId} {...propsFor(figure)}/>}
   </section>;
 }

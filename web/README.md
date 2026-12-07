@@ -61,3 +61,17 @@ they are not interchangeable with admissions or appellate decisions. The
 curated ledger excludes allegations and does not transfer outcomes to parent,
 successor, or acquired companies. Unmarked nodes are not a finding of no
 antitrust history.
+
+### Direct view links
+
+The public atlas uses stable plot paths such as
+`/studies/state-history/?frame=2026-12-07&option=U.S.%20House`.
+A comparison group lives at a `/studies/group-…/` path, and its plot
+controls are scoped to each figure ID. The enterprise network and issuer
+index have separate paths. The Share control uses the current route and
+restores data selections, not a transient mouse position or running playback.
+Old `#tab=…` links continue to open the same view and migrate to the new URL.
+
+The build materializes each path as a static page using the study manifest.
+This lets GitHub Pages serve a fresh or refreshed deep link directly, without
+a catch-all redirect. The custom-domain deployment serves assets at the root.

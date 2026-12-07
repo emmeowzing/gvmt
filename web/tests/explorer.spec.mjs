@@ -39,7 +39,8 @@ test("latest, early archive, dated selections, and sources use the deployed entr
   await page.goBack();
   await expect(page.getByRole("searchbox",{name:"Search enterprises"})).toHaveValue("Carnegie");
   await page.getByRole("link",{name:"Studies",exact:true}).click();
-  await expect(page.getByRole("link",{name:"Monthly animation"})).toBeVisible();
+  await expect(page.getByRole("combobox",{name:"Study figure"})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Monthly animation"})).toHaveCount(0);
   const robot=await request.get("/robots.txt");
   expect(robot.ok()).toBeTruthy();
   expect(await robot.text()).toContain("Disallow: /");
@@ -121,7 +122,7 @@ test("the unqualified homepage leads with civic records; enterprises and legacy 
   await expect(page.getByRole("navigation").getByRole("link",{name:"Overview"})).toHaveAttribute("aria-current","page");
   await expect(page.getByRole("heading",{name:/Congress \d+: recorded roll calls/})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Explore civic records"})).toBeVisible();
-  await expect(page.getByRole("link",{name:"State representation"})).toHaveAttribute("href",/#tab=studies.*figure=state-history/);
+  await expect(page.getByRole("link",{name:"State representation"})).toHaveAttribute("href","/studies/state-history/");
   await expect(page.getByTestId("network-plot")).toHaveCount(0);
   expect(requested).not.toContain("/data/archive.json");
   expect(requested).not.toContain("/data/enterprise-population.json");
@@ -129,12 +130,12 @@ test("the unqualified homepage leads with civic records; enterprises and legacy 
   expect(widths[0]).toBeLessThanOrEqual(widths[1]);
   await page.getByRole("navigation").getByRole("link",{name:"Enterprises"}).click();
   await expect(page.getByRole("heading",{level:1,name:"Enterprise lineages"})).toBeVisible();
-  expect(page.url()).toContain("#tab=enterprises");
+  expect(page.url()).toContain("/enterprises/network/");
   await page.goBack();
   await expect(page.getByRole("heading",{level:1,name:"U.S. Government Atlas"})).toBeVisible();
   await page.getByRole("link",{name:"State representation"}).click();
   await expect(page.getByRole("heading",{level:1,name:"Studies and figures"})).toBeVisible();
-  expect(page.url()).toContain("figure=state-history");
+  expect(page.url()).toContain("/studies/state-history/");
   await expect(page.getByRole("combobox",{name:"Study figure"})).toHaveValue("state-history");
   await page.getByRole("banner").getByRole("link",{name:"Government"}).click();
   await expect(page.getByRole("heading",{level:1,name:"U.S. Government Atlas"})).toBeVisible();

@@ -6,14 +6,15 @@ const formatter = new Intl.NumberFormat("en-US");
 const showStatus = (value) => value.replaceAll("_", " ");
 const shownUrl = (url) => typeof url === "string" && url.startsWith("https://") ? url : null;
 
-export function LineageDirectory() {
-  const [open, setOpen] = useState(false);
+export function LineageDirectory({state,setRoute}) {
+  const open=state.workspace==="issuers",query=state.issuerQuery??"",focus=state.issuer??"",reviewed=state.reviewed==="yes";
+  const setOpen=()=>setRoute({workspace:open?"network":"issuers"});
+  const setQuery=issuerQuery=>setRoute({issuerQuery},true);
+  const setFocus=issuer=>setRoute({issuer});
+  const setReviewed=value=>setRoute({reviewed:value?"yes":""});
   const [catalog, setCatalog] = useState(null);
-  const [query, setQuery] = useState("");
-  const [focus, setFocus] = useState("");
   const [record, setRecord] = useState(null);
   const [error, setError] = useState("");
-  const [reviewed, setReviewed] = useState(false);
   useEffect(() => {
     if (!open || catalog) return;
     const controller = new AbortController();
@@ -27,7 +28,7 @@ export function LineageDirectory() {
   useEffect(() => {
     if (!focus || !catalog) return;
     const item = byId.get(focus);
-    if (!item) return;
+    if (!item){setRecord(null);return;}
     const controller = new AbortController();
     setRecord(null);
     setError("");
@@ -48,7 +49,7 @@ export function LineageDirectory() {
     <p className="eyebrow">Research frontier</p>
     <h2 id="lineage-index-title">Issuer and company histories</h2>
     <p>Open the complete starting index, including companies that have no verified relationship on the chart. Registry entries are leads, not proof of formation or continued operation.</p>
-    <button type="button" className="quiet" onClick={()=>setOpen(x=>!x)} aria-expanded={open} aria-controls="issuer-index">{open?"Hide issuer index":"Open issuer index"}</button>
+    <button type="button" className="quiet" onClick={setOpen} aria-expanded={open} aria-controls="issuer-index">{open?"Hide issuer index":"Open issuer index"}</button>
     {open&&<div id="issuer-index" className="lineage-index-body">
       {error&&<p role="status">{error}</p>}
       {!catalog&&!error&&<p role="status">Loading issuer index…</p>}
@@ -61,7 +62,7 @@ export function LineageDirectory() {
         <div className="issuer-index-grid">
           <ul aria-label="Issuer index results">{results.slice(0,30).map(r=><li key={r.id}><button type="button" className="text-button" aria-pressed={focus===r.id} onClick={()=>setFocus(r.id)}>{r.name}{r.tickers.length? <small> · {r.tickers.slice(0,3).join(", ")}</small>:null}</button></li>)}</ul>
           <div className="issuer-receipt" aria-live="polite">
-            {focus&&!record&&!error&&<p>Loading company evidence…</p>}
+            {focus&&byId.has(focus)&&!record&&!error&&<p>Loading company evidence…</p>}
             {record&&<>
               <h3>{record.name}</h3>
               {record.cik&&<p>SEC filer CIK {record.cik}</p>}

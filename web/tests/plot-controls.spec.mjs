@@ -10,11 +10,11 @@ test("the share icon opens native sharing or copies the current view",async({pag
   const share=page.getByRole("button",{name:"Share",exact:true});
   await expect(share.locator("svg")).toBeVisible();
   await share.click();
-  expect(await page.evaluate(()=>window.shareCalls[0])).toMatch(/tab=enterprises.*day=2024-09-09/);
+  expect(await page.evaluate(()=>window.shareCalls[0])).toMatch(/\/enterprises\/network\/.*day=2024-09-09/);
   await page.evaluate(()=>Object.defineProperty(navigator,"share",{configurable:true,value:undefined}));
   await share.click();
   await expect(page.getByText("Link copied",{exact:true})).toBeVisible();
-  expect(await page.evaluate(()=>window.shareCalls[1])).toMatch(/tab=enterprises.*day=2024-09-09/);
+  expect(await page.evaluate(()=>window.shareCalls[1])).toMatch(/\/enterprises\/network\/.*day=2024-09-09/);
 });
 
 test("playback auto-fit eases into the enterprise graph and can be turned off",async({page})=>{
