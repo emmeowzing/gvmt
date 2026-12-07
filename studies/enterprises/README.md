@@ -10,6 +10,8 @@ This is a **sourced pilot, not a census of mergers or a complete corporate regis
 
 [Backward-lineage research frontier and issuer index](lineage/README.md) · [December 7 exchange/SEC seed and all-sector taxonomy](seed/README.md)
 
+[State registry and disclosed ownership pilot](state-registry/README.md) · [Dated holding-company example](state-registry/ownership.svg)
+
 ## Filing and print archives
 
 - [Bulk historical prices and provenance](price-history/README.md): a verified 15.39 million WIKI ticker-days, distinct from the Old NYSE monthly archive and limited modern exchange samples.
