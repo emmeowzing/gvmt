@@ -24,6 +24,8 @@ from matplotlib.transforms import Bbox
 import networkx as nx
 from PIL import Image
 
+from population_view import load_population, show_population
+
 from model import Company, ComparableTotals, load_companies, load_filings, load_transactions
 
 ROOT = Path(__file__).resolve().parent
@@ -233,10 +235,10 @@ def plot_bounds(pos):
     return (min(x)-4.25, max(x)+4.25), (min(y)-2.9, max(y)+2.9)
 
 
-def make_figure(pos, companies, anchors, mobile):
+def make_figure(pos, companies, anchors, mobile, *, population=False):
     size = max(1., math.sqrt(len(pos)/62))
     fig = plt.figure(figsize=(20*size, 15*size), facecolor=PALETTE["bg"], dpi=110)
-    ax = fig.add_axes([.033, .172, .888, .700], facecolor=PALETTE["bg"], aspect="equal")
+    ax = fig.add_axes([.033, .172, .703 if population else .888, .700], facecolor=PALETTE["bg"], aspect="equal")
     xlim, ylim = plot_bounds(pos)
     ax.set(xlim=xlim, ylim=ylim)
     ax.set_axis_off()
@@ -286,7 +288,7 @@ def frame_calendar(txs, history, supplemental=()):
                   {value[0] for refs in history.values() for value in refs})
 
 
-def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, data_channels, scales, history, *, overview=False, raster_dpi=None):
+def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, data_channels, scales, history, *, overview=False, raster_dpi=None, population=None):
     ax.clear()
     xlim, ylim = plot_bounds(layout)
     ax.set(xlim=xlim, ylim=ylim, aspect="equal")
@@ -341,7 +343,9 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, da
         display = counts[count_year]
     count_str = " | ".join(f"{value:,} {label}" for label,value in display) if display else "No comparable firm total in this source year"
     text(.06,.895,f"Count reference year {count_year}   ·   {count_str}",fontsize=13,color=PALETTE["muted"])
-    if overview and registry:
+    if population:
+        added.extend(show_population(fig, text, population, day))
+    if overview and registry and not population:
         inset=fig.add_axes([.928,.37,.047,.33],facecolor="white",zorder=1)
         inset.set_axis_off()
         cols=34
@@ -357,7 +361,7 @@ def draw(day, out, fig, ax, layout, labels, companies, txs, filings, anchors, da
         entries = " / ".join(f"{v:,}" for _,v in factory_counts[day.year])
         text(.94,.895,f"Census manufacturing establishments (different unit): {entries}",
              fontsize=11,ha="right",color=PALETTE["muted"])
-    text(.94,.921,f"{len(active)} visible entities  ·  {len(subset)} recorded links to date",fontsize=14,ha="right",color=PALETTE["muted"])
+    text(.94,.921,f"{len(active)} named nodes  ·  {len(subset)} recorded links to date",fontsize=14,ha="right",color=PALETTE["muted"])
     added.append(fig.legend(handles=[Line2D([0],[0],color=PALETTE[color],ls=style,lw=2.4,label=label)
                            for label,color,style in RINGS],
                            bbox_to_anchor=(.5,.146),loc="center",ncol=3,frameon=False,fontsize=12))
@@ -491,6 +495,7 @@ def main():
     companies, txs, filings, graph, history = raw_data(args.data)
     counts,factory_counts,registry=integrations(args.data)
     valuation=valuation_inputs(args.data)
+    population=load_population(args.data)
     scales={name:max([1.,*(abs(float(value)) for f in filings if (value:=getattr(f,name)) is not None)])
             for name in ("profit","revenue","pe_ratio")}
     if valuation:
@@ -499,19 +504,19 @@ def main():
     # Rank known active issuers by latest comparable reported revenue; no estimates for private firms.
     scores = {node: float(filing.revenue or 0) for node,filing in current.items()}
     pos, anchors = make_layout(graph, scores)
-    fig, ax, labels = make_figure(pos, companies, anchors, {f.company_id for f in filings})
+    fig, ax, labels = make_figure(pos, companies, anchors, {f.company_id for f in filings}, population=bool(population))
     for name,(x,y) in pos.items():
         person=companies[name]
         graph.nodes[name].update(name=person.name,state=person.state,state_basis=person.state_basis,
                                  source_url=person.source_url,x=x,y=y,label_x=labels[name][0],label_y=labels[name][1])
     nx.write_graphml(graph,args.out / "enterprises.graphml")
-    draw(AS_OF,args.out/"enterprises.png",fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry,valuation),scales,history,overview=True)
+    draw(AS_OF,args.out/"enterprises.png",fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry,valuation),scales,history,overview=True,population=population)
     calendar = frame_calendar(txs,history,valuation["dates"] if valuation else ())
     if not args.no_gif:
         images=[]
         for day in calendar:
             out=BytesIO()
-            draw(day,out,fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry,valuation),scales,history,overview=day==AS_OF,raster_dpi=64)
+            draw(day,out,fig,ax,pos,labels,companies,txs,filings,anchors,(counts,factory_counts,registry,valuation),scales,history,overview=day==AS_OF,raster_dpi=48,population=population)
             with Image.open(out) as im:
                 image=im.convert("RGB")
                 image.thumbnail((1320,990),Image.Resampling.LANCZOS)
