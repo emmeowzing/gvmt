@@ -10,9 +10,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 from build import (CMAP, DURATION_MS, FINAL_DURATION_MS, LIMIT, NOT_ADMITTED, NOT_APPLICABLE, NO_DATA,
-                   frames, read_events, state_order)
+                   frames, read_events, state_order, timeline)
 import matplotlib
 from matplotlib.patches import Patch
+from matplotlib.dates import date2num
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -32,7 +33,7 @@ def main():
 
     order = state_order()
     f, axes = plt.subplots(2, 2, figsize=(14, 12), dpi=104)
-    f.subplots_adjust(top=.85, bottom=.13, left=.073, right=.919, hspace=.195, wspace=.16)
+    f.subplots_adjust(top=.85, bottom=.201, left=.073, right=.919, hspace=.195, wspace=.16)
     f.suptitle("Cross-state representation · Klarner alternate series", y=.975, fontsize=22, weight="semibold")
     date_line = f.text(.5, .929, "", ha="center", fontsize=16, weight="semibold")
     f.text(.5, .899, "Klarner election-year chamber totals are not verified statutory seat counts.", ha="center", color="#39536b")
@@ -51,10 +52,12 @@ def main():
     f.legend(handles=[Patch(facecolor=col, label=label) for col,label in
                       [(NOT_ADMITTED,"Not yet admitted"), (NO_DATA,"Admitted · no usable ratio"),
                        (NOT_APPLICABLE,"Chamber does not exist")]],
-             loc="lower center", bbox_to_anchor=(.5,.080), ncol=3, frameon=False)
-    f.text(.5,.063,"All 50 present-day states stay in the same order. State totals are used only in their observed election year.",ha="center",fontsize=9)
-    f.text(.5,.042,"Amounts compare population per reported state or allocated federal House seat; U.S. Senate uses statewide population.",ha="center",fontsize=9)
+             loc="lower center", bbox_to_anchor=(.5,.148), ncol=3, frameon=False)
+    f.text(.5,.132,"All 50 present-day states stay in the same order. State totals are used only in their observed election year.",ha="center",fontsize=9)
+    f.text(.5,.109,"Amounts compare population per reported state or allocated federal House seat; U.S. Senate uses statewide population.",ha="center",fontsize=9)
 
+    point = timeline(f, min(dates), max(dates),
+                     "Klarner overlay: 1935–1959 election years only · outside the overlay is muted")
     saved = []
     with (ROOT / "frames.csv").open("w", newline="") as store:
         writer=csv.writer(store,lineterminator="\n")
@@ -63,6 +66,7 @@ def main():
             if day not in dates:
                 continue
             date_line.set_text(f"{day.year} election year  |  {count} of 50 states admitted")
+            point.set_xdata([date2num(day)])
             for image, mat in zip(images,data,strict=True):
                 image.set_data(mat)
             stream=io.BytesIO()

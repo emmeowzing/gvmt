@@ -2,7 +2,8 @@ import csv
 from datetime import date
 import unittest
 
-from build import ROOT, frames, read_events, state_order
+from build import AS_OF, ROOT, frames, presentation_events, read_events, state_order
+import numpy as np
 
 
 class HistoryTests(unittest.TestCase):
@@ -11,6 +12,18 @@ class HistoryTests(unittest.TestCase):
         cls.events = read_events(ROOT / "observations.csv", ROOT / "snapshot-1902.csv")
         cls.order = state_order()
         cls.results = {r[0]: r for r in frames(cls.events, cls.order)}
+
+    def test_calendar_endpoints_are_context_only(self):
+        displayed = {r[0]: r for r in frames(presentation_events(self.events), self.order)}
+        before = displayed[date(1776, 7, 4)]
+        self.assertEqual(before[3], 0)
+        self.assertEqual(before[6], [0, 0, 0, 0])
+        self.assertNotIn(AS_OF, self.events)
+        latest = self.results[max(self.events)]
+        endpoint = displayed[AS_OF]
+        self.assertEqual(endpoint[6], latest[6])
+        for a, b in zip(endpoint[4], latest[4], strict=True):
+            np.testing.assert_array_equal(a, b)
 
     def test_fixed_axes_and_exact_admission_transition(self):
         self.assertEqual(len(set(self.order)), 50)

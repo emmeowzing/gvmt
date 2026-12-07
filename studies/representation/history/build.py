@@ -15,6 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
+from matplotlib.dates import date2num
 from matplotlib.patches import Patch
 import numpy as np
 from PIL import Image
@@ -22,7 +23,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 DURATION_MS = 500
 FINAL_DURATION_MS = 5000
-GIF_WIDTH = 880
+GIF_WIDTH = 855
+TIMELINE_START = date(1776, 1, 1)
+AS_OF = date(2026, 12, 7)
 METRICS = (
     ("state_house", "State House / Assembly"),
     ("state_upper", "State Senate / Nebraska unicameral"),
@@ -121,10 +124,37 @@ def frames(events, order):
         yield when, "; ".join(reason), actual_dates, int(admitted.sum()), matrices, statuses, coverage
 
 
+def timeline(fig, source_start, source_end, caption):
+    """Fixed calendar context. A colored span is an event window, not continuous coverage."""
+    axis = fig.add_axes([.105, .028, .79, .036])
+    axis.set_xlim(date2num(TIMELINE_START), date2num(AS_OF))
+    axis.set_ylim(0, 1)
+    axis.set_yticks([])
+    ticks = [TIMELINE_START, *(date(y, 1, 1) for y in (1825, 1875, 1925, 1975)), AS_OF]
+    axis.set_xticks(date2num(ticks), [str(t.year) for t in ticks])
+    axis.tick_params(axis="x", length=0, pad=1, labelsize=8, labelcolor="#39485b")
+    for spine in axis.spines.values():
+        spine.set_visible(False)
+    axis.hlines(.46, *date2num([TIMELINE_START, AS_OF]), color="#c9d0d8", linewidth=4)
+    axis.hlines(.46, *date2num([source_start, source_end]), color="#526f88", linewidth=4)
+    point, = axis.plot([date2num(source_start)], [.46], marker="o", color="#142a41",
+                       markersize=6, markeredgecolor="white", markeredgewidth=.9,
+                       linestyle="none", clip_on=False, zorder=4)
+    fig.text(.5, .070, caption, ha="center", fontsize=9, color="#39485b")
+    return point
+
+
+def presentation_events(events):
+    """Add two context dates without introducing or changing an observation."""
+    assert TIMELINE_START < FEDERAL_START < AS_OF
+    assert min(events) > TIMELINE_START and max(events) < AS_OF
+    return {date(1776, 7, 4): [], **events, AS_OF: []}
+
+
 def render(events, order, out, frame_dir=None):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
     fig, axs = plt.subplots(2, 2, figsize=(14, 12), dpi=104, facecolor="white")
-    fig.subplots_adjust(top=.855, bottom=.12, left=.073, right=.919, hspace=.195, wspace=.16)
+    fig.subplots_adjust(top=.855, bottom=.201, left=.073, right=.919, hspace=.195, wspace=.16)
     fig.suptitle("Cross-state representation ratios", y=.974, fontsize=24, weight="semibold")
     date_line = fig.text(.5, .925, "", ha="center", fontsize=15, weight="semibold")
     event_line = fig.text(.5, .897, "", ha="center", color="#39536b")
@@ -143,20 +173,31 @@ def render(events, order, out, frame_dir=None):
         (NOT_ADMITTED, "Not yet admitted"),
         (NO_DATA, "Admitted · missing source data"),
         (NOT_APPLICABLE, "Chamber does not exist"),
-    ]], loc="lower center", bbox_to_anchor=(.5,.068), ncol=3, frameon=False)
-    fig.text(.5, .055, "All 50 modern states stay in the same order (2025 resident population). Latest observed population is held between observations.", ha="center", fontsize=9)
-    fig.text(.5, .034, "State and U.S. House: population ÷ authorized seats. U.S. Senate: whole state per senator. No estimates for missing seats.", ha="center", fontsize=9)
+    ]], loc="lower center", bbox_to_anchor=(.5,.148), ncol=3, frameon=False)
+    fig.text(.5, .132, "All 50 modern states stay in the same order (2025 resident population). Latest observed population is held between observations.", ha="center", fontsize=9)
+    fig.text(.5, .109, "State and U.S. House: population ÷ authorized seats. U.S. Senate: whole state per senator. No estimates for missing seats.", ha="center", fontsize=9)
+    first_ratio = next(r[0] for r in frames(events, order) if any(r[6]))
+    start, end = min(events), max(events)
+    point = timeline(fig, start, end,
+                     f"Source events {start.year}–{end.year} · first ratios {first_ratio.year} · coverage is not continuous")
     saved = []
+    last_observed_image = None
     if frame_dir:
         frame_dir.mkdir(parents=True, exist_ok=True)
     with (out / "frames.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(("date","date_display","event","states_admitted","state_house_coverage",
-                         "state_upper_coverage","federal_house_coverage","federal_senate_coverage"))
-        for day, reason, actual_day, count, data, statuses, coverage in frames(events, order):
-            label = day.isoformat() if actual_day else str(day.year)
+                         "state_upper_coverage","federal_house_coverage","federal_senate_coverage","frame_kind"))
+        for day, reason, actual_day, count, data, statuses, coverage in frames(presentation_events(events), order):
+            kind = "source_event" if day in events else "calendar_context"
+            label = day.isoformat() if actual_day or kind == "calendar_context" else str(day.year)
+            if day == AS_OF:
+                reason = f"Calendar endpoint only · shows the latest source snapshot ({end.isoformat()})"
+            elif kind == "calendar_context":
+                reason = "Before modern state ratifications and usable seat or population records in this study"
             date_line.set_text(f"{label}  |  {count} of 50 states admitted")
             event_line.set_text(reason)
+            point.set_xdata([date2num(day)])
             for ax, image, cell, status in zip(axs.flat, images, data, statuses, strict=True):
                 image.set_data(cell)
                 for tick, s in zip(ax.get_xticklabels(), status, strict=True):
@@ -166,15 +207,18 @@ def render(events, order, out, frame_dir=None):
             stream = io.BytesIO()
             fig.savefig(stream, format="png", metadata={"Software":"gvmt representation history"})
             file = stream.getvalue()
+            if day == end:
+                last_observed_image = file
             if frame_dir:
                 (frame_dir / f"{day}.png").write_bytes(file)
             with Image.open(stream) as source:
                 height = round(GIF_WIDTH * source.height / source.width)
                 small = source.convert("RGB").resize((GIF_WIDTH, height), Image.Resampling.LANCZOS)
                 saved.append(small.quantize(colors=96, dither=Image.Dither.NONE))
-            writer.writerow((day, label, reason, count, *coverage))
+            writer.writerow((day, label, reason, count, *coverage, kind))
     plt.close(fig)
-    (out / "latest.png").write_bytes(file)
+    assert last_observed_image is not None
+    (out / "latest.png").write_bytes(last_observed_image)
     gif = out / "cross_state_history.gif"
     delays = [DURATION_MS] * (len(saved) - 1) + [FINAL_DURATION_MS]
     saved[0].save(gif, save_all=True, append_images=saved[1:], duration=delays, loop=0, disposal=1)
