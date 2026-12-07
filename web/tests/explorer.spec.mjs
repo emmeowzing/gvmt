@@ -111,3 +111,20 @@ test("studies draw from native records, never image or video assets",async({page
   expect(seen.filter(u=>new URL(u).pathname!=="/lavenvale-organization-mark.png").some(u=>/\.(png|gif|mp4|webm|svg)(\?|$)/.test(u))).toBe(false);
   await expect(page.getByRole("contentinfo").getByRole("navigation",{name:"Lavenvale sites"}).getByRole("link",{name:"Enterprise"})).toHaveAttribute("href","https://enterprise.lavenvale.com/");
 });
+
+test("plot typography is shared and playback targets stay usable",async({page})=>{
+  await page.goto("/#tab=studies");
+  const gallery=page.locator(".gallery");
+  const selector=gallery.locator("select").first();
+  const play=gallery.locator(".gallery-controls button").first();
+  await expect(selector).toBeVisible();
+  await expect(play).toBeVisible();
+  const size=await selector.evaluate(el=>getComputedStyle(el).fontSize);
+  expect(size).toBe("16px");
+  expect(await play.evaluate(el=>getComputedStyle(el).fontSize)).toBe(size);
+  const coarse=await page.evaluate(()=>matchMedia("(pointer: coarse), (max-width: 680px)").matches);
+  expect((await play.boundingBox()).height).toBeGreaterThanOrEqual(coarse?44:32);
+  const icon=play.locator("svg");
+  
+  if(await icon.count())expect((await icon.boundingBox()).width).toBe(14);
+});
