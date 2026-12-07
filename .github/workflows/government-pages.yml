@@ -5,6 +5,7 @@ on:
     branches: [master]
     paths:
       - web/**
+      - studies/enterprises/state-registry/**
       - .github/workflows/government-pages.yml
   pull_request:
     paths:
@@ -69,6 +70,18 @@ jobs:
             fi
           done
           python3 web/scripts/export_gallery.py --repo . --enterprise-ref "$SOURCE_REVISION"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build registry evidence from the pinned Python snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          study=studies/enterprises/state-registry/python
+          if [[ -f "$study/site-snapshot/manifest.json" ]]; then
+            python -m pip install "$study"
+            python -m gvmt_registry.site_export site --study "$study" --output web/public/data/registry --snapshot-date 2026-12-07
+          fi
       - run: npm ci --ignore-scripts
         working-directory: web
       - run: npm test

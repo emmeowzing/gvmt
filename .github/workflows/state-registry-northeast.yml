@@ -1,0 +1,47 @@
+name: Northeast registry · source capture
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/state-registry-northeast.yml'
+      - 'studies/enterprises/state-registry/python/tools/northeast_capture.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: northeast-registry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        source: [CT-master, NY-active, PA-active]
+    env:
+      CAPTURE_SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Pull and reconcile the official source projection
+        run: |
+          set -euo pipefail
+          python -m pip install ./studies/enterprises/state-registry/python
+          python studies/enterprises/state-registry/python/tools/northeast_capture.py "$CAPTURE_SOURCE" capture
+      - name: Store the verified registry database and receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: northeast-registry-${{ matrix.source }}
+          path: |
+            capture/registry.sqlite.gz
+            capture/evidence.json
+            capture/source-receipt.json
+          if-no-files-found: error
+          retention-days: 30

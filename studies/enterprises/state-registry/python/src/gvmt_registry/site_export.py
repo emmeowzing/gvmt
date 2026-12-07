@@ -1,0 +1,164 @@
+"""Build reviewable, versioned registry evidence for the static civic atlas."""
+
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import sqlite3
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from .api import DATA, STATES
+from .models import Record, codec
+
+PAGE_ROWS = 200
+PACK_SIZE = 24000
+
+
+def jsonfile(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def db_records(path):
+    connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        for (body,) in connection.execute("SELECT payload FROM registry_record ORDER BY state,source_key,record_key"):
+            row = codec.structure(json.loads(body), Record)
+            yield {
+                key: value
+                for key, value in {
+                    "state": row.state,
+                    "source": row.source_key,
+                    "record": row.record_key,
+                    "charter": row.registry_identifier,
+                    "name": row.legal_name,
+                    "filing": row.filing_identifier,
+                    "type": row.filing_type or row.entity_type,
+                    "date": codec.unstructure(row.effective_on or row.filed_on or row.registry_filed_on),
+                    "other_charter": row.other_registry_identifier,
+                }.items()
+                if value is not None
+            }
+    finally:
+        connection.close()
+
+
+def freeze(db, folder):
+    """Freeze the supplied reviewed snapshot, not a new request to the agency."""
+    folder.mkdir(parents=True, exist_ok=True)
+    packed = gzip.compress(
+        b"".join((json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode() for row in db_records(db)), mtime=0
+    )
+    parts = []
+    for offset in range(0, len(packed), PACK_SIZE):
+        name = f"part-{offset // PACK_SIZE:03}.b64"
+        (folder / name).write_bytes(base64.b64encode(packed[offset : offset + PACK_SIZE]) + b"\n")
+        parts.append(name)
+    jsonfile(folder / "manifest.json", {"schema": 1, "sha256": hashlib.sha256(packed).hexdigest(), "parts": parts})
+
+
+def thaw(folder):
+    manifest = json.loads((folder / "manifest.json").read_text())
+    if manifest["schema"] != 1 or not manifest["parts"]:
+        raise ValueError("Unknown registry site snapshot format.")
+    if manifest["parts"] != [f"part-{offset:03}.b64" for offset in range(len(manifest["parts"]))]:
+        raise ValueError("Invalid snapshot part names.")
+    packed = b"".join(base64.b64decode((folder / key).read_bytes().strip(), validate=True) for key in manifest["parts"])
+    if hashlib.sha256(packed).hexdigest() != manifest["sha256"]:
+        raise ValueError("Registry snapshot checksum mismatch.")
+    rows = (json.loads(row) for row in gzip.decompress(packed).splitlines())
+    return list(rows)
+
+
+def export_site(study, output, snapshot_date):
+    receipts = study / "receipts"
+    core = json.loads((receipts / "ingestion-summary.json").read_text())
+    ohio = json.loads((receipts / "ohio-monthly.json").read_text())
+    if sum(r["normalized_rows"] for r in core["sources"]) != core["total_normalized_rows"]:
+        raise ValueError("Core receipt counts do not reconcile.")
+    rows = thaw(study / "site-snapshot")
+    by_source = Counter((r["state"], r["source"]) for r in rows)
+    expected = Counter({("OH", r["source"]): r["normalized_rows"] for r in ohio["reports"] if r["normalized_rows"]})
+    if expected != by_source or len(rows) != ohio["counts"]["registry_record"]:
+        raise ValueError("Ohio rows and source receipts do not reconcile.")
+    sources = defaultdict(list)
+    for item in core["sources"]:
+        sources[item["state"]].append(
+            {
+                "key": item["source"],
+                "rows": item["normalized_rows"],
+                "status": "Published extract imported" if item["done"] else "Partial import",
+            }
+        )
+    for item in ohio["reports"]:
+        sources["OH"].append({"key": item["source"], "rows": item["normalized_rows"], "status": "Monthly report imported"})
+    states = []
+    for code in STATES:
+        configured = DATA["states"][code]
+        by_key = {item["key"]: item for item in configured.get("sources", [])}
+        official = configured.get("official_source") or configured.get("directory_link")
+        for source in sources[code]:
+            entry = by_key.get(source["key"], {})
+            source.update(citation=entry.get("citation", official), coverage=entry.get("coverage", configured.get("coverage", "")))
+        states.append(
+            {
+                "state": code,
+                "name": configured["name"],
+                "count": sum(s["rows"] for s in sources[code]),
+                "directory": official,
+                "sources": sources[code],
+                "catalog": [
+                    {"title": entry["title"], "access": entry["access"], "link": entry["citation"]}
+                    for entry in configured.get("sources", [])
+                ],
+            }
+        )
+    pages = {}
+    groups = defaultdict(list)
+    for row in rows:
+        groups[(row["state"], row["source"])].append(row)
+    for (state, source), group in groups.items():
+        paths = []
+        for i in range(0, len(group), PAGE_ROWS):
+            file = f"{state.lower()}-{source}-{i // PAGE_ROWS:03}.json"
+            jsonfile(output / file, group[i : i + PAGE_ROWS])
+            paths.append(file)
+        pages[f"{state}:{source}"] = paths
+    ledger = json.loads((study.parent / "ownership.json").read_text())
+    jsonfile(output / "ownership.json", ledger)
+    jsonfile(
+        output / "index.json",
+        {
+            "schema": 1,
+            "snapshot_date": snapshot_date,
+            "states": states,
+            "observed_count": sum(state["count"] for state in states),
+            "browsable_count": len(rows),
+            "pages": pages,
+            "claims": len(ledger["claims"]),
+            "limitation": "Counts are filing or registry rows recorded in these extracts, not unique businesses or nationwide totals.",
+        },
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    modes = p.add_subparsers(dest="action", required=True)
+    a = modes.add_parser("freeze")
+    a.add_argument("--database", type=Path, required=True)
+    a.add_argument("--snapshot", type=Path, required=True)
+    b = modes.add_parser("site")
+    b.add_argument("--study", type=Path, required=True)
+    b.add_argument("--output", type=Path, required=True)
+    b.add_argument("--snapshot-date", required=True)
+    opts = p.parse_args()
+    if opts.action == "freeze":
+        freeze(opts.database, opts.snapshot)
+    else:
+        export_site(opts.study, opts.output, opts.snapshot_date)
+
+
+if __name__ == "__main__":
+    main()
