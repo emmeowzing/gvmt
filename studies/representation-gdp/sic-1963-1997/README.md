@@ -1,6 +1,6 @@
 # Representation and economic output · archived SIC series
 
-[Watch the 1963–1997 animation](representation-gdp.gif) · 35 annual frames at 500 ms each · [1997 still](representation-gdp-1997.png) · [1997–2025 NAICS study](../README.md)
+[Watch the 1963–1997 animation](representation-gdp.gif) · 35 annual frames · 500 ms each, with 5 seconds on the last · [1997 still](representation-gdp-1997.png) · [1997–2025 NAICS study](../README.md)
 
 This extends **observed** annual state GDP back to 1963 without stitching together incompatible GDP definitions. The original [BEA bulk archive](https://apps.bea.gov/regional/zip/SAGDP_SIC.zip) contains `SAGDP2S__ALL_AREAS_1963_1997.csv`; line 1 is "All industry total," in millions of current dollars. [BEA's estimation methodology](https://www.bea.gov/sites/default/files/methodologies/0417_GDP_by_State_Methodology.pdf) identifies **1963** as the first year of its state GDP series. Earlier state-level reconstructions may exist as academic estimates, but are not observations in this source; this study does not extrapolate to statehood. The companion [representation history](../../representation/history/README.md) reaches earlier where seats and population are independently documented.
 

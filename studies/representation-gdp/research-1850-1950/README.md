@@ -1,6 +1,6 @@
 # Reconstructed state GDP and representation · 1850–1950
 
-[Watch the decadal animation](reconstructed-gdp.gif) · 11 frames, 500 ms each · [1850](reconstructed-gdp-1850.png) · [1950](reconstructed-gdp-1950.png)
+[Watch the decadal animation](reconstructed-gdp.gif) · 11 frames · 500 ms each, with 5 seconds on the last · [1850](reconstructed-gdp-1850.png) · [1950](reconstructed-gdp-1950.png)
 
 A separate research vintage, not an extension of official BEA data. [Fulford, Petkov and Schiantarelli (2020), §4](https://doi.org/10.1007/s10887-020-09180-9) estimates local economic output using historical value added in agriculture, manufacturing and services, among other sectors. The authors construct a separate wage-bill allocation for industries with limited measurements. We aggregate the released real GDP estimates from county groups to states. These are modeled output estimates, not reported state GDP or personal income. After 1950, the authors project the county GDP series using local income growth; we deliberately exclude that projection, including 1960.
 

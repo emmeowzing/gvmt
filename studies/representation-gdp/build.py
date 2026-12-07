@@ -305,14 +305,14 @@ def animate(groups, metrics, root=ROOT, legacy=False):
         frames.append(frame.quantize(colors=128, dither=Image.Dither.NONE))
     plt.close(fig)
     dest = root / "representation-gdp.gif"
-    frames[0].save(dest, save_all=True, append_images=frames[1:], duration=500, loop=0, disposal=1)
+    frames[0].save(dest, save_all=True, append_images=frames[1:], duration=[500] * (len(frames) - 1) + [5000], loop=0, disposal=1)
     with Image.open(dest) as gif:
         assert gif.n_frames == len(years) and gif.info["loop"] == 0
         for i, expected in enumerate(frames):
             gif.seek(i)
-            assert gif.info["duration"] == 500
+            assert gif.info["duration"] == (5000 if i == len(frames) - 1 else 500)
             assert gif.convert("RGB").tobytes() == expected.convert("RGB").tobytes()
-    print(f"Verified {len(years)} frames, 500 ms/frame, {len(years) / 2} seconds, infinite loop.")
+    print(f"Verified {len(years)} frames at 500 ms, with the last held for 5 seconds (infinite loop).")
 
 
 def main():
