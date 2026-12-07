@@ -1,6 +1,6 @@
 # Kinship parity review
 
-Compared **repository engineering and reader workflows only**: [gvmt at 7362605](https://github.com/emmeowzing/gvmt/tree/7362605b7b243be85c3bc0027172773e8d6d4051) and [Kinship at 4ba48e1](https://github.com/emmeowzing/kinship/tree/4ba48e1a3c36df6ad332ef7bb09ebbee57289618). The intent is to carry over useful controls, not personal records, research instructions, styling that hides evidence, or package infrastructure without a consumer. This is a source review, not an assertion about live repository settings or deployment health.
+Compared **repository engineering and reader workflows only**: [gvmt at 7362605](https://github.com/lavenvale/government/tree/7362605b7b243be85c3bc0027172773e8d6d4051) and [Kinship at 4ba48e1](https://github.com/lavenvale/kinship/tree/4ba48e1a3c36df6ad332ef7bb09ebbee57289618). The intent is to carry over useful controls, not personal records, research instructions, styling that hides evidence, or package infrastructure without a consumer. This is a source review, not an assertion about live repository settings or deployment health.
 
 ## Reader and data parity
 
