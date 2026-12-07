@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-12-07",
+  "sources": {
+    "legacy": {
+      "url": "https://scdb.la.psu.edu/?jet_download=d470117951f58ce1b30f87c2fc242335903ee5b4",
+      "release": "https://scdb.la.psu.edu/data/scdb-legacy-07/",
+      "sha256": "ee7759bc96253992d3749f6ba144d00810f63f424b43bf096f9d0b55551da420"
+    },
+    "modern": {
+      "url": "https://scdb.la.psu.edu/?jet_download=69e2a3e7da8f9782e65de282ff4742e4116bae7e",
+      "release": "https://scdb.la.psu.edu/data/2026-release-01/",
+      "sha256": "4d8f34d56363f8c140917bb556c530ee120aaaed6ed564a27866c0e5155e73f7"
+    },
+    "current_index": {
+      "url": "https://www.supremecourt.gov/opinions/slipopinion/26",
+      "sha256": "3ef8ab8066ea100864f72ada492516c2b7c14a2475fdf63222d3d1b030bdc91a"
+    },
+    "current_fcc": {
+      "url": "https://www.supremecourt.gov/opinions/26pdf/610us1r01_gebh.pdf",
+      "sha256": "b64eac26d87319dcf13dbffdf8edc1efae1b1ddc4905e85c66dbb98863c9f073"
+    },
+    "current_mullin": {
+      "url": "https://www.supremecourt.gov/opinions/26pdf/610us1r02_g3bi.pdf",
+      "sha256": "09fdd29bda9dbc5026f5d57c7285afaa657b403ebf7625222c0b452593310558"
+    },
+    "disposition_codebook": {
+      "url": "https://scdb.la.psu.edu/online-codebook/disposition-of-case/"
+    },
+    "usreports": {
+      "url": "https://www.loc.gov/collections/united-states-reports/about-this-collection/"
+    },
+    "term_2025_index_snapshot": {
+      "url": "https://www.supremecourt.gov/opinions/slipopinion/25",
+      "sha256": "e3d415a7cfd243a1d45d69ba014cd337a319204576b451d13c24151b3e183ba9"
+    },
+    "supplement_26A388": {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/609us2r73_k5fm.pdf",
+      "sha256": "efc56ba090ee7237f74668fcebe038cac114e9e516710e65f0cc979111abf516"
+    },
+    "supplement_26A308": {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/609us2r72_1bn2.pdf",
+      "sha256": "90759c8e20d0b79c528b63a0354837c33fc2b1e731275b775406c3bc913f388f"
+    },
+    "supplement_26A274": {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/609us2r71_4h25.pdf",
+      "sha256": "d458edf008d38520a01ab0f35aa0413eeea1be9ebb9a33312f6c773098db4084"
+    },
+    "supplement_26A203": {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/609us2r70_3e04.pdf",
+      "sha256": "c5409d6f52664e2c9c6d35709e44f2960f52f9309a057035368c275d685570bc"
+    },
+    "supplement_26A124": {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/609us2r69_11o2.pdf",
+      "sha256": "14d9eade66ac72c7f1fd0577adff6245e72d034e917223ec296e785eeaee4868"
+    }
+  }
+}
