@@ -1,0 +1,908 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d11" for="edge" attr.name="notes" attr.type="string"/>
+<key id="d10" for="edge" attr.name="source_url" attr.type="string"/>
+<key id="d9" for="edge" attr.name="date" attr.type="string"/>
+<key id="d8" for="edge" attr.name="kind" attr.type="string"/>
+<key id="d7" for="node" attr.name="label_y" attr.type="double"/>
+<key id="d6" for="node" attr.name="label_x" attr.type="double"/>
+<key id="d5" for="node" attr.name="y" attr.type="double"/>
+<key id="d4" for="node" attr.name="x" attr.type="double"/>
+<key id="d3" for="node" attr.name="source_url" attr.type="string"/>
+<key id="d2" for="node" attr.name="state_basis" attr.type="string"/>
+<key id="d1" for="node" attr.name="state" attr.type="string"/>
+<key id="d0" for="node" attr.name="name" attr.type="string"/>
+<graph edgedefault="directed"><node id="activision-blizzard">
+  <data key="d0">Activision Blizzard</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://blogs.microsoft.com/blog/2023/10/13/welcoming-the-legendary-teams-at-activision-blizzard-king-to-team-xbox/</data>
+  <data key="d4">5.184902373520756</data>
+  <data key="d5">2.36786557411075</data>
+  <data key="d6">4.444902373520756</data>
+  <data key="d7">2.36786557411075</data>
+</node>
+<node id="alphabet">
+  <data key="d0">Alphabet</data>
+  <data key="d1">CA</data>
+  <data key="d2">principal executive offices, 2022 10-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm</data>
+  <data key="d4">1.1191264921330868</data>
+  <data key="d5">1.741394812960545</data>
+  <data key="d6">1.1191264921330868</data>
+  <data key="d7">2.681394812960545</data>
+</node>
+<node id="amazon">
+  <data key="d0">Amazon.com</data>
+  <data key="d1">WA</data>
+  <data key="d2">principal executive offices, 2023 10-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm</data>
+  <data key="d4">7.04171909509728e-17</data>
+  <data key="d5">1.15</data>
+  <data key="d6">1.2797559051089839e-16</data>
+  <data key="d7">0.20999999999999996</data>
+</node>
+<node id="bank-of-manhattan-company">
+  <data key="d0">Bank of the Manhattan Company</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/77227/000095015204007903/l10407aexv4w2w56.htm</data>
+  <data key="d4">-6.554000033013364</data>
+  <data key="d5">-4.003433971887237</data>
+  <data key="d6">-7.218680407328718</data>
+  <data key="d7">-3.3387535975718823</data>
+</node>
+<node id="bank-one">
+  <data key="d0">Bank One</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2008-AR-Complete-AR.pdf#page=40</data>
+  <data key="d4">-5.878465302496891</data>
+  <data key="d5">0.1343342374085441</data>
+  <data key="d6">-5.2137849281815365</data>
+  <data key="d7">0.7990146117238986</data>
+</node>
+<node id="bear-stearns">
+  <data key="d0">Bear Stearns</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2008-AR-Complete-AR.pdf#page=40</data>
+  <data key="d4">-5.774004921895914</data>
+  <data key="d5">-1.8396921378104998</data>
+  <data key="d6">-5.774004921895914</data>
+  <data key="d7">-2.7796921378104997</data>
+</node>
+<node id="capital-cities-abc">
+  <data key="d0">Capital Cities/ABC</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1001039/000100103903000026/abc_financials.htm</data>
+  <data key="d4">5.393395860500578</data>
+  <data key="d5">-3.2944925393655433</data>
+  <data key="d6">6.1333958605005785</data>
+  <data key="d7">-3.2944925393655433</data>
+</node>
+<node id="carnegie-steel">
+  <data key="d0">Carnegie Steel Company</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.library.hbs.edu/special-collections-and-archives/exhibits/us-steel/the-founding-of-us-steel-and-the-power-of-public-opinion</data>
+  <data key="d4">3.4276517073846717</data>
+  <data key="d5">-7.073245632159465</data>
+  <data key="d6">4.898433812252691</data>
+  <data key="d7">-8.544027737027484</data>
+</node>
+<node id="chase-manhattan-bank">
+  <data key="d0">Chase Manhattan Bank (legacy)</data>
+  <data key="d1">NY</data>
+  <data key="d2">FDIC BankFind for legacy cert 23686</data>
+  <data key="d3">https://banks.data.fdic.gov/bankfind-suite/bankfind/details/23686</data>
+  <data key="d4">-4.043260222795282</data>
+  <data key="d5">-3.5035049266072744</data>
+  <data key="d6">-3.3032602227952816</data>
+  <data key="d7">-3.5035049266072744</data>
+</node>
+<node id="chase-manhattan-corp-1996">
+  <data key="d0">Chase Manhattan Corporation (1996–2000)</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.fdic.gov/analysis/archived-research/outlook/doiny972.pdf#page=19</data>
+  <data key="d4">-5.641982218721317</data>
+  <data key="d5">-0.8111945781577241</data>
+  <data key="d6">-4.977301844405963</data>
+  <data key="d7">-1.4758749524730788</data>
+</node>
+<node id="chase-manhattan-corp-legacy">
+  <data key="d0">Chase Manhattan Corporation (pre-1996)</data>
+  <data key="d1">NY</data>
+  <data key="d2">FDIC Regional Outlook transaction table</data>
+  <data key="d3">https://www.fdic.gov/analysis/archived-research/outlook/doiny972.pdf#page=19</data>
+  <data key="d4">-7.757974616900659</data>
+  <data key="d5">0.17728463984528953</data>
+  <data key="d6">-7.757974616900659</data>
+  <data key="d7">3.3772846398452896</data>
+</node>
+<node id="chase-national-bank">
+  <data key="d0">Chase National Bank</data>
+  <data key="d1">NY</data>
+  <data key="d2">named New York predecessor, SEC indenture</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/77227/000095015204007903/l10407aexv4w2w56.htm</data>
+  <data key="d4">-5.0101525594247</data>
+  <data key="d5">-6.056234088217705</data>
+  <data key="d6">-4.2701525594247</data>
+  <data key="d7">-6.056234088217705</data>
+</node>
+<node id="chemical-banking">
+  <data key="d0">Chemical Banking</data>
+  <data key="d1">NY</data>
+  <data key="d2">FDIC Regional Outlook transaction table</data>
+  <data key="d3">https://www.fdic.gov/analysis/archived-research/outlook/doiny972.pdf#page=19</data>
+  <data key="d4">-7.565280376213458</data>
+  <data key="d5">-2.4104217119167273</data>
+  <data key="d6">-8.305280376213458</data>
+  <data key="d7">-2.4104217119167273</data>
+</node>
+<node id="chevron">
+  <data key="d0">Chevron</data>
+  <data key="d1">TX</data>
+  <data key="d2">principal executive offices, 2025 10-K (not historical HQ)</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm</data>
+  <data key="d4">3.3159018303011245</data>
+  <data key="d5">-0.4767547082155058</data>
+  <data key="d6">4.055901830301124</data>
+  <data key="d7">-0.4767547082155058</data>
+</node>
+<node id="conocophillips">
+  <data key="d0">ConocoPhillips</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.conocophillips.com/news-media/story/conocophillips-completes-acquisition-of-marathon-oil-corporation/</data>
+  <data key="d4">4.038174912262348</data>
+  <data key="d5">-8.333111266386341</data>
+  <data key="d6">4.7028552865777025</data>
+  <data key="d7">-8.997791640701696</data>
+</node>
+<node id="disney">
+  <data key="d0">The Walt Disney Co.</data>
+  <data key="d1">CA</data>
+  <data key="d2">principal executive offices, 2019 10-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1744489/000174448919000225/fy2019q410k.htm</data>
+  <data key="d4">3.196820699518511</data>
+  <data key="d5">-2.7700609045885582</data>
+  <data key="d6">2.456820699518511</data>
+  <data key="d7">-2.7700609045885582</data>
+</node>
+<node id="disney-legacy">
+  <data key="d0">Legacy Disney (through 2019)</data>
+  <data key="d1">CA</data>
+  <data key="d2">principal executive offices, legacy 2015 10-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1001039/000100103915000255/fy2015_q4x10k.htm</data>
+  <data key="d4">4.307772573819269</data>
+  <data key="d5">-3.7327061834881277</data>
+  <data key="d6">3.567772573819269</data>
+  <data key="d7">-3.7327061834881277</data>
+</node>
+<node id="exxon-pre-merger">
+  <data key="d0">Exxon (pre-1999)</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://corporate.exxonmobil.com/who-we-are/our-global-organization/our-history</data>
+  <data key="d4">-3.081652659496907</data>
+  <data key="d5">4.795145137137732</data>
+  <data key="d6">-2.4169722851815525</data>
+  <data key="d7">4.130464762822378</data>
+</node>
+<node id="exxonmobil">
+  <data key="d0">Exxon Mobil Corporation</data>
+  <data key="d1">TX</data>
+  <data key="d2">principal executive offices, 2025 10-K (not historical HQ)</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm</data>
+  <data key="d4">-1.0975008594348632</data>
+  <data key="d5">1.7077446716472975</data>
+  <data key="d6">-1.0975008594348632</data>
+  <data key="d7">2.647744671647297</data>
+</node>
+<node id="exxonmobil-holdings">
+  <data key="d0">ExxonMobil Holdings</data>
+  <data key="d1">TX</data>
+  <data key="d2">principal executive offices, succession 8-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/2115436/000119312526291990/d71068d8k12b.htm</data>
+  <data key="d4">-2.319808019649524</data>
+  <data key="d5">5.4030445817122175</data>
+  <data key="d6">-3.919808019649524</data>
+  <data key="d7">5.4030445817122175</data>
+</node>
+<node id="federal-steel">
+  <data key="d0">Federal Steel Company</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.library.hbs.edu/special-collections-and-archives/exhibits/us-steel/the-founding-of-us-steel-and-the-power-of-public-opinion</data>
+  <data key="d4">2.507419755888721</data>
+  <data key="d5">-8.539487465169028</data>
+  <data key="d6">3.6387906057871975</data>
+  <data key="d7">-9.670858315067504</data>
+</node>
+<node id="first-republic-bank">
+  <data key="d0">First Republic Bank</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.jpmorganchase.com/ir/news/2023/jpmc-acquires-substantial-majority-of-assets-and-assumes-certain-liabilities-of-first-republic-bank</data>
+  <data key="d4">-6.7261712117529</data>
+  <data key="d5">-5.8282605321130365</data>
+  <data key="d6">-7.4661712117529</data>
+  <data key="d7">-5.8282605321130365</data>
+</node>
+<node id="fitbit">
+  <data key="d0">Fitbit</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://blog.google/products-and-platforms/devices/fitbit-acquisition/</data>
+  <data key="d4">4.125807610812139</data>
+  <data key="d5">4.547231196955421</data>
+  <data key="d6">4.865807610812139</data>
+  <data key="d7">4.547231196955421</data>
+</node>
+<node id="fox-corporation">
+  <data key="d0">Fox Corporation</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://thewaltdisneycompany.com/news/disneys-acquisition-of-21st-century-fox-will-bring-an-unprecedented-collection-of-content-and-talent-to-consumers-around-the-world/</data>
+  <data key="d4">5.728581773605274</data>
+  <data key="d5">-4.963844363305265</data>
+  <data key="d6">6.468581773605274</data>
+  <data key="d7">-4.963844363305265</data>
+</node>
+<node id="github">
+  <data key="d0">GitHub</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://news.microsoft.com/facts-about-microsoft/</data>
+  <data key="d4">5.678192481558841</data>
+  <data key="d5">1.527262303066716</data>
+  <data key="d6">6.418192481558841</data>
+  <data key="d7">1.527262303066716</data>
+</node>
+<node id="google">
+  <data key="d0">Google</data>
+  <data key="d1">CA</data>
+  <data key="d2">principal executive offices, 2015 SEC filing</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm</data>
+  <data key="d4">3.081652659496906</data>
+  <data key="d5">4.795145137137733</data>
+  <data key="d6">2.341652659496906</data>
+  <data key="d7">4.795145137137733</data>
+</node>
+<node id="hess">
+  <data key="d0">Hess</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.chevron.com/newsroom/2025/q3/chevron-completes-acquisition-of-hess-corporation</data>
+  <data key="d4">5.641982218721316</data>
+  <data key="d5">-0.8111945781577263</data>
+  <data key="d6">4.7793119456737285</data>
+  <data key="d7">-1.6738648512053143</data>
+</node>
+<node id="jp-morgan-legacy">
+  <data key="d0">J.P. Morgan &amp; Co. (legacy)</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/19617/000095012301002886/y45106def14a.txt</data>
+  <data key="d4">-7.245492954568428</data>
+  <data key="d5">-1.0417446161604456</data>
+  <data key="d6">-7.985492954568429</data>
+  <data key="d7">-1.0417446161604456</data>
+</node>
+<node id="jpmorgan-chase">
+  <data key="d0">JPMorgan Chase &amp; Co.</data>
+  <data key="d1">NY</data>
+  <data key="d2">principal executive offices, 2024 10-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm</data>
+  <data key="d4">-3.7514232647287353</data>
+  <data key="d5">-0.5393732370557499</data>
+  <data key="d6">-3.0114232647287356</data>
+  <data key="d7">-0.5393732370557499</data>
+</node>
+<node id="jpmorgan-chase-bank">
+  <data key="d0">JPMorgan Chase Bank, N.A.</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://banks.data.fdic.gov/bankfind-suite/bankfind/details/23686</data>
+  <data key="d4">-5.668121807656938</data>
+  <data key="d5">-4.911455504589638</data>
+  <data key="d6">-7.541954777801289</data>
+  <data key="d7">-6.7852884747339886</data>
+</node>
+<node id="lenovo">
+  <data key="d0">Lenovo</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1288776/000128877615000023/goog10-qq12015.htm</data>
+  <data key="d4">-1.507269179101649</data>
+  <data key="d5">-5.13328740883756</data>
+  <data key="d6">-0.767269179101649</data>
+  <data key="d7">-5.13328740883756</data>
+</node>
+<node id="linkedin">
+  <data key="d0">LinkedIn</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://news.microsoft.com/facts-about-microsoft/</data>
+  <data key="d4">5.021815982388227</data>
+  <data key="d5">3.391896849703742</data>
+  <data key="d6">4.281815982388227</data>
+  <data key="d7">3.391896849703742</data>
+</node>
+<node id="lucasfilm">
+  <data key="d0">Lucasfilm</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1001039/000100103913000123/R10.htm</data>
+  <data key="d4">4.946410160449829</data>
+  <data key="d5">-5.979182763940127</data>
+  <data key="d6">4.2064101604498285</data>
+  <data key="d7">-5.979182763940127</data>
+</node>
+<node id="mandiant">
+  <data key="d0">Mandiant</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm</data>
+  <data key="d4">2.4933990959498282</data>
+  <data key="d5">5.807354040207691</data>
+  <data key="d6">2.4933990959498282</data>
+  <data key="d7">7.407354040207691</data>
+</node>
+<node id="marathon-oil">
+  <data key="d0">Marathon Oil Corporation</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1185540/000104746904008753/a2131586z424b5.htm</data>
+  <data key="d4">2.11299417631072</data>
+  <data key="d5">-7.196197302108731</data>
+  <data key="d6">1.4483138019953654</data>
+  <data key="d7">-6.531516927793376</data>
+</node>
+<node id="marvel-entertainment">
+  <data key="d0">Marvel Entertainment</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://thewaltdisneycompany.com/press-releases/disney-completes-marvel-acquisition/</data>
+  <data key="d4">6.775880242464335</data>
+  <data key="d5">-4.138966892810508</data>
+  <data key="d6">7.515880242464335</data>
+  <data key="d7">-4.138966892810508</data>
+</node>
+<node id="meta">
+  <data key="d0">Facebook / Meta Platforms</data>
+  <data key="d1">CA</data>
+  <data key="d2">principal executive offices, 2014 SEC filing</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1326801/000132680114000037/fb_8-kxclosingxofxwhatsapp.htm</data>
+  <data key="d4">-2.6470291064816487</data>
+  <data key="d5">1.2088576878354893</data>
+  <data key="d6">-3.3870291064816485</data>
+  <data key="d7">1.2088576878354893</data>
+</node>
+<node id="mgm-holdings">
+  <data key="d0">MGM Holdings</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm</data>
+  <data key="d4">3.4902433775699566e-16</data>
+  <data key="d5">5.7</data>
+  <data key="d6">4.0658273731692125e-16</data>
+  <data key="d7">4.76</data>
+</node>
+<node id="microsoft">
+  <data key="d0">Microsoft</data>
+  <data key="d1">WA</data>
+  <data key="d2">principal executive offices, Microsoft Company Facts</data>
+  <data key="d3">https://news.microsoft.com/facts-about-microsoft/</data>
+  <data key="d4">2.2467910285256605</data>
+  <data key="d5">1.0260750821146583</data>
+  <data key="d6">2.9867910285256603</data>
+  <data key="d7">1.0260750821146583</data>
+</node>
+<node id="mobil">
+  <data key="d0">Mobil</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://corporate.exxonmobil.com/who-we-are/our-global-organization/our-history</data>
+  <data key="d4">-4.072051159856933</data>
+  <data key="d5">4.487983884942973</data>
+  <data key="d6">-4.812051159856933</data>
+  <data key="d7">4.487983884942973</data>
+</node>
+<node id="motorola-mobile-business">
+  <data key="d0">Motorola Mobile Business</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1288776/000128877615000023/goog10-qq12015.htm</data>
+  <data key="d4">-2.112994176310723</data>
+  <data key="d5">-7.196197302108731</data>
+  <data key="d6">-2.852994176310723</data>
+  <data key="d7">-7.196197302108731</data>
+</node>
+<node id="motorola-mobility">
+  <data key="d0">Motorola Mobility</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://blog.google/company-news/inside-google/company-announcements/weve-acquired-motorola-mobility/</data>
+  <data key="d4">4.09805739631343</data>
+  <data key="d5">6.376701778860354</data>
+  <data key="d6">4.762737770628784</data>
+  <data key="d7">7.041382153175708</data>
+</node>
+<node id="national-steel-1901">
+  <data key="d0">National Steel Company (1901)</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.library.hbs.edu/special-collections-and-archives/exhibits/us-steel/the-founding-of-us-steel-and-the-power-of-public-opinion</data>
+  <data key="d4">1.0865516065831116</data>
+  <data key="d5">-9.014754883313891</data>
+  <data key="d6">0.34655160658311157</data>
+  <data key="d7">-9.014754883313891</data>
+</node>
+<node id="nippon-steel-north-america">
+  <data key="d0">Nippon Steel North America</data>
+  <data key="d1">NY</data>
+  <data key="d2">state of incorporation, 2025 completion filing</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1163302/000110465925060674/tm2517314d1_8k.htm</data>
+  <data key="d4">2.901845335466722</data>
+  <data key="d5">-9.882777628229325</data>
+  <data key="d6">2.1618453354667224</data>
+  <data key="d7">-9.882777628229325</data>
+</node>
+<node id="noble-energy">
+  <data key="d0">Noble Energy</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.chevron.com/newsroom/2020/Q4/chevron-completes-acquisition-of-noble-energy</data>
+  <data key="d4">5.6024998252059355</data>
+  <data key="d5">-1.7850478168854371</data>
+  <data key="d6">4.002499825205936</data>
+  <data key="d7">-1.785047816885437</data>
+</node>
+<node id="nuance">
+  <data key="d0">Nuance</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://news.microsoft.com/source/2022/03/04/microsoft-completes-acquisition-of-nuance-ushering-in-new-era-of-outcomes-based-ai</data>
+  <data key="d4">6.658506205995076</data>
+  <data key="d5">3.0408378951738055</data>
+  <data key="d6">7.398506205995076</data>
+  <data key="d7">3.0408378951738055</data>
+</node>
+<node id="one-medical">
+  <data key="d0">1Life Healthcare / One Medical</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm</data>
+  <data key="d4">0.9695597473856631</data>
+  <data key="d5">5.799513246493144</data>
+  <data key="d6">0.9695597473856632</data>
+  <data key="d7">6.739513246493145</data>
+</node>
+<node id="pdc-energy">
+  <data key="d0">PDC Energy</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.chevron.com/newsroom/2023/q3/chevron-completes-acquisition-of-pdc-energy</data>
+  <data key="d4">6.058418321961082</data>
+  <data key="d5">0.13844650998227284</data>
+  <data key="d6">6.7984183219610825</data>
+  <data key="d7">0.13844650998227284</data>
+</node>
+<node id="pioneer-natural-resources">
+  <data key="d0">Pioneer Natural Resources</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://corporate.exxonmobil.com/news/news-releases/2024/0503_exxonmobil-completes-acquisition-of-pioneer-natural-resources</data>
+  <data key="d4">-3.957490783774975</data>
+  <data key="d5">6.157975860324246</data>
+  <data key="d6">-4.697490783774975</data>
+  <data key="d7">6.157975860324246</data>
+</node>
+<node id="pixar">
+  <data key="d0">Pixar</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://thewaltdisneycompany.com/press-releases/disney-completes-pixar-acquisition/</data>
+  <data key="d4">6.952896084059173</data>
+  <data key="d5">-6.024718752296628</data>
+  <data key="d6">7.692896084059173</data>
+  <data key="d7">-6.024718752296628</data>
+</node>
+<node id="texaco">
+  <data key="d0">Texaco</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/93410/000095013405012724/f09366b3e424b3.htm</data>
+  <data key="d4">7.2454929545684275</data>
+  <data key="d5">-1.0417446161604484</data>
+  <data key="d6">7.985492954568428</data>
+  <data key="d7">-1.0417446161604484</data>
+</node>
+<node id="twenty-first-century-fox">
+  <data key="d0">Twenty-First Century Fox</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://thewaltdisneycompany.com/news/disneys-acquisition-of-21st-century-fox-will-bring-an-unprecedented-collection-of-content-and-talent-to-consumers-around-the-world/</data>
+  <data key="d4">3.748053059722293</data>
+  <data key="d5">-4.530617867521642</data>
+  <data key="d6">6.0107947595192455</data>
+  <data key="d7">-6.7933595673185945</data>
+</node>
+<node id="united-states-steel">
+  <data key="d0">United States Steel</data>
+  <data key="d1">PA</data>
+  <data key="d2">principal executive offices, SEC 8-K</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1163302/000110465925060674/tm2517314d1_8k.htm</data>
+  <data key="d4">0.9190216231892397</data>
+  <data key="d5">-7.624814703067256</data>
+  <data key="d6">0.2543412488738852</data>
+  <data key="d7">-8.289495077382611</data>
+</node>
+<node id="unocal">
+  <data key="d0">Unocal</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/93410/000095013405015530/f11579e8vk.htm</data>
+  <data key="d4">7.146045695415734</data>
+  <data key="d5">-2.2768467052110166</data>
+  <data key="d6">7.886045695415734</data>
+  <data key="d7">-2.2768467052110166</data>
+</node>
+<node id="usx-legacy">
+  <data key="d0">Original U.S. Steel / USX</data>
+  <data key="d1">NJ</data>
+  <data key="d2">original incorporation, February 1901</data>
+  <data key="d3">https://fraser.stlouisfed.org/files/docs/publications/bls/bls_1814_1974.pdf#page=8</data>
+  <data key="d4">1.5072691791016468</data>
+  <data key="d5">-5.133287408837561</data>
+  <data key="d6">1.5072691791016468</data>
+  <data key="d7">-6.073287408837562</data>
+</node>
+<node id="washington-mutual-bank">
+  <data key="d0">Washington Mutual Bank</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2008-AR-Complete-AR.pdf#page=40</data>
+  <data key="d4">-7.748739622364758</data>
+  <data key="d5">-4.733226623012515</data>
+  <data key="d6">-8.488739622364758</data>
+  <data key="d7">-4.733226623012515</data>
+</node>
+<node id="whatsapp">
+  <data key="d0">WhatsApp</data>
+  <data key="d1">DE</data>
+  <data key="d2">state of incorporation, 2014 completion filing</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1326801/000132680114000037/fb_8-kxclosingxofxwhatsapp.htm</data>
+  <data key="d4">-5.184902373520755</data>
+  <data key="d5">2.367865574110752</data>
+  <data key="d6">-4.444902373520755</data>
+  <data key="d7">2.367865574110752</data>
+</node>
+<node id="whole-foods-market">
+  <data key="d0">Whole Foods Market</data>
+  <data key="d1">TX</data>
+  <data key="d2">state of incorporation, 2017 completion filing</data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1018724/000119312517269093/d448689d8k.htm</data>
+  <data key="d4">-0.9992401478158358</data>
+  <data key="d5">5.977049366283751</data>
+  <data key="d6">-0.9992401478158357</data>
+  <data key="d7">7.197049366283751</data>
+</node>
+<node id="xto-energy">
+  <data key="d0">XTO Energy</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://investor.exxonmobil.com/sec-filings/all-sec-filings/content/0000950103-10-001865/dp18258_8k.htm</data>
+  <data key="d4">-2.9589388005733723</data>
+  <data key="d5">6.89163849708191</data>
+  <data key="d6">-2.9589388005733723</data>
+  <data key="d7">7.83163849708191</data>
+</node>
+<node id="youtube">
+  <data key="d0">YouTube</data>
+  <data key="d1"></data>
+  <data key="d2"></data>
+  <data key="d3">https://www.sec.gov/Archives/edgar/data/1288776/000119312506238320/d8k.htm</data>
+  <data key="d4">5.214375742655081</data>
+  <data key="d5">5.746989265207502</data>
+  <data key="d6">5.954375742655081</data>
+  <data key="d7">5.746989265207502</data>
+</node>
+<edge source="activision-blizzard" target="microsoft" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2023-10-13</data>
+  <data key="d10">https://blogs.microsoft.com/blog/2023/10/13/welcoming-the-legendary-teams-at-activision-blizzard-king-to-team-xbox/</data>
+  <data key="d11">Closing stated October 13; transaction was announced in 2022.</data>
+</edge>
+<edge source="bank-of-manhattan-company" target="chase-manhattan-bank" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1955-03-31</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/77227/000095015204007903/l10407aexv4w2w56.htm</data>
+  <data key="d11">Surviving bank under new Chase Manhattan name.</data>
+</edge>
+<edge source="bank-one" target="jpmorgan-chase" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">2004-07-01</data>
+  <data key="d10">https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2008-AR-Complete-AR.pdf#page=40</data>
+  <data key="d11">Holding-company merger.</data>
+</edge>
+<edge source="bear-stearns" target="jpmorgan-chase" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">2008-05-30</data>
+  <data key="d10">https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2008-AR-Complete-AR.pdf#page=40</data>
+  <data key="d11">Consummation, not the March agreement announcement.</data>
+</edge>
+<edge source="capital-cities-abc" target="disney-legacy" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">1996-02-09</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1001039/000100103903000026/abc_financials.htm</data>
+  <data key="d11">Legacy Disney acquired Capital Cities/ABC, later ABC, Inc.</data>
+</edge>
+<edge source="carnegie-steel" target="usx-legacy" id="0">
+  <data key="d8">formation</data>
+  <data key="d9">1901-04-01</data>
+  <data key="d10">https://tile.loc.gov/storage-services/service/ndnp/mnhi/batch_mnhi_bena_ver02/data/sn83045366/00206537358/1903041301/0243.pdf#page=1</data>
+  <data key="d11">Opening operating date for the original steel combination, not a verified individual closing date. Contemporary report and Harvard Baker Library document the historical combination.</data>
+</edge>
+<edge source="chase-manhattan-bank" target="jpmorgan-chase-bank" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1996-12-01</data>
+  <data key="d10">https://banks.data.fdic.gov/bankfind-suite/bankfind/details/23686</data>
+  <data key="d11">Legacy insured bank, FDIC Cert 23686, merged into survivor Cert 628, currently JPMorgan Chase Bank N.A.</data>
+</edge>
+<edge source="chase-manhattan-corp-1996" target="jpmorgan-chase" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">2000-12-31</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/19617/000095012301002886/y45106def14a.txt</data>
+  <data key="d11">Chase Manhattan was the surviving holding company and adopted the J.P. Morgan Chase name.</data>
+</edge>
+<edge source="chase-manhattan-corp-legacy" target="chase-manhattan-corp-1996" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1996-03-31</data>
+  <data key="d10">https://www.fdic.gov/analysis/archived-research/outlook/doiny972.pdf#page=19</data>
+  <data key="d11">Holding company, not the similarly named insured bank.</data>
+</edge>
+<edge source="chase-national-bank" target="chase-manhattan-bank" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1955-03-31</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/77227/000095015204007903/l10407aexv4w2w56.htm</data>
+  <data key="d11">Chartered bank-level merger; not a holding-company event.</data>
+</edge>
+<edge source="chemical-banking" target="chase-manhattan-corp-1996" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1996-03-31</data>
+  <data key="d10">https://www.fdic.gov/analysis/archived-research/outlook/doiny972.pdf#page=19</data>
+  <data key="d11">Holding-company combination; Chemical was the surviving entity and took the Chase name.</data>
+</edge>
+<edge source="disney-legacy" target="disney" id="0">
+  <data key="d8">reorganization</data>
+  <data key="d9">2019-03-20</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1744489/000174448919000225/fy2019q410k.htm</data>
+  <data key="d11">New Disney holding-company and registrant transition; not a second purchase of legacy Disney revenue.</data>
+</edge>
+<edge source="exxon-pre-merger" target="exxonmobil" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1999-11-30</data>
+  <data key="d10">https://corporate.exxonmobil.com/who-we-are/our-global-organization/our-history</data>
+  <data key="d11">Corporate merger closing date; the exchange-stock split history uses Dec 1 for the successor table.</data>
+</edge>
+<edge source="exxonmobil" target="exxonmobil-holdings" id="0">
+  <data key="d8">reorganization</data>
+  <data key="d9">2026-07-01</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/2115436/000119312526291990/d71068d8k12b.htm</data>
+  <data key="d11">Texas redomiciliation and new successor issuer; not additive operating earnings.</data>
+</edge>
+<edge source="federal-steel" target="usx-legacy" id="0">
+  <data key="d8">formation</data>
+  <data key="d9">1901-04-01</data>
+  <data key="d10">https://tile.loc.gov/storage-services/service/ndnp/mnhi/batch_mnhi_bena_ver02/data/sn83045366/00206537358/1903041301/0243.pdf#page=1</data>
+  <data key="d11">Opening operating date for the original steel combination, not a verified individual closing date. Contemporary report and Harvard Baker Library document the historical combination.</data>
+</edge>
+<edge source="first-republic-bank" target="jpmorgan-chase-bank" id="0">
+  <data key="d8">assets</data>
+  <data key="d9">2023-05-01</data>
+  <data key="d10">https://www.fdic.gov/system/files/2024-07/first-republic-p-and-a.pdf#page=5</data>
+  <data key="d11">FDIC receivership transaction for deposits and substantial assets; not holding company purchase.</data>
+</edge>
+<edge source="fitbit" target="google" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2021-01-14</data>
+  <data key="d10">https://blog.google/products-and-platforms/devices/fitbit-acquisition/</data>
+  <data key="d11">Legal buyer Google; ultimate parent Alphabet via prior relationship.</data>
+</edge>
+<edge source="github" target="microsoft" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2018-10-26</data>
+  <data key="d10">https://news.microsoft.com/facts-about-microsoft/</data>
+  <data key="d11">Completed acquisition; not the June agreement announcement.</data>
+</edge>
+<edge source="google" target="alphabet" id="0">
+  <data key="d8">reorganization</data>
+  <data key="d9">2015-10-02</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm</data>
+  <data key="d11">Alphabet became successor issuer; Google survived as wholly owned operating subsidiary.</data>
+</edge>
+<edge source="hess" target="chevron" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2025-07-18</data>
+  <data key="d10">https://www.chevron.com/newsroom/2025/q3/chevron-completes-acquisition-of-hess-corporation</data>
+  <data key="d11">Closing after arbitration and regulatory conditions satisfied.</data>
+</edge>
+<edge source="jp-morgan-legacy" target="jpmorgan-chase" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">2000-12-31</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/19617/000095012301002886/y45106def14a.txt</data>
+  <data key="d11">Legacy J.P. Morgan &amp; Co. merged into Chase Manhattan Corporation.</data>
+</edge>
+<edge source="linkedin" target="microsoft" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2016-12-08</data>
+  <data key="d10">https://news.microsoft.com/facts-about-microsoft/</data>
+  <data key="d11">Closed after initial June 2016 agreement.</data>
+</edge>
+<edge source="lucasfilm" target="disney-legacy" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2012-12-21</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1001039/000100103913000123/R10.htm</data>
+  <data key="d11">Closing date from legacy Disney acquisition note.</data>
+</edge>
+<edge source="mandiant" target="google" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2022-09-12</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm</data>
+  <data key="d11">Alphabet reported the completed acquisition under Google Cloud.</data>
+</edge>
+<edge source="marathon-oil" target="conocophillips" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2024-11-22</data>
+  <data key="d10">https://www.conocophillips.com/news-media/story/conocophillips-completes-acquisition-of-marathon-oil-corporation/</data>
+  <data key="d11">Completed acquisition of Marathon Oil, not the separate Marathon Petroleum company.</data>
+</edge>
+<edge source="marvel-entertainment" target="disney-legacy" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2009-12-31</data>
+  <data key="d10">https://thewaltdisneycompany.com/press-releases/disney-completes-marvel-acquisition/</data>
+  <data key="d11">Closed following shareholder approval.</data>
+</edge>
+<edge source="mgm-holdings" target="amazon" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2022-03-17</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm</data>
+  <data key="d11">MGM Holdings, not MGM Resorts.</data>
+</edge>
+<edge source="mobil" target="exxonmobil" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">1999-11-30</data>
+  <data key="d10">https://corporate.exxonmobil.com/who-we-are/our-global-organization/our-history</data>
+  <data key="d11">Corporate merger closing date.</data>
+</edge>
+<edge source="motorola-mobile-business" target="lenovo" id="0">
+  <data key="d8">assets</data>
+  <data key="d9">2014-10-29</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1288776/000128877615000023/goog10-qq12015.htm</data>
+  <data key="d11">Google filing's sale date; assets sold were the mobile business, not the entire historic parent. Sender was Google.</data>
+</edge>
+<edge source="motorola-mobility" target="google" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2012-05-22</data>
+  <data key="d10">https://blog.google/company-news/inside-google/company-announcements/weve-acquired-motorola-mobility/</data>
+  <data key="d11">Motorola Mobility acquisition; later specified mobile business sold to Lenovo.</data>
+</edge>
+<edge source="national-steel-1901" target="usx-legacy" id="0">
+  <data key="d8">formation</data>
+  <data key="d9">1901-04-01</data>
+  <data key="d10">https://tile.loc.gov/storage-services/service/ndnp/mnhi/batch_mnhi_bena_ver02/data/sn83045366/00206537358/1903041301/0243.pdf#page=1</data>
+  <data key="d11">Opening operating date for the original steel combination, not a verified individual closing date. Contemporary report and Harvard Baker Library document the historical combination.</data>
+</edge>
+<edge source="noble-energy" target="chevron" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2020-10-05</data>
+  <data key="d10">https://www.chevron.com/newsroom/2020/Q4/chevron-completes-acquisition-of-noble-energy</data>
+  <data key="d11">October 5 official disclosure of completion.</data>
+</edge>
+<edge source="nuance" target="microsoft" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2022-03-04</data>
+  <data key="d10">https://news.microsoft.com/source/2022/03/04/microsoft-completes-acquisition-of-nuance-ushering-in-new-era-of-outcomes-based-ai</data>
+  <data key="d11">Completion stated March 4.</data>
+</edge>
+<edge source="one-medical" target="amazon" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2023-02-22</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm</data>
+  <data key="d11">Public filer 1Life Healthcare, Inc. operating as One Medical.</data>
+</edge>
+<edge source="pdc-energy" target="chevron" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2023-08-07</data>
+  <data key="d10">https://www.chevron.com/newsroom/2023/q3/chevron-completes-acquisition-of-pdc-energy</data>
+  <data key="d11">Closing per company announcement.</data>
+</edge>
+<edge source="pioneer-natural-resources" target="exxonmobil" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2024-05-03</data>
+  <data key="d10">https://corporate.exxonmobil.com/news/news-releases/2024/0503_exxonmobil-completes-acquisition-of-pioneer-natural-resources</data>
+  <data key="d11">Closing stated May 3.</data>
+</edge>
+<edge source="pixar" target="disney-legacy" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2006-05-05</data>
+  <data key="d10">https://thewaltdisneycompany.com/press-releases/disney-completes-pixar-acquisition/</data>
+  <data key="d11">All-stock acquisition under legacy Disney.</data>
+</edge>
+<edge source="texaco" target="chevron" id="0">
+  <data key="d8">merger</data>
+  <data key="d9">2001-10-09</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/93410/000095013405012724/f09366b3e424b3.htm</data>
+  <data key="d11">Chevron became ChevronTexaco in 2001 and reverted to Chevron in 2005; same plotted filer.</data>
+</edge>
+<edge source="twenty-first-century-fox" target="fox-corporation" id="0">
+  <data key="d8">spin-off</data>
+  <data key="d9">2019-03-19</data>
+  <data key="d10">https://thewaltdisneycompany.com/news/disneys-acquisition-of-21st-century-fox-will-bring-an-unprecedented-collection-of-content-and-talent-to-consumers-around-the-world/</data>
+  <data key="d11">Specified news, sports and broadcast businesses spun off; not part of the following Disney acquisition.</data>
+</edge>
+<edge source="twenty-first-century-fox" target="disney" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2019-03-20</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1744489/000174448919000167/fy2019q310qdoc.htm</data>
+  <data key="d11">Only post-spin 21CF is acquired, not Fox Corporation.</data>
+</edge>
+<edge source="united-states-steel" target="nippon-steel-north-america" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2025-06-18</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1163302/000110465925060674/tm2517314d1_8k.htm</data>
+  <data key="d11">U.S. Steel survived under U.S. acquisition parent; ultimate guarantor Nippon Steel Corporation is Japanese.</data>
+</edge>
+<edge source="unocal" target="chevron" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2005-08-10</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/93410/000095013405015530/f11579e8vk.htm</data>
+  <data key="d11">Closed via acquisition subsidiary.</data>
+</edge>
+<edge source="usx-legacy" target="marathon-oil" id="0">
+  <data key="d8">reorganization</data>
+  <data key="d9">2001-12-31</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1185540/000104746904008753/a2131586z424b5.htm</data>
+  <data key="d11">Marathon business continued through new USX HoldCo as part of the separation; do not include disposed steel operations.</data>
+</edge>
+<edge source="usx-legacy" target="united-states-steel" id="0">
+  <data key="d8">spin-off</data>
+  <data key="d9">2001-12-31</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1185540/000104746904008753/a2131586z424b5.htm</data>
+  <data key="d11">USX separation; Steel LLC converted to a separate publicly traded corporation. Not a whole-company merger.</data>
+</edge>
+<edge source="washington-mutual-bank" target="jpmorgan-chase-bank" id="0">
+  <data key="d8">assets</data>
+  <data key="d9">2008-09-25</data>
+  <data key="d10">https://www.fdic.gov/foia/files/amendments-purchase-assumption-agreement.pdf#page=3</data>
+  <data key="d11">Transfer of banking operations from Washington Mutual Bank; not purchase of the failed parent holding company.</data>
+</edge>
+<edge source="whatsapp" target="meta" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2014-10-06</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1326801/000132680114000037/fb_8-kxclosingxofxwhatsapp.htm</data>
+  <data key="d11">Acquirer then named Facebook, Inc.; Meta display identity keeps CIK continuity.</data>
+</edge>
+<edge source="whole-foods-market" target="amazon" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2017-08-28</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1018724/000119312517269093/d448689d8k.htm</data>
+  <data key="d11">Whole Foods survived as wholly owned subsidiary.</data>
+</edge>
+<edge source="xto-energy" target="exxonmobil" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2010-06-25</data>
+  <data key="d10">https://investor.exxonmobil.com/sec-filings/all-sec-filings/content/0000950103-10-001865/dp18258_8k.htm</data>
+  <data key="d11">Closed via merger subsidiary; XTO survived as subsidiary.</data>
+</edge>
+<edge source="youtube" target="google" id="0">
+  <data key="d8">acquisition</data>
+  <data key="d9">2006-11-13</data>
+  <data key="d10">https://www.sec.gov/Archives/edgar/data/1288776/000119312506238320/d8k.htm</data>
+  <data key="d11">Google acquired YouTube before the Alphabet reorganization.</data>
+</edge>
+</graph></graphml>
