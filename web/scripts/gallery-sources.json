@@ -10,40 +10,6 @@
   },
   "figures": [
     [
-      "enterprises-annual",
-      "Enterprises",
-      "Year and event frames",
-      "enterprise",
-      "studies/enterprises/enterprises.gif",
-      "Named, dated lineages and distinct observed populations. Annual and dated event steps retain their original timing."
-    ],
-    [
-      "enterprises-monthly",
-      "Enterprises",
-      "Month by month",
-      "enterprise",
-      "studies/enterprises/enterprises-monthly.gif",
-      "January 1776 to the archive cutoff. Each frame uses the same enterprise plot; unknown observations stay blank.",
-      "studies/enterprises/monthly-coverage.csv",
-      "frame_date"
-    ],
-    [
-      "enterprise-firms",
-      "Enterprises",
-      "Observed firm counts",
-      "enterprise",
-      "studies/enterprises/counts/firm-counts.png",
-      "Samples from differing formations of the national and state firm-count sources; these are not issuer IDs."
-    ],
-    [
-      "enterprise-cluster",
-      "Enterprises",
-      "Issuer clusters",
-      "enterprise",
-      "studies/enterprises/clusters/kmeans-sec-issuers.png",
-      "A cross-section of source-eligible issuers; cluster positions are not chronological."
-    ],
-    [
       "congresses",
       "U.S. Congress",
       "Roll calls by Congress",
@@ -580,40 +546,6 @@
     ]
   ],
   "plots": {
-    "enterprises-annual": {
-      "kind": "network",
-      "path": "studies/enterprises/frame-coverage.csv",
-      "column": "plotted_cutoff",
-      "cadence": "year + event"
-    },
-    "enterprises-monthly": {
-      "kind": "network",
-      "path": "studies/enterprises/monthly-coverage.csv",
-      "column": "frame_date",
-      "cadence": "month"
-    },
-    "enterprise-firms": {
-      "kind": "series",
-      "path": "studies/enterprises/counts/firm-counts.csv",
-      "x": "year",
-      "y": {
-        "Firms": "firms"
-      },
-      "select": "geography",
-      "group": "series",
-      "yTitle": "Firms"
-    },
-    "enterprise-cluster": {
-      "kind": "scatter",
-      "path": "studies/enterprises/clusters/issuer-clusters.csv",
-      "x": "revenue_usd",
-      "y": "net_margin",
-      "label": "name",
-      "group": "cluster",
-      "xType": "log",
-      "xTitle": "Revenue (USD, log axis)",
-      "yTitle": "Net margin"
-    },
     "congresses": {
       "kind": "congress",
       "path": "studies/congresses/congress-refresh-2026-12-07.json"

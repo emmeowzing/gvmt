@@ -1,10 +1,10 @@
-import React,{lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
+import React,{useEffect,useMemo,useRef,useState} from "react";
+import {civicFigure} from "./cutover.mjs";
 import {buildPlot,framesOf,optionsOf} from "./gallery-plots.mjs";
-import {observed,usableLink} from "./model.mjs";
+import {usableLink} from "./model.mjs";
 import "./gallery.css";
 import {attachPlotPinch} from "./plot-pinch.mjs";
 
-const Network=lazy(()=>import("./Network.jsx"));
 const base=import.meta.env.BASE_URL;
 const galleryPath=(file)=>base+"gallery/"+file;
 const display=(n)=>n==null?"Not reported":typeof n==="number"?new Intl.NumberFormat("en-US",{maximumFractionDigits:6}).format(n):n;
@@ -85,21 +85,6 @@ function FigureModel({model,title,reset}){
     {model.upstream&&<p><a href={usableLink(model.upstream)} target="_blank" rel="noopener noreferrer">Pinned committee inputs</a></p>}
   </>;
 }
-function EnterpriseFrame({day}){
-  const {body:archive,error}=useJSON(base+"data/archive.json");
-  const [selected,select]=useState("");
-  const view=useMemo(()=>archive?observed(archive,day):null,[archive,day]);
-  const current=archive?.nodes.find(n=>n.id===selected);
-  if(error)return <p role="status">The documented enterprise layer could not load.</p>;
-  if(!archive||!view)return <p role="status" className="hint">Loading dated enterprise records…</p>;
-  return <><Suspense fallback={<p role="status" className="hint">Loading native Plotly graph…</p>}>
-    <Network data={archive} view={view} day={day} selected={selected} onSelect={select} showNames/>
-  </Suspense>
-  <p className="hint">{view.nodes.length} named nodes with documented records by this frame. The full Enterprises workspace includes an evidence sidebar and separate source-population lanes.</p>
-  {current&&<p><strong>{current.name}</strong>{" "}
-    {usableLink(current.source_url)&&<a href={usableLink(current.source_url)} target="_blank" rel="noopener noreferrer">Original enterprise evidence</a>}</p>}
-  </>;
-}
 function Controls({frames,index,jump,play,playing}){
   if(frames.length<2)return null;
   const current=frames[index];
@@ -150,8 +135,8 @@ function PlotExplorer({spec,figure}){
     </div>
     <Controls frames={frames} index={index} jump={jump} play={play} playing={playing}/>
     <div className="plot-screen">
-      {error?<p role="status">The selected term could not load.</p>:spec.kind==="network"?
-        <EnterpriseFrame day={current??spec.frames[0]}/>:<FigureModel model={computed} title={figure.title} reset={selected}/>}
+      {error?<p role="status">The selected term could not load.</p>:
+        <FigureModel model={computed} title={figure.title} reset={selected}/>}
     </div>
     <figcaption>{figure.caption}</figcaption>
   </figure>;
@@ -169,7 +154,7 @@ function PlotEntry({figure,onSwitch}){
 }
 export default function Gallery(){
   const {body:manifest,error}=useJSON(galleryPath("index.json"));
-  const [id,setId]=useState(null);
+  const [id,setId]=useState(()=>civicFigure(location));
   if(error||(manifest&&manifest.version!==2))return <p className="hint" role="status">The native study register is unavailable. Research source links remain below.</p>;
   if(!manifest)return <p className="hint" role="status">Loading the study register…</p>;
   const figure=manifest.figures.find(record=>record.id===id)||manifest.figures[0];

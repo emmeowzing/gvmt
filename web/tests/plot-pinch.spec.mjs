@@ -37,10 +37,8 @@ async function exercisePinch(page, context, plot) {
   await client.detach();
 }
 
-test("two fingers zoom the network and study charts without zooming the page",async({page,context,isMobile})=>{
+test("two fingers zoom study charts without zooming the page",async({page,context,isMobile})=>{
   test.skip(!isMobile,"Mobile touch input only");
-  await page.goto("/#tab=enterprises");
-  await exercisePinch(page,context,page.getByTestId("network-plot"));
   await page.goto("/#tab=studies");
   await page.getByRole("combobox",{name:"Study figure"}).selectOption("gdp-correlation");
   await exercisePinch(page,context,page.getByTestId("native-study-plot"));
