@@ -2,6 +2,7 @@ export const ANTITRUST_LABELS={
   "dissolution-order":"Dissolution order",
   "consent-decree":"Court-approved consent decree",
   "district-court-judgment":"District-court judgment",
+  "appellate-ruling":"Appellate ruling",
 };
 
 export function antitrustAt(entity,day){

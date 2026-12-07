@@ -58,7 +58,7 @@ def export_lineage(study, output):
 
 def antitrust_outcomes(path, known, cutoff):
     """Read verified court outcomes, never infer them from case mentions or merger edges."""
-    allowed = {"dissolution-order", "consent-decree", "district-court-judgment"}
+    allowed = {"dissolution-order", "consent-decree", "district-court-judgment", "appellate-ruling"}
     if not path.exists():
         return {}
     grouped, seen = {}, set()
