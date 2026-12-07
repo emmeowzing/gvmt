@@ -1,23 +1,25 @@
 """Render the historical four-panel representation matrix without network access."""
+
 from __future__ import annotations
 
 import argparse
 import csv
-from collections import defaultdict
-from datetime import date
 import io
 import os
-from pathlib import Path
 import tempfile
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "gvmt-representation-history-mpl"))
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.colors import to_rgb
 from matplotlib.dates import date2num
 from matplotlib.patches import Patch
-import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
@@ -126,7 +128,7 @@ def frames(events, order):
 
 def timeline(fig, source_start, source_end, caption):
     """Fixed calendar context. A colored span is an event window, not continuous coverage."""
-    axis = fig.add_axes([.105, .028, .79, .036])
+    axis = fig.add_axes([0.105, 0.028, 0.79, 0.036])
     axis.set_xlim(date2num(TIMELINE_START), date2num(AS_OF))
     axis.set_ylim(0, 1)
     axis.set_yticks([])
@@ -135,12 +137,21 @@ def timeline(fig, source_start, source_end, caption):
     axis.tick_params(axis="x", length=0, pad=1, labelsize=8, labelcolor="#39485b")
     for spine in axis.spines.values():
         spine.set_visible(False)
-    axis.hlines(.46, *date2num([TIMELINE_START, AS_OF]), color="#c9d0d8", linewidth=4)
-    axis.hlines(.46, *date2num([source_start, source_end]), color="#526f88", linewidth=4)
-    point, = axis.plot([date2num(source_start)], [.46], marker="o", color="#142a41",
-                       markersize=6, markeredgecolor="white", markeredgewidth=.9,
-                       linestyle="none", clip_on=False, zorder=4)
-    fig.text(.5, .070, caption, ha="center", fontsize=9, color="#39485b")
+    axis.hlines(0.46, *date2num([TIMELINE_START, AS_OF]), color="#c9d0d8", linewidth=4)
+    axis.hlines(0.46, *date2num([source_start, source_end]), color="#526f88", linewidth=4)
+    (point,) = axis.plot(
+        [date2num(source_start)],
+        [0.46],
+        marker="o",
+        color="#142a41",
+        markersize=6,
+        markeredgecolor="white",
+        markeredgewidth=0.9,
+        linestyle="none",
+        clip_on=False,
+        zorder=4,
+    )
+    fig.text(0.5, 0.070, caption, ha="center", fontsize=9, color="#39485b")
     return point
 
 
@@ -154,40 +165,73 @@ def presentation_events(events):
 def render(events, order, out, frame_dir=None):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
     fig, axs = plt.subplots(2, 2, figsize=(14, 12), dpi=104, facecolor="white")
-    fig.subplots_adjust(top=.855, bottom=.201, left=.073, right=.919, hspace=.195, wspace=.16)
-    fig.suptitle("Cross-state representation ratios", y=.974, fontsize=24, weight="semibold")
-    date_line = fig.text(.5, .925, "", ha="center", fontsize=15, weight="semibold")
-    event_line = fig.text(.5, .897, "", ha="center", color="#39536b")
+    fig.subplots_adjust(top=0.855, bottom=0.201, left=0.073, right=0.919, hspace=0.195, wspace=0.16)
+    fig.suptitle("Cross-state representation ratios", y=0.974, fontsize=24, weight="semibold")
+    date_line = fig.text(0.5, 0.925, "", ha="center", fontsize=15, weight="semibold")
+    event_line = fig.text(0.5, 0.897, "", ha="center", color="#39536b")
     images = []
     for ax, (_, title) in zip(axs.flat, METRICS, strict=True):
         ax.set_title(title, fontsize=13, loc="left", pad=8)
         ax.set_xticks(range(50), order, rotation=90, fontsize=5.7)
         ax.set_yticks(range(50), order, fontsize=5.7)
-        ax.tick_params(length=1, width=.4, pad=2)
+        ax.tick_params(length=1, width=0.4, pad=2)
         images.append(ax.imshow(np.zeros((50, 50, 3)), interpolation="nearest"))
-    cax = fig.add_axes([.915, .21, .015, .555])
+    cax = fig.add_axes([0.915, 0.21, 0.015, 0.555])
     sm = plt.cm.ScalarMappable(norm=matplotlib.colors.Normalize(-LIMIT, LIMIT), cmap=CMAP)
-    bar = fig.colorbar(sm, cax=cax, ticks=[-7,-4,-1,0,1,4,7])
+    bar = fig.colorbar(sm, cax=cax, ticks=[-7, -4, -1, 0, 1, 4, 7])
     bar.set_label("log₂(row ÷ column) · +1 is twice the resident base")
-    fig.legend(handles=[Patch(facecolor=col, label=label) for col, label in [
-        (NOT_ADMITTED, "Not yet admitted"),
-        (NO_DATA, "Admitted · missing source data"),
-        (NOT_APPLICABLE, "Chamber does not exist"),
-    ]], loc="lower center", bbox_to_anchor=(.5,.148), ncol=3, frameon=False)
-    fig.text(.5, .132, "All 50 modern states stay in the same order (2025 resident population). Latest observed population is held between observations.", ha="center", fontsize=9)
-    fig.text(.5, .109, "State and U.S. House: population ÷ authorized seats. U.S. Senate: whole state per senator. No estimates for missing seats.", ha="center", fontsize=9)
+    fig.legend(
+        handles=[
+            Patch(facecolor=col, label=label)
+            for col, label in [
+                (NOT_ADMITTED, "Not yet admitted"),
+                (NO_DATA, "Admitted · missing source data"),
+                (NOT_APPLICABLE, "Chamber does not exist"),
+            ]
+        ],
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.148),
+        ncol=3,
+        frameon=False,
+    )
+    fig.text(
+        0.5,
+        0.132,
+        "All 50 modern states stay in the same order (2025 resident population). Latest observed population is held between observations.",
+        ha="center",
+        fontsize=9,
+    )
+    fig.text(
+        0.5,
+        0.109,
+        "State and U.S. House: population ÷ authorized seats. U.S. Senate: whole state per senator. No estimates for missing seats.",
+        ha="center",
+        fontsize=9,
+    )
     first_ratio = next(r[0] for r in frames(events, order) if any(r[6]))
     start, end = min(events), max(events)
-    point = timeline(fig, start, end,
-                     f"Source events {start.year}–{end.year} · first ratios {first_ratio.year} · coverage is not continuous")
+    point = timeline(
+        fig, start, end, f"Source events {start.year}–{end.year} · first ratios {first_ratio.year} · coverage is not continuous"
+    )
     saved = []
     last_observed_image = None
     if frame_dir:
         frame_dir.mkdir(parents=True, exist_ok=True)
     with (out / "frames.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(("date","date_display","event","states_admitted","state_house_coverage",
-                         "state_upper_coverage","federal_house_coverage","federal_senate_coverage","frame_kind"))
+        writer.writerow(
+            (
+                "date",
+                "date_display",
+                "event",
+                "states_admitted",
+                "state_house_coverage",
+                "state_upper_coverage",
+                "federal_house_coverage",
+                "federal_senate_coverage",
+                "frame_kind",
+            )
+        )
         for day, reason, actual_day, count, data, statuses, coverage in frames(presentation_events(events), order):
             kind = "source_event" if day in events else "calendar_context"
             label = day.isoformat() if actual_day or kind == "calendar_context" else str(day.year)
@@ -205,7 +249,7 @@ def render(events, order, out, frame_dir=None):
                 for tick, s in zip(ax.get_yticklabels(), status, strict=True):
                     tick.set_color("#161b22" if s else "#687485")
             stream = io.BytesIO()
-            fig.savefig(stream, format="png", metadata={"Software":"gvmt representation history"})
+            fig.savefig(stream, format="png", metadata={"Software": "gvmt representation history"})
             file = stream.getvalue()
             if day == end:
                 last_observed_image = file

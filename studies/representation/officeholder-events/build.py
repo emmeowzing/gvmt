@@ -16,7 +16,9 @@ import yaml
 OUT = Path(__file__).resolve().parent
 REV = "feb08e19f01fbdb257645874b700e6f5ed24ccec"
 CUTOFF = "2026-12-07"
-STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
+STATES = set(
+    "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
+)
 FILES = ("legislators-historical.yaml", "legislators-current.yaml")
 
 
@@ -43,8 +45,7 @@ def main():
                 end = date.fromisoformat(str(term["end"])).isoformat()
                 if end < start:
                     raise ValueError((member["id"]["bioguide"], term))
-                terms.add((state, "US House" if kind == "rep" else "US Senate", seat,
-                           member["id"]["bioguide"], start, end))
+                terms.add((state, "US House" if kind == "rep" else "US Senate", seat, member["id"]["bioguide"], start, end))
     by_member_seat = defaultdict(list)
     for state, chamber, seat, person, start, end in terms:
         by_member_seat[state, chamber, seat, person].append((start, end))
@@ -52,11 +53,27 @@ def main():
     for (state, chamber, seat, person), intervals in by_member_seat.items():
         for start, end in intervals:
             if start <= CUTOFF:
-                events.add((start, state, chamber, seat, person,
-                            "term_start_continuing" if any(e == start and s < start for s, e in intervals) else "service_start_lead"))
+                events.add(
+                    (
+                        start,
+                        state,
+                        chamber,
+                        seat,
+                        person,
+                        "term_start_continuing" if any(e == start and s < start for s, e in intervals) else "service_start_lead",
+                    )
+                )
             if end < CUTOFF:
-                events.add((end, state, chamber, seat, person,
-                            "term_end_continuing" if any(s == end and e > end for s, e in intervals) else "service_end_lead"))
+                events.add(
+                    (
+                        end,
+                        state,
+                        chamber,
+                        seat,
+                        person,
+                        "term_end_continuing" if any(s == end and e > end for s, e in intervals) else "service_end_lead",
+                    )
+                )
     header = ("date", "state", "chamber", "district_or_senate_class", "bioguide_id", "event")
     table = io.StringIO(newline="")
     writer = csv.writer(table, lineterminator="\n")

@@ -1,9 +1,18 @@
 import csv
-from datetime import date
+import runpy
 import unittest
+from datetime import date
+from pathlib import Path
 
-from build import AS_OF, ROOT, frames, presentation_events, read_events, state_order
 import numpy as np
+
+BUILD = runpy.run_path(str(Path(__file__).with_name("build.py")))
+AS_OF = BUILD["AS_OF"]
+ROOT = BUILD["ROOT"]
+frames = BUILD["frames"]
+presentation_events = BUILD["presentation_events"]
+read_events = BUILD["read_events"]
+state_order = BUILD["state_order"]
 
 
 class HistoryTests(unittest.TestCase):
@@ -51,18 +60,22 @@ class HistoryTests(unittest.TestCase):
     def test_final_values_match_original_study(self):
         states = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
         with (ROOT.parent / "state_representation.csv").open(newline="") as f:
-            modern = dict(zip(states, sorted(csv.DictReader(f), key=lambda r:r["state"]), strict=True))
+            modern = dict(zip(states, sorted(csv.DictReader(f), key=lambda r: r["state"]), strict=True))
         observed = {}
         for changes in self.events.values():
-            observed.update({(s,k):v for s,k,v,overlay,_,_ in changes if not overlay})
-        fields = {"population": "population", "state_house": "state_house_seats",
-                  "state_upper": "state_senate_or_unicameral_seats", "federal_house": "federal_house_seats"}
+            observed.update({(s, k): v for s, k, v, overlay, _, _ in changes if not overlay})
+        fields = {
+            "population": "population",
+            "state_house": "state_house_seats",
+            "state_upper": "state_senate_or_unicameral_seats",
+            "federal_house": "federal_house_seats",
+        }
         for s, r in modern.items():
             for k, field in fields.items():
                 if r[field]:
-                    self.assertEqual(observed[s,k], int(float(r[field])), (s,k))
+                    self.assertEqual(observed[s, k], int(float(r[field])), (s, k))
                 else:
-                    self.assertNotIn((s,k), observed)
+                    self.assertNotIn((s, k), observed)
         self.assertEqual(self.results[date(2025, 8, 29)][6], [49, 50, 50, 50])
 
 
