@@ -1,0 +1,564 @@
+year,court_group,observed_judge_commission_days
+1789,District courts,10
+1789,Supreme Court,5
+1790,District courts,8
+1790,Supreme Court,1
+1791,District courts,2
+1791,Supreme Court,1
+1792,District courts,1
+1793,Supreme Court,1
+1794,District courts,2
+1795,District courts,1
+1796,District courts,2
+1796,Supreme Court,2
+1797,District courts,2
+1798,District courts,1
+1798,Supreme Court,1
+1799,District courts,1
+1799,Supreme Court,1
+1801,District courts,2
+1801,Historical circuit courts,16
+1801,Supreme Court,1
+1802,District courts,3
+1802,Historical circuit courts,4
+1803,District courts,1
+1803,Historical circuit courts,1
+1804,District courts,2
+1804,Supreme Court,1
+1806,District courts,3
+1806,Historical circuit courts,2
+1807,Supreme Court,2
+1809,Historical circuit courts,1
+1811,District courts,1
+1811,Supreme Court,2
+1812,District courts,5
+1813,District courts,2
+1815,Historical circuit courts,1
+1816,District courts,1
+1817,District courts,2
+1818,District courts,3
+1819,District courts,3
+1820,District courts,3
+1821,District courts,1
+1822,District courts,3
+1823,District courts,3
+1823,Supreme Court,1
+1824,District courts,2
+1825,District courts,3
+1826,District courts,6
+1826,Supreme Court,1
+1827,District courts,1
+1829,District courts,3
+1829,Supreme Court,1
+1830,District courts,2
+1830,Supreme Court,1
+1832,District courts,2
+1834,District courts,3
+1835,Supreme Court,1
+1836,District courts,7
+1836,Supreme Court,2
+1837,District courts,2
+1837,Supreme Court,2
+1839,District courts,1
+1840,District courts,4
+1841,District courts,4
+1841,Supreme Court,1
+1842,District courts,3
+1844,District courts,1
+1845,Supreme Court,1
+1846,District courts,4
+1846,Historical circuit courts,1
+1846,Supreme Court,2
+1847,District courts,2
+1848,District courts,1
+1849,District courts,1
+1850,District courts,4
+1851,District courts,1
+1851,Supreme Court,1
+1852,District courts,2
+1853,District courts,2
+1853,Supreme Court,1
+1854,District courts,2
+1855,District courts,2
+1855,Historical circuit courts,3
+1855,Specialized courts in the FJC export,2
+1856,District courts,3
+1856,Specialized courts in the FJC export,1
+1857,District courts,3
+1858,District courts,3
+1858,Specialized courts in the FJC export,1
+1858,Supreme Court,1
+1859,District courts,2
+1860,District courts,2
+1860,Specialized courts in the FJC export,1
+1861,District courts,4
+1861,Specialized courts in the FJC export,1
+1862,District courts,4
+1862,Supreme Court,3
+1863,District courts,5
+1863,Specialized courts in the FJC export,3
+1863,Supreme Court,1
+1864,District courts,9
+1864,Supreme Court,1
+1865,District courts,5
+1865,Specialized courts in the FJC export,1
+1866,District courts,6
+1867,District courts,2
+1868,District courts,1
+1868,Specialized courts in the FJC export,1
+1869,District courts,2
+1869,Historical circuit courts,6
+1870,District courts,7
+1870,Historical circuit courts,3
+1870,Specialized courts in the FJC export,1
+1870,Supreme Court,2
+1871,District courts,5
+1872,District courts,3
+1872,Supreme Court,1
+1873,District courts,3
+1874,District courts,3
+1874,Specialized courts in the FJC export,1
+1874,Supreme Court,1
+1875,District courts,4
+1875,Historical circuit courts,1
+1876,District courts,2
+1877,District courts,4
+1877,Historical circuit courts,1
+1877,Specialized courts in the FJC export,1
+1877,Supreme Court,1
+1878,District courts,2
+1878,Historical circuit courts,2
+1878,Specialized courts in the FJC export,1
+1879,District courts,8
+1879,Historical circuit courts,1
+1880,District courts,4
+1880,Supreme Court,1
+1881,District courts,3
+1881,Historical circuit courts,1
+1881,Specialized courts in the FJC export,1
+1881,Supreme Court,2
+1882,District courts,6
+1882,Historical circuit courts,1
+1882,Specialized courts in the FJC export,1
+1882,Supreme Court,1
+1883,District courts,2
+1883,Specialized courts in the FJC export,1
+1884,District courts,5
+1884,Historical circuit courts,3
+1885,District courts,1
+1885,Specialized courts in the FJC export,2
+1886,District courts,2
+1886,Historical circuit courts,1
+1887,District courts,5
+1888,District courts,6
+1888,Historical circuit courts,1
+1888,Supreme Court,2
+1889,District courts,1
+1889,Supreme Court,1
+1890,District courts,11
+1890,Historical circuit courts,1
+1890,Supreme Court,1
+1891,District courts,3
+1891,Historical circuit courts,1
+1892,Courts of appeals,10
+1892,District courts,9
+1892,Historical circuit courts,10
+1892,Specialized courts in the FJC export,1
+1892,Supreme Court,1
+1893,Courts of appeals,6
+1893,District courts,4
+1893,Historical circuit courts,3
+1893,Supreme Court,1
+1894,Courts of appeals,1
+1894,District courts,3
+1894,Historical circuit courts,1
+1894,Supreme Court,1
+1895,Courts of appeals,2
+1895,District courts,3
+1895,Historical circuit courts,2
+1895,Supreme Court,1
+1896,District courts,6
+1896,Specialized courts in the FJC export,1
+1897,Courts of appeals,1
+1897,District courts,6
+1897,Historical circuit courts,1
+1897,Specialized courts in the FJC export,1
+1898,District courts,4
+1898,Supreme Court,1
+1899,Courts of appeals,4
+1899,District courts,7
+1899,Historical circuit courts,4
+1900,Courts of appeals,1
+1900,District courts,3
+1900,Historical circuit courts,1
+1901,District courts,10
+1902,Courts of appeals,3
+1902,District courts,7
+1902,Historical circuit courts,3
+1902,Supreme Court,1
+1903,Courts of appeals,3
+1903,District courts,6
+1903,Historical circuit courts,3
+1903,Specialized courts in the FJC export,1
+1903,Supreme Court,1
+1904,Courts of appeals,1
+1904,District courts,5
+1904,Historical circuit courts,1
+1905,Courts of appeals,7
+1905,District courts,12
+1905,Historical circuit courts,4
+1905,Specialized courts in the FJC export,3
+1906,Courts of appeals,2
+1906,District courts,6
+1906,Historical circuit courts,1
+1906,Specialized courts in the FJC export,1
+1906,Supreme Court,1
+1907,Courts of appeals,3
+1907,District courts,7
+1907,Historical circuit courts,2
+1908,District courts,5
+1909,Courts of appeals,2
+1909,District courts,10
+1909,Historical circuit courts,2
+1909,Supreme Court,1
+1910,Courts of appeals,2
+1910,District courts,8
+1910,Historical circuit courts,2
+1910,Specialized courts in the FJC export,5
+1910,Supreme Court,4
+1911,Courts of appeals,7
+1911,District courts,9
+1911,Historical circuit courts,7
+1911,Specialized courts in the FJC export,1
+1912,Courts of appeals,2
+1912,District courts,8
+1912,Supreme Court,1
+1913,Courts of appeals,3
+1913,District courts,5
+1913,Specialized courts in the FJC export,1
+1914,Courts of appeals,2
+1914,District courts,10
+1914,Supreme Court,1
+1915,District courts,5
+1916,Courts of appeals,4
+1916,District courts,6
+1916,Specialized courts in the FJC export,2
+1916,Supreme Court,2
+1917,Courts of appeals,3
+1917,District courts,7
+1918,Courts of appeals,2
+1918,District courts,8
+1919,Courts of appeals,3
+1919,District courts,9
+1919,Specialized courts in the FJC export,1
+1920,Courts of appeals,3
+1920,District courts,3
+1921,Courts of appeals,3
+1921,District courts,9
+1921,Specialized courts in the FJC export,1
+1921,Supreme Court,1
+1922,Courts of appeals,2
+1922,District courts,11
+1922,Supreme Court,2
+1923,Courts of appeals,1
+1923,District courts,19
+1923,Specialized courts in the FJC export,3
+1923,Supreme Court,1
+1924,Courts of appeals,2
+1924,District courts,13
+1924,Specialized courts in the FJC export,1
+1925,Courts of appeals,6
+1925,District courts,17
+1925,Supreme Court,1
+1926,Courts of appeals,1
+1926,District courts,1
+1926,Specialized courts in the FJC export,1
+1927,Courts of appeals,2
+1927,District courts,8
+1928,Courts of appeals,4
+1928,District courts,16
+1928,Specialized courts in the FJC export,5
+1929,Courts of appeals,7
+1929,District courts,19
+1929,Specialized courts in the FJC export,4
+1930,District courts,7
+1930,Specialized courts in the FJC export,1
+1930,Supreme Court,2
+1931,Courts of appeals,6
+1931,District courts,13
+1931,Specialized courts in the FJC export,2
+1932,Courts of appeals,4
+1932,District courts,12
+1932,Specialized courts in the FJC export,1
+1932,Supreme Court,1
+1933,Courts of appeals,4
+1933,District courts,4
+1933,Specialized courts in the FJC export,1
+1934,Courts of appeals,1
+1934,District courts,8
+1935,Courts of appeals,5
+1935,District courts,11
+1936,Courts of appeals,2
+1936,District courts,12
+1937,Courts of appeals,10
+1937,District courts,15
+1937,Specialized courts in the FJC export,2
+1937,Supreme Court,1
+1938,Courts of appeals,4
+1938,District courts,4
+1938,Supreme Court,1
+1939,Courts of appeals,9
+1939,District courts,18
+1939,Specialized courts in the FJC export,2
+1939,Supreme Court,2
+1940,Courts of appeals,6
+1940,District courts,18
+1940,Specialized courts in the FJC export,3
+1940,Supreme Court,1
+1941,Courts of appeals,5
+1941,District courts,12
+1941,Specialized courts in the FJC export,1
+1941,Supreme Court,3
+1942,District courts,12
+1942,Specialized courts in the FJC export,2
+1943,Courts of appeals,4
+1943,District courts,8
+1943,Specialized courts in the FJC export,1
+1943,Supreme Court,1
+1944,Courts of appeals,1
+1944,District courts,7
+1944,Specialized courts in the FJC export,1
+1945,Courts of appeals,6
+1945,District courts,14
+1945,Specialized courts in the FJC export,1
+1945,Supreme Court,1
+1946,Courts of appeals,1
+1946,District courts,14
+1946,Supreme Court,1
+1947,Courts of appeals,1
+1947,District courts,11
+1947,Specialized courts in the FJC export,3
+1948,Courts of appeals,2
+1948,District courts,1
+1948,Specialized courts in the FJC export,1
+1949,Courts of appeals,7
+1949,District courts,18
+1949,Specialized courts in the FJC export,2
+1949,Supreme Court,2
+1950,Courts of appeals,7
+1950,District courts,28
+1950,Specialized courts in the FJC export,1
+1951,Courts of appeals,3
+1951,District courts,13
+1952,District courts,4
+1952,Specialized courts in the FJC export,1
+1953,District courts,9
+1954,Courts of appeals,12
+1954,District courts,32
+1954,Specialized courts in the FJC export,2
+1954,Supreme Court,1
+1955,Courts of appeals,5
+1955,District courts,14
+1955,Specialized courts in the FJC export,1
+1955,Supreme Court,1
+1956,Courts of appeals,6
+1956,District courts,16
+1956,Specialized courts in the FJC export,2
+1957,Courts of appeals,5
+1957,District courts,13
+1957,Specialized courts in the FJC export,1
+1957,Supreme Court,2
+1958,Courts of appeals,5
+1958,District courts,11
+1958,Specialized courts in the FJC export,1
+1959,Courts of appeals,10
+1959,District courts,22
+1959,Specialized courts in the FJC export,2
+1959,Supreme Court,1
+1960,Courts of appeals,2
+1960,District courts,9
+1960,Specialized courts in the FJC export,1
+1961,Courts of appeals,11
+1961,District courts,47
+1962,Courts of appeals,6
+1962,District courts,46
+1962,Specialized courts in the FJC export,1
+1962,Supreme Court,2
+1963,Courts of appeals,4
+1963,District courts,11
+1963,Specialized courts in the FJC export,1
+1964,Courts of appeals,3
+1964,District courts,15
+1964,Specialized courts in the FJC export,3
+1965,Courts of appeals,8
+1965,District courts,19
+1965,Specialized courts in the FJC export,1
+1965,Supreme Court,1
+1966,Courts of appeals,17
+1966,District courts,44
+1966,Specialized courts in the FJC export,3
+1967,Courts of appeals,5
+1967,District courts,30
+1967,Specialized courts in the FJC export,2
+1967,Supreme Court,1
+1968,Courts of appeals,7
+1968,District courts,17
+1968,Specialized courts in the FJC export,4
+1969,Courts of appeals,11
+1969,District courts,13
+1969,Specialized courts in the FJC export,1
+1969,Supreme Court,1
+1970,Courts of appeals,9
+1970,District courts,54
+1970,Supreme Court,1
+1971,Courts of appeals,14
+1971,District courts,54
+1971,Specialized courts in the FJC export,1
+1971,Supreme Court,2
+1972,Courts of appeals,4
+1972,District courts,26
+1972,Specialized courts in the FJC export,4
+1973,Courts of appeals,6
+1973,District courts,16
+1973,Specialized courts in the FJC export,1
+1974,Courts of appeals,4
+1974,District courts,30
+1975,Courts of appeals,4
+1975,District courts,12
+1975,Supreme Court,1
+1976,Courts of appeals,5
+1976,District courts,26
+1977,Courts of appeals,10
+1977,District courts,21
+1978,Courts of appeals,2
+1978,District courts,27
+1978,Specialized courts in the FJC export,2
+1979,Courts of appeals,34
+1979,District courts,101
+1980,Courts of appeals,10
+1980,District courts,53
+1980,Specialized courts in the FJC export,1
+1981,Courts of appeals,8
+1981,District courts,32
+1981,Supreme Court,1
+1982,Courts of appeals,11
+1982,District courts,36
+1983,Courts of appeals,4
+1983,District courts,28
+1983,Specialized courts in the FJC export,2
+1984,Courts of appeals,10
+1984,District courts,33
+1984,Specialized courts in the FJC export,1
+1985,Courts of appeals,22
+1985,District courts,62
+1985,Specialized courts in the FJC export,1
+1986,Courts of appeals,11
+1986,District courts,33
+1986,Specialized courts in the FJC export,1
+1986,Supreme Court,2
+1987,Courts of appeals,10
+1987,District courts,33
+1987,Specialized courts in the FJC export,1
+1988,Courts of appeals,7
+1988,District courts,33
+1988,Supreme Court,1
+1989,Courts of appeals,5
+1989,District courts,10
+1990,Courts of appeals,17
+1990,District courts,38
+1990,Supreme Court,1
+1991,Courts of appeals,9
+1991,District courts,47
+1991,Specialized courts in the FJC export,1
+1991,Supreme Court,1
+1992,Courts of appeals,11
+1992,District courts,53
+1993,Courts of appeals,3
+1993,District courts,24
+1993,Supreme Court,1
+1994,Courts of appeals,16
+1994,District courts,83
+1994,Supreme Court,1
+1995,Courts of appeals,9
+1995,District courts,43
+1995,Specialized courts in the FJC export,2
+1996,Courts of appeals,2
+1996,District courts,19
+1997,Courts of appeals,7
+1997,District courts,29
+1998,Courts of appeals,13
+1998,District courts,50
+1998,Specialized courts in the FJC export,2
+1999,Courts of appeals,7
+1999,District courts,26
+1999,Specialized courts in the FJC export,1
+2000,Courts of appeals,8
+2000,District courts,31
+2001,Courts of appeals,6
+2001,District courts,22
+2002,Courts of appeals,11
+2002,District courts,61
+2003,Courts of appeals,13
+2003,District courts,55
+2003,Specialized courts in the FJC export,1
+2004,Courts of appeals,6
+2004,District courts,29
+2005,Courts of appeals,7
+2005,District courts,10
+2005,Supreme Court,1
+2006,Courts of appeals,9
+2006,District courts,26
+2006,Specialized courts in the FJC export,1
+2006,Supreme Court,1
+2007,Courts of appeals,6
+2007,District courts,32
+2008,Courts of appeals,4
+2008,District courts,26
+2009,Courts of appeals,3
+2009,District courts,6
+2009,Supreme Court,1
+2010,Courts of appeals,12
+2010,District courts,38
+2010,Supreme Court,1
+2011,Courts of appeals,9
+2011,District courts,52
+2012,Courts of appeals,6
+2012,District courts,42
+2013,Courts of appeals,11
+2013,District courts,35
+2013,Specialized courts in the FJC export,2
+2014,Courts of appeals,12
+2014,District courts,77
+2015,Courts of appeals,1
+2015,District courts,10
+2016,Courts of appeals,1
+2016,District courts,8
+2016,Specialized courts in the FJC export,2
+2017,Courts of appeals,9
+2017,District courts,6
+2017,Supreme Court,1
+2018,Courts of appeals,21
+2018,District courts,47
+2018,Supreme Court,1
+2019,Courts of appeals,19
+2019,District courts,78
+2019,Specialized courts in the FJC export,2
+2020,Courts of appeals,5
+2020,District courts,43
+2020,Specialized courts in the FJC export,1
+2020,Supreme Court,1
+2021,Courts of appeals,11
+2021,District courts,27
+2022,Courts of appeals,16
+2022,District courts,40
+2022,Supreme Court,1
+2023,Courts of appeals,12
+2023,District courts,53
+2024,Courts of appeals,5
+2024,District courts,58
+2024,Specialized courts in the FJC export,2
+2025,Courts of appeals,7
+2025,District courts,29
+2026,Courts of appeals,5
+2026,District courts,28
+2026,Specialized courts in the FJC export,1

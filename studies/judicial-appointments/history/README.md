@@ -1,0 +1,18 @@
+# Federal judicial commission history, 1776–December 7, 2026
+
+![Historical federal judicial commissions, in five court groups](judicial-commissions.png)
+
+The historical axis begins in 1776. The opening band is **before this federal court system existed**, not zero appointments in all American courts. The [Judiciary Act of September 24, 1789](https://www.fjc.gov/history/timeline/judiciary-act-1789-establishes-federal-courts) established the first federal court organization ([Library of Congress chapter index](https://www.loc.gov/collections/united-states-statutes-at-large/articles-and-essays/vol1-5/)); the earliest observed commissions are dated September 26, including [Gunning Bedford in Delaware](https://www.fjc.gov/history/judges/bedford-gunning-jr). State, colonial and territorial courts, tribal judiciaries, military judges, magistrate judges and bankruptcy judges are not added to this series.
+
+## Counting rules
+
+- One **judge and recorded commission date per court group**, not a census of sitting judges, authorized seats, confirmations, successful applicants, or ideological votes. A joint appointment recorded in multiple district courts is counted once in that panel. A nomination or Senate confirmation is not treated as a commission. Counts across groups are not additive without deduplicating by judge and date.
+- [Service events](service-events.csv) preserve all 4,787 export records by FJC node ID and service sequence. Of these, 4,594 service rows have an observed presidential commission, covering 4,052 people, 4,450 distinct judge-days across all groups and 4,497 within-group judge-days. The historical circuit group is not the modern court of appeals. Specialized courts are grouped as they appear in FJC's export; the chart does not claim every specialty court had unchanged constitutional status.
+- No appointment is inferred for 154 marked assignments or reassignments, 33 recess records without a commission date, or six recorded confirmations without a commission date. Recess dates and any reappointing president are retained for follow-up; a recess and subsequent commission are not counted as two commissions. The source does not establish reasons why recent commission fields are blank.
+- **2026 is partial.** The FJC [directory notice](https://www.fjc.gov/history/judges) states coverage through October 23, 2026. The rolling CSV nevertheless contains four commission rows after that date, through November 30, and confirmations through December 2, including one [corroborated by a Senate roll call](https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00284.htm). We preserve records as published, and shade the interval after October 23 because the export does not establish complete coverage there. The axis ends on the December 7 research date; it does not imply completeness through that day. Years without plotted rows are not automatically certified as zero.
+
+## Data and reproduction
+
+Source attribution: *History of the Federal Judiciary*, Federal Judicial Center, Washington, DC. [Publisher’s export and field notes](https://www.fjc.gov/node/7436) · [frozen official CSV, compressed](fjc-service-source.csv.gz) · [source hash and record counts](sources.json) · [annual extract](annual-commissions.csv).
+
+Run `python studies/judicial-appointments/history/build.py` with Matplotlib to reproduce offline from the frozen export. Use `--fetch` only to request the current rolling export explicitly; inspect the publisher's currency notice and update the frozen as-of and notice boundaries intentionally before incorporating newer data.

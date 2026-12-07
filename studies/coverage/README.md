@@ -23,3 +23,14 @@ Set the U.S. calendar to 1776 through the actual as-of date. A fixed context str
 ## Reproduce
 
 Run **python studies/coverage/build.py** from the repository root with Matplotlib installed. The generator validates identifiers, parseable dates and source references before rendering offline. Re-run with updated inventory and an explicit cutoff when primary evidence is added.
+
+## Sourced historical backfills added for this review
+
+- [Legislation and vetoes](../legislative-history/README.md)
+- [Article III judicial commissions](../judicial-appointments/history/README.md)
+- [Governors](../states/history/README.md)
+- [FEC cycle totals and current partial cycle](../campaign-finance/history/README.md)
+- [Official congressional composition](../elections/history/README.md)
+- [Lower federal district civil caseloads](../lower-court-rulings/history/README.md)
+
+These are distinct measured series and do not erase uncovered periods in the retained study inventory.

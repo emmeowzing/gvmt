@@ -1,0 +1,51 @@
+state,governor,reported_party,term_start,as_of,source_url,source_sha256,status
+Delaware,Matt Meyer,Democratic,2025-01-21,2026-12-07,https://www.nga.org/governors/delaware/,5769d1ea67731e27d0c9a6b8a19bc55bfcee9995f918097c1962d32eb9834cef,verified_current_day
+Pennsylvania,Josh Shapiro,Democratic,2023-01-17,2026-12-07,https://www.nga.org/governors/pennsylvania/,6c404306a1c695aac7459631feb1ba562201d141110b0df2de6c86331cde47cd,verified_current_day
+New Jersey,Mikie Sherrill,Democratic,2026-01-20,2026-12-07,https://www.nga.org/governors/new-jersey/,9e5a5c24f13b19a7ae047409df300f60f1f8630374b2773a8404e943639adee2,verified_current_day
+Georgia,Brian Kemp,Republican,2023-01-09,2026-12-07,https://www.nga.org/governors/georgia/,72367f3d79d1adf369c3cd62a803e464b213b7ebba65b0e2b01726e9ee7b2a85,verified_current_day
+Connecticut,Ned Lamont,Democratic,2023-01-04,2026-12-07,https://www.nga.org/governors/connecticut/,ae6123772bc17566c851bb479e9cd8047e03f72844dc7484cb1666bdcf0478ce,verified_current_day
+Massachusetts,Maura Healey,Democratic,2023-01-05,2026-12-07,https://www.nga.org/governors/massachusetts/,ee3aaed3b22c05a179bbfcb416d795699619647dec88f2c97422859838186a70,verified_current_day
+Maryland,Wes Moore,Democratic,2023-01-18,2026-12-07,https://www.nga.org/governors/maryland/,5ebdd1dd683c198819aaf0eff651c47d25bedb43aaafae1ffd45295799625a0e,verified_current_day
+South Carolina,Henry McMaster,Republican,2023-01-11,2026-12-07,https://www.nga.org/governors/south-carolina/,afd45f0f1325a6b5bfe9f09e85f25169af562147c2095252a9112942a8ed1180,verified_current_day
+New Hampshire,Kelly Ayotte,Republican,2025-01-09,2026-12-07,https://www.nga.org/governors/new-hampshire/,6713af2de5a269498241b721796f340d0ca3aa554f7c2c3aff9d3a33fb5a9cd7,verified_current_day
+Virginia,Abigail Spanberger,Democratic,2026-01-17,2026-12-07,https://www.nga.org/governors/virginia/,4befe56ce5b99cd34b9d5037ee4007f59f7fe7b1b4e4efde004a5322ab92f2af,verified_current_day
+New York,Kathy Hochul,Democratic,2023-01-01,2026-12-07,https://www.nga.org/governors/new-york/,b6a41345b246117e536a650bef35f00c50bc629e91764cd4e7cc6ae976338ce5,verified_current_day
+North Carolina,Josh Stein,Democratic,2025-01-01,2026-12-07,https://www.nga.org/governors/north-carolina/,c2bd092f408abde415b00ee0ef9eaf45038ee445fecb13caab5bafe57b9af770,verified_current_day
+Rhode Island,Dan McKee,Democratic,2023-01-03,2026-12-07,https://www.nga.org/governors/rhode-island/,121bf8b3a803072cdce292462a984d0ea905c471fb1cc0cda3fc5c44a1cf5e42,verified_current_day
+Vermont,Phil Scott,Republican,2025-01-09,2026-12-07,https://www.nga.org/governors/vermont/,168924262785a9866c5614584e4c44e763402192c642b02585c9201f57de9cf8,verified_current_day
+Kentucky,Andy Beshear,Democratic,2023-12-11,2026-12-07,https://www.nga.org/governors/kentucky/,a4ff9fc9fb1277f146997c6eba1d6c7d111ce0a48f555d185da5bb3cdeda4f68,verified_current_day
+Tennessee,Bill Lee,Republican,2019-01-19,2026-12-07,https://www.nga.org/governors/tennessee/,6209991add0230bb4af6990df0434aa9cb1afb1bb37a493933ffdd12ea75e773,verified_current_day
+Ohio,Mike DeWine,Republican,2023-01-08,2026-12-07,https://www.nga.org/governors/ohio/,4b29ae4baa38c81fd052171e626fc9dfe5126670e022e41055260a028c47748f,verified_current_day
+Louisiana,Jeff Landry,Republican,2024-01-08,2026-12-07,https://www.nga.org/governors/louisiana/,b988f36a5ce19bc6e5df09badd0dca8ac1dbe9da60e9874a3f2fb2d16293375e,verified_current_day
+Indiana,Mike Braun,Republican,2025-01-13,2026-12-07,https://www.nga.org/governors/indiana/,581b508ebb1f4d9d6c79350469600224e76e2f560adbfcd406a2ee86f8f013c9,verified_current_day
+Mississippi,Tate Reeves,Republican,2020-01-14,2026-12-07,https://www.nga.org/governors/mississippi/,730e93a709233ba61a54e03c73f786d3d94bc36d652293b9a33750a43f98e340,verified_current_day
+Illinois,JB Pritzker,Democratic,2023-01-09,2026-12-07,https://www.nga.org/governors/illinois/,fccaff1d6ca5091bdb22259a17434d82cf72c3e4981d30d70382382eb7d6a202,verified_current_day
+Alabama,Kay Ivey,Republican,2023-01-16,2026-12-07,https://www.nga.org/governors/alabama/,2c8e72d9cb280152f57069346253f73b6c7361544a64ae50cc66e8404ce3b76e,verified_current_day
+Maine,Janet Mills,Democratic,2023-01-04,2026-12-07,https://www.nga.org/governors/maine/,9ed658cf0a18bff85169ca733485dfa6cd7ec1b9101d8f69439059412cc6ac6c,verified_current_day
+Missouri,Mike Kehoe,Republican,2025-01-13,2026-12-07,https://www.nga.org/governors/missouri/,12c072f70e2b9acbe22617785c2109e63ab75c190c5ff820a988a1b43582e8c8,verified_current_day
+Arkansas,Sarah Huckabee Sanders,Republican,2023-01-10,2026-12-07,https://www.nga.org/governors/arkansas/,082ba456e10fbc1adfcebe1a6beb6959b0cf45a4968bd86d18f3be5f49fdd77c,verified_current_day
+Michigan,Gretchen Whitmer,Democratic,2023-01-01,2026-12-07,https://www.nga.org/governors/michigan/,fc64096d61c4e787c11a7969ee3210140b6dbf65b5270f6c6db3aa8c12938fdf,verified_current_day
+Florida,Ron DeSantis,Republican,2023-01-03,2026-12-07,https://www.nga.org/governors/florida/,1282d72dd8faaa82003edb19af8d309ebd9d11dbb4226c6cab7f4ec422fe8aea,verified_current_day
+Texas,Greg Abbott,Republican,2023-01-17,2026-12-07,https://www.nga.org/governors/texas/,52f446023f11bb66e2b7b49e19c0cc0d4c238c3958c007519bb5b7f8504d7a98,verified_current_day
+Iowa,Kim Reynolds,Republican,2023-01-13,2026-12-07,https://www.nga.org/governors/iowa/,128765efbce20ea3ba26870ee2f638bf373789e1d5485cb35a2fd5f212db43a4,verified_current_day
+Wisconsin,Tony Evers,Democratic,2023-01-03,2026-12-07,https://www.nga.org/governors/wisconsin/,51b88ed61d9eec6850942b93338de0eaecc23ac99c3034a1b546117884ad6ec0,verified_current_day
+California,Gavin Newsom,Democratic,2023-01-06,2026-12-07,https://www.nga.org/governors/california/,cc134f319d9c15ae740e637dcbbb93b0e96310ede029fe7e7973d601e75f9e3c,verified_current_day
+Minnesota,Tim Walz,Democratic,2023-01-02,2026-12-07,https://www.nga.org/governors/minnesota/,ccf2dbe4b60e82455c0dc744d5964936e525cca060041cc86a9799036ed8425a,verified_current_day
+Oregon,Tina Kotek,Democratic,2023-01-09,2026-12-07,https://www.nga.org/governors/oregon/,728dc2c5d2eb70e4a2b2fdc198932f0bc6ce3ce07f64419404cc5d1b8f4638ce,verified_current_day
+Kansas,Laura Kelly,Democratic,2023-01-09,2026-12-07,https://www.nga.org/governors/kansas/,5161a1cb62cd03b6de29f6c68fd4ef1d0d5baebeb77018250e00853f6ed8ee6a,verified_current_day
+West Virginia,Patrick Morrisey,Republican,2025-01-13,2026-12-07,https://www.nga.org/governors/west-virginia/,0ec3093becece30f3193481b9f185ddb1e7a64f1f4dc190aa5b38b6a83b3735c,verified_current_day
+Nevada,Joe Lombardo,Republican,2023-01-02,2026-12-07,https://www.nga.org/governors/nevada/,24e888936cf894c8153e328e75637821caebed0596e1dbedd015f0233b1965d1,verified_current_day
+Nebraska,Jim Pillen,Republican,2023-01-05,2026-12-07,https://www.nga.org/governors/nebraska/,a0fe5bbe7f744aa5e135cd2ccff5c216a16ba34e519aeef2c258f39c48abfba6,verified_current_day
+Colorado,Jared Polis,Democratic,2023-01-10,2026-12-07,https://www.nga.org/governors/colorado/,71659f90a12e1609de4e7d52b35b95e6cbc7430292213763d9f214c5ed0ac7ce,verified_current_day
+North Dakota,Kelly Armstrong,Republican,2024-12-15,2026-12-07,https://www.nga.org/governors/north-dakota/,a790340f607bfcdf98864d9fece4fb2d5edd72b896d2ce81d6449e6d4d4a315a,verified_current_day
+South Dakota,Larry Rhoden,Republican,2025-01-25,2026-12-07,https://www.nga.org/governors/south-dakota/,925243ebd0e96d3c8769385cd14e749326925d45e7eafaf3595e61f6af515194,verified_current_day
+Montana,Greg Gianforte,Republican,2025-01-06,2026-12-07,https://www.nga.org/governors/montana/,aae78c6a3c473d47ff985aea2e0c0506952ccab39e34b24a18eabfe8f3109b09,verified_current_day
+Washington,Bob Ferguson,Democrat,2025-01-15,2026-12-07,https://www.nga.org/governors/washington/,cc81cc5ce152dda1adab44fa5e878fe7bea5f16b1c7a973b67e80b4ae948f151,verified_current_day
+Idaho,Brad Little,Republican,2023-01-06,2026-12-07,https://www.nga.org/governors/idaho/,8870c0efa2ff7f99c6f6bcc37b227ef22f0971180017ca69b9692d165add11fa,verified_current_day
+Wyoming,Mark Gordon,Republican,2023-01-02,2026-12-07,https://www.nga.org/governors/wyoming/,36713091dd7c5512d563f63ade2c8c61d4aa2bae351b6b3f9c5ac4da71784474,verified_current_day
+Utah,Spencer Cox,Republican,2025-01-08,2026-12-07,https://www.nga.org/governors/utah/,33d08f44f651cc300a588573d17388969a6c7b74cac18a16bb938df2c02bfa74,verified_current_day
+Oklahoma,Kevin Stitt,Republican,2023-01-09,2026-12-07,https://www.nga.org/governors/oklahoma/,a9888f463f9f567bf75f8686b8e57ef5a3dc2364ab65089f6724e4acca8e001f,verified_current_day
+New Mexico,Michelle Lujan Grisham,Democratic,2023-01-01,2026-12-07,https://www.nga.org/governors/new-mexico/,f86f2fa1599447ff7ef16607d54835f318ad94a175c3014b0a458761bfa9ce4a,verified_current_day
+Arizona,Katie Hobbs,Democratic,2023-01-02,2026-12-07,https://www.nga.org/governors/arizona/,92c28784840c21633db8c17fb74f83ae8248aaa02282354c37bb53643c41092f,verified_current_day
+Alaska,Mike Dunleavy,Republican,2022-12-05,2026-12-07,https://www.nga.org/governors/alaska/,61f57de827e1b14c3ce00e6b3ad45067199e0e7c90ed74ce026dea0472bcb2d7,verified_current_day
+Hawaii,Josh Green,Democratic,2022-12-05,2026-12-07,https://www.nga.org/governors/hawaii/,f2873fc07c90fa0424293f1310eb2c83116623a36fb624eaa5a1511aba196a28,verified_current_day

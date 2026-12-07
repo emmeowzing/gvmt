@@ -1,0 +1,239 @@
+chamber,congress,term_start,term_end,first_label,first_count,second_label,second_count,other,other_detail,vacancies,listed_total,residual,source
+House,1,1789-03-04,1791-03-04,Pro-Administration,37,Anti-Administration,28,0,0,,65,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,2,1791-03-04,1793-03-04,Pro-Administration,39,Anti-Administration,30,0,0,,69,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,3,1793-03-04,1795-03-04,Pro-Administration,51,Anti-Administration,54,0,0,,105,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,4,1795-03-04,1797-03-04,Federalists,47,Democratic Republicans,59,0,0,,106,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,5,1797-03-04,1799-03-04,Federalists,57,Democratic Republicans,49,0,0,,106,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,6,1799-03-04,1801-03-04,Federalists,60,Democratic Republicans,46,0,0,,106,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,7,1801-03-04,1803-03-04,Federalists,38,Democratic Republicans,68,0,0,,106,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,8,1803-03-04,1805-03-04,Federalists,39,Democratic Republicans,103,0,0,,142,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,9,1805-03-04,1807-03-04,Federalists,28,Democratic Republicans,114,0,0,,142,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,10,1807-03-04,1809-03-04,Federalists,26,Democratic Republicans,116,0,0,,142,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,11,1809-03-04,1811-03-04,Federalists,50,Democratic Republicans,92,0,0,,142,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,12,1811-03-04,1813-03-04,Federalists,36,Democratic Republicans,107,0,0,,143,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,13,1813-03-04,1815-03-04,Federalists,68,Democratic Republicans,114,0,0,,182,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,14,1815-03-04,1817-03-04,Federalists,64,Democratic Republicans,119,0,0,,183,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,15,1817-03-04,1819-03-04,Federalists,39,Democratic Republicans,146,0,0,,185,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,16,1819-03-04,1821-03-04,Federalists,26,Democratic Republicans,160,0,0,,186,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,17,1821-03-04,1823-03-04,Federalists,32,Democratic Republicans,155,0,0,,187,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,18,1823-03-04,1825-03-04,Adams-Clay Republicans,72,Jackson Republicans,64,77,"Crawford Republicans (53),Adams-Clay Federalists (15),Jackson Federalists (7),Crawford Federalists (2)",,213,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,19,1825-03-04,1827-03-04,Adams,109,Jacksonians,104,0,0,,213,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,20,1827-03-04,1829-03-04,Adams,100,Jacksonians,113,0,0,,213,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,21,1829-03-04,1831-03-04,Anti-Jacksonians,72,Jacksonians,136,5,Anti-Masonics (5),,213,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,22,1831-03-04,1833-03-04,Anti-Jacksonians,66,Jacksonians,126,21,"Anti-Masonics (17),Nullifiers (4)",,213,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,23,1833-03-04,1835-03-04,Anti-Jacksonians,63,Jacksonians,143,34,"Anti-Masonics (25),Nullifiers (9)",,240,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,24,1835-03-04,1837-03-04,Anti-Jacksonians,75,Jacksonians,143,24,"Anti-Masonics (16),Nullifiers (8)",,242,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,25,1837-03-04,1839-03-04,Democrats,128,Whigs,100,14,"Anti-Masonics (7),Nullifiers (6),Independent (1)",,242,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,26,1839-03-04,1841-03-04,Democrats,125,Whigs,109,8,"Anti-Masonics (6),Conservatives (2)",,242,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,27,1841-03-04,1843-03-04,Democrats,98,Whigs,142,2,"Independent (1),Independent Democrat (1)",,242,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,28,1843-03-04,1845-03-04,Democrats,147,Whigs,72,4,"Law and Order (2),Independent Democrat (1),Independent Whig (1)",,223,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,29,1845-03-04,1847-03-04,Democrats,142,Whigs,79,6,American (6),,228,1,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,30,1847-03-04,1849-03-04,Democrats,110,Whigs,116,4,"Independent Democrats (2),American (1),Independent (1)",,230,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,31,1849-03-04,1851-03-04,Democrats,113,Whigs,108,11,"Free Soilers (9),American (1),Independent (1)",,233,1,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,32,1851-03-04,1853-03-04,Democrats,127,Whigs,85,21,"Unionists (10),Free Soilers (4),Independent Democrats (3),States Rights (3),Independent Whig (1)",,233,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,33,1853-03-04,1855-03-04,Democrats,157,Whigs,71,6,"Free Soilers (4),Independent (1),Independent Democrat (1)",,234,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,34,1855-03-04,1857-03-04,Democrats,83,Oppositions,100,51,Americans (51),,234,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,35,1857-03-04,1859-03-04,Democrats,132,Republicans,90,15,"Americans (14),Independent Democrat (1)",,237,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,36,1859-03-04,1861-03-04,Democrats,83,Republicans,116,39,"Opposition (19),Anti-Lecompton Democrats (8),Independent Democrats (7),Americans (5)",,238,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,37,1861-03-04,1863-03-04,Democrats,44,Republicans,108,31,"Unionists (26),Constitutional Unionists (2),Unions (2),Independent Democrat (1)",,183,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,38,1863-03-04,1865-03-04,Democrats,72,Republicans,85,27,"Unconditional Unionists (16),Unionists (9),Independent Republicans (2)",,184,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,39,1865-03-04,1867-03-04,Democrats,38,Republicans,136,19,"Unconditional Unionists (13),Unionists (5),Independent Republican (1)",,193,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,40,1867-03-04,1869-03-04,Democrats,47,Republicans,173,4,"Conservatives (2),Conservative Republican (1),Independent Republican (1)",,226,2,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,41,1869-03-04,1871-03-04,Democrats,67,Republicans,171,5,Conservatives (5),,243,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,42,1871-03-04,1873-03-04,Democrats,104,Republicans,136,3,"Liberal Republicans (2),Independent Republican (1)",,243,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,43,1873-03-04,1875-03-04,Democrats,88,Republicans,199,5,"Liberal Republicans (4),Independent Democrat (1)",,292,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,44,1875-03-04,1877-03-04,Democrats,182,Republicans,103,8,"Independents (4),Independent Republicans (3),Independent Democrat (1)",,293,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,45,1877-03-04,1879-03-04,Democrats,155,Republicans,136,2,Independent Democrats (2),,293,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,46,1879-03-04,1881-03-04,Democrats,141,Republicans,132,20,"Nationals (13),Independent Democrats (7)",,293,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,47,1881-03-04,1883-03-04,Democrats,128,Republicans,151,14,"Nationals (10),Readjuster Democrats (2),Independent (1),Independent Democrat (1)",,293,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,48,1883-03-04,1885-03-04,Democrats,196,Republicans,117,12,"Readjusters (4),Independent Democrats (3),Independents (2),Nationals (2),Independent Republican (1)",,325,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,49,1885-03-04,1887-03-04,Democrats,182,Republicans,141,2,"Independent Democrat (1),National (1)",,325,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,50,1887-03-04,1889-03-04,Democrats,167,Republicans,152,6,"Independent Republicans (2),Labors (2),Independent (1),National (1)",,325,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,51,1889-03-04,1891-03-04,Democrats,152,Republicans,179,1,Labor (1),,332,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,52,1891-03-04,1893-03-04,Democrats,238,Republicans,86,8,Populists (8),,332,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,53,1893-03-04,1895-03-04,Democrats,218,Republicans,124,14,"Populists (11),Independent Democrats (2),Silver (1)",,356,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,54,1895-03-04,1897-03-04,Democrats,93,Republicans,254,10,"Populists (9),Silver (1)",,357,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,55,1897-03-04,1899-03-04,Democrats,124,Republicans,206,27,"Populists (22),Silver Republicans (3),Independent Republican (1),Silver (1)",,357,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,56,1899-03-04,1901-03-04,Democrats,161,Republicans,187,9,"Populists (5),Silver Republicans (2),Independent Populist (1),Silver (1)",,357,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,57,1901-03-04,1903-03-04,Democrats,151,Republicans,200,6,"Populists (5),Silver Republican (1)",,357,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,58,1903-03-04,1905-03-04,Democrats,176,Republicans,207,3,Independent Republicans (3),,386,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,59,1905-03-04,1907-03-04,Democrats,135,Republicans,251,0,0,,386,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,60,1907-03-04,1909-03-04,Democrats,167,Republicans,223,1,Independent Republican (1),,391,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,61,1909-03-04,1911-03-04,Democrats,172,Republicans,219,0,0,,391,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,62,1911-03-04,1913-03-04,Democrats,230,Republicans,162,2,"Progressive Republican (1),Socialist (1)",,394,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,63,1913-03-04,1915-03-04,Democrats,291,Republicans,134,10,"Progressives (9),Independent (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,64,1915-03-04,1917-03-04,Democrats,230,Republicans,196,9,"Progressive (6),Independent (1),Prohibitionist (1),Socialist (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,65,1917-03-04,1919-03-04,Democrats,214,Republicans,215,6,"Progressives (3),Independent Republican (1),Prohibitionist (1),Socialist (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,66,1919-03-04,1921-03-04,Democrats,192,Republicans,240,2,"Prohibitionist (1),Union-Labor (1)",,435,1,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,67,1921-03-04,1923-03-04,Democrats,132,Republicans,302,1,Socialist (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,68,1923-03-04,1925-03-04,Democrats,207,Republicans,225,3,"Farmer-Labor (2),Socialist (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,69,1925-03-04,1927-03-04,Democrats,183,Republicans,247,5,"Farmer-Labor (3),American-Labor (1),Socialist (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,70,1927-03-04,1929-03-04,Democrats,194,Republicans,238,3,"Farmer-Labor (2),Socialist (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,71,1929-03-04,1931-03-04,Democrats,164,Republicans,270,1,Farmer-Labor (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,72,1931-03-04,1933-03-04,Democrats,216,Republicans,218,1,Farmer-Labor (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,73,1933-03-04,1935-01-03,Democrats,313,Republicans,117,5,Farmer-Labor (5),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,74,1935-01-03,1937-01-03,Democrats,322,Republicans,103,10,"Progressives (7),Farmer-Labor (3)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,75,1937-01-03,1939-01-03,Democrats,334,Republicans,88,13,"Progressives (8),Farmer-Labor (5)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,76,1939-01-03,1941-01-03,Democrats,262,Republicans,169,4,"Progressives (2),Farmer-Labor (1),American Labor (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,77,1941-01-03,1943-01-03,Democrats,267,Republicans,162,6,"Progressives (3),Farmer-Labor (1),American Labor (1),Independent Democrat (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,78,1943-01-03,1945-01-03,Democrats,222,Republicans,209,4,"Progressives (2),Farmer-Labor (1),American Labor (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,79,1945-01-03,1947-01-03,Democrats,244,Republicans,189,2,"Progressives (1),American Labor (1)",,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,80,1947-01-03,1949-01-03,Democrats,188,Republicans,246,1,American Labor (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,81,1949-01-03,1951-01-03,Democrats,263,Republicans,171,1,American Labor (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,82,1951-01-03,1953-01-03,Democrats,235,Republicans,199,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,83,1953-01-03,1955-01-03,Democrats,213,Republicans,221,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,84,1955-01-03,1957-01-03,Democrats,232,Republicans,203,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,85,1957-01-03,1959-01-03,Democrats,232,Republicans,203,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,86,1959-01-03,1961-01-03,Democrats,282,Republicans,153,1,Independent Democrat (1),,436,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,87,1961-01-03,1963-01-03,Democrats,264,Republicans,173,0,0,,437,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,88,1963-01-03,1965-01-03,Democrats,258,Republicans,176,1,Independent Democrat (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,89,1965-01-03,1967-01-03,Democrats,295,Republicans,140,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,90,1967-01-03,1969-01-03,Democrats,248,Republicans,187,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,91,1969-01-03,1971-01-03,Democrats,243,Republicans,192,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,92,1971-01-03,1973-01-03,Democrats,255,Republicans,180,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,93,1973-01-03,1975-01-03,Democrats,243,Republicans,192,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,94,1975-01-03,1977-01-03,Democrats,291,Republicans,144,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,95,1977-01-03,1979-01-03,Democrats,292,Republicans,143,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,96,1979-01-03,1981-01-03,Democrats,278,Republicans,157,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,97,1981-01-03,1983-01-03,Democrats,243,Republicans,192,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,98,1983-01-03,1985-01-03,Democrats,269,Republicans,166,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,99,1985-01-03,1987-01-03,Democrats,253,Republicans,181,0,0,,435,1,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,100,1987-01-03,1989-01-03,Democrats,258,Republicans,177,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,101,1989-01-03,1991-01-03,Democrats,260,Republicans,175,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,102,1991-01-03,1993-01-03,Democrats,267,Republicans,167,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,103,1993-01-03,1995-01-03,Democrats,258,Republicans,176,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,104,1995-01-03,1997-01-03,Democrats,204,Republicans,230,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,105,1997-01-03,1999-01-03,Democrats,207,Republicans,226,2,Independent (2),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,106,1999-01-03,2001-01-03,Democrats,211,Republicans,223,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,107,2001-01-03,2003-01-03,Democrats,212,Republicans,221,2,Independent (2),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,108,2003-01-03,2005-01-03,Democrats,205,Republicans,229,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,109,2005-01-03,2007-01-03,Democrats,202,Republicans,232,1,Independent (1),,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,110,2007-01-03,2009-01-03,Democrats,233,Republicans,202,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,111,2009-01-03,2011-01-03,Democrats,257,Republicans,178,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,112,2011-01-03,2013-01-03,Democrats,193,Republicans,242,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,113,2013-01-03,2015-01-03,Democrats,201,Republicans,234,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,114,2015-01-03,2017-01-03,Democrats,188,Republicans,247,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,115,2017-01-03,2019-01-03,Democrats,194,Republicans,241,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,116,2019-01-03,2021-01-03,Democrats,235,Republicans,199,0,0,,435,1,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,117,2021-01-03,2023-01-03,Democrats,222,Republicans,212,0,0,,435,1,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,118,2023-01-03,2025-01-03,Democrats,213,Republicans,222,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+House,119,2025-01-03,2027-01-03,Democrats,215,Republicans,220,0,0,,435,0,https://history.house.gov/Institution/Party-Divisions/Party-Divisions/
+Senate,1,1789-03-04,1791-03-04,Pro-Administration,15,Anti-Administration,7,0,See source detail and caucus notes,0,26,4,https://www.senate.gov/about/parties-leadership/party-division.shtml#1
+Senate,2,1791-03-04,1793-03-04,Pro-Administration,16,Anti-Administration,9,0,See source detail and caucus notes,1,26,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#2
+Senate,3,1793-03-04,1795-03-04,Pro-Administration,16,Anti-Administration,13,0,See source detail and caucus notes,1,30,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#3
+Senate,4,1795-03-04,1797-03-04,Federalists,20,Democratic Republicans,10,0,See source detail and caucus notes,0,30,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#4
+Senate,5,1797-03-04,1799-03-04,Federalists,22,Democratic Republicans,10,0,See source detail and caucus notes,0,32,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#5
+Senate,6,1799-03-04,1801-03-04,Federalists,22,Democratic Republicans,10,0,See source detail and caucus notes,0,32,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#6
+Senate,7,1801-03-04,1803-03-04,Democratic Republicans,18,Federalists,14,0,See source detail and caucus notes,0,32,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#7
+Senate,8,1803-03-04,1805-03-04,Democratic Republicans,25,Federalists,9,0,See source detail and caucus notes,0,34,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#8
+Senate,9,1805-03-04,1807-03-04,Democratic Republicans,27,Federalists,7,0,See source detail and caucus notes,0,34,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#9
+Senate,10,1807-03-04,1809-03-04,Democratic Republicans,28,Federalists,6,0,See source detail and caucus notes,0,34,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#10
+Senate,11,1809-03-04,1811-03-04,Democratic Republicans,26,Federalists,7,0,See source detail and caucus notes,1,34,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#11
+Senate,12,1811-03-04,1813-03-04,Democratic Republicans,28,Federalists,6,0,See source detail and caucus notes,0,34,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#12
+Senate,13,1813-03-04,1815-03-04,Democratic Republicans,28,Federalists,8,0,See source detail and caucus notes,0,36,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#13
+Senate,14,1815-03-04,1817-03-04,Democratic Republicans,22,Federalists,11,1,See source detail and caucus notes,2,36,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#14
+Senate,15,1817-03-04,1819-03-04,Democratic Republicans,25,Federalists,13,0,See source detail and caucus notes,0,38,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#15
+Senate,16,1819-03-04,1821-03-04,Democratic Republicans,33,Federalists,9,0,See source detail and caucus notes,0,42,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#16
+Senate,17,1821-03-04,1823-03-04,Democratic Republicans,43,Federalists,4,0,See source detail and caucus notes,1,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#17
+Senate,18,1823-03-04,1825-03-04,Jackson & Crawford Republicans,31,Adams-Clay Republicans & Federalists,16,0,See source detail and caucus notes,1,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#18
+Senate,19,1825-03-04,1827-03-04,Jacksonians,27,Adams,20,0,See source detail and caucus notes,1,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#19
+Senate,20,1827-03-04,1829-03-04,Jacksonians,27,Adams,21,0,See source detail and caucus notes,0,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#20
+Senate,21,1829-03-04,1831-03-04,Jacksonians,26,Anti-Jacksonians,22,0,See source detail and caucus notes,0,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#21
+Senate,22,1831-03-04,1833-03-04,Jacksonians,24,Anti-Jacksonians,22,2,See source detail and caucus notes,0,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#22
+Senate,23,1833-03-04,1835-03-04,Anti-Jacksonians,25,Jacksonians,20,2,See source detail and caucus notes,1,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#23
+Senate,24,1835-03-04,1837-03-04,Anti-Jacksonians,23,Jacksonians,22,2,See source detail and caucus notes,1,48,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#24
+Senate,25,1837-03-04,1839-03-04,Democrats,35,Whigs,17,0,See source detail and caucus notes,0,52,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#25
+Senate,26,1839-03-04,1841-03-04,Democrats,29,Whigs,19,0,See source detail and caucus notes,4,52,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#26
+Senate,27,1841-03-04,1843-03-04,Whigs,29,Democrats,22,0,See source detail and caucus notes,1,52,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#27
+Senate,28,1843-03-04,1845-03-04,Whigs,28,Democrats,23,0,See source detail and caucus notes,1,52,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#28
+Senate,29,1845-03-04,1847-03-04,Democrats,26,Whigs,24,0,See source detail and caucus notes,2,52,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#29
+Senate,30,1847-03-04,1849-03-04,Democrats,34,Whigs,21,1,See source detail and caucus notes,0,56,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#30
+Senate,31,1849-03-04,1851-03-04,Democrats,33,Whigs,25,2,See source detail and caucus notes,0,60,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#31
+Senate,32,1851-03-04,1853-03-04,Democrats,34,Whigs,22,2,See source detail and caucus notes,4,62,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#32
+Senate,33,1853-03-04,1855-03-04,Democrats,35,Whigs,21,2,See source detail and caucus notes,4,62,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#33
+Senate,34,1855-03-04,1857-03-04,Democrats,35,Opposition,22,1,See source detail and caucus notes,4,62,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#34
+Senate,35,1857-03-04,1859-03-04,Democrats,36,Republicans,20,5,See source detail and caucus notes,1,62,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#35
+Senate,36,1859-03-04,1861-03-04,Democrats,38,Republicans,25,2,See source detail and caucus notes,1,66,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#36
+Senate,37,1861-03-04,1863-03-04,Republicans,29,Democrats,22,1,See source detail and caucus notes,14,66,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#37
+Senate,38,1863-03-04,1865-03-04,Republicans,31,Democrats,10,7,See source detail and caucus notes,20,68,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#38
+Senate,39,1865-03-04,1867-03-04,Republicans,37,Democrats,9,3,See source detail and caucus notes,23,72,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#39
+Senate,40,1867-03-04,1869-03-04,Republicans,45,Democrats,8,0,See source detail and caucus notes,21,74,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#40
+Senate,41,1869-03-04,1871-03-04,Republicans,56,Democrats,10,0,See source detail and caucus notes,8,74,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#41
+Senate,42,1871-03-04,1873-03-04,Republicans,55,Democrats,14,1,See source detail and caucus notes,4,74,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#42
+Senate,43,1873-03-04,1875-03-04,Republicans,47,Democrats,19,7,See source detail and caucus notes,1,74,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#43
+Senate,44,1875-03-04,1877-03-04,Republicans,44,Democrats,28,1,See source detail and caucus notes,1,74,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#44
+Senate,45,1877-03-04,1879-03-04,Republicans,39,Democrats,33,1,See source detail and caucus notes,1,76,2,https://www.senate.gov/about/parties-leadership/party-division.shtml#45
+Senate,46,1879-03-04,1881-03-04,Democrats,42,Republicans,33,1,See source detail and caucus notes,0,76,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#46
+Senate,47,1881-03-04,1883-03-04,Republicans,37,Democrats,37,2,See source detail and caucus notes,0,76,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#47
+Senate,48,1883-03-04,1885-03-04,Republicans,38,Democrats,36,2,See source detail and caucus notes,0,76,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#48
+Senate,49,1885-03-04,1887-03-04,Republicans,41,Democrats,34,0,See source detail and caucus notes,1,76,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#49
+Senate,50,1887-03-04,1889-03-04,Republicans,39,Democrats,37,0,See source detail and caucus notes,0,76,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#50
+Senate,51,1889-03-04,1891-03-04,Republicans,39,Democrats,37,0,See source detail and caucus notes,0,76,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#51
+Senate,52,1891-03-04,1893-03-04,Republicans,47,Democrats,38,2,See source detail and caucus notes,1,88,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#52
+Senate,53,1893-03-04,1895-03-04,Democrats,44,Republicans,37,4,See source detail and caucus notes,3,88,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#53
+Senate,54,1895-03-04,1897-03-04,Republicans,42,Democrats,39,6,See source detail and caucus notes,1,88,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#54
+Senate,55,1897-03-04,1899-03-04,Republicans,43,Democrats,33,12,See source detail and caucus notes,2,90,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#55
+Senate,56,1899-03-04,1901-03-04,Republicans,50,Democrats,26,10,See source detail and caucus notes,4,90,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#56
+Senate,57,1901-03-04,1903-03-04,Republicans,52,Democrats,31,4,See source detail and caucus notes,3,90,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#57
+Senate,58,1903-03-04,1905-03-04,Republicans,57,Democrats,33,0,See source detail and caucus notes,0,90,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#58
+Senate,59,1905-03-04,1907-03-04,Republicans,56,Democrats,32,0,See source detail and caucus notes,2,90,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#59
+Senate,60,1907-03-04,1909-03-04,Republicans,60,Democrats,31,0,See source detail and caucus notes,1,92,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#60
+Senate,61,1909-03-04,1911-03-04,Republicans,58,Democrats,32,0,See source detail and caucus notes,2,92,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#61
+Senate,62,1911-03-04,1913-03-04,Republicans,50,Democrats,41,0,See source detail and caucus notes,1,92,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#62
+Senate,63,1913-03-04,1915-03-04,Democrats,50,Republicans,43,1,See source detail and caucus notes,2,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#63
+Senate,64,1915-03-04,1917-03-04,Democrats,56,Republicans,40,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#64
+Senate,65,1917-03-04,1919-03-04,Democrats,54,Republicans,42,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#65
+Senate,66,1919-03-04,1921-03-04,Republicans,49,Democrats,47,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#66
+Senate,67,1921-03-04,1923-03-04,Republicans,59,Democrats,37,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#67
+Senate,68,1923-03-04,1925-03-04,Republicans,51,Democrats,43,2,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#68
+Senate,69,1925-03-04,1927-03-04,Republicans,55,Democrats,40,1,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#69
+Senate,70,1927-03-04,1929-03-04,Republicans,46,Democrats,47,1,See source detail and caucus notes,2,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#70
+Senate,71,1929-03-04,1931-03-04,Republicans,54,Democrats,39,1,See source detail and caucus notes,2,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#71
+Senate,72,1931-03-04,1933-03-04,Republicans,48,Democrats,46,1,See source detail and caucus notes,1,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#72
+Senate,73,1933-03-04,1935-01-03,Democrats,59,Republicans,36,1,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#73
+Senate,74,1935-01-03,1937-01-03,Democrats,68,Republicans,25,2,See source detail and caucus notes,1,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#74
+Senate,75,1937-01-03,1939-01-03,Democrats,75,Republicans,16,4,See source detail and caucus notes,1,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#75
+Senate,76,1939-01-03,1941-01-03,Democrats,69,Republicans,23,4,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#76
+Senate,77,1941-01-03,1943-01-03,Democrats,66,Republicans,28,2,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#77
+Senate,78,1943-01-03,1945-01-03,Democrats,57,Republicans,38,1,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#78
+Senate,79,1945-01-03,1947-01-03,Democrats,57,Republicans,38,1,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#79
+Senate,80,1947-01-03,1949-01-03,Republicans,51,Democrats,44,0,See source detail and caucus notes,1,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#80
+Senate,81,1949-01-03,1951-01-03,Democrats,54,Republicans,42,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#81
+Senate,82,1951-01-03,1953-01-03,Democrats,49,Republicans,47,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#82
+Senate,83,1953-01-03,1955-01-03,Republicans,48,Democrats,47,1,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#83
+Senate,84,1955-01-03,1957-01-03,Democrats,47,Republicans,47,2,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#84
+Senate,85,1957-01-03,1959-01-03,Democrats,49,Republicans,47,0,See source detail and caucus notes,0,96,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#85
+Senate,86,1959-01-03,1961-01-03,Democrats,64,Republicans,34,0,See source detail and caucus notes,0,98,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#86
+Senate,87,1961-01-03,1963-01-03,Democrats,65,Republicans,35,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#87
+Senate,88,1963-01-03,1965-01-03,Democrats,67,Republicans,33,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#88
+Senate,89,1965-01-03,1967-01-03,Democrats,68,Republicans,32,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#89
+Senate,90,1967-01-03,1969-01-03,Democrats,64,Republicans,36,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#90
+Senate,91,1969-01-03,1971-01-03,Democrats,57,Republicans,43,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#91
+Senate,92,1971-01-03,1973-01-03,Democrats,54,Republicans,44,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#92
+Senate,93,1973-01-03,1975-01-03,Democrats,56,Republicans,42,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#93
+Senate,94,1975-01-03,1977-01-03,Democrats,60,Republicans,37,2,See source detail and caucus notes,1,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#94
+Senate,95,1977-01-03,1979-01-03,Democrats,61,Republicans,38,1,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#95
+Senate,96,1979-01-03,1981-01-03,Democrats,58,Republicans,41,1,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#96
+Senate,97,1981-01-03,1983-01-03,Republicans,53,Democrats,46,1,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#97
+Senate,98,1983-01-03,1985-01-03,Republicans,54,Democrats,46,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#98
+Senate,99,1985-01-03,1987-01-03,Republicans,53,Democrats,47,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#99
+Senate,100,1987-01-03,1989-01-03,Democrats,55,Republicans,45,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#100
+Senate,101,1989-01-03,1991-01-03,Democrats,55,Republicans,45,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#101
+Senate,102,1991-01-03,1993-01-03,Democrats,56,Republicans,44,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#102
+Senate,103,1993-01-03,1995-01-03,Democrats,57,Republicans,43,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#103
+Senate,104,1995-01-03,1997-01-03,Republicans,53,Democrats,47,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#104
+Senate,105,1997-01-03,1999-01-03,Republicans,55,Democrats,45,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#105
+Senate,106,1999-01-03,2001-01-03,Republicans,55,Democrats,45,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#106
+Senate,107,2001-01-03,2003-01-03,Republicans,50,Democrats,50,0,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#107
+Senate,108,2003-01-03,2005-01-03,Republicans,51,Democrats,48,1,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#108
+Senate,109,2005-01-03,2007-01-03,Republicans,55,Democrats,44,1,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#109
+Senate,110,2007-01-03,2009-01-03,Democrats,49,Republicans,49,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#110
+Senate,111,2009-01-03,2011-01-03,Democrats,56,Republicans,41,2,See source detail and caucus notes,1,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#111
+Senate,112,2011-01-03,2013-01-03,Democrats,51,Republicans,47,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#112
+Senate,113,2013-01-03,2015-01-03,Democrats,53,Republicans,45,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#113
+Senate,114,2015-01-03,2017-01-03,Republicans,54,Democrats,44,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#114
+Senate,115,2017-01-03,2019-01-03,Republicans,52,Democrats,46,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#115
+Senate,116,2019-01-03,2021-01-03,Republicans,53,Democrats,45,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#116
+Senate,117,2021-01-03,2023-01-03,Democrats,48,Republicans,50,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#117
+Senate,118,2023-01-03,2025-01-03,Democrats,48,Republicans,49,3,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#118
+Senate,119,2025-01-03,2027-01-03,Republicans,53,Democrats,45,2,See source detail and caucus notes,0,100,0,https://www.senate.gov/about/parties-leadership/party-division.shtml#119
