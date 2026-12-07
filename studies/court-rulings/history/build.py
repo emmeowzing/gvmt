@@ -119,7 +119,7 @@ def render(data, path):
     np.testing.assert_equal(np.isnan(count), np.all(np.isnan(values), axis=0))
     shares = 100 * values / count
     asof = CUTOFF.year + (CUTOFF-date(CUTOFF.year, 1, 1)).days / 365.0
-    colors = dict(bg="#fbfaf7", ink="#203640", axis="#708589", pre="#e5eae8",
+    colors = dict(bg="#FFFFFF", ink="#203640", axis="#708589", pre="#e5eae8",
                   modern="#216e7a", legacy="#756487", partial="#edc885")
     plt.rcParams.update({"font.family":"DejaVu Sans","text.color":colors["ink"],
                       "axes.labelcolor":colors["ink"],"axes.edgecolor":colors["axis"],
