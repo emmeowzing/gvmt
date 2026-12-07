@@ -5,11 +5,20 @@ export const RING_METRICS=Object.freeze([
   Object.freeze({id:"pe", scaleKey:"pe_ratio", title:"Dated P/E", band:"Outer", unit:1, min:.40, max:.53, examples:Object.freeze([5,15,30])}),
 ]);
 
-export function ringRadius(value, maximum, metric){
+export const RADIUS_SCALES=Object.freeze([
+  Object.freeze({id:"sqrt",label:"Square root"}),
+  Object.freeze({id:"linear",label:"Linear"}),
+  Object.freeze({id:"log",label:"Logarithmic"}),
+]);
+
+export function ringRadius(value, maximum, metric, scale="sqrt"){
   if(value===null||value===undefined||typeof value==="boolean"||(typeof value==="string"&&!value.trim()))return null;
   const n=Number(value), cap=Number(maximum);
   if(!Number.isFinite(n)||!Number.isFinite(cap)||cap<=0||(metric.id==="pe"&&n<=0))return null;
-  const proportion=Math.log1p(Math.min(Math.abs(n),cap)/metric.unit)/Math.log1p(cap/metric.unit);
+  const magnitude=Math.min(Math.abs(n),cap);
+  const fraction=magnitude/cap;
+  const proportion=scale==="linear"?fraction:scale==="log"
+    ?Math.log1p(magnitude/metric.unit)/Math.log1p(cap/metric.unit):Math.sqrt(fraction);
   return metric.min+(metric.max-metric.min)*proportion;
 }
 

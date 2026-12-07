@@ -9,7 +9,7 @@ The same figure supports monthly and annual playback from January 1776 to the ar
 Source coverage dates are exported from the index and price receipts, not inferred from the current wall clock. To extend the latest available date, update the underlying study receipts, rebuild its GraphML and population, and publish a fresh audited checkout. No automatic filing or price downloads take place in the browser. External links load only on selection; there is no analytics or server-side data collection.
 
 
-The Studies tab builds charts from local normalized data in lazily loaded Plotly. Move through recorded months, years, or Congress terms; change measurement or chamber; hover plotted values; and consult the cited source. Playback starts only on request and never interpolates unknown history. The older GIFs and stills are optional source links, not rendered media. Views without compatible normalized data are marked source-only rather than substituted with an image.
+The Studies tab builds charts from local normalized data in lazily loaded Plotly. Move through recorded months, years, or Congress terms; change measurement or chamber; hover plotted values; and consult the cited source. Playback starts only on request and never interpolates unknown history. Animated plots offer 0.5×, 1×, 1.5×, and 2× for advancing frames. The final frame holds for five seconds at any rate; plots without multiple observations do not show playback controls. The older GIFs and stills are optional source links, not rendered media. Views without compatible normalized data are marked source-only rather than substituted with an image.
 
 Sources for the extra native exports: the reviewed Voteview Congress PC coordinates are frozen in `web/scripts/evidence/congress-pca.json.gz`. The exporter checks the published analysis receipt digest; `prepare_native_evidence.py` rebuilds its public coordinates from the exact clustering CSVs and validates all chamber counts and input hashes. The 50 state committee rankings use the study’s exact Open States commit and are checked against every archived state’s committee and edge counts. To refresh either bundle, run `python3 web/scripts/prepare_native_evidence.py --help`; PyYAML is only required for that explicit source refresh, not for routine site builds.
 
@@ -44,3 +44,34 @@ See [GitHub’s custom-domain instructions](https://docs.github.com/en/pages/con
 `public/robots.txt` asks every cooperating crawler not to fetch anything and declares no search, AI inference input or AI training reuse. HTML also presents a no-index/nofollow/no-snippet meta directive; those directives can only be read by crawlers that fetch the page. `public/_headers` carries equivalent X-Robots-Tag and security headers for hosts supporting that file; **GitHub Pages does not honor custom _headers**. None of these are access controls, and URLs may still appear in an index without a fetched page. Files, assets and the public source repository remain publicly reachable, and browser agents can act through ordinary browser traffic without reliably identifying themselves.
 
 If a hard access boundary is needed, serve the entire site and its data behind authenticated access on a nonpublic origin, with no bypass through a public GitHub Pages deployment. For a public site, [Cloudflare’s AI Search/Agent/Training policies](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/) can enforce blocks on traffic they recognize, but neither classifications nor user agent strings provide blanket prevention. Changing hosting, origin visibility, zone configuration, or access is a separate operation.
+
+### Enterprise concentration
+
+The web build precomputes a rotated two-dimensional Gaussian for each metric and date where its evidence or the graph changes. The browser looks up the latest eligible fit and draws a faint backdrop beneath the unchanged graph. Filters do not move this reference; use the date controls to update it. Manual rotation changes the illustration only, and reset restores the fitted angle.
+
+Weights are positive observed USD revenue, positive profit (losses are excluded), or directly sourced market capitalization from that month and known by the selected date. The archive currently has no usable market-cap observations; that option shows missing evidence, never a proxy. At least three non-collinear observations are needed. The count excludes missing or ineligible records. Since the graph already puts the largest revenue-ranked firms near the center, this describes the layout and its recorded financial data, not independent evidence of economic or geographic concentration.
+
+
+### Antitrust outcomes
+
+A burgundy diamond marks a company on or after a reviewed court outcome.
+Select the company to see the case, date, outcome type, and primary source.
+Court-approved settlements and district-court judgments are labeled as such;
+they are not interchangeable with admissions or appellate decisions. The
+curated ledger excludes allegations and does not transfer outcomes to parent,
+successor, or acquired companies. Unmarked nodes are not a finding of no
+antitrust history.
+
+### Direct view links
+
+The public atlas uses stable plot paths such as
+`/studies/state-history/?frame=2026-12-07&option=U.S.%20House`.
+A comparison group lives at a `/studies/group-…/` path, and its plot
+controls are scoped to each figure ID. The enterprise network and issuer
+index have separate paths. The Share control uses the current route and
+restores data selections, not a transient mouse position or running playback.
+Old `#tab=…` links continue to open the same view and migrate to the new URL.
+
+The build materializes each path as a static page using the study manifest.
+This lets GitHub Pages serve a fresh or refreshed deep link directly, without
+a catch-all redirect. The custom-domain deployment serves assets at the root.

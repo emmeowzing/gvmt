@@ -6,7 +6,7 @@ const population=JSON.parse(readFileSync(new URL("../public/data/enterprise-popu
 const latestSec=populationAt(population,archive.cutoff,"sec").toLocaleString("en-US");
 test("latest, early archive, dated selections, and sources use the deployed entry point",async({page,request})=>{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/#tab=enterprises");
   await expect(page.getByRole("heading",{level:1,name:"Enterprise lineages"})).toBeVisible();
   await expect(page.getByLabel("Timeline position")).toHaveAttribute("min","0");
   await expect(page.locator("#date")).toHaveAttribute("min","1776-01-01");
@@ -39,7 +39,8 @@ test("latest, early archive, dated selections, and sources use the deployed entr
   await page.goBack();
   await expect(page.getByRole("searchbox",{name:"Search enterprises"})).toHaveValue("Carnegie");
   await page.getByRole("link",{name:"Studies",exact:true}).click();
-  await expect(page.getByRole("link",{name:"Monthly animation"})).toBeVisible();
+  await expect(page.getByRole("combobox",{name:"Study figure"})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Monthly animation"})).toHaveCount(0);
   const robot=await request.get("/robots.txt");
   expect(robot.ok()).toBeTruthy();
   expect(await robot.text()).toContain("Disallow: /");
@@ -73,6 +74,8 @@ test("studies draw from native records, never image or video assets",async({page
   await expect(page.getByRole("heading",{name:"Explore the figures"})).toBeVisible();
   const gallery=page.getByRole("region",{name:"Explore the figures"});
   const selector=gallery.getByRole("combobox",{name:"Study figure"});
+  await expect(selector).toHaveValue("congresses");
+  await selector.selectOption("enterprises-annual");
   await expect(gallery.getByTestId("network-plot").locator(".main-svg").first()).toBeAttached();
   await selector.selectOption("enterprises-monthly");
   const slider=gallery.getByRole("slider",{name:"Select recorded observation"});
@@ -109,4 +112,31 @@ test("studies draw from native records, never image or video assets",async({page
   await expect(gallery.getByText(/No compatible normalized plot data/)).toBeVisible();
   await expect(gallery.locator("img,video,canvas")).toHaveCount(0);
   expect(seen.some(u=>/\.(png|gif|mp4|webm|svg)(\?|$)/.test(u))).toBe(false);
+});
+
+test("the unqualified homepage leads with civic records; enterprises and legacy links remain reachable",async({page})=>{
+  const requested=[];
+  page.on("request",request=>requested.push(new URL(request.url()).pathname));
+  await page.goto("/");
+  await expect(page.getByRole("heading",{level:1,name:"U.S. Government Atlas"})).toBeVisible();
+  await expect(page.getByRole("navigation").getByRole("link",{name:"Overview"})).toHaveAttribute("aria-current","page");
+  await expect(page.getByRole("heading",{name:/Congress \d+: recorded roll calls/})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Explore civic records"})).toBeVisible();
+  await expect(page.getByRole("link",{name:"State representation"})).toHaveAttribute("href","/studies/state-history/");
+  await expect(page.getByTestId("network-plot")).toHaveCount(0);
+  expect(requested).not.toContain("/data/archive.json");
+  expect(requested).not.toContain("/data/enterprise-population.json");
+  const widths=await page.evaluate(()=>[document.documentElement.scrollWidth,window.innerWidth]);
+  expect(widths[0]).toBeLessThanOrEqual(widths[1]);
+  await page.getByRole("navigation").getByRole("link",{name:"Enterprises"}).click();
+  await expect(page.getByRole("heading",{level:1,name:"Enterprise lineages"})).toBeVisible();
+  expect(page.url()).toContain("/enterprises/network/");
+  await page.goBack();
+  await expect(page.getByRole("heading",{level:1,name:"U.S. Government Atlas"})).toBeVisible();
+  await page.getByRole("link",{name:"State representation"}).click();
+  await expect(page.getByRole("heading",{level:1,name:"Studies and figures"})).toBeVisible();
+  expect(page.url()).toContain("/studies/state-history/");
+  await expect(page.getByRole("combobox",{name:"Study figure"})).toHaveValue("state-history");
+  await page.getByRole("banner").getByRole("link",{name:"Government"}).click();
+  await expect(page.getByRole("heading",{level:1,name:"U.S. Government Atlas"})).toBeVisible();
 });

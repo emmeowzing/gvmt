@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/export_concentration.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "prebuild": "node scripts/export_concentration.mjs",
+    "build": "vite build && node scripts/materialize_routes.mjs",
     "preview": "vite preview",
     "test": "node --test",
     "test:browser": "playwright test"

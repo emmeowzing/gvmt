@@ -1,8 +1,14 @@
+import {ANTITRUST_LABELS,antitrustAt} from "./antitrust.mjs";
 import {LineageDirectory} from "./LineageDirectory.jsx";
 import RingGuide from "./RingGuide.jsx";
+import PlotIcon from "./PlotIcon.jsx";
+import PlaybackSpeed from "./PlaybackSpeed.jsx";
+import {playbackDelay} from "./playback-speed.mjs";
 import React,{useEffect,useMemo,useRef,useState,lazy,Suspense} from "react";
-import {clampDay,financial,formatDay,hashFromState,iso,moveDate,numLabel,observed,populationAt,stateFromHash,usableLink,utc,valuation} from "./model.mjs";
-import {sources,studies,studyLinks} from "./studies.mjs";
+import {clampDay,financial,formatDay,iso,moveDate,numLabel,observed,populationAt,usableLink,utc,valuation} from "./model.mjs";
+import {sources} from "./studies.mjs";
+import {DEFAULT_FIGURE,playbackRate,routeState,viewPath} from "./routes.mjs";
+import "./overview.css";
 
 const Network=lazy(()=>import("./Network.jsx"));
 const Gallery=lazy(()=>import("./Gallery.jsx"));
@@ -47,15 +53,20 @@ function Populations({population,day,coverage}){
     })}
   </section>;
 }
-function Details({entity,archive,day,setEntity}){
-  const [tab,setTab]=useState("timeline");
+function Details({entity,archive,day,setEntity,tab,setTab}){
   const byId=useMemo(()=>new Map(archive.nodes.map(n=>[n.id,n])),[archive]);
   if(!entity)return <section className="details placeholder"><p className="eyebrow">Evidence</p><h2>Select an enterprise</h2><p>Select a node or a directory entry to read its sources, timeline, and documented connections.</p></section>;
-  const annual=financial(entity,day),pe=valuation(entity,day);
+  const annual=financial(entity,day),pe=valuation(entity,day),antitrust=antitrustAt(entity,day);
   const relations=archive.edges.filter(e=>e.date<=day&&(e.source===entity.id||e.target===entity.id)).slice().reverse();
   const history=entity.history.filter(h=>h.date<=day).slice().reverse();
   return <section className="details" aria-label="Enterprise evidence">
     <p className="eyebrow">Enterprise evidence</p><h2>{entity.name}</h2>{entity.state_basis&&<p className="hint">{entity.state_basis}</p>}
+    {!!antitrust.length&&<section className="antitrust-evidence" aria-label="Documented antitrust outcomes">
+      <h3>Documented antitrust outcomes</h3><ul>{antitrust.map(event=><li key={event.case_id}>
+        <strong>{ANTITRUST_LABELS[event.outcome]}</strong> · <time dateTime={event.date}>{formatDay(event.date)}</time>
+        <p>{event.notes}</p><Link url={event.source_url}>{event.case}</Link>
+      </li>)}</ul>
+    </section>}
     <div className="detail-tabs" aria-label="Evidence views">
       {[["timeline","Timeline"],["connections","Connections"],["financials","Financials"]].map(([id,label])=>
         <button className={tab===id?"current":""} aria-pressed={tab===id} onClick={()=>setTab(id)} key={id}>{label}</button>)}
@@ -80,75 +91,193 @@ function Details({entity,archive,day,setEntity}){
     {entity.source_url&&<p className="entity-source"><Link url={entity.source_url}>Record identifying this enterprise</Link></p>}
   </section>;
 }
-function Library({archive}){
-  const enterpriseLinks=[
-    ["Interactive source files",archive.source],
-    ["Monthly animation",repo+"/blob/"+archive.revision+"/studies/enterprises/enterprises-monthly.gif"],
-    ["Yearly and event animation",repo+"/blob/"+archive.revision+"/studies/enterprises/enterprises.gif"],
-  ];
-  return <section className="library" id="main-content"><p className="eyebrow">Research library</p><h1>Studies and figures</h1>
-    <p>Read the associated methods and provenance, or open the original plots. The review links distinguish draft revisions from published material.</p>
-    <Suspense fallback={<p className="hint" role="status">Loading study plots…</p>}><Gallery/></Suspense>
-    <div className="study-grid"><article className="study"><h2>Enterprises</h2><p>Historic lineages, formation and closure, corporate reports, and sourced market observations.</p><div className="links">{enterpriseLinks.map(([name,url])=><Link url={url} key={name}>{name}</Link>)}</div></article>
-    {studies.map(x=><article className="study" key={x.title}><h2>{x.title}</h2><p>{x.description}</p><div className="links">{studyLinks[x.title]?.map(link=><Link key={link.label} url={link.url}>{link.label}</Link>)}<Link url={x.review}>Research review</Link></div></article>)}</div>
-    <p><Link url={repo+"/tree/master/studies"}>Browse the complete study directory</Link></p></section>;
+const assetBase=import.meta.env.BASE_URL;
+async function loadAtlasJSON(path){
+  const response=await fetch(assetBase+path);
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  return response.json();
+}
+
+function CongressSnapshot(){
+  const [snapshot,setSnapshot]=useState();
+  useEffect(()=>{
+    let active=true;
+    loadAtlasJSON("gallery/data/congresses.json").then(index=>{
+      const number=index.frames?.at(-1);
+      if(!/^[1-9]\d{0,2}$/.test(number))throw new Error("Missing Congress index");
+      return loadAtlasJSON("gallery/data/congress-"+number+".json");
+    }).then(report=>{
+      const votes=["House","Senate"].map(chamber=>[chamber,report.chambers?.[chamber]?.meta?.rollcalls]);
+      if(!votes.every(([,n])=>Number.isSafeInteger(n)&&n>=0))throw new Error("Missing chamber totals");
+      if(active)setSnapshot({number:report.key,votes});
+    }).catch(()=>active&&setSnapshot(null));
+    return()=>{active=false;};
+  },[]);
+  return <section className="civic-snapshot" aria-labelledby="snapshot-heading">
+    <p className="eyebrow">Latest Congress in the vote study</p>
+    <h2 id="snapshot-heading">{snapshot?"Congress "+snapshot.number+": recorded roll calls":"Congressional roll calls"}</h2>
+    {snapshot?<dl className="snapshot-counts">{snapshot.votes.map(([chamber,count])=>
+      <div key={chamber}><dt>{chamber}</dt><dd>{normal.format(count)}</dd></div>)}</dl>:
+      <p className="hint" role="status">{snapshot===null?"Counts are unavailable here. The Congress study remains linked below.":"Loading the latest documented counts…"}</p>}
+    <p className="hint">Counts are limited to roll calls in the study archive and may be partial.</p>
+  </section>;
+}
+
+function Overview({navigate}){
+  return <section className="library civic-overview">
+    <div className="hero">
+      <p className="eyebrow">Lavenvale research · United States</p>
+      <h1>U.S. Government Atlas</h1>
+      <p>Explore how the United States has been governed and represented since 1776, through congressional votes, state legislatures, and Supreme Court decisions.</p>
+    </div>
+    <CongressSnapshot/>
+    <section aria-labelledby="civic-studies">
+      <h2 id="civic-studies">Explore civic records</h2>
+      <div className="overview-next">
+        {[
+          ["congresses","U.S. Congress","Explore roll-call voting patterns, party clusters, and major events term by term."],
+          ["state-history","State representation","Compare legislatures across the states and see where historical records are incomplete."],
+          ["court-history","Supreme Court judgments","Trace documented judgments by Supreme Court term."],
+        ].map(([figure,title,description])=><article className="study" key={figure}>
+          <h3><a {...navigate("studies",figure)}>{title}</a></h3><p>{description}</p>
+        </article>)}
+      </div>
+    </section>
+    <div className="overview-resources" aria-label="More research">
+      <a {...navigate("studies")}>Full study library</a>
+      <a {...navigate("sources")}>Sources and boundaries</a>
+      <a {...navigate("enterprises")}>Enterprise lineages</a>
+    </div>
+  </section>;
+}
+function Library({state,set,share,shareStatus}){
+  return <section className="library studies-library">
+    <div className="study-copy">
+      <p className="eyebrow">Research library</p><h1>Studies and figures</h1>
+      <p>Explore documented observations and their original sources.</p>
+      <PlotIcon name="share" label="Share" onClick={share}/>
+      {shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}
+    </div>
+    <Suspense fallback={<p className="study-copy hint" role="status">Loading study plots…</p>}>
+      <Gallery state={state} setRoute={set}/>
+    </Suspense>
+  </section>;
 }
 function Provenance({archive}){
-  return <section className="library" id="main-content"><p className="eyebrow">Evidence register</p><h1>Sources and boundaries</h1>
+  return <section className="library"><p className="eyebrow">Evidence register</p><h1>Sources and boundaries</h1>
     <p>The timeline begins in 1776 whether or not a source exists for that year. Cutoff: <strong>{formatDay(archive.cutoff)}</strong>. A missing observation is not zero. A price record is not an issuer identity, and a relationship requires dated documentary evidence.</p>
     <ul className="source-list">{sources.map(s=><li key={s.id}><h2>{s.name}</h2><time>{archive.coverage[s.id].from} to {archive.coverage[s.id].through}</time><p>{s.about}</p><Link url={s.url}>Source archive</Link></li>)}</ul>
     <p><Link url={archive.source+"/price-history"}>Price provenance and reuse notes</Link><span className="separator"> · </span><Link url={archive.source+"/population"}>Population inputs and reconstruction</Link></p>
     <p className="hint">This website requests no automated access, indexing or AI reuse. Those signals do not block someone who can reach a public URL.</p>
   </section>;
 }
-export default function App({archive,population}){
-  const [state,setState]=useState(()=>stateFromHash(location.hash,archive));
-  const [playing,setPlaying]=useState(false),[showNames,setShowNames]=useState(true),[copied,setCopied]=useState(false);
+export default function App(){
+  const [dataset,setDataset]=useState(null);
+  const [ringPixelsPerUnit,setRingPixelsPerUnit]=useState(null);
+  const {archive,population,error}=dataset??{};
+  const [state,setState]=useState(()=>routeState(location));
+  const ringScale=["linear","log","sqrt"].includes(state.rings)?state.rings:"sqrt";
+  const followPlayback=state.fit!=="off",speed=playbackRate(state.speed),showNames=state.names!=="off";
+  const [playing,setPlaying]=useState(false),[shareStatus,setShareStatus]=useState("");
   const stateRef=useRef(state);stateRef.current=state;
   const set=(patch,replace=false)=>{
-    const next={...stateRef.current,...patch};
-    const hash=hashFromState(next);
-    if(location.hash!==hash)history[replace?"replaceState":"pushState"]({}, "",hash);
+    const next={...stateRef.current,...(typeof patch==="function"?patch(stateRef.current):patch)};
+    const path=viewPath(next);
+    if(location.pathname+location.search+location.hash!==path)history[replace?"replaceState":"pushState"]({}, "",path);
     stateRef.current=next;setState(next);
   };
   useEffect(()=>{
-    const restore=()=>{setPlaying(false);setState(stateFromHash(location.hash,archive));};
+    const restore=()=>{setPlaying(false);setShareStatus("");setState(routeState(location,archive));};
     window.addEventListener("hashchange",restore);window.addEventListener("popstate",restore);
     return()=>{window.removeEventListener("hashchange",restore);window.removeEventListener("popstate",restore);};
   },[archive]);
   useEffect(()=>{
-    if(!playing)return;
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if(canonical)canonical.href=new URL(viewPath(state).split("?")[0],"https://government.lavenvale.com").href;
+  },[state.tab,state.figure,state.workspace]);
+  const needsArchive=state.tab==="enterprises"||state.tab==="sources";
+  useEffect(()=>{
+    if(!needsArchive||dataset)return;
+    let active=true;
+    Promise.all([loadAtlasJSON("data/archive.json"),loadAtlasJSON("data/enterprise-population.json"),
+      loadAtlasJSON("data/concentration.json").catch(()=>null)]).then(([archive,population,concentration])=>{
+      if(concentration?.revision===archive.revision&&concentration.schema===1)archive.concentration=concentration.metrics;
+      if(archive.schema!==1||!Array.isArray(archive.nodes)||!Array.isArray(archive.edges)||!population.first_observations_per_day){
+        throw new Error("Unexpected data schema");
+      }
+      if(active){
+        setState(routeState(location,archive));
+        setDataset({archive,population});
+      }
+    }).catch(()=>active&&setDataset({error:true}));
+    return()=>{active=false;};
+  },[needsArchive,dataset]);
+  useEffect(()=>{
+    if(new URLSearchParams(location.hash.slice(1)).has("tab"))
+      history.replaceState(history.state,"",viewPath(routeState(location,archive)));
+  },[archive,state.tab]);
+  const frameDelay=playbackDelay({last:state.day===archive?.cutoff,cadence:state.cadence,speed});
+  useEffect(()=>{
+    if(!playing||!archive)return;
     const timer=setTimeout(()=>{
       if(stateRef.current.day===archive.cutoff){setPlaying(false);return;}
       set({day:moveDate(stateRef.current.day,stateRef.current.cadence,archive)},true);
-    },state.day===archive.cutoff?5000:state.cadence==="year"?500:250);
+    },frameDelay);
     return()=>clearTimeout(timer);
-  },[archive,playing,state.day,state.cadence]);
-  const view=useMemo(()=>observed(archive,state.day,state),[archive,state.day,state.query,state.scope,state.selected]);
-  const candidate=archive.nodes.find(n=>n.id===state.selected);
+  },[archive,playing,state.day,frameDelay]);
+  const view=useMemo(()=>archive&&state.tab==="enterprises"?observed(archive,state.day,state):null,[archive,state.tab,state.day,state.query,state.scope,state.selected]);
+  const candidate=archive&&state.tab==="enterprises"&&archive.nodes.find(n=>n.id===state.selected);
   const entity=candidate&&(candidate.history.some(e=>e.date<=state.day)
     ||archive.edges.some(e=>e.date<=state.day&&(e.source===candidate.id||e.target===candidate.id))
     ||financial(candidate,state.day)||valuation(candidate,state.day))?candidate:null;
   const jump=(day)=>{setPlaying(false);set({day:clampDay(day,archive)});};
   const select=(id)=>set({selected:id});
-  const share=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+hashFromState(state));setCopied(true);}catch{setCopied(false);}};
+  const share=async()=>{
+    const url=new URL(viewPath(state),location.origin).href;
+    setShareStatus("");
+    if(typeof navigator.share==="function"){
+      try{await navigator.share({title:state.tab==="studies"?"Lavenvale Government: Studies":"Lavenvale Government",url});return;}
+      catch(error){if(error.name==="AbortError")return;}
+    }
+    try{await navigator.clipboard.writeText(url);setShareStatus("Link copied");}
+    catch{setShareStatus("Could not copy the view link. You can copy it from the address bar.");}
+  };
+  const navigate=(tab,figure=null)=>({
+    href:viewPath({tab,figure:figure??DEFAULT_FIGURE,day:tab===state.tab?state.day:null,cadence:state.cadence}),
+    onClick:event=>{
+      if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();setPlaying(false);setShareStatus("");set({tab,figure:figure??DEFAULT_FIGURE,workspace:"network"});
+    },
+  });
   return <>
-    <a className="skip" href="#main-content">Skip to content</a>
-    <header><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p><a className="wordmark" href={hashFromState({...state,tab:"enterprises"})} onClick={e=>{e.preventDefault();set({tab:"enterprises"});}}>Government</a></div></div>
-      <nav aria-label="Main views">{[["enterprises","Enterprises"],["studies","Studies"],["sources","Sources"]].map(([id,label])=>
-        <a key={id} href={hashFromState({...state,tab:id})} aria-current={state.tab===id?"page":undefined}
-          onClick={e=>{e.preventDefault();setPlaying(false);set({tab:id});}}>{label}</a>)}</nav>
+    <a className="skip" href="#main-content" onClick={event=>{
+      event.preventDefault();document.getElementById("main-content").focus();
+    }}>Skip to content</a>
+    <header><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p><a className="wordmark" {...navigate("overview")}>Government</a></div></div>
+      <nav aria-label="Main views" className="view-links">{[["overview","Overview"],["studies","Studies"],["enterprises","Enterprises"],["sources","Sources"]].map(([id,label])=>
+        <a key={id} {...navigate(id)} aria-current={state.tab===id?"page":undefined}>{label}</a>)}</nav>
     </header>
-    <main>
-    {state.tab==="enterprises"&&<div id="main-content" className="main-layout">
+    <main id="main-content" tabIndex={-1}>
+    {(state.tab==="overview"||state.tab==="sources")&&<div className="static-share">
+      <PlotIcon name="share" label="Share" onClick={share}/>
+      {shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}
+    </div>}
+    {state.tab==="overview"&&<Overview navigate={navigate}/>}
+    {needsArchive&&!archive&&(error?
+      <section className="library" role="alert"><h1>The archive could not load</h1><p>Reload to try again, or browse the source studies.</p><Link url={repo+"/tree/master/studies"}>Browse source studies</Link></section>:
+      <p className="loading" role="status">Loading the archive…</p>)}
+    {archive&&state.tab==="enterprises"&&<div className="main-layout">
       <section className="hero"><p className="eyebrow">Civic atlas · United States</p><h1>Enterprise lineages</h1><p>Follow documented companies, mergers and reorganizations alongside the much broader dated market and filing records.</p></section>
       <section className="timeline" aria-label="Historical timeline">
         <div className="timeline-head"><div><p className="eyebrow">Research timeline</p><label htmlFor="date"><time dateTime={state.day}>{formatDay(state.day)}</time></label></div>
           <div className="controls">
             <div className="cadence" aria-label="Playback cadence">{[["month","Monthly"],["year","Yearly"]].map(([id,l])=><button key={id} className={state.cadence===id?"current":""} aria-pressed={state.cadence===id} onClick={()=>set({cadence:id})}>{l}</button>)}</div>
-            <button className="action" onClick={()=>{if(!playing&&state.day===archive.cutoff)set({day:archive.start});setPlaying(!playing);}}>{playing?"Pause":"Play"}</button>
-            <button className="quiet" onClick={()=>jump(archive.cutoff)}>Latest</button>
-            <button className="quiet" onClick={share}>{copied?"Copied":"Copy view link"}</button>
+            <PlotIcon className="action" name={playing?"pause":"play"} label={playing?"Pause":"Play"} onClick={()=>{if(!playing&&state.day===archive.cutoff)set({day:archive.start});setPlaying(!playing);}}/>
+            <PlaybackSpeed speed={speed} onSpeed={n=>set({speed:String(n)})}/>
+            <label><input type="checkbox" checked={followPlayback} onChange={e=>set({fit:e.target.checked?"":"off"})}/> Auto-fit during playback</label>
+            <PlotIcon name="latest" label="Latest" onClick={()=>jump(archive.cutoff)}/>
+            <PlotIcon name="share" label="Share" onClick={share}/>
+            {shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}
           </div>
         </div>
         <div className="date-line"><input aria-label="Timeline position" type="range" min={0} max={(utc(archive.cutoff)-utc(archive.start))/DAY} value={(utc(state.day)-utc(archive.start))/DAY}
@@ -167,19 +296,19 @@ export default function App({archive,population}){
         </aside>
         <section className="figure-panel" aria-labelledby="figure-heading">
           <div className="figure-heading"><div><p className="eyebrow">History graph</p><h2 id="figure-heading">Recorded relationships</h2></div>
-            <label><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/> Names</label></div>
-          <div className="figure-body"><Suspense fallback={<p className="loading" role="status">Loading the plot…</p>}><Network data={archive} view={view} day={state.day} selected={state.selected} onSelect={select} showNames={showNames}/></Suspense>
+            <label><input type="checkbox" checked={showNames} onChange={e=>set({names:e.target.checked?"":"off"})}/> Names</label></div>
+          <div className="figure-body"><Suspense fallback={<p className="loading" role="status">Loading the plot…</p>}><Network data={archive} view={view} day={state.day} selected={state.selected} onSelect={select} showNames={showNames} onPlotScale={setRingPixelsPerUnit} ringScale={ringScale} follow={playing&&followPlayback} viewOptions={state} onViewOptions={set}/></Suspense>
             <Populations population={population} day={state.day} coverage={archive.coverage}/></div>
-          <RingGuide scale={archive.scale}/>
+          <RingGuide scale={archive.scale} pixelsPerUnit={ringPixelsPerUnit} mode={ringScale} setMode={rings=>set({rings})}/>
           <p className="hint figure-note">Named nodes and source populations answer different questions.</p>
         </section>
-        <Details entity={entity} archive={archive} day={state.day} setEntity={select}/>
+        <Details entity={entity} archive={archive} day={state.day} setEntity={select} tab={["connections","financials"].includes(state.detail)?state.detail:"timeline"} setTab={detail=>set({detail})}/>
       </div>
-      <LineageDirectory/>
+      <LineageDirectory state={state} setRoute={set}/>
     </div>}
-    {state.tab==="studies"&&<Library archive={archive}/>}
-    {state.tab==="sources"&&<Provenance archive={archive}/>}
+    {state.tab==="studies"&&<Library state={state} set={set} share={share} shareStatus={shareStatus}/>}
+    {archive&&state.tab==="sources"&&<Provenance archive={archive}/>}
     </main>
-    <footer><span>Government · A public-record research atlas</span><Link url={archive.source}>{archive.preview?"Working preview · based on ":"Source revision "}{archive.revision.slice(0,7)}</Link><a className="github-footer" href={repo} aria-label="Government on GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 98 96" width="23" height="23" fill="currentColor"><path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z"/></svg></a></footer>
+    <footer><span>Government · A public-record research atlas</span>{archive&&<Link url={repo+"/tree/"+archive.revision}>{archive.preview?"Working preview · based on ":"Source revision "}{archive.revision.slice(0,7)}</Link>}<a className="github-footer" href={repo} aria-label="Government on GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 98 96" width="23" height="23" fill="currentColor"><path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z"/></svg></a></footer>
   </>;
 }

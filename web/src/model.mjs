@@ -8,7 +8,7 @@ export const qualifyingNode = (n, day, linked) => {
   const ended=n.history.some(h=>closure(h.event)&&h.date<=day);
   const born=n.history.find(h=>formation(h.event));
   const dated=n.history.some(h=>!closure(h.event)&&h.date<=day);
-  return !ended&&(!born||born.date<=day)&&(dated||linked.has(n.id)||!!financial(n,day)||!!valuation(n,day));
+  return !ended&&(!born||born.date<=day)&&(dated||linked.has(n.id)||!!financial(n,day)||!!valuation(n,day)||!!marketCapitalization(n,day));
 };
 export function financial(n, day){
   const past=n.annual.filter(r=>r.as_of<=day && (utc(day)-utc(r.period_end))/DAY<=550);
@@ -17,6 +17,9 @@ export function financial(n, day){
 export function valuation(n, day){
   return n.pe.filter(p=>p.date<=day && p.date.slice(0,7)===day.slice(0,7)
       && !n.earnings.some(e=>e>p.date && e<=day)).at(-1);
+}
+export function marketCapitalization(n,day){
+  return n.market_caps?.filter(r=>r.as_of<=day&&r.market_date<=day&&r.market_date.slice(0,7)===day.slice(0,7)).at(-1);
 }
 export function observed(archive,day,{query="",selected="",scope="all"}={}){
   const edges=archive.edges.filter(e=>e.date<=day);
@@ -50,12 +53,16 @@ export function moveDate(day, interval, archive){
 export function stateFromHash(hash, bounds){
   const p=new URLSearchParams(hash.replace(/^#/,""));
   const wanted=p.get("tab");
-  return {tab:["enterprises","studies","sources"].includes(wanted)?wanted:"enterprises",
-    day:clampDay(p.get("day"),bounds),selected:p.get("entity")||"",query:p.get("q")||"",
-    scope:p.get("scope")==="connected"?"connected":"all", cadence:p.get("cadence")==="year"?"year":"month"};
+  return {tab:["overview","enterprises","studies","sources"].includes(wanted)?wanted:"overview",
+    day:bounds?clampDay(p.get("day"),bounds):p.get("day"),selected:p.get("entity")||"",query:p.get("q")||"",
+    scope:p.get("scope")==="connected"?"connected":"all", cadence:p.get("cadence")==="year"?"year":"month",
+    ...(wanted==="studies"&&p.get("figure")?{figure:p.get("figure")}:{})};
 }
 export function hashFromState(state){
-  const p=new URLSearchParams({tab:state.tab,day:state.day,cadence:state.cadence});
+  const p=new URLSearchParams({tab:state.tab});
+  if(state.day)p.set("day",state.day);
+  p.set("cadence",state.cadence);
+  if(state.tab==="studies"&&state.figure)p.set("figure",state.figure);
   if(state.selected)p.set("entity",state.selected);
   if(state.query)p.set("q",state.query);
   if(state.scope!=="all")p.set("scope",state.scope);
