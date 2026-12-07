@@ -23,11 +23,11 @@ Use `--preview` for a working-tree snapshot whose current files aren't all in th
 
 ## GitHub Pages and custom domain
 
-The repository workflow is `.github/workflows/government-pages.yml`; publication is manual and runs only on master. It exports integrated evidence if present, otherwise the exact public research commit in `enterprise-evidence.sha`. This does not merge the enterprise study or unrelated draft proposals. Then:
+The repository workflow is `.github/workflows/government-pages.yml`; publication runs on master after an atlas change, and can also be dispatched manually there. Pull requests only verify. It exports integrated evidence if present, otherwise the exact public research commit in `enterprise-evidence.sha`. This does not merge the enterprise study or unrelated draft proposals. Then:
 
 1. In this repository's **Settings → Pages**, select **GitHub Actions** as the publishing source and set **Custom domain** to `government.lavenvale.com`. GitHub Actions Pages does not configure the domain from the bundled CNAME file; we keep the file as deployment metadata only.
 2. Add only one Route 53 record to the public `lavenvale.com` zone: `government.lavenvale.com. 300 IN CNAME emmeowzing.github.io.`. Verify domain ownership for the GitHub account if it is not already verified. Do not touch the zone's other records.
-3. Dispatch the workflow on master. Confirm that the verified artifact is served at the expected hostname and turn on Enforce HTTPS once certificate issuance completes. Check the actual authority and response for both the homepage and `/robots.txt`. A source build alone does not make the domain live.
+3. Merge the reviewed atlas changes into master to start release automatically, or dispatch the workflow on master to retry. Confirm that the verified artifact is served at the expected hostname and turn on Enforce HTTPS once certificate issuance completes. Check the actual authority and response for both the homepage and `/robots.txt`. A source build alone does not make the domain live.
 
 See [GitHub’s custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 

@@ -15,7 +15,13 @@ function cullLabels(el){
     kept.push(rect);
   }
 }
-const color={ink:"#21272b",edge:"#829098",ring:["#627685","#48695c","#345a71"]};
+function chartColors(el){
+  const css=getComputedStyle(el);
+  const token=(name)=>css.getPropertyValue(name).trim();
+  return {ink:token("--ink"),muted:token("--muted"),paper:token("--chart-paper"),
+    edge:token("--chart-relationships"),selected:token("--chart-selected"),
+    ring:["revenue","profit","pe"].map(key=>token("--chart-"+key))};
+}
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 function fmtRing(data,scale,unit,min,max){
   if(data===null||data===undefined||data==="")return 0;
@@ -43,6 +49,7 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
     if(!el)return;
     loadPlotly().then(P=>{
       if(!alive)return;
+      const color=chartColors(el);
       const focus=new Map(view.nodes.map(v=>[v.id,v]));
       const traces=[],x=[],y=[],arrX=[],arrY=[],arrAngle=[];
       for(const edge of view.edges){
@@ -68,7 +75,7 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
       }
       traces.push({type:"scatter",mode:"markers",x:view.nodes.map(v=>v.x),y:view.nodes.map(v=>v.y),
         text:view.nodes.map(v=>esc(v.name)),customdata:view.nodes.map(v=>v.id),hovertemplate:"%{text}<extra></extra>",
-        marker:{size:view.nodes.map(v=>v.id===selected?11:6),color:view.nodes.map(v=>v.id===selected?"#8b5039":color.ink)}});
+        marker:{size:view.nodes.map(v=>v.id===selected?11:6),color:view.nodes.map(v=>v.id===selected?color.selected:color.ink)}});
       if(showNames){
         const labels=[...view.nodes].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)
           ||Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)||a.id.localeCompare(b.id));
@@ -79,9 +86,9 @@ export default function Network({data,view,day,selected,onSelect,showNames}){
       const xs=data.nodes.map(v=>v.x),ys=data.nodes.map(v=>v.y);
       const xr=[Math.min(...xs)-4,Math.max(...xs)+4],yr=[Math.min(...ys)-3,Math.max(...ys)+3];
       return P.react(el,traces,{uirevision:"fixed-lineage-layout",showlegend:false,dragmode:"pan",hovermode:"closest",
-        paper_bgcolor:"#fff",plot_bgcolor:"#fff",margin:{l:4,r:4,t:28,b:0},
+        paper_bgcolor:color.paper,plot_bgcolor:color.paper,margin:{l:4,r:4,t:28,b:0},
         xaxis:{visible:false,range:xr},yaxis:{visible:false,range:yr,scaleanchor:"x",scaleratio:1},shapes:shape,
-        annotations:view.nodes.length?[]:[{xref:"paper",yref:"paper",x:.5,y:.5,text:"No matching named records at this date",showarrow:false,font:{color:"#52616a",size:16}}]},
+        annotations:view.nodes.length?[]:[{xref:"paper",yref:"paper",x:.5,y:.5,text:"No matching named records at this date",showarrow:false,font:{color:color.muted,size:16}}]},
         {responsive:true,scrollZoom:true,displaylogo:false,modeBarButtonsToRemove:["select2d","lasso2d","zoomIn2d","zoomOut2d","toImage","autoScale2d"]}).then(()=>requestAnimationFrame(()=>{if(alive)cullLabels(el);}));
     }).catch(e=>alive&&setError(e.message));
     return()=>{alive=false;};

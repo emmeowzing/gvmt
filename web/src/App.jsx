@@ -12,7 +12,7 @@ function Link({url,children}){
   const link=usableLink(url);
   return link?<a href={link} target="_blank" rel="noopener noreferrer">{children}</a>:null;
 }
-function Dots({value,color}){
+function Dots({value,lane}){
   const ref=useRef(null);
   useEffect(()=>{
     const canvas=ref.current;
@@ -24,9 +24,9 @@ function Dots({value,color}){
     const pitchX=(canvas.width-4)/cols;
     const rows=Math.ceil(value/cols);
     const pitchY=Math.min(pitchX,(canvas.height-4)/rows);
-    ctx.fillStyle=color;
+    ctx.fillStyle=getComputedStyle(canvas).getPropertyValue("--population-"+lane).trim();
     for(let i=0;i<value;i++){const x=2+i%cols*pitchX,y=2+Math.floor(i/cols)*pitchY;ctx.fillRect(x,y,Math.max(1,Math.min(3.2,pitchY*.68)),Math.max(1,Math.min(3.2,pitchY*.68)));}
-  },[value,color]);
+  },[value,lane]);
   return value>0?<canvas className="dots" ref={ref} width="420" height="188" aria-hidden="true"/>:null;
 }
 function Populations({population,day,coverage}){
@@ -39,7 +39,7 @@ function Populations({population,day,coverage}){
         <div className="lane-title"><span>{source.name}</span><strong data-testid={"count-"+source.id}>{value>0?numLabel(value):value===0?"No observations yet":"Outside coverage"}</strong></div>
         {value>0&&<div className="lane-unit">{source.unit}</div>}
         {value>0&&day>coverage[source.id].through&&<p className="lane-unit">Through {coverage[source.id].through.length===10?formatDay(coverage[source.id].through):coverage[source.id].through}</p>}
-        <Dots value={value} color={source.color}/>
+        <Dots value={value} lane={source.id}/>
       </div>;
     })}
   </section>;
