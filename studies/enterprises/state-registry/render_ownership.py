@@ -31,15 +31,30 @@ for owner, child, kind, observed, percent, _source, _locator in LEDGER["claims"]
         continue
     ox, oy = positions[owner]
     cx, cy = positions[child]
-    patch = FancyArrowPatch((ox, oy-0.04), (cx, cy+0.04), arrowstyle="-|>", color=primary, mutation_scale=13)
+    patch = FancyArrowPatch((ox, oy - 0.04), (cx, cy + 0.04), arrowstyle="-|>", color=primary, mutation_scale=13)
     ax.add_patch(patch)
-    x = (ox+cx)/2 + (0.11 if ox == cx else -0.015 if ox < cx else 0.015)
+    x = (ox + cx) / 2 + (0.11 if ox == cx else -0.015 if ox < cx else 0.015)
     qualifier = " indirect" if kind.startswith("indirect") else " units" if kind == "member" else ""
-    ax.text(x, (oy+cy)/2, f"{percent}%{qualifier} · {observed}", ha="center", va="center", fontsize=8, color=ink,
-            bbox={"facecolor": "white", "edgecolor": "none", "pad": 2})
+    ax.text(
+        x,
+        (oy + cy) / 2,
+        f"{percent}%{qualifier} · {observed}",
+        ha="center",
+        va="center",
+        fontsize=8,
+        color=ink,
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 2},
+    )
 for node, point in positions.items():
-    ax.text(*point, LEDGER["entities"][node], ha="center", va="center", fontsize=11, color=ink,
-            bbox={"boxstyle": "round,pad=.5", "facecolor": pale, "edgecolor": primary})
+    ax.text(
+        *point,
+        LEDGER["entities"][node],
+        ha="center",
+        va="center",
+        fontsize=11,
+        color=ink,
+        bbox={"boxstyle": "round,pad=.5", "facecolor": pale, "edgecolor": primary},
+    )
 plt.rcParams["svg.hashsalt"] = "gvmt-state-registry-pilot"
 plt.rcParams["svg.fonttype"] = "none"
 fig.savefig(HERE / "ownership.svg", metadata={"Date": None})

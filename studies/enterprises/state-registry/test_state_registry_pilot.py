@@ -38,8 +38,12 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(expand(data, data["roots"], "2026-01-01")["observations"], [])
 
     def test_cycle_terminates_and_both_edges_survive(self):
-        data = {"entities": {"a": "A", "b": "B"}, "sources": {"i": "https://example.com/report"}, "claims": [
-            ["a", "b", "member", "2025-01-01", 20, "i", "p. 1"],
-            ["b", "a", "member", "2025-01-01", 30, "i", "p. 2"],
-        ]}
+        data = {
+            "entities": {"a": "A", "b": "B"},
+            "sources": {"i": "https://example.com/report"},
+            "claims": [
+                ["a", "b", "member", "2025-01-01", 20, "i", "p. 1"],
+                ["b", "a", "member", "2025-01-01", 30, "i", "p. 2"],
+            ],
+        }
         self.assertEqual(len(expand(data, ["a"])["observations"]), 2)

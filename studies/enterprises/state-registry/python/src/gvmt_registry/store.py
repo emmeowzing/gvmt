@@ -71,9 +71,7 @@ class Store:
         with self.transaction():
             for statement in DDL:
                 self.execute(statement)
-            got = self.execute(
-                "SELECT value FROM meta WHERE key=?", ("schema_version",)
-            ).fetchone()
+            got = self.execute("SELECT value FROM meta WHERE key=?", ("schema_version",)).fetchone()
             if got and got[0] != str(SCHEMA_VERSION):
                 raise ValueError(f"Incompatible registry database schema {got[0]}.")
             self.upsert("meta", [("schema_version", str(SCHEMA_VERSION))])
@@ -92,11 +90,7 @@ class Store:
         return cls(psycopg.connect(dsn, autocommit=True), "%s")
 
     def transaction(self):
-        return (
-            self.connection
-            if self.placeholder == "?"
-            else self.connection.transaction()
-        )
+        return self.connection if self.placeholder == "?" else self.connection.transaction()
 
     def execute(self, statement, params=()):
         return self.connection.execute(statement.replace("?", self.placeholder), params)
@@ -124,42 +118,25 @@ class Store:
         ).fetchone()
         return json.loads(item[0]) if item else None
 
-    def record_page(
-        self, state, source, records: list[Record], receipt: PageReceipt, position
-    ):
+    def record_page(self, state, source, records: list[Record], receipt: PageReceipt, position):
         with self.transaction():
             self.upsert(
                 "registry_record",
-                [
-                    (r.state, r.source_key, r.record_key, r.entity_key, as_json(r))
-                    for r in records
-                ],
+                [(r.state, r.source_key, r.record_key, r.entity_key, as_json(r)) for r in records],
             )
             self.upsert(
                 "receipt",
                 [(state, source, receipt.endpoint, receipt.sha256, as_json(receipt))],
                 append_only=True,
             )
-            self.upsert(
-                "checkpoint", [(state, source, json.dumps(position, sort_keys=True))]
-            )
+            self.upsert("checkpoint", [(state, source, json.dumps(position, sort_keys=True))])
 
     def add_relationship(self, relation: Relationship):
-        if (
-            relation.owner_entity_key == relation.subject_entity_key
-            or not relation.locator
-            or not relation.citation.startswith("https://")
-        ):
-            raise ValueError(
-                "Relationship requires distinct companies and a cited evidence locator."
-            )
+        if relation.owner_entity_key == relation.subject_entity_key or not relation.locator or not relation.citation.startswith("https://"):
+            raise ValueError("Relationship requires distinct companies and a cited evidence locator.")
         if relation.percentage is not None and not 0 <= relation.percentage <= 100:
             raise ValueError("Ownership percentage out of range.")
-        if (
-            relation.effective_start
-            and relation.effective_end
-            and relation.effective_start > relation.effective_end
-        ):
+        if relation.effective_start and relation.effective_end and relation.effective_start > relation.effective_end:
             raise ValueError("Invalid effective interval.")
         with self.transaction():
             self.upsert(
@@ -177,9 +154,7 @@ class Store:
             )
 
     def add_event(self, event: CorporateEvent):
-        if event.predecessor == event.successor or not event.citation.startswith(
-            "https://"
-        ):
+        if event.predecessor == event.successor or not event.citation.startswith("https://"):
             raise ValueError("Corporate event requires distinct parties and a source.")
         with self.transaction():
             self.upsert(
@@ -201,9 +176,7 @@ class Store:
             "SELECT payload FROM registry_record WHERE entity_key=? ORDER BY source_key,record_key",
             (entity_key,),
         )
-        return tuple(
-            codec.structure(json.loads(payload), Record) for (payload,) in cursor
-        )
+        return tuple(codec.structure(json.loads(payload), Record) for (payload,) in cursor)
 
     def claims_for(self, entity_key, observed_on=None):
         query = "SELECT payload FROM ownership WHERE (owner=? OR subject=?)"
@@ -212,26 +185,17 @@ class Store:
             query += " AND observed_on=?"
             params += (observed_on.isoformat(),)
         cursor = self.execute(query + " ORDER BY observed_on,assertion_id", params)
-        return tuple(
-            codec.structure(json.loads(payload), Relationship) for (payload,) in cursor
-        )
+        return tuple(codec.structure(json.loads(payload), Relationship) for (payload,) in cursor)
 
     def events_for(self, entity_key):
         cursor = self.execute(
             "SELECT payload FROM corporate_event WHERE predecessor=? OR successor=? ORDER BY event_on,event_id",
             (entity_key, entity_key),
         )
-        return tuple(
-            codec.structure(json.loads(payload), CorporateEvent)
-            for (payload,) in cursor
-        )
+        return tuple(codec.structure(json.loads(payload), CorporateEvent) for (payload,) in cursor)
 
     def counts(self):
-        return {
-            table: self.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
-            for table in TABLES
-            if table != "meta"
-        }
+        return {table: self.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] for table in TABLES if table != "meta"}
 
     def migrate_to(self, destination, size=2000):
         if size < 1:
@@ -246,11 +210,7 @@ class Store:
                 # Portable keyset pagination keeps memory bounded on both databases.
                 last = None
                 while True:
-                    where = (
-                        ""
-                        if last is None
-                        else f" WHERE ({order}) > ({','.join(['?'] * len(keys))})"
-                    )
+                    where = "" if last is None else f" WHERE ({order}) > ({','.join(['?'] * len(keys))})"
                     rows = self.execute(
                         f"SELECT {','.join(columns)} FROM {table}{where} ORDER BY {order} LIMIT ?",
                         (*(last or ()), size),
@@ -260,8 +220,7 @@ class Store:
                     destination.upsert(
                         table,
                         rows,
-                        append_only=table
-                        in {"receipt", "ownership", "corporate_event"},
+                        append_only=table in {"receipt", "ownership", "corporate_event"},
                     )
                     counts[table] += len(rows)
                     last = tuple(rows[-1][columns.index(key)] for key in keys)

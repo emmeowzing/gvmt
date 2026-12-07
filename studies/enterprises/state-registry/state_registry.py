@@ -31,18 +31,25 @@ def normalize(state, row):
         if not row.get("account") or not row.get("name"):
             return None
         return {
-            "record_kind": "filing_index_event", "state": state,
-            "entity_id": f"US-CT:account:{row['account']}", "filing_id": row["name"],
-            "filing_type": row.get("filing_type"), "filing_category": row.get("type"),
-            "filed_on": day(row.get("filing_date")), "effective_on": day(row.get("effective_date")),
+            "record_kind": "filing_index_event",
+            "state": state,
+            "entity_id": f"US-CT:account:{row['account']}",
+            "filing_id": row["name"],
+            "filing_type": row.get("filing_type"),
+            "filing_category": row.get("type"),
+            "filed_on": day(row.get("filing_date")),
+            "effective_on": day(row.get("effective_date")),
         }
     if state == "CO":
         if not row.get("entityid") or not row.get("transactionid"):
             return None
         return {
-            "record_kind": "filing_index_event", "state": state,
-            "entity_id": f"US-CO:{row['entityid']}", "filing_id": row["transactionid"],
-            "filing_type": row.get("historydes"), "received_on": day(row.get("receiveddate")),
+            "record_kind": "filing_index_event",
+            "state": state,
+            "entity_id": f"US-CO:{row['entityid']}",
+            "filing_id": row["transactionid"],
+            "filing_type": row.get("historydes"),
+            "received_on": day(row.get("receiveddate")),
             "effective_on": day(row.get("effectivedate")),
         }
     if state == "NY":
@@ -54,9 +61,12 @@ def normalize(state, row):
     if not row.get(identity):
         return None
     return {
-        "record_kind": "active_registry_snapshot", "state": state,
-        "entity_id": f"US-{state}:{row[identity]}", "legal_name": row.get(name),
-        "entity_type": row.get("entity_type"), "declared_jurisdiction": row.get("jurisdiction"),
+        "record_kind": "active_registry_snapshot",
+        "state": state,
+        "entity_id": f"US-{state}:{row[identity]}",
+        "legal_name": row.get(name),
+        "entity_type": row.get("entity_type"),
+        "declared_jurisdiction": row.get("jurisdiction"),
         "registry_filed_on": day(row.get(filed)),
     }
 
@@ -79,7 +89,9 @@ def request_url(state, limit, entity):
 
 def pull(state, limit, entity):
     url = request_url(state, limit, entity)
-    request = urllib.request.Request(url, headers={"User-Agent": "Lavenvale public registry research sample/1.0", "Accept": "application/json"})
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Lavenvale public registry research sample/1.0", "Accept": "application/json"}
+    )
     with urllib.request.urlopen(request, timeout=35) as response:
         # Only configured government data hosts.
         final = urllib.parse.urlsplit(response.geturl())
@@ -94,9 +106,14 @@ def pull(state, limit, entity):
     normalized = [item for row in rows if (item := normalize(state, row))]
     ids = {json.dumps(record, sort_keys=True): record for record in normalized}
     return {
-        "state": state, "source": CATALOG[state]["official_source"], "api_request": url,
-        "fetched_at": datetime.now(UTC).isoformat(), "response_sha256": hashlib.sha256(payload).hexdigest(),
-        "coverage": CATALOG[state]["coverage"], "source_rows": len(rows), "records": list(ids.values()),
+        "state": state,
+        "source": CATALOG[state]["official_source"],
+        "api_request": url,
+        "fetched_at": datetime.now(UTC).isoformat(),
+        "response_sha256": hashlib.sha256(payload).hexdigest(),
+        "coverage": CATALOG[state]["coverage"],
+        "source_rows": len(rows),
+        "records": list(ids.values()),
         "ownership_edges": [],
     }
 

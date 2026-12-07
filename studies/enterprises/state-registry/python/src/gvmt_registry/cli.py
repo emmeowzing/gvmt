@@ -23,9 +23,7 @@ def load_claims(store, path):
     ledger = json.loads(Path(path).read_text())
     for owner, subject, kind, observed, percent, source, locator in ledger["claims"]:
         url = ledger["sources"][source]
-        identity = hashlib.sha256(
-            json.dumps([owner, subject, kind, observed, percent, url, locator]).encode()
-        ).hexdigest()
+        identity = hashlib.sha256(json.dumps([owner, subject, kind, observed, percent, url, locator]).encode()).hexdigest()
         store.add_relationship(
             Relationship(
                 assertion_id=identity,
@@ -87,10 +85,7 @@ def main():
     migrate.add_argument("destination")
     args = parser.parse_args()
     if args.command == "catalog":
-        result = [
-            codec.unstructure(get_adapter(code).profile)
-            for code in ([args.state] if args.state else STATES)
-        ]
+        result = [codec.unstructure(get_adapter(code).profile) for code in ([args.state] if args.state else STATES)]
     elif args.command == "migrate":
         if args.source == args.destination:
             parser.error("Source and destination must be different databases.")
@@ -114,12 +109,8 @@ def main():
                 source = adapter.source(args.source)
                 if args.command == "pull":
                     if source.access is not Access.API:
-                        parser.error(
-                            f"{source.title}: see {source.citation} for {source.access} access."
-                        )
-                    result = ingest_api(
-                        store, adapter, source, args.page_size, args.max_pages
-                    )
+                        parser.error(f"{source.title}: see {source.citation} for {source.access} access.")
+                    result = ingest_api(store, adapter, source, args.page_size, args.max_pages)
                 elif args.command == "import-shards":
                     result = ingest_shards(store, adapter, source, args.file)
                 else:

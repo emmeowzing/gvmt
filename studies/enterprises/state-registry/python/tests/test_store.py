@@ -58,9 +58,7 @@ def compare(left, right):
 class RegistryTests(unittest.TestCase):
     def test_50_importable_state_adapters(self):
         self.assertEqual(len(STATES), 50)
-        self.assertEqual(
-            {get_adapter(code).profile.code for code in STATES}, set(STATES)
-        )
+        self.assertEqual({get_adapter(code).profile.code for code in STATES}, set(STATES))
 
     def test_typed_roundtrip_and_authorized_projection(self):
         adapter = get_adapter("NY")

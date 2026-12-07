@@ -56,22 +56,12 @@ def fetch(url):
                 Request(url, headers={"User-Agent": "Lavenvale registry research/1.0"}),
                 timeout=35,
             ) as response:
-                return response.read(), response.headers.get(
-                    "x-soda2-truth-last-modified"
-                )
+                return response.read(), response.headers.get("x-soda2-truth-last-modified")
         except (HTTPError, TimeoutError, URLError) as exc:
-            if (
-                attempt == 3
-                or isinstance(exc, HTTPError)
-                and exc.code not in (429, 500, 502, 503, 504)
-            ):
+            if attempt == 3 or isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                 raise
             retry_after = getattr(exc, "headers", {}).get("Retry-After", "")
-            time.sleep(
-                max(
-                    int(retry_after) if retry_after.isdigit() else 0, 2 ** (attempt + 1)
-                )
-            )
+            time.sleep(max(int(retry_after) if retry_after.isdigit() else 0, 2 ** (attempt + 1)))
 
 
 def download(source, root, limit, max_pages):
@@ -101,12 +91,12 @@ def download(source, root, limit, max_pages):
     if index.exists():
         previous = json.loads(index.read_text())
         if any(previous.get(k) != receipt[k] for k in identity):
-            raise RuntimeError(
-                "Source version/metadata changed; start a new snapshot directory"
-            )
+            raise RuntimeError("Source version/metadata changed; start a new snapshot directory")
         receipt = previous
+
     def save():
         return index.write_text(json.dumps(receipt, indent=2) + "\n")
+
     save()
     for i in range(max_pages or expected or 1):
         offset = receipt["imported_rows"]
@@ -114,13 +104,7 @@ def download(source, root, limit, max_pages):
             receipt["complete"] = True
             save()
             return
-        url = (
-            endpoint
-            + ".csv?"
-            + urlencode(
-                {"$select": fields, "$order": sort, "$limit": limit, "$offset": offset}
-            )
-        )
+        url = endpoint + ".csv?" + urlencode({"$select": fields, "$order": sort, "$limit": limit, "$offset": offset})
         body, got = fetch(url)
         if got != version:
             raise RuntimeError(f"Source changed mid-import from {version} to {got}")
@@ -151,12 +135,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("source", choices=sorted(SOURCES))
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument(
-        "--limit", type=int, default=25000, choices=range(1, 50001), metavar="1–50000"
-    )
-    p.add_argument(
-        "--max-pages", type=int, default=1, help="0 keeps draining until complete"
-    )
+    p.add_argument("--limit", type=int, default=25000, choices=range(1, 50001), metavar="1–50000")
+    p.add_argument("--max-pages", type=int, default=1, help="0 keeps draining until complete")
     a = p.parse_args()
     download(a.source, a.output, a.limit, a.max_pages)
 

@@ -52,12 +52,7 @@ def api_revision(source):
 
 
 def page_url(source: Source, size: int, cursor=None):
-    if (
-        source.access is not Access.API
-        or not source.fields
-        or not source.order
-        or not source.url
-    ):
+    if source.access is not Access.API or not source.fields or not source.order or not source.url:
         raise UnsupportedAccess(f"{source.title}: {source.access} route only.")
     if not 1 <= size <= 50000:
         raise ValueError("Page size must be between 1 and 50,000.")
@@ -65,9 +60,7 @@ def page_url(source: Source, size: int, cursor=None):
     params = {"$select": ",".join(select), "$limit": size, "$order": source.order}
     if source.grouped:
         params["$group"] = params["$select"]
-        params["$order"] = ",".join(
-            [source.order, *[f for f in select if f != source.order]]
-        )
+        params["$order"] = ",".join([source.order, *[f for f in select if f != source.order]])
         params["$offset"] = int(cursor or 0)
     else:
         params["$where"] = f"{source.order} IS NOT NULL"
@@ -89,11 +82,7 @@ def fetch_page(source, size, version, cursor=None):
         raise ValueError("Expected an array of business records.")
     next_key = None
     if len(rows) >= size:
-        next_key = (
-            str(int(cursor or 0) + len(rows))
-            if source.grouped
-            else str(rows[-1][source.order])
-        )
+        next_key = str(int(cursor or 0) + len(rows)) if source.grouped else str(rows[-1][source.order])
         if next_key == cursor:
             raise ValueError("Source paging key did not advance.")
     return rows, PageReceipt(

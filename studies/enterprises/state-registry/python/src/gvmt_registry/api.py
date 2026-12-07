@@ -10,11 +10,7 @@ from attrs import define
 
 from .models import Access, Kind, Record, Source, StateProfile, codec
 
-DATA = json.loads(
-    resources.files("gvmt_registry")
-    .joinpath("catalog.json")
-    .read_text(encoding="utf-8")
-)
+DATA = json.loads(resources.files("gvmt_registry").joinpath("catalog.json").read_text(encoding="utf-8"))
 STATES = tuple(sorted(DATA["states"]))
 
 
@@ -38,9 +34,7 @@ def iso_day(value: str | None) -> date | None:
         return date.fromisoformat(value[:10])
     except ValueError:
         token = value.split()[0]
-        return datetime.strptime(
-            token, "%Y%m%d" if len(token) == 8 and token.isdigit() else "%m/%d/%Y"
-        ).date()
+        return datetime.strptime(token, "%Y%m%d" if len(token) == 8 and token.isdigit() else "%m/%d/%Y").date()
 
 
 @define(frozen=True)
@@ -51,22 +45,17 @@ class ConfiguredAdapter:
         for source in self.profile.sources:
             if source.key == key:
                 return source
-        raise UnsupportedAccess(
-            f"{self.profile.code}: no verified source named {key!r}"
-        )
+        raise UnsupportedAccess(f"{self.profile.code}: no verified source named {key!r}")
 
     def project(self, source: Source, row: dict[str, object]) -> Record | None:
         # Select only declared business fields. Never retain contact/address/agent data.
         values = {
-            target: str(row[field]).strip() if row.get(field) is not None else None
-            for target, field in (source.fields or {}).items()
+            target: str(row[field]).strip() if row.get(field) is not None else None for target, field in (source.fields or {}).items()
         }
         identity = values.get("registry_identifier")
         if identity and source.identifier_prefix:
             if not identity.startswith(source.identifier_prefix):
-                raise ValueError(
-                    "Registry identifier does not match its source namespace."
-                )
+                raise ValueError("Registry identifier does not match its source namespace.")
             identity = identity.removeprefix(source.identifier_prefix)
             values["registry_identifier"] = identity
         filing = values.get("filing_identifier")
@@ -106,9 +95,7 @@ def configured(code: str) -> RegistryAdapter:
             {
                 "key": "registry",
                 "title": f"{entry['name']} registry",
-                "access": Access.ORDER.value
-                if entry.get("automation") == "manual_or_bulk_order"
-                else Access.UNREVIEWED.value,
+                "access": Access.ORDER.value if entry.get("automation") == "manual_or_bulk_order" else Access.UNREVIEWED.value,
                 "citation": entry.get("official_source") or entry["directory_link"],
                 "coverage": entry.get(
                     "coverage",

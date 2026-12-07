@@ -18,21 +18,15 @@ from .transport import api_revision, fetch_page
 
 
 def signature(source):
-    return hashlib.sha256(
-        json.dumps(asdict(source), sort_keys=True).encode()
-    ).hexdigest()
+    return hashlib.sha256(json.dumps(asdict(source), sort_keys=True).encode()).hexdigest()
 
 
 def verified_checkpoint(store, adapter, source, revision, mode):
     old = store.get_checkpoint(adapter.profile.code, source.key)
     expected = {"mapping": signature(source), "revision": revision, "mode": mode}
     if old and any(old.get(k) != v for k, v in expected.items()):
-        raise ValueError(
-            "Source revision, mapping, or mode changed. Use a new snapshot database."
-        )
-    return old or dict(
-        expected, cursor=None, source_rows=0, accepted=0, rejected=0, done=False
-    )
+        raise ValueError("Source revision, mapping, or mode changed. Use a new snapshot database.")
+    return old or dict(expected, cursor=None, source_rows=0, accepted=0, rejected=0, done=False)
 
 
 def save(store, adapter, source, rows, receipt, checkpoint):
@@ -51,18 +45,14 @@ def save(store, adapter, source, rows, receipt, checkpoint):
 
 def ingest_api(store, adapter, source, page_size=10000, max_pages=None, delay=1.0):
     if source.access is not Access.API:
-        raise UnsupportedAccess(
-            f"{source.title}: {source.access}; see {source.citation}"
-        )
+        raise UnsupportedAccess(f"{source.title}: {source.access}; see {source.citation}")
     if delay < 1 or (max_pages is not None and max_pages < 1):
         raise ValueError("Use ≥1 second between requests and a positive page limit.")
     rev = api_revision(source)
     checkpoint = verified_checkpoint(store, adapter, source, rev, "api")
     if checkpoint["done"]:
         if rev is None:
-            raise ValueError(
-                "No stable provider revision; use a new database for a fresh fetch."
-            )
+            raise ValueError("No stable provider revision; use a new database for a fresh fetch.")
         return checkpoint
     if checkpoint["source_rows"] and rev is None:
         raise ValueError("Cannot safely resume an API without a provider revision.")
@@ -71,9 +61,7 @@ def ingest_api(store, adapter, source, page_size=10000, max_pages=None, delay=1.
         rows, receipt = fetch_page(source, page_size, rev, checkpoint["cursor"])
         pages += 1
         if not receipt.continuation and api_revision(source) != rev:
-            raise ValueError(
-                "Provider changed during pagination; do not treat this as a complete snapshot."
-            )
+            raise ValueError("Provider changed during pagination; do not treat this as a complete snapshot.")
         checkpoint = save(store, adapter, source, rows, receipt, checkpoint)
         if not checkpoint["done"] and (max_pages is None or pages < max_pages):
             time.sleep(delay)
@@ -96,9 +84,7 @@ def ingest_csv(store, adapter, source, filename, batch=10000):
         return checkpoint
     with filename.open(encoding=source.encoding, newline="") as f:
         data = csv.DictReader(f, delimiter=source.delimiter)
-        if not data.fieldnames or not set(source.fields.values()) <= set(
-            data.fieldnames
-        ):
+        if not data.fieldnames or not set(source.fields.values()) <= set(data.fieldnames):
             raise ValueError("CSV header does not match the official mapped schema.")
         for _ in islice(data, checkpoint["source_rows"]):
             pass
@@ -123,9 +109,7 @@ def ingest_shards(store, adapter, source, manifest):
     """Import a pinned, checksum-verified projected export, including partial snapshots."""
     path = Path(manifest)
     data = json.loads(path.read_text())
-    checkpoint = verified_checkpoint(
-        store, adapter, source, data["version"], "csv_shards"
-    )
+    checkpoint = verified_checkpoint(store, adapter, source, data["version"], "csv_shards")
     if checkpoint["source_rows"] > data["imported_rows"]:
         raise ValueError("Manifest is shorter than the stored checkpoint.")
     totals = 0
@@ -140,15 +124,10 @@ def ingest_shards(store, adapter, source, manifest):
             raise ValueError("Manifest does not align to a verified page boundary.")
         with gzip.open(path.parent / shard, "rb") as compressed:
             block = compressed.read(64_000_001)
-        if (
-            len(block) > 64_000_000
-            or hashlib.sha256(block).hexdigest() != part["csv_sha256"]
-        ):
+        if len(block) > 64_000_000 or hashlib.sha256(block).hexdigest() != part["csv_sha256"]:
             raise ValueError("Projected page exceeds bounds or fails its checksum.")
         reader = csv.DictReader(io.StringIO(block.decode("utf-8-sig"), newline=""))
-        if not reader.fieldnames or not set(source.fields.values()) <= set(
-            reader.fieldnames
-        ):
+        if not reader.fieldnames or not set(source.fields.values()) <= set(reader.fieldnames):
             raise ValueError("Projected page fields do not match adapter.")
         rows = list(reader)
         if len(rows) != part["rows"]:

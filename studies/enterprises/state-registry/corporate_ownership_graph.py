@@ -23,8 +23,12 @@ def expand(ledger, roots, on=None):
         date.fromisoformat(observed)
         url = urlsplit(sources[source_id])
         if (
-            owner == entity or not {owner, entity} <= entities.keys() or kind not in KINDS
-            or url.scheme != "https" or not url.hostname or not locator
+            owner == entity
+            or not {owner, entity} <= entities.keys()
+            or kind not in KINDS
+            or url.scheme != "https"
+            or not url.hostname
+            or not locator
             or (percent is not None and (not isinstance(percent, int | float) or not 0 <= percent <= 100))
         ):
             raise ValueError(f"Invalid reviewed observation: {raw}")

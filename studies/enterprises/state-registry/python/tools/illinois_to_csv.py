@@ -46,9 +46,7 @@ def contents(path):
 
 
 def date(val):
-    return (
-        val.decode() if len(val) == 8 and val.isdigit() and val != b"00000000" else ""
-    )
+    return val.decode() if len(val) == 8 and val.isdigit() and val != b"00000000" else ""
 
 
 def entities(prefix, variant):
@@ -63,18 +61,13 @@ def entities(prefix, variant):
     conn.execute("create table names(id blob primary key, name text) without rowid")
     conn.executemany(
         "insert into names values (?, ?)",
-        (
-            (row[:8], row[8:].decode("cp1252", errors="replace").strip())
-            for row in contents(namezip)
-        ),
+        ((row[:8], row[8:].decode("cp1252", errors="replace").strip()) for row in contents(namezip)),
     )
     names_count = conn.execute("select count(*) from names").fetchone()[0]
     total, missing, candidate = 0, 0, 0
     last_id = None
     statuses = Counter()
-    with gzip.open(
-        f"il-{variant}-registry.csv.gz", "wt", encoding="utf-8", newline=""
-    ) as out:
+    with gzip.open(f"il-{variant}-registry.csv.gz", "wt", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=COLUMNS)
         writer.writeheader()
         for row in contents(masterzip):
@@ -82,9 +75,7 @@ def entities(prefix, variant):
             assert len(ident) == 8 and ident.isdigit(), ident
             assert last_id is None or ident > last_id, (ident, last_id)
             last_id = ident
-            name = conn.execute(
-                "select name from names where id=?", (ident,)
-            ).fetchone()
+            name = conn.execute("select name from names where id=?", (ident,)).fetchone()
             total += 1
             missing += int(not name)
             if variant == "corporation":
@@ -96,12 +87,7 @@ def entities(prefix, variant):
                     row[32:40],
                 )
                 # Official master schema: qualifying corporate status 09 + transaction literal and file number.
-                surviving = (
-                    row[134:142]
-                    if status == b"09"
-                    and row[100:124].startswith(b"MERGED OR CONSOLIDATED")
-                    else b""
-                )
+                surviving = row[134:142] if status == b"09" and row[100:124].startswith(b"MERGED OR CONSOLIDATED") else b""
             else:
                 kind, status, jur, start, changed = (
                     b"LLC",
@@ -115,9 +101,7 @@ def entities(prefix, variant):
             statuses[status] += 1
             survivor_id = (
                 ("US-IL:corporation:" + surviving.decode())
-                if len(surviving) == 8
-                and surviving.isdigit()
-                and surviving not in (ident, b"00000000")
+                if len(surviving) == 8 and surviving.isdigit() and surviving not in (ident, b"00000000")
                 else ""
             )
             candidate += bool(survivor_id)
@@ -153,10 +137,7 @@ def main():
         "state": "IL",
         "source": "https://www.ilsos.gov/data/bus-serv-home.html",
         "complete_for_four_downloads": True,
-        "data": {
-            variant: entities(prefix, variant)
-            for prefix, variant in [("cdxall", "corporation"), ("llcall", "llc")]
-        },
+        "data": {variant: entities(prefix, variant) for prefix, variant in [("cdxall", "corporation"), ("llcall", "llc")]},
         "files": STATS,
         "columns": COLUMNS,
         "government_schema": {
