@@ -144,3 +144,10 @@ No raw workbook is retained by the automatic route. The 300,000 ceiling
 applies to the whole run. Even a cap-sized workbook remains partial: count
 new unique IDs against the separately reviewed one-day sample, not both totals.
 If the server fails or a workbook does not reconcile, no snapshot is published.
+
+For a low-volume diagnostic, add `--formation-date YYYY-MM-DD`. The
+adapter uses the report's visible date filter, stops if the UI shows more
+than 1,000 matches, and verifies the workbook's date and exact count against
+the filtered search. The export resets to page 1 independently of the
+grid's row pagination. The diagnostic is not a way to shard the whole state
+around its 300,000-row export limit.

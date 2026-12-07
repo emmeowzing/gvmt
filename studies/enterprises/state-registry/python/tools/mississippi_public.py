@@ -92,7 +92,7 @@ def scalar(value):
     return str(value).strip()
 
 
-def project(workbook, output):
+def project(workbook, output, expected_day=None):
     count = 0
     with output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, FIELDS, lineterminator="\n")
@@ -111,6 +111,8 @@ def project(workbook, output):
                 if any(value.startswith("=") for value in clean.values()):
                     raise ValueError(f"Formula in a projected field at worksheet row {i}.")
                 clean["reported_formation_on"] = parse_date(clean["reported_formation_on"])
+                if expected_day and clean["reported_formation_on"] != expected_day.isoformat():
+                    raise ValueError(f"Record falls outside the diagnostic date at worksheet row {i}.")
                 count += 1
                 if count > PUBLIC_REPORT_LIMIT:
                     raise ValueError("Workbook exceeds the publisher's public export cap.")
@@ -120,7 +122,55 @@ def project(workbook, output):
     return count
 
 
-def download(workbook, timeout, executable, proxy):
+DIAGNOSTIC_MAX_ROWS = 1_000
+
+
+def apply_formation_date(page, day):
+    """Select the site's single-day filter and verify its displayed total."""
+    page.wait_for_function(
+        r"""() => /of [\d,]+ items/.test(document.querySelector('#PublicSearch .k-pager-info')?.textContent ?? '')""",
+        timeout=25_000,
+    )
+    page.locator(".k-loading-mask:visible").first.wait_for(state="hidden", timeout=15_000)
+    header = page.get_by_role("columnheader").filter(has_text="Formation Date")
+    header.locator("a.k-grid-filter").click(timeout=12_000)
+    panel = page.locator(".k-filter-menu:visible")
+    if not panel.get_by_role("listbox").first.inner_text(timeout=8_000).strip().startswith("Is equal to"):
+        raise ValueError("The formation-date filter does not default to equality.")
+    field = panel.get_by_role("combobox").first
+    field.fill(day.strftime("%m/%d/%Y"))
+    with page.expect_response(
+        lambda response: (
+            urlsplit(response.url).hostname == HOST
+            and urlsplit(response.url).path.endswith("/Dataset/PublicSearch")
+            and response.request.method == "POST"
+        ),
+        timeout=20_000,
+    ) as pending:
+        panel.get_by_role("button", name="Filter", exact=True).click(timeout=10_000)
+    if not pending.value.ok:
+        raise ValueError(f"Formation-date search returned HTTP {pending.value.status}.")
+    pager = page.locator("#PublicSearch .k-pager-info")
+    try:
+        page.wait_for_function(
+            r"""() => {
+                const node = document.querySelector('#PublicSearch .k-pager-info');
+                const match = node?.textContent.match(/of ([\d,]+) items/);
+                return match && Number(match[1].replaceAll(',', '')) <= 1000;
+            }""",
+            timeout=12_000,
+        )
+    except Exception as exc:
+        raise ValueError("The single-day search did not show a bounded positive total.") from exc
+    label = pager.inner_text(timeout=8_000)
+    match = re.search(r"of ([\d,]+) items", label)
+    if not match or not 1 <= (count := int(match[1].replace(",", ""))) <= DIAGNOSTIC_MAX_ROWS:
+        raise ValueError("The single-day export requires a verified total from 1 to 1,000 rows.")
+    print(f"Formation date {day.isoformat()}: {count} matches. Requesting one filtered workbook.", flush=True)
+    return count
+
+
+def download(workbook, timeout, executable, proxy, day=None):
     """Use the published UI once without login, filters, or cap splitting."""
     from playwright.sync_api import Error, sync_playwright
 
@@ -129,6 +179,7 @@ def download(workbook, timeout, executable, proxy):
         return parsed.scheme == "https" and parsed.hostname == HOST and not parsed.username and not parsed.password
 
     statuses = []
+    publisher_total = None
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=executable, proxy={"server": proxy} if proxy else None)
         try:
@@ -143,6 +194,8 @@ def download(workbook, timeout, executable, proxy):
             if not response or not response.ok or not safe(page.url):
                 raise ValueError("The official public report did not load.")
             page.get_by_role("heading", name="Mississippi Business Reports", exact=True).wait_for(timeout=12_000)
+            if day is not None:
+                publisher_total = apply_formation_date(page, day)
             with page.expect_download(timeout=timeout * 1_000) as pending:
                 page.get_by_role("link", name="Export To Excel", exact=True).click(timeout=12_000)
             result = pending.value
@@ -155,10 +208,10 @@ def download(workbook, timeout, executable, proxy):
             raise ValueError(f"No completed official workbook{detail}: {str(exc).splitlines()[0]}") from exc
         finally:
             browser.close()
-    return statuses
+    return statuses, publisher_total
 
 
-def capture(output, *, existing=None, timeout=150, executable=None, proxy=None):
+def capture(output, *, existing=None, timeout=150, executable=None, proxy=None, day=None):
     """Write a sanitized SQLite ledger and receipt only after output reconciliation."""
     if output.exists():
         raise ValueError("Choose a new snapshot directory.")
@@ -166,10 +219,12 @@ def capture(output, *, existing=None, timeout=150, executable=None, proxy=None):
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         tmp = Path(temporary)
         workbook = existing or tmp / "source.xls"
-        statuses = download(workbook, timeout, executable, proxy) if existing is None else []
+        statuses, publisher_total = download(workbook, timeout, executable, proxy, day=day) if existing is None else ([], None)
         raw_sha = file_sha256(workbook)
         projected = tmp / "projected.csv"
-        rows = project(workbook, projected)
+        rows = project(workbook, projected, day)
+        if day and (rows > DIAGNOSTIC_MAX_ROWS or (publisher_total is not None and rows != publisher_total)):
+            raise ValueError(f"Diagnostic workbook does not reconcile: {rows} rows, {publisher_total} reported.")
         if file_sha256(workbook) != raw_sha:
             raise ValueError("Workbook changed while being read.")
         stage = tmp / "snapshot"
@@ -197,6 +252,8 @@ def capture(output, *, existing=None, timeout=150, executable=None, proxy=None):
             "acquisition": "operator-supplied-workbook" if existing else "official-public-export",
             "observed_at_utc": datetime.now(UTC).isoformat(),
             "normalized_rows": count,
+            "formation_date_filter": day.isoformat() if day else None,
+            "publisher_filtered_count": publisher_total,
             "maximum_public_rows": PUBLIC_REPORT_LIMIT,
             "cap_reached": count == PUBLIC_REPORT_LIMIT,
             "full_registry": False,
@@ -215,6 +272,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--workbook", type=Path, help="Validate a previously acquired official report without network access")
+    parser.add_argument("--formation-date", type=date.fromisoformat, help="One official date filter for a bounded diagnostic")
     parser.add_argument("--timeout", type=int, default=150)
     parser.add_argument("--chromium", help="Optional installed Chromium executable")
     args = parser.parse_args()
@@ -226,6 +284,7 @@ def main():
             existing=args.workbook,
             timeout=args.timeout,
             executable=args.chromium,
+            day=args.formation_date,
             proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"),
         )
     except (ValueError, OSError) as exc:

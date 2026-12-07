@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import closing
-from datetime import datetime
+from datetime import date, datetime
 from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
@@ -52,9 +52,9 @@ class MississippiPublicTests(unittest.TestCase):
         self.workbook([ROW])
         contents = self.original.read_bytes()
 
-        def fake_download(workbook, _timeout, _executable, _proxy):
+        def fake_download(workbook, _timeout, _executable, _proxy, day=None):
             workbook.write_bytes(contents)
-            return [200]
+            return [200], 1 if day else None
 
         with patch.object(public, "download", side_effect=fake_download) as method:
             receipt = public.capture(self.target)
@@ -71,6 +71,25 @@ class MississippiPublicTests(unittest.TestCase):
         self.assertEqual(row["domicile"], "Foreign")
         self.assertNotIn("Omit", raw)
         self.assertNotIn("registry_filed_on", row)
+
+    def test_formation_date_reconciles_the_entire_workbook(self):
+        self.workbook([ROW])
+        correct = date(2024, 1, 12)
+        with self.assertRaisesRegex(ValueError, "outside the diagnostic date"):
+            public.capture(self.target, existing=self.original, day=date(2024, 1, 13))
+        self.assertFalse(self.target.exists())
+        original = self.original.read_bytes()
+
+        def incomplete(workbook, _timeout, _executable, _proxy, day=None):
+            self.assertEqual(day, correct)
+            workbook.write_bytes(original)
+            return [200], 2
+
+        with patch.object(public, "download", side_effect=incomplete):
+            with self.assertRaisesRegex(ValueError, "does not reconcile"):
+                public.capture(self.target, day=correct)
+        self.assertFalse(self.target.exists())
+        self.assertEqual(public.capture(self.target, existing=self.original, day=correct)["formation_date_filter"], "2024-01-12")
 
     def test_duplicate_ids_do_not_produce_a_snapshot(self):
         self.workbook([ROW, ROW])
