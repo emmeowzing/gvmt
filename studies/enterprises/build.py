@@ -465,11 +465,13 @@ def valuation_inputs(root):
 
 
 def ttm_asof(valuation, day, overview):
-    if not overview:
+    if not overview and not valuation.get("month_end"):
         return valuation["quotes"].get(day,{})
     latest={}
     for observed,quotes in sorted(valuation["quotes"].items()):
         if observed>day or (day-observed).days>550:
+            continue
+        if valuation.get("month_end") and (observed.year,observed.month)!=(day.year,day.month):
             continue
         for company,q in quotes.items():
             if not any(observed<filed<=day and company in entities
