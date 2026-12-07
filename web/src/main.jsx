@@ -16,5 +16,5 @@ Promise.all([load("archive.json"),load("enterprise-population.json")]).then(([ar
     ||!population.first_observations_per_day)throw new Error("Unexpected data schema");
   root.render(<App archive={archive} population={population}/>);
 }).catch(()=>{
-  root.render(<main className="library" role="alert"><h1>The archive could not load</h1><p>Reload to try again, or browse the source studies in the repository.</p><a href="https://github.com/emmeowzing/gvmt">Open the repository</a></main>);
+  root.render(<main className="library" role="alert"><h1>The archive could not load</h1><p>Reload to try again, or browse the source studies in the repository.</p><a href="https://github.com/lavenvale/government">Open the repository</a></main>);
 });

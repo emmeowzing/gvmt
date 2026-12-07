@@ -1,250 +1,365 @@
-"""Create local browser-ready study media from pinned public study artifacts."""
+"""Export primary-source numeric records to site-local native study datasets."""
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
-import math
 import re
 import subprocess
-from concurrent.futures import ThreadPoolExecutor
-from decimal import Decimal
+from collections import defaultdict
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-GITHUB = "https://github.com/emmeowzing/gvmt"
+GITHUB = "https://github.com/lavenvale/government"
 HERE = Path(__file__).resolve().parent
+REP = "studies/representation/"
+STATES = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
+CHAMBERS = {
+    "state_house": "State lower chamber",
+    "state_upper": "State upper chamber / Nebraska unicameral",
+    "federal_house": "U.S. House",
+    "federal_senate": "U.S. Senate (whole state per senator)",
+}
+BENCHMARK = {
+    "state_house": "state_house_residents_per_seat",
+    "state_upper": "state_senate_or_unicameral_residents_per_seat",
+    "federal_house": "federal_house_residents_per_seat",
+    "federal_senate": "federal_senator_constituent_base",
+}
 
 
-def run(*args):
-    return subprocess.run(args, check=True, stdout=subprocess.PIPE).stdout
+def dump(path, payload):
+    path.write_text(json.dumps(payload, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
 
 
-def dump(path, data):
-    path.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
-
-
-def read_file(repo, ref, path, worktrees=()):
-    for root in worktrees:
-        file = root / path
-        if file.is_file():
-            return file.read_bytes()
+def read(repo, ref, path):
+    if not re.fullmatch(r"(?:studies|data|docs)/[a-zA-Z0-9._/-]+", path) or ".." in Path(path).parts:
+        raise ValueError(f"Unexpected data path: {path}")
     try:
-        return run("git", "-C", str(repo), "show", f"{ref}:{path}")
+        return subprocess.run(["git", "-C", str(repo), "show", f"{ref}:{path}"], check=True, stdout=subprocess.PIPE).stdout
     except subprocess.CalledProcessError as exc:
-        raise ValueError(f"Missing pinned input {ref}:{path}; fetch the listed revision before export") from exc
-
-
-def packets(path):
-    raw = run(
-        "ffprobe",
-        "-v",
-        "error",
-        "-select_streams",
-        "v:0",
-        "-show_packets",
-        "-show_entries",
-        "packet=pts_time,duration_time",
-        "-of",
-        "json",
-        str(path),
-    )
-    return sorted((round(Decimal(p["pts_time"]) * 1000), round(Decimal(p["duration_time"]) * 1000)) for p in json.loads(raw)["packets"])
-
-
-def metadata(path):
-    raw = run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path))
-    return round(Decimal(json.loads(raw)["format"]["duration"]) * 1000)
-
-
-def encode_gif(gif, media, poster, src):
-    source_packets = packets(gif)
-    starts = [start for start, _ in source_packets]
-    span = sum(delay for _, delay in source_packets)
-    if len(starts) < 2 or starts[0] or span != starts[-1] + source_packets[-1][1]:
-        raise ValueError(f"Invalid source timing in {src}")
-    scale = "scale=w='min(1440,trunc(iw/2)*2)':h=-2"
-    options = ("ffmpeg", "-nostdin", "-v", "error", "-y", "-filter_threads", "1", "-ignore_loop", "1", "-i", str(gif))
-    quantum = math.gcd(*(delay for _, delay in source_packets))
-    if quantum < 100:
-        raise ValueError(f"Study timing requires more than ten decoded frames per second: {src}")
-    # CFR at the greatest-common divisor of all source holds guarantees that
-    # a held GIF image survives to the exact end of its source interval.
-    run(
-        *options,
-        "-vf",
-        scale + f",fps=1000/{quantum}:eof_action=pass,format=yuv420p",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "18",
-        "-movflags",
-        "+faststart",
-        "-an",
-        "-threads",
-        "2",
-        str(media),
-    )
-    timeline = {start for start, _ in packets(media)}
-    if not set(starts) <= timeline or abs(metadata(media) - span) > 10:
-        raise ValueError(f"MP4 did not preserve frame starts or final hold: {src} ({span} ms / {metadata(media)} ms)")
-    run(*options, "-vf", scale, "-frames:v", "1", "-threads", "1", "-update", "1", str(poster))
-    return starts, span
+        raise ValueError(f"Fetch the pinned input {ref}:{path} before export") from exc
 
 
 def rows(raw):
     return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
 
 
-def parse_worktrees(items):
-    result = {}
-    for item in items:
-        key, directory = item.split("=", 1)
-        result.setdefault(key, []).append(Path(directory))
-    return result
+def num(value):
+    return float(value) if value not in ("", None, "NA", "nan") else None
+
+
+def hash_bytes(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def keyed_native(item, raw):
+    _, _, _, _, _, _, x_column, columns, *opts = item
+    opts = opts[0] if opts else {}
+    measured = {}
+    for row in rows(raw):
+        if not row[x_column].isdigit():
+            continue
+        term = int(row[x_column])
+        for i, rule in enumerate(columns.values()):
+            if isinstance(rule, str):
+                rule = {"column": rule}
+            if not all(row[k] == v for k, v in rule.get("where", {}).items()) or any(
+                row[k] in v for k, v in rule.get("whereNot", {}).items()
+            ):
+                continue
+            value = num(row[rule["column"]])
+            if value is None:
+                continue
+            values = measured.setdefault(term, [None] * len(columns))
+            if values[i] is not None:
+                if opts.get("aggregate") != "sum":
+                    raise ValueError(f"Ambiguous duplicate observation for {term}")
+                value += values[i]
+            values[i] = value
+    return {
+        "kind": "series",
+        "columns": list(columns),
+        "axis": opts.get("label", "year"),
+        "rows": [[term, *values] for term, values in sorted(measured.items())],
+    }
+
+
+def matrices(acquire, mode):
+    modern = sorted(rows(acquire("representation", REP + "state_representation.csv")), key=lambda r: r["state"])
+    present = dict(zip(STATES, modern, strict=True))
+    ordered = sorted(STATES, key=lambda label: (-int(present[label]["population"]), label))
+    counts = []
+    if mode.get("benchmark"):
+        for key, column in BENCHMARK.items():
+            counts.append([[2 if state == "NE" and key == "state_house" else 3, num(present[state][column])] for state in ordered])
+        return {
+            "kind": "matrix",
+            "states": ordered,
+            "metrics": list(CHAMBERS.values()),
+            "frames": [["2025 benchmark", "Contemporary benchmark inputs", counts]],
+        }
+    history = REP + "history/"
+    observed = rows(acquire("representation", history + "observations.csv"))
+    normal = rows(acquire("representation", history + "frames.csv"))
+    overlays = rows(acquire("representation", history + "snapshot-1902.csv"))
+    klarner = mode.get("alternate")
+    current = defaultdict(dict)
+    events = defaultdict(list)
+    for r in observed:
+        if not klarner or r["metric"] in {"population", "admission", "federal_house"}:
+            events[r["date"]].append(r)
+    specials = defaultdict(dict)
+    if klarner:
+        for r in rows(acquire("representation", history + "klarner-1935-1959/observations.csv")):
+            day = r["election_year"] + "-12-31"
+            k = "state_house" if r["chamber"] == "lower" else "state_upper"
+            specials[day][(r["state"], k)] = int(r["reported_total"])
+        report = {r["year"] + "-12-31": r for r in rows(acquire("representation", history + "klarner-1935-1959/frames.csv"))}
+    else:
+        for r in overlays:
+            specials[r["date"]][(r["state"], r["metric"])] = int(r["value"])
+        report = {r["date"]: r for r in normal}
+    frames = []
+    for day in sorted(set(events) | set(report)):
+        for r in events[day]:
+            current[r["state"]][r["metric"]] = int(r["value"])
+        if day not in report:
+            continue
+        observation = report[day]
+        panel = []
+        for key in CHAMBERS:
+            values = []
+            for state in ordered:
+                fields = current[state]
+                place = 0 if "admission" not in fields else 1
+                ratio = None
+                if place:
+                    if state == "NE" and key == "state_house" and day >= "1937-01-05":
+                        place = 2
+                    else:
+                        pop = fields.get("population")
+                        seats = specials[day].get((state, key), fields.get(key))
+                        if key == "federal_senate":
+                            seats = 1 if day >= "1789-03-04" else None
+                        if pop is not None and seats is not None:
+                            place = 3
+                            ratio = pop / seats
+                values.append([place, ratio])
+            panel.append(values)
+        if not klarner:
+            known = [int(observation[key + "_coverage"]) for key in CHAMBERS]
+        else:
+            known = [
+                int(observation[key])
+                for key in ("state_lower_coverage", "state_upper_coverage", "federal_house_coverage", "federal_senate_coverage")
+            ]
+        if [sum(status == 3 for status, _ in values) for values in panel] != known:
+            raise ValueError(f"Native denominators disagree with the original chart coverage at {day}")
+        label = observation.get("date_display", observation.get("year", day))
+        caption = observation.get("event", "Klarner alternate election-year chamber totals, not statutory seats.")
+        frames.append([label, caption, panel])
+    return {"kind": "matrix", "states": ordered, "metrics": list(CHAMBERS.values()), "frames": frames}
+
+
+def csv_plot(plot, raw):
+    source = [r for r in rows(raw) if all(r[k] == v for k, v in plot.get("where", {}).items())]
+    kind = plot["kind"]
+    output = {k: v for k, v in plot.items() if k not in {"path", "where"}}
+    if kind == "network":
+        output["frames"] = [r[plot["column"]] for r in source]
+        return output
+    if kind == "scatter":
+        output["rows"] = [
+            [num(r[plot["x"]]), num(r[plot["y"]]), r[plot["label"]], r[plot["group"]]]
+            for r in source
+            if num(r[plot["x"]]) is not None and num(r[plot["y"]]) is not None
+        ]
+        return output
+    if kind in {"series", "frameBarMulti", "scatterFrame", "bar"}:
+        mult = plot.get("group") or plot.get("select")
+        raw_categories = {}
+        for r in source:
+            coords = [num(r[key]) for key in plot["y"].values()]
+            if not any(x is not None for x in coords):
+                continue
+            frame = r[plot["frame"]] if "frame" in plot else ""
+            if frame not in raw_categories:
+                raw_categories[frame] = []
+            axis = r[plot["x"]]
+            if kind == "series":
+                axis = int(axis)
+            elif kind == "scatterFrame":
+                axis = num(axis)
+                if axis is None:
+                    continue
+                if plot.get("quarterly"):
+                    people = int(r["frozen_population"])
+                    axis = axis * 1e6 / people
+                    coords = [
+                        (1 if column == "senate" else seats) * 1e6 / people if seats is not None else None
+                        for column, seats in zip(plot["y"].values(), coords, strict=True)
+                    ]
+            label = r.get(plot.get("label", ""), "")
+            group = r.get(mult, "") if mult else ""
+            selection = r.get(plot.get("select", ""), "")
+            more = []
+            if "first_label" in r:
+                more = [r["first_label"], r["second_label"], "Other", "Vacancies"]
+            raw_categories[frame].append([axis, coords, label, group, selection, more])
+        output["frames"] = [[key, data] for key, data in sorted(raw_categories.items()) if data]
+        return output
+    if kind == "categoryMatrix":
+        output["rows"] = [[r[plot["x"]], r[plot["y"]], r[plot["value"]]] for r in source]
+    elif kind == "courtMatrix":
+        categories = list(source[0])[7:]
+        output.update(columns=categories, rows=[[r["term"], *[num(r[col]) for col in categories]] for r in source])
+    elif kind == "coverage":
+        output["rows"] = [[r["label"], r["mode"], r["start"], r["end"], r["note"]] for r in source]
+    elif kind == "evidence":
+        output["rows"] = [[r["year"], r["layer"], r["jurisdiction"], r["status"], r["scope"]] for r in source]
+    elif kind == "flowGraph":
+        output["rows"] = [[r["source_type"], r["target_type"], r["relation"], int(r["edge_count"])] for r in source]
+    elif kind == "flows":
+        output["rows"] = [
+            [r["committee_id"], r["organization_id"], r["transaction_type"], num(r["amount"])]
+            for r in source
+            if r["aggregation_status"] == "verified_additive" and r["record_status"] == "active"
+        ]
+    elif kind == "judicialGraph":
+        output["rows"] = [[r["president"], r["court_group"], r["president_party"], int(r["recorded_service_count"])] for r in source]
+    elif kind == "disposition":
+        output["rows"] = [
+            [r["court"], r["case_title"], r["decision_date"], key.removesuffix("_component").capitalize()]
+            for r in source
+            for key in ("affirmed_component", "reversed_component", "remanded_component")
+            if r[key] == "true"
+        ]
+    elif kind == "partyRank":
+        output["rows"] = [
+            [
+                r["chamber"],
+                r["name"],
+                num(r["absolute_change"]),
+                r["rank"],
+                int(r["latest_n_scored"]),
+                r["party_code_change_observed"] == "True",
+            ]
+            for r in source
+        ]
+    elif kind == "benchmark":
+        fields = (
+            ("state_house_seats", "state_senate_or_unicameral_seats", "federal_house_seats", "federal_senate_seats")
+            if plot["chart"] == "population-seats"
+            else tuple(BENCHMARK.values())
+        )
+        output["rows"] = [[r["state"], int(r["population"]), *[num(r[k]) for k in fields]] for r in source]
+        output["metrics"] = list(CHAMBERS.values())
+    else:
+        raise ValueError(f"Unhandled native plot type: {kind}")
+    return output
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--repo", type=Path, default=Path.cwd())
-    p.add_argument("--enterprise-ref", required=True)
-    p.add_argument("--out", type=Path, default=HERE.parent / "public/gallery")
-    p.add_argument("--worktree", action="append", default=[], help="Local preview override, key=/checkout (repeatable)")
-    args = p.parse_args()
-    config = json.loads((HERE / "gallery-sources.json").read_text())
-    refs = dict(config["basis"], enterprise=args.enterprise_ref)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--enterprise-ref", required=True)
+    parser.add_argument("--out", type=Path, default=HERE.parent / "public/gallery")
+    a = parser.parse_args()
+    cfg = json.loads((HERE / "gallery-sources.json").read_text())
+    refs = dict(cfg["basis"], enterprise=a.enterprise_ref)
     if any(not re.fullmatch(r"[a-f0-9]{40}", ref) for ref in refs.values()):
-        raise ValueError("Every source must be a complete Git object ID")
-    overrides = parse_worktrees(args.worktree)
-    args.out.mkdir(parents=True, exist_ok=True)
-    media_path = args.out / "media"
-    media_path.mkdir(exist_ok=True)
+        raise ValueError("Expected complete Git source IDs")
 
     def acquire(key, path):
-        return read_file(args.repo, refs[key], path, overrides.get(key, ()))
+        return read(a.repo, refs[key], path)
 
-    def info(item):
-        id_, group, title, key, path, caption, *extra = item
-        if not re.fullmatch(r"[a-z0-9-]+", id_) or not path.startswith("studies/") or ".." in Path(path).parts:
-            raise ValueError(f"Unexpected media identifier: {id_}")
-        return dict(id=id_, group=group, title=title, caption=caption, path=path, source=f"{GITHUB}/blob/{refs[key]}/{path}")
-
-    def produce(item):
-        output = info(item)
-        id_, _, _, key, path, _, *extra = item
-        raw = acquire(key, path)
-        output["sourceSha256"] = hashlib.sha256(raw).hexdigest()
-        extension = Path(path).suffix
-        if extension == ".gif":
-            media, poster = media_path / (id_ + ".mp4"), media_path / (id_ + ".png")
-            with TemporaryDirectory(prefix="gvmt-gallery-") as temporary:
-                gif = Path(temporary) / "input.gif"
-                gif.write_bytes(raw)
-                starts, span = encode_gif(gif, media, poster, path)
-            marks = [row[extra[1]] for row in rows(acquire(key, extra[0]))] if extra else []
-            if marks and len(marks) != len(starts):
-                raise ValueError(f"Plot and frame-date ledger disagree: {path}")
-            output.update(
-                kind="animation", media="media/" + media.name, poster="media/" + poster.name, starts=starts, span=span, labels=marks
-            )
-        elif extension == ".json" and id_ == "election-120":
-            snapshot = json.loads(raw)
-            if snapshot["roll_calls_observed"] != 0:
-                raise ValueError("Expected an election-only preview")
-            house, senate = snapshot["house"], snapshot["senate"]
-            chambers = [
-                {
-                    "name": "House",
-                    "authorized": house["authorized"],
-                    "series": [
-                        ["Democratic calls", house["called_democratic"]],
-                        ["Republican calls", house["called_republican"]],
-                        ["Unresolved", len(house["unresolved"])],
-                    ],
-                },
-                {
-                    "name": "Senate",
-                    "authorized": senate["authorized"],
-                    "series": [
-                        ["Reported Democratic", senate["reported_democratic"]],
-                        ["Reported Republican", senate["reported_republican"]],
-                        ["Independent, Democratic caucus", senate["reported_independent_caucusing_with_democrats"]],
-                    ],
-                },
+    a.out.mkdir(exist_ok=True, parents=True)
+    data = a.out / "data"
+    data.mkdir(exist_ok=True)
+    result = []
+    native = {item[0]: item for item in cfg["native"]}
+    congress_bundle = json.loads(gzip.decompress((HERE / "evidence/congress-pca.json.gz").read_bytes()))
+    committees = json.loads((HERE / "evidence/committee-rankings.json").read_bytes())
+    if committees["coverageSha256"] != hash_bytes(acquire("base", "data/states/state_coverage.csv")):
+        raise ValueError("Committee rankings do not match the pinned state coverage snapshot")
+    for state in sorted(committees["states"]):
+        cfg["figures"].append(
+            [
+                f"committees-{state}",
+                "State rosters and committees",
+                f"{state.upper()} committee membership",
+                "base",
+                f"studies/states/{state}/committee-membership.svg",
+                "Top eight committees by documented membership links in the pinned Open States directory snapshot. Missing records are not zero.",
             ]
-            if any(sum(v for _, v in chamber["series"]) != chamber["authorized"] for chamber in chambers):
-                raise ValueError("Election preview does not account for authorized seats")
-            output.update(kind="snapshot", chambers=chambers, asOf=snapshot["as_of"])
-        elif extension in {".png", ".svg"}:
-            name = id_ + extension
-            (media_path / name).write_bytes(raw)
-            output.update(kind="still", media="media/" + name)
-        else:
-            raise ValueError(f"Unsupported study figure: {path}")
-        return output
-
-    def native(item):
-        output = info(item)
-        _, _, _, key, path, _, x_column, columns, *opts = item
-        opts = opts[0] if opts else {}
-        raw = acquire(key, path)
-        measured = {}
-        for row in rows(raw):
-            if not row[x_column].isdigit():
-                continue
-            term = int(row[x_column])
-            for i, rule in enumerate(columns.values()):
-                if isinstance(rule, str):
-                    rule = {"column": rule}
-                if not all(row[k] == v for k, v in rule.get("where", {}).items()) or any(
-                    row[k] in v for k, v in rule.get("whereNot", {}).items()
-                ):
-                    continue
-                token = row[rule["column"]]
-                if not token:
-                    continue
-                values = measured.setdefault(term, [None] * len(columns))
-                value = float(token)
-                if values[i] is not None:
-                    if opts.get("aggregate") != "sum":
-                        raise ValueError(f"Ambiguous duplicate observation for {term} in {path}")
-                    value += values[i]
-                values[i] = value
-        structured = [[term, *values] for term, values in sorted(measured.items())]
-        if len(structured) < 2:
-            raise ValueError(f"Expected ordered observations in {path}")
-        output.update(
-            kind="data",
-            columns=list(columns),
-            observations=structured,
-            xLabel=opts.get("label", "year"),
-            sourceSha256=hashlib.sha256(raw).hexdigest(),
         )
-        return output
-
-    states = "ak al ar az ca co ct de fl ga hi ia id il in ks ky la ma md me mi mn mo ms mt nc nd ne nh nj nm nv ny oh ok or pa ri sc sd tn tx ut va vt wa wi wv wy".split()
-    all_figures = config["figures"] + [
-        [
-            f"committees-{st}",
-            "State rosters and committees",
-            f"{st.upper()} committee membership",
-            "base",
-            f"studies/states/{st}/committee-membership.svg",
-            "Recorded committee membership at the snapshot date; this source provides no historical animation.",
-        ]
-        for st in states
-    ]
-    with ThreadPoolExecutor(max_workers=3) as workers:
-        result = list(workers.map(produce, all_figures))
-    result += [native(item) for item in config["native"]]
-    dump(args.out / "index.json", {"version": 1, "preview": bool(overrides), "figures": result})
-    print(
-        f"Built {len(result)} scoped figures ({sum(r['kind'] == 'animation' for r in result)} exact-timing animations, "
-        f"{sum(r['kind'] == 'data' for r in result)} discrete data explorers)"
-    )
+    for item in cfg["figures"] + list(native.values()):
+        id_, group, title, key, path, caption, *_ = item
+        source = f"{GITHUB}/blob/{refs[key]}/{path}"
+        plot = cfg["plots"].get(id_, {})
+        spec = None
+        note = None
+        if id_ in native:
+            raw = acquire(key, path)
+            spec = keyed_native(item, raw)
+        elif id_.startswith("committees-"):
+            state = id_.split("-", 1)[1]
+            spec = {
+                "kind": "committee",
+                "rows": committees["states"][state],
+                "snapshot": f"https://github.com/openstates/people/tree/{committees['revision']}/data/{state}/committees",
+            }
+        elif plot:
+            chart = plot["kind"]
+            if chart == "related":
+                note = "The original composite is available as a source reference. The related native view uses selected archived numeric series."
+            elif chart == "matrix":
+                spec = matrices(acquire, plot)
+            elif chart == "congress":
+                receipt = acquire(key, plot["path"])
+                if congress_bundle["receiptSha256"] != hash_bytes(receipt):
+                    raise ValueError("Congress plotted points differ from the published analysis receipt")
+                for term in congress_bundle["terms"]:
+                    dump(data / f"congress-{term['key']}.json", term)
+                spec = {"kind": "congress", "frames": [term["key"] for term in congress_bundle["terms"]]}
+            else:
+                raw = acquire(key, plot["path"])
+                if chart in {"snapshot", "sponsorship", "roster"}:
+                    spec = {"kind": chart, "values": json.loads(raw)}
+                elif chart == "rollCoverage":
+                    terms = json.loads(raw)["plot_manifests"]
+                    spec = {
+                        "kind": "series",
+                        "axis": "Congress",
+                        "columns": ["House", "Senate"],
+                        "rows": [[t["congress"], t["chambers"]["House"]["rollcalls"], t["chambers"]["Senate"]["rollcalls"]] for t in terms],
+                    }
+                else:
+                    spec = csv_plot(plot, raw)
+                spec["inputSha256"] = hash_bytes(raw)
+        else:
+            note = "No compatible normalized plot data is retained for this exact view. The archived figure is a source link only."
+        if spec:
+            if not re.fullmatch(r"[a-z0-9-]+", id_):
+                raise ValueError(id_)
+            dump(data / f"{id_}.json", spec)
+        result.append(
+            {
+                "id": id_,
+                "group": group,
+                "title": title,
+                "caption": caption,
+                "source": source,
+                "data": "data/" + id_ + ".json" if spec else None,
+                "kind": spec["kind"] if spec else "unavailable",
+                "note": note,
+                "related": plot.get("related"),
+            }
+        )
+    dump(a.out / "index.json", {"version": 2, "figures": result})
+    print(f"Exported {sum(bool(x['data']) for x in result)}/{len(result)} native study views; original media is never copied")
 
 
 if __name__ == "__main__":

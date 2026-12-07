@@ -9,7 +9,9 @@ The same figure supports monthly and annual playback from January 1776 to the ar
 Source coverage dates are exported from the index and price receipts, not inferred from the current wall clock. To extend the latest available date, update the underlying study receipts, rebuild its GraphML and population, and publish a fresh audited checkout. No automatic filing or price downloads take place in the browser. External links load only on selection; there is no analytics or server-side data collection.
 
 
-The Studies tab hosts the measured-sample explorers and archive figure players in the site itself. Select a series, play or pause, scrub to an observed sample or frame, and open its source. Static studies and electoral snapshots remain static; they do not present invented events as historical observations. Source GIFs are converted to locally served, seekable video with validated original frame timing and final holds. The build also supplies static posters and does not autoplay.
+The Studies tab builds charts from local normalized data in lazily loaded Plotly. Move through recorded months, years, or Congress terms; change measurement or chamber; hover plotted values; and consult the cited source. Playback starts only on request and never interpolates unknown history. The older GIFs and stills are optional source links, not rendered media. Views without compatible normalized data are marked source-only rather than substituted with an image.
+
+Sources for the extra native exports: the reviewed Voteview Congress PC coordinates are frozen in `web/scripts/evidence/congress-pca.json.gz`. The exporter checks the published analysis receipt digest; `prepare_native_evidence.py` rebuilds its public coordinates from the exact clustering CSVs and validates all chamber counts and input hashes. The 50 state committee rankings use the study’s exact Open States commit and are checked against every archived state’s committee and edge counts. To refresh either bundle, run `python3 web/scripts/prepare_native_evidence.py --help`; PyYAML is only required for that explicit source refresh, not for routine site builds.
 
 
 ## Checks

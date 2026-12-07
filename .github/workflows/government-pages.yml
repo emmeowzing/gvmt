@@ -54,33 +54,12 @@ jobs:
           SOURCE_ROOT: ${{ steps.evidence.outputs.root }}
           SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
         run: python3 web/scripts/export.py --study "$SOURCE_ROOT" --revision "$SOURCE_REVISION"
-      - name: Prepare checksum-pinned FFmpeg and FFprobe
-        shell: bash
-        run: |
-          set -euo pipefail
-          tool_dir="$RUNNER_TEMP/site-media-bin"
-          mkdir -p "$tool_dir"
-          base="https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1"
-          fetch_tool() {
-            local tool="$1" digest="$2"
-            curl --fail --silent --show-error --location --retry 2 --connect-timeout 10 --max-time 100 \
-              "$base/$tool-linux-x64.gz" --output "$tool_dir/$tool.gz"
-            printf '%s  %s\n' "$digest" "$tool_dir/$tool.gz" | sha256sum --check
-            gzip -dc "$tool_dir/$tool.gz" > "$tool_dir/$tool"
-            chmod 0755 "$tool_dir/$tool"
-            "$tool_dir/$tool" -version
-          }
-          fetch_tool ffmpeg bfe8a8fc511530457b528c48d77b5737527b504a3797a9bc4866aeca69c2dffa
-          fetch_tool ffprobe 25d9b6ccb05e3d9de9e04e31e2506d8dd7f9f0418981965ac6df12e8d3afd067
-          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
-      - name: Build provenance-linked study media
+      - name: Build native study datasets
         env:
           SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
         shell: bash
         run: |
           set -euo pipefail
-          command -v ffmpeg
-          command -v ffprobe
           mapfile -t study_refs < <(python3 -c 'import json; print("\n".join(json.load(open("web/scripts/gallery-sources.json"))["basis"].values()))')
           study_refs+=("$SOURCE_REVISION")
           for ref in "${study_refs[@]}"; do
