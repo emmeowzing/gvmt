@@ -39,6 +39,11 @@ pre-commit install --hook-type pre-commit --hook-type pre-push
   SHA-256-validates the five PDFs before extracting text via Poppler; it also
   rebuilds tracked study outputs, so use a separate scratch checkout if you
   only want the cache.
+  The two Oregon 2025R1 raw-table checks similarly distinguish absent and partial
+  caches; the tracked receipt is always checked. To verify an exact original
+  snapshot from the path where you unpacked it, run
+  `python scripts/test_oregon.py --snapshot PATH_TO_2025R1`. It compares files
+  against the repository's recorded checksums, not just a local manifest.
 - **Data reproduction:** keep the tagged acquisition and snapshot-based render
   workflow independent. Their source evidence and manifests are not simulated
   to make this CI gate pass.
