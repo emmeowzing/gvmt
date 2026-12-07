@@ -8,6 +8,8 @@ Every frame fixes the same 50 modern state labels in the original matrix's 2025 
 
 [Congressional officeholder term ledger](../officeholder-events/README.md): a separate record of House and Senate term boundaries; it does not change the matrix.
 
+[1935–1959 chamber-total overlay](klarner-1935-1959/README.md): separate Klarner annual totals, not verified statutory seat allocations. The primary matrix is unchanged.
+
 ## What the timeline can and cannot show
 
 - **Admissions:** all 50 dates from Congressional Research Service Table 1, beginning in 1787. The national Senate panel starts with the First Congress in 1789, once there is an observation for a state's population. This represents formal allocations, not actual participation during Civil War or Reconstruction; it does not treat secession as a new admission.
