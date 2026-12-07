@@ -13,8 +13,8 @@ The GIF links below point to the current GVMT draft branches, so the animations 
 | GDP and representation: archived BEA SIC 1963–1997 | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/representation-gdp-animation/studies/representation-gdp/sic-1963-1997/representation-gdp.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
 | GDP and representation: BEA NAICS 1997–2025 | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/representation-gdp-animation/studies/representation-gdp/representation-gdp.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
 | GDP and representation: recent 2026 quarters | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/representation-gdp-animation/studies/representation-gdp/quarterly/representation-gdp-quarterly.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
-| U.S. enterprises and corporate lineages | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/enterprise-lineages/studies/enterprises/enterprises.gif) | [PR #7](https://github.com/emmeowzing/gvmt/pull/7) |
-| U.S. enterprise lineages: recent monthly snapshots | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/enterprise-lineages/studies/enterprises/enterprises-monthly.gif) | [PR #7](https://github.com/emmeowzing/gvmt/pull/7) |
+| U.S. enterprises: annual and event replay, 1776–present | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/enterprise-lineages/studies/enterprises/enterprises.gif) | [PR #7](https://github.com/emmeowzing/gvmt/pull/7) |
+| U.S. enterprises: monthly replay, 1776–present | [GIF](https://github.com/emmeowzing/gvmt/blob/shadow/enterprise-lineages/studies/enterprises/enterprises-monthly.gif) | [PR #7](https://github.com/emmeowzing/gvmt/pull/7) |
 
 [Plot gallery](coverage/PLOTS.md) · [Evidence coverage and source gaps](coverage/README.md)
 
