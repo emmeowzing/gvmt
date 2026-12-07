@@ -69,8 +69,16 @@ class ComparableTotals:
     def from_filing(cls, filing: Filing) -> ComparableTotals:
         if filing.period_start is None:
             raise ValueError("A comparable financial period must have two date boundaries")
-        return cls(frozenset({filing.company_id}), filing.currency, filing.period_start,
-                   filing.period_end, filing.revenue, filing.profit, filing.market_cap, filing.market_date)
+        return cls(
+            frozenset({filing.company_id}),
+            filing.currency,
+            filing.period_start,
+            filing.period_end,
+            filing.revenue,
+            filing.profit,
+            filing.market_cap,
+            filing.market_date,
+        )
 
     @property
     def pe_ratio(self):
@@ -88,8 +96,12 @@ class ComparableTotals:
             raise ValueError("Combine only identical reporting windows and currencies")
         same_market = self.market_date is not None and self.market_date == other.market_date
         return ComparableTotals(
-            self.companies | other.companies, self.currency, self.period_start, self.period_end,
-            strict_sum(self.revenue, other.revenue), strict_sum(self.profit, other.profit),
+            self.companies | other.companies,
+            self.currency,
+            self.period_start,
+            self.period_end,
+            strict_sum(self.revenue, other.revenue),
+            strict_sum(self.profit, other.profit),
             strict_sum(self.market_cap, other.market_cap) if same_market else None,
             self.market_date if same_market else None,
         )
@@ -138,8 +150,22 @@ def load_transactions(path):
 
 
 def load_filings(path):
-    keys = ("company_id", "period_start", "period_end", "as_of", "currency", "revenue",
-            "profit", "market_cap", "pe_ratio", "market_date", "revenue_source", "profit_source", "market_source", "notes")
+    keys = (
+        "company_id",
+        "period_start",
+        "period_end",
+        "as_of",
+        "currency",
+        "revenue",
+        "profit",
+        "market_cap",
+        "pe_ratio",
+        "market_date",
+        "revenue_source",
+        "profit_source",
+        "market_source",
+        "notes",
+    )
     required = {"company_id", "period_end", "as_of", "currency"}
     refs = {"revenue_source", "profit_source", "market_source", "notes"}
     filings = []

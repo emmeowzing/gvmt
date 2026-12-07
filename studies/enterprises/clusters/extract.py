@@ -1,4 +1,5 @@
 """Extract one December-2025 10-K observation per SEC registrant."""
+
 import argparse
 import csv
 import gzip
@@ -24,10 +25,25 @@ REVENUE = (
 PROFIT = "NetIncomeLoss"
 EXCHANGES = {"Nasdaq", "NYSE", "CBOE", "TXSE"}
 FIELDS = (
-    "cik", "name", "sic", "industry", "sic_prefix", "business_country",
-    "business_region", "incorporation_country", "incorporation_region",
-    "filed", "period", "accession", "source_quarter", "filing_url",
-    "exchange_labels", "revenue_tag", "revenue_usd", "net_income_usd", "fit_status",
+    "cik",
+    "name",
+    "sic",
+    "industry",
+    "sic_prefix",
+    "business_country",
+    "business_region",
+    "incorporation_country",
+    "incorporation_region",
+    "filed",
+    "period",
+    "accession",
+    "source_quarter",
+    "filing_url",
+    "exchange_labels",
+    "revenue_tag",
+    "revenue_usd",
+    "net_income_usd",
+    "fit_status",
 )
 
 
@@ -85,13 +101,20 @@ def collect(paths):
     for path in paths:
         with ZipFile(path) as bundle:
             subs = {
-                row["adsh"]: row for row in records(bundle, "sub")
-                if row["form"] == "10-K" and row["period"] == END and row["fp"] == "FY"
-                and "20260101" <= row["filed"] <= "20260930" and row["cik"].isdigit()
+                row["adsh"]: row
+                for row in records(bundle, "sub")
+                if row["form"] == "10-K"
+                and row["period"] == END
+                and row["fp"] == "FY"
+                and "20260101" <= row["filed"] <= "20260930"
+                and row["cik"].isdigit()
             }
             faces = {
-                (row["adsh"], row["tag"], row["version"]) for row in records(bundle, "pre")
-                if row["adsh"] in subs and row["stmt"] == "IS" and row["tag"] in (*REVENUE, PROFIT)
+                (row["adsh"], row["tag"], row["version"])
+                for row in records(bundle, "pre")
+                if row["adsh"] in subs
+                and row["stmt"] == "IS"
+                and row["tag"] in (*REVENUE, PROFIT)
                 and row["version"].startswith("us-gaap/")
             }
             amounts = defaultdict(lambda: defaultdict(set))
@@ -115,7 +138,7 @@ def collect(paths):
 def select(submissions, sic, exchanges):
     out = []
     for cik, versions in sorted(submissions.items()):
-        sub, amounts, quarter = min(versions, key=lambda v:(v[0]["filed"], v[0]["accepted"], v[0]["adsh"]))
+        sub, amounts, quarter = min(versions, key=lambda v: (v[0]["filed"], v[0]["accepted"], v[0]["adsh"]))
         revenue_tag = next((t for t in REVENUE if len(amounts.get(t, ())) == 1), "")
         revenue = next(iter(amounts[revenue_tag])) if revenue_tag else None
         earnings = amounts.get(PROFIT, ())
@@ -134,15 +157,29 @@ def select(submissions, sic, exchanges):
             status = "revenue_below_1m"
         else:
             status = "fit"
-        out.append(dict(
-            cik=cik, name=sub["name"], sic=industry, industry=sic.get(industry, ""),
-            sic_prefix=industry[:2], business_country=sub["countryba"], business_region=sub["stprba"],
-            incorporation_country=sub["countryinc"], incorporation_region=sub["stprinc"],
-            filed=sub["filed"], period=sub["period"], accession=sub["adsh"], source_quarter=quarter,
-            filing_url=f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{sub['adsh'].replace('-', '')}/{sub['adsh']}-index.html",
-            exchange_labels=exchange, revenue_tag=revenue_tag, revenue_usd=revenue,
-            net_income_usd=profit, fit_status=status,
-        ))
+        out.append(
+            dict(
+                cik=cik,
+                name=sub["name"],
+                sic=industry,
+                industry=sic.get(industry, ""),
+                sic_prefix=industry[:2],
+                business_country=sub["countryba"],
+                business_region=sub["stprba"],
+                incorporation_country=sub["countryinc"],
+                incorporation_region=sub["stprinc"],
+                filed=sub["filed"],
+                period=sub["period"],
+                accession=sub["adsh"],
+                source_quarter=quarter,
+                filing_url=f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{sub['adsh'].replace('-', '')}/{sub['adsh']}-index.html",
+                exchange_labels=exchange,
+                revenue_tag=revenue_tag,
+                revenue_usd=revenue,
+                net_income_usd=profit,
+                fit_status=status,
+            )
+        )
     return out
 
 
@@ -173,12 +210,15 @@ def main():
     with (a.output / "sec-issuer-observations.csv.gz").open("wb") as f:
         with gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as compressed:
             compressed.write(raw)
-    summary = dict(scope_period_end=END, eligible_10k_filers=len(out),
-                   distinct_accessions=sum(len(v) for v in src.values()),
-                   snapshot=revisions(paths, a.sic_html, a.listings),
-                   normalized_csv_sha256=hashlib.sha256(raw).hexdigest(),
-                   statuses=dict(sorted(Counter(row["fit_status"] for row in out).items())))
-    (a.output / "sources.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
+    summary = dict(
+        scope_period_end=END,
+        eligible_10k_filers=len(out),
+        distinct_accessions=sum(len(v) for v in src.values()),
+        snapshot=revisions(paths, a.sic_html, a.listings),
+        normalized_csv_sha256=hashlib.sha256(raw).hexdigest(),
+        statuses=dict(sorted(Counter(row["fit_status"] for row in out).items())),
+    )
+    (a.output / "sources.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary["statuses"], indent=2))
 
 
@@ -187,7 +227,8 @@ def revisions(paths, sic, listings):
         sec_quarters=[dict(url=FSD_URL.format(p.stem), sha256=sha(p)) for p in paths],
         sic_dictionary=dict(url=SIC_URL, sha256=sha(sic)),
         exchange_associations=dict(
-            path="../listings/exchange-associations.csv.gz", sha256=sha(listings),
+            path="../listings/exchange-associations.csv.gz",
+            sha256=sha(listings),
             observed="2026-12-07T16:47:05+00:00",
         ),
     )

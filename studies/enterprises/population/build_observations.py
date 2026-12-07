@@ -1,13 +1,14 @@
 """Build dated annual presence counts from pinned price, exchange and filing archives."""
+
 import argparse
 import calendar
 import csv
-from collections import Counter, defaultdict
-from datetime import date
 import gzip
 import hashlib
 import io
 import json
+from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -21,8 +22,7 @@ def add(result, occurrence, ident):
 
 
 def counts(rows):
-    return {year: dict(sorted(Counter(entities.values()).items()))
-            for year, entities in sorted(rows.items())}
+    return {year: dict(sorted(Counter(entities.values()).items())) for year, entities in sorted(rows.items())}
 
 
 def sha(path):
@@ -52,10 +52,10 @@ def build(root, wiki, yale, edgar):
         for _ in range(5):
             next(lines)
         for i, (label, *prices) in enumerate(lines):
-            y, m = divmod(1815*12+i, 12)
+            y, m = divmod(1815 * 12 + i, 12)
             m += 1
             month, year = label.split("-")
-            if month != calendar.month_abbr[m] or int(year) != (y if len(year)==4 else y % 100):
+            if month != calendar.month_abbr[m] or int(year) != (y if len(year) == 4 else y % 100):
                 raise ValueError(f"Unexpected Yale month: {label}")
             when = date(y, m, calendar.monthrange(y, m)[1]).isoformat()
             for k, value in zip(ids, prices, strict=True):
@@ -81,10 +81,11 @@ def build(root, wiki, yale, edgar):
                     when = date.fromisoformat(fields[3])
                     if when.isoformat() <= "2026-12-07":
                         add(sec_rows, when.isoformat(), int(fields[0]))
-    return {"first_observations_per_day": {
-                "yale": counts(yale_rows), "wiki": counts(wiki_rows), "sec": counts(sec_rows)},
-            "acquired_input_sha256": {"wiki": wiki_receipt["archive_sha256"], "yale": yale_sha, "sec": receipts},
-            "sec_forms": sorted(FORMS)}
+    return {
+        "first_observations_per_day": {"yale": counts(yale_rows), "wiki": counts(wiki_rows), "sec": counts(sec_rows)},
+        "acquired_input_sha256": {"wiki": wiki_receipt["archive_sha256"], "yale": yale_sha, "sec": receipts},
+        "sec_forms": sorted(FORMS),
+    }
 
 
 def main():
@@ -95,7 +96,7 @@ def main():
     a = p.parse_args()
     here = Path(__file__).resolve().parent
     result = build(here.parent, a.wiki, a.yale, a.edgar)
-    (here / "year-to-date.json").write_text(json.dumps(result, separators=(",", ":"))+"\n")
+    (here / "year-to-date.json").write_text(json.dumps(result, separators=(",", ":")) + "\n")
     for source, years in result["first_observations_per_day"].items():
         yearly = {y: sum(days.values()) for y, days in years.items()}
         print(source, len(yearly), max(yearly.items(), key=lambda row: row[1]), list(yearly.items())[-1])

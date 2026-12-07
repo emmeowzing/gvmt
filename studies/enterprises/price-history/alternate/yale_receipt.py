@@ -1,4 +1,5 @@
 """Check and normalize Yale's Old NYSE Project 2021 monthly price snapshot."""
+
 import argparse
 import csv
 import hashlib
@@ -29,12 +30,10 @@ def verify(path, output=None):
             raise ValueError("Malformed price row")
         # Resolve reduced year strings using the consecutive monthly calendar.
         month, year = row[0].split("-")
-        expected_y, expected_m = divmod(1815*12 + len(periods), 12)
-        if month != MONTHS[expected_m] or (
-            int(year) != (expected_y if len(year) == 4 else expected_y % 100)
-        ):
+        expected_y, expected_m = divmod(1815 * 12 + len(periods), 12)
+        if month != MONTHS[expected_m] or (int(year) != (expected_y if len(year) == 4 else expected_y % 100)):
             raise ValueError("Price periods are not consecutive")
-        date = f"{expected_y:04}-{expected_m+1:02}"
+        date = f"{expected_y:04}-{expected_m + 1:02}"
         periods.append(date)
         for index, token in enumerate(row[1:], 1):
             if token.strip() in {"", "NA"}:
@@ -54,10 +53,18 @@ def verify(path, output=None):
             writer = csv.writer(stream)
             writer.writerow(["month", "yale_security_id", "printed_name", "source_class", "quoted_price"])
             writer.writerows(observations)
-    return {"source": SOURCE, "sha256": SHA256, "bytes": len(raw),
-            "months": len(periods), "from_month": periods[0], "to_month": periods[-1],
-            "security_columns": len(header) - 1, "observations": sum(counts.values()),
-            "source_class_counts": dict(counts), "frequency": "monthly"}
+    return {
+        "source": SOURCE,
+        "sha256": SHA256,
+        "bytes": len(raw),
+        "months": len(periods),
+        "from_month": periods[0],
+        "to_month": periods[-1],
+        "security_columns": len(header) - 1,
+        "observations": sum(counts.values()),
+        "source_class_counts": dict(counts),
+        "frequency": "monthly",
+    }
 
 
 if __name__ == "__main__":

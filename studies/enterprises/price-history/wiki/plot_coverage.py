@@ -1,10 +1,13 @@
 """Plot audited WIKI archive coverage without extrapolating the feed."""
+
 import csv
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
-from matplotlib import font_manager, pyplot as plt
+from matplotlib import font_manager
+from matplotlib import pyplot as plt
 
 root = Path(__file__).resolve().parent
 font = root.parents[1] / "fonts/EBGaramond.ttf"
@@ -14,11 +17,10 @@ with (root / "annual-coverage.csv").open(newline="") as stream:
     rows = list(csv.DictReader(stream))
 fig, axes = plt.subplots(2, 1, figsize=(10.6, 5.6), sharex=True, facecolor="white", layout="constrained")
 years = [int(row["year"]) for row in rows]
-for ax, field, label in zip(axes, ("distinct_ticker_dates", "distinct_ticker_labels"),
-                            ("Unique ticker–days", "Distinct ticker labels")):
+for ax, field, label in zip(axes, ("distinct_ticker_dates", "distinct_ticker_labels"), ("Unique ticker–days", "Distinct ticker labels")):
     values = [int(row[field]) for row in rows]
-    ax.bar(years[:-1], values[:-1], color="#466678", width=.8)
-    ax.bar(years[-1], values[-1], color="#aeb8bd", width=.8)
+    ax.bar(years[:-1], values[:-1], color="#466678", width=0.8)
+    ax.bar(years[-1], values[-1], color="#aeb8bd", width=0.8)
     ax.set_ylabel(label)
     ax.grid(axis="y", color="#e8ecef", zorder=-1)
     ax.set_axisbelow(True)

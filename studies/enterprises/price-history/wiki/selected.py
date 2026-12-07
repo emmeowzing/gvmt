@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Extract year-end unadjusted closes for a small, labeled WIKI subset."""
+
 import argparse
 import csv
 import io
 from pathlib import Path
 from zipfile import ZipFile
+
 from audit_wiki import SCHEMA
 
 SYMBOLS = {"AAPL", "AMZN", "CVX", "DIS", "FB", "GOOGL", "JPM", "MSFT", "XOM"}
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -36,9 +39,10 @@ def main():
                 raise ValueError(f"inconsistent same-day close for {ticker} {day}")
     with a.out.open("w", newline="") as output:
         writer = csv.writer(output, lineterminator="\n")
-        writer.writerow(("wiki_ticker","calendar_year","last_observed_date","unadjusted_close_usd","partial_2018"))
+        writer.writerow(("wiki_ticker", "calendar_year", "last_observed_date", "unadjusted_close_usd", "partial_2018"))
         for (ticker, year), (day, close) in sorted(selected.items()):
-            writer.writerow((ticker,year,day,close,str(year == "2018").lower()))
+            writer.writerow((ticker, year, day, close, str(year == "2018").lower()))
+
 
 if __name__ == "__main__":
     main()

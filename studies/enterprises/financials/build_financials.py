@@ -1,4 +1,5 @@
 """Build date-gated enterprise financial observations from SEC 10-K XBRL."""
+
 import argparse
 import csv
 import hashlib
@@ -34,10 +35,26 @@ REVENUES = (
 BANK_REVENUE = ("RevenuesNetOfInterestExpense", "Revenues")
 PROFITS = ("NetIncomeLoss", "ProfitLoss")
 FIELDS = (
-    "company_id", "period_end", "as_of", "currency", "revenue", "profit",
-    "market_cap", "pe_ratio", "revenue_source", "profit_source", "market_source",
-    "notes", "period_start", "annual_diluted_eps", "eps_source",
-    "market_date", "share_symbol", "market_close", "revenue_tag", "profit_tag",
+    "company_id",
+    "period_end",
+    "as_of",
+    "currency",
+    "revenue",
+    "profit",
+    "market_cap",
+    "pe_ratio",
+    "revenue_source",
+    "profit_source",
+    "market_source",
+    "notes",
+    "period_start",
+    "annual_diluted_eps",
+    "eps_source",
+    "market_date",
+    "share_symbol",
+    "market_close",
+    "revenue_tag",
+    "profit_tag",
 )
 API = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010}.json"
 
@@ -88,7 +105,8 @@ def normalize(cik, company, data, lower, upper):
         f_eps = fact_at(eps.get((start, end), ()), when)
         row = dict(company_id=company, period_start=start, period_end=end, as_of=when, currency="USD")
         row["notes"] = (
-            "Reported net revenue (bank), not gross interest inflows." if company == "jpmorgan-chase"
+            "Reported net revenue (bank), not gross interest inflows."
+            if company == "jpmorgan-chase"
             else "SEC annual disclosure; metric tags shown; values are nominal."
         )
         for name, fact in (("revenue", f_rev), ("profit", f_inc), ("annual_diluted_eps", f_eps)):
@@ -100,8 +118,11 @@ def normalize(cik, company, data, lower, upper):
             if name != "annual_diluted_eps":
                 row[name + "_tag"] = tag
         old = by_end.get(end)
+
         # Prefer genuinely paired metrics and first availability. Reject synthetic quartile joins.
-        key = lambda r: ("revenue" not in r or "profit" not in r, r["as_of"], r["period_start"])
+        def key(r):
+            return ("revenue" not in r or "profit" not in r, r["as_of"], r["period_start"])
+
         if old is None or key(row) < key(old):
             by_end[end] = row
     return list(by_end.values())
@@ -127,8 +148,9 @@ def quote_rows(annual, quote_path):
             close, eps = Decimal(quote["close"]), Decimal(str(match.get("annual_diluted_eps", 0)))
             if not close.is_finite() or close <= 0 or not quote["market_source"].startswith("https://www.sec.gov/"):
                 raise ValueError(f"invalid close/source on {token}")
-            row = dict(match, as_of=when, market_date=when, share_symbol=quote["symbol"], market_close=close,
-                       market_source=quote["market_source"])
+            row = dict(
+                match, as_of=when, market_date=when, share_symbol=quote["symbol"], market_close=close, market_source=quote["market_source"]
+            )
             row["notes"] += " Dated share close / last then-available audited annual diluted EPS; not intrayear TTM."
             if eps > 0:
                 row["pe_ratio"] = round(close / eps, 6)
@@ -162,8 +184,7 @@ def main():
             time.sleep(0.2)
         data = path.read_bytes()
         normalized = normalize(cik, company, json.loads(data), lower, upper)
-        manifest.append(dict(company_id=company, cik=cik, url=url, sha256=hashlib.sha256(data).hexdigest(),
-                             observations=len(normalized)))
+        manifest.append(dict(company_id=company, cik=cik, url=url, sha256=hashlib.sha256(data).hexdigest(), observations=len(normalized)))
         records.extend(normalized)
     records.extend(quote_rows(records, ROOT / "quoted-closes.csv"))
     records.sort(key=lambda x: (x["company_id"], x["as_of"], x["period_end"], bool(x.get("market_date"))))
