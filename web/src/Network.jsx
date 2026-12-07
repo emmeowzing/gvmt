@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState} from "react";
 import {financial,valuation} from "./model.mjs";
 import {RING_METRICS,ringMaximum,ringRadius} from "./rings.mjs";
 
+import {attachPlotPinch} from "./plot-pinch.mjs";
+
 let plotly;
 function loadPlotly(){return plotly ??= import("plotly.js-basic-dist-min").then(mod=>mod.default);}
 function cullLabels(el){
@@ -26,20 +28,22 @@ function chartColors(el){
 }
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 export default function Network({data,view,day,selected,onSelect,showNames}){
-  const host=useRef(null),select=useRef(onSelect),[error,setError]=useState(null);
+  const host=useRef(null),select=useRef(onSelect),ready=useRef(null),[error,setError]=useState(null);
   select.current=onSelect;
   useEffect(()=>{
     const el=host.current;
     if(!el)return;
     const click=e=>{const id=e.points?.find(point=>point.customdata)?.customdata;if(id)select.current(id);};
     let alive=true;
+    const detach=attachPlotPinch(el,()=>ready.current);
     loadPlotly().then(P=>{if(!alive)return;el.addEventListener("gvmt-cleanup",()=>P.purge(el),{once:true});
       return P.newPlot(el,[],{},{responsive:true,displaylogo:false}).then(()=>{if(alive){
+        ready.current=P;
         el.on("plotly_click",click);
         el.on("plotly_afterplot",()=>requestAnimationFrame(()=>{if(alive)cullLabels(el);}));
       }else P.purge(el);});
     }).catch(e=>alive&&setError(e.message));
-    return()=>{alive=false;el.dispatchEvent(new Event("gvmt-cleanup"));};
+    return()=>{alive=false;ready.current=null;detach();el.dispatchEvent(new Event("gvmt-cleanup"));};
   },[]);
   useEffect(()=>{
     let alive=true;
