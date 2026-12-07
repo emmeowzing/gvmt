@@ -29,7 +29,13 @@ def load_inputs(data, selected):
         if r['chamber'] in ['House','Senate']:
             r['party_code']=str(int(float(r['party_code']))) if r['party_code'] else ''
             terms[int(r['congress'])][r['person_id'],r['chamber']]=r
-    current={r['bioguide_id'] for r in read(DATA/'federal/congress_current.csv')} if 119 in selected else set()
+    current=set()
+    if 119 in selected:
+        for r in read(DATA/'federal/congress_current.csv'):
+            chamber=r.get('chamber') or r.get('organization','').removeprefix('U.S. ')
+            if chamber not in ('House','Senate'):
+                raise ValueError(f'Unknown chamber in official roster: {chamber!r}')
+            current.add((r['bioguide_id'],chamber))
 def fixed_panel_legend(fig, ax, *, columns=1, empty=None):
     """Keep every legend in the same below-axis slot across Congresses.
 
@@ -61,7 +67,7 @@ def build(c):
     fig.subplots_adjust(left=.08,right=.97,bottom=.22,top=.84,hspace=.78,wspace=.28)
     result={'congress':c,'input_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'chambers':{}}
     for ci,ch in enumerate(['House','Senate']):
-        rows=groups[ch];ids=sorted({p for p,r,t in rows if c!=119 or t['bioguide_id'] in current});events=sorted({r['event_id'] for p,r,t in rows});ip={p:i for i,p in enumerate(ids)};ep={e:i for i,e in enumerate(events)};X=np.full((len(ids),len(events)),np.nan);names={};conflicts=0
+        rows=groups[ch];ids=sorted({p for p,r,t in rows if c!=119 or (t['bioguide_id'],ch) in current});events=sorted({r['event_id'] for p,r,t in rows});ip={p:i for i,p in enumerate(ids)};ep={e:i for i,e in enumerate(events)};X=np.full((len(ids),len(events)),np.nan);names={};conflicts=0
         for p,r,t in rows:
             names[p]=t['name']
             if p not in ip or r['cast_code'] not in ['1','6']:continue

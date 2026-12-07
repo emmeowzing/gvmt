@@ -27,8 +27,8 @@ OUTPUT = ROOT / "congresses.gif"
 INK = "#142638"
 MUTED = "#4d6374"
 RULE = "#c9d5df"
-ACCENT = "#00696a"
-PANEL = "#f3f7fb"
+ACCENT = "#2E5368"
+PANEL = "#FFFFFF"
 
 
 def term_start(number):
@@ -132,6 +132,7 @@ def frame(number, source, events, total):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--plots", type=Path, default=ROOT, help="Directory of original or refreshed congress-NNN PNGs")
     p.add_argument("--events", type=Path, default=ROOT / "context-events.csv")
     p.add_argument("--frames", type=Path, help="Optional directory for contextual PNGs at GIF dimensions")
     p.add_argument("--preview", type=int, help="Render just this Congress to --frames (requires the full event CSV)")
@@ -147,7 +148,7 @@ def main():
     for number, filename in rows:
         if args.preview is not None and number != args.preview:
             continue
-        img = frame(number, ROOT / filename, groups[number], len(rows))
+        img = frame(number, args.plots / filename, groups[number], len(rows))
         if args.frames:
             img.save(args.frames / f"congress-{number:03d}-context.png")
         frames.append(img.quantize(colors=128, dither=Image.Dither.NONE))
