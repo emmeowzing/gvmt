@@ -1,0 +1,20 @@
+{
+  "source": "https://www.fjc.gov/sites/default/files/history/federal-judicial-service.csv",
+  "source_sha256": "98987c893230a132f0a9e867f242c109a3b883ed4acfc77bc6e135926648c533",
+  "historical_axis_start": "1776-01-01",
+  "as_of": "2026-12-07",
+  "publisher_stated_currency": "2026-10-23",
+  "service_rows": 4787,
+  "unique_judges_with_commissions": 4052,
+  "status_counts": {
+    "assignment_or_reassignment_not_appointment": 154,
+    "commission_observed": 4594,
+    "confirmation_without_observed_commission": 6,
+    "recess_without_commission": 33
+  },
+  "first_commission": "1789-09-26",
+  "last_commission": "2026-11-30",
+  "distinct_judge_commission_days_all_groups": 4450,
+  "court_group_judge_commission_days": 4497,
+  "post_notice_commissions": 4
+}

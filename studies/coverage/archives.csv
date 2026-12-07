@@ -1,0 +1,29 @@
+source_id,source,official_url,coverage_or_scope,do_not_infer
+loc,Library of Congress Century of Lawmaking,https://www.loc.gov/collections/century-of-lawmaking/about-this-collection/,1774–1875 historic congressional documents; use from 1776,Not all measures have uniform identifiers or action dates
+locjournals,Library of Congress Journals of Congress,https://www.loc.gov/collections/century-of-lawmaking/articles-and-essays/journals-of-congress/,House and Senate journals and executive journal references,Voice or unrecorded votes cannot become named ballots
+continental,Library of Congress Journals of Continental Congress,https://www.loc.gov/collections/century-of-lawmaking/articles-and-essays/continental-congress/,Continental Congress and Constitutional Convention; 1774–1789 journal series,Do not reclassify as Senate/House bill or roll call
+govserial,Library of Congress Serial Set guide,https://guides.loc.gov/congressional-history/digital-collections,Digitization spans 15th–103rd Congresses (1817–1994),Reports and documents are not a full bill ledger
+billstatus,GovInfo BILLSTATUS,https://www.govinfo.gov/bulkdata/BILLSTATUS,Retained structured partitions 108–119; older sources need separate normalization,Do not project schema or coverage backward
+statute,GovInfo Statutes at Large,https://www.govinfo.gov/help/statute,1789–present enacted law collection; available formats vary,Enactments cannot stand for all introduced bills
+presidential,GovInfo Public Papers of the Presidents,https://www.govinfo.gov/help/ppp,Public presidential papers; collection scope and date differ by administration,Publication and action timestamps are different
+bioguide,Congressional Biographical Directory,https://bioguide.congress.gov/,Members and delegates; historically identified legislative offices,Not a dated membership/vote crosswalk without validation
+voteview,Voteview downloads,https://voteview.com/data,Recorded roll-call source for analytical vote partitions,New export is not byte-identical to old source snapshot
+housevotes,House Clerk Votes,https://clerk.house.gov/Votes,Current official House recorded votes and archived years,Not every parliamentary vote is roll call
+senatevotes,Senate roll-call votes,https://www.senate.gov/legislative/votes_new.htm,Official Senate roll-call index,Do not substitute aggregate tallies for individual ballots
+locelect,Library of Congress Congressional election resources,https://guides.loc.gov/election-statistics/congressional-elections,Early election compilations and source leads,Keep original district/seat definitions and evidence
+houseelect,House Historian official election statistics,https://history.house.gov/Institution/Election-Statistics/,Published federal election statistics since 1920,Outcome before certification or runoffs can be incomplete
+fecelect,FEC official election results,https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/,Modern federal election results and state certification references,Outcome not roll-call voting or campaign money
+fecfiles,FEC campaign finance bulk downloads,https://www.fec.gov/data/browse-data/?tab=bulk-data,Disclosure files and cycle-specific published formats,Missing disclosure is not zero spending
+fecabout,FEC history,https://www.fec.gov/about/mission-and-history/,Statutory and institutional history of federal disclosure,Earlier reporting regimes are not interchangeable
+fjc,Federal Judicial Center Article III directory,https://www.fjc.gov/history/judges,Article III judge biographies and service from 1789,Service ≠ authored opinions or joined disposition
+fedrecords,NARA Records of District Courts of the United States (RG 21),https://www.archives.gov/research/guide-fed-records/groups/021.html,Court-by-court record series and archival custody,Inventory records do not imply digitized opinion/case roster
+uscourts,GovInfo United States Courts Opinions,https://www.govinfo.gov/help/uscourts,Participating modern federal courts; selective historical coverage,Publication choice and court/year coverage vary
+usreports,Library of Congress United States Reports,https://www.loc.gov/collections/united-states-reports/,Bound-reporter collection includes early material,Early state-court and federal decisions must retain tribunal identity
+scotus,U.S. Supreme Court Opinions of the Court,https://www.supremecourt.gov/opinions/slipopinion/26,Current slip opinions plus separately indexed past terms,Slip date not reporter volume date
+scdb,Supreme Court Database,https://scdb.la.psu.edu/data/,Scholarly coded release vintages and legacy data,Do not append pending term unless each row is coded comparably
+openstates,Open States People upstream,https://github.com/openstates/people,Public officials file with source-level dates/coverage,Historical terms are not guaranteed complete
+ballot,State legislative elections returns historical evidence,https://doi.org/10.7910/DVN/LEMNXZ,Research source for selected early state election results,Contest returns are not term dates or officeholder replacements
+statearchives,National Archives state archives directory,https://www.archives.gov/research/alic/reference/state-archives.html,Route to official legislative journals and judiciary archives state by state,Verify institution and state boundaries as of each year
+census,Census historical apportionment,https://www.census.gov/data/tables/time-series/dec/apportionment-data-text.html,House allocation series and documented caveats,Separate authorized seat counts from officeholder names
+ncsl,NCSL Guide to State Legislatures,https://www.ncsl.org/about-state-legislatures,Current chamber background and documented historical sources,Do not project current chamber counts backward
+admission,CRS Statehood Process,https://www.congress.gov/crs_external_products/R/PDF/R47747/R47747.15.pdf,Statehood reference and dates,Do not assume every prior territory had the same boundaries

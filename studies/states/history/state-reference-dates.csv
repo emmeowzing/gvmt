@@ -1,0 +1,51 @@
+state,order,reference_date,reference_kind
+Delaware,1,1787-12-07,us_constitution_ratification
+Pennsylvania,2,1787-12-12,us_constitution_ratification
+New Jersey,3,1787-12-18,us_constitution_ratification
+Georgia,4,1788-01-02,us_constitution_ratification
+Connecticut,5,1788-01-09,us_constitution_ratification
+Massachusetts,6,1788-02-06,us_constitution_ratification
+Maryland,7,1788-04-28,us_constitution_ratification
+South Carolina,8,1788-05-23,us_constitution_ratification
+New Hampshire,9,1788-06-21,us_constitution_ratification
+Virginia,10,1788-06-25,us_constitution_ratification
+New York,11,1788-07-26,us_constitution_ratification
+North Carolina,12,1789-11-21,us_constitution_ratification
+Rhode Island,13,1790-05-29,us_constitution_ratification
+Vermont,14,1791-03-04,union_admission
+Kentucky,15,1792-06-01,union_admission
+Tennessee,16,1796-06-01,union_admission
+Ohio,17,1803-03-01,union_admission
+Louisiana,18,1812-04-30,union_admission
+Indiana,19,1816-12-11,union_admission
+Mississippi,20,1817-12-10,union_admission
+Illinois,21,1818-12-03,union_admission
+Alabama,22,1819-12-14,union_admission
+Maine,23,1820-03-15,union_admission
+Missouri,24,1821-08-10,union_admission
+Arkansas,25,1836-06-15,union_admission
+Michigan,26,1837-01-26,union_admission
+Florida,27,1845-03-03,union_admission
+Texas,28,1845-12-29,union_admission
+Iowa,29,1846-12-28,union_admission
+Wisconsin,30,1848-05-29,union_admission
+California,31,1850-09-09,union_admission
+Minnesota,32,1858-05-11,union_admission
+Oregon,33,1859-02-14,union_admission
+Kansas,34,1861-01-29,union_admission
+West Virginia,35,1863-06-20,union_admission
+Nevada,36,1864-10-31,union_admission
+Nebraska,37,1867-03-01,union_admission
+Colorado,38,1876-08-01,union_admission
+North Dakota,39,1889-11-02,union_admission
+South Dakota,40,1889-11-02,union_admission
+Montana,41,1889-11-08,union_admission
+Washington,42,1889-11-11,union_admission
+Idaho,43,1890-07-03,union_admission
+Wyoming,44,1890-07-10,union_admission
+Utah,45,1896-01-04,union_admission
+Oklahoma,46,1907-11-16,union_admission
+New Mexico,47,1912-01-06,union_admission
+Arizona,48,1912-02-14,union_admission
+Alaska,49,1959-01-03,union_admission
+Hawaii,50,1959-08-21,union_admission

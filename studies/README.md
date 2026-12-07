@@ -1,5 +1,25 @@
 # Studies
 
+## Animations
+
+These GIFs are part of the study archive. Each animation keeps its original scope, source dates, and coverage limits. See the study notes before comparing series.
+
+| Animation | Open GIF | Review |
+| --- | --- | --- |
+| Congress 1–119: recorded voting and historical context | [GIF](congresses/congresses.gif) | [PR #2](https://github.com/emmeowzing/gvmt/pull/2) |
+| Cross-state representation: authorized-seat history | [GIF](representation/history/cross_state_history.gif) | [PR #4](https://github.com/emmeowzing/gvmt/pull/4) |
+| Cross-state representation: Klarner alternate source, 1935–1959 | [GIF](representation/history/klarner-1935-1959/klarner_chamber_totals.gif) | [PR #4](https://github.com/emmeowzing/gvmt/pull/4) |
+| GDP and representation: modeled 1850–1950 | [GIF](representation-gdp/research-1850-1950/reconstructed-gdp.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
+| GDP and representation: archived BEA SIC 1963–1997 | [GIF](representation-gdp/sic-1963-1997/representation-gdp.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
+| GDP and representation: BEA NAICS 1997–2025 | [GIF](representation-gdp/representation-gdp.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
+| GDP and representation: recent 2026 quarters | [GIF](representation-gdp/quarterly/representation-gdp-quarterly.gif) | [PR #3](https://github.com/emmeowzing/gvmt/pull/3) |
+| U.S. enterprises: annual and event replay, 1776–present | [GIF](enterprises/enterprises.gif) | [PR #7](https://github.com/emmeowzing/gvmt/pull/7) |
+| U.S. enterprises: monthly replay, 1776–present | [GIF](enterprises/enterprises-monthly.gif) | [PR #7](https://github.com/emmeowzing/gvmt/pull/7) |
+
+[Plot gallery](coverage/PLOTS.md) · [Evidence coverage and source gaps](coverage/README.md)
+
+## All studies
+
 - [Current evidence graph](federal/current_evidence_graph.png): Which documented roles and links are visible for the current cohort?
 - [Whole directed graph](whole-graph/README.md): How do all documented connections flow between node types?
 - [All-source evidence graph](federal/all_source_evidence_graph.png): How does the available network change when historical roster records are included? This view uses the selected Congress's bill edges, not all historical bill edges at once.
