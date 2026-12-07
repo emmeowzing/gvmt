@@ -92,11 +92,14 @@ def main():
     ]:
         for row in read_csv(path):
             history.setdefault(row["company_id"], []).append({k: row[k] for k in ["date", "event", "source_url", "notes"]})
-    annual = {}
+    annual, market_caps = {}, {}
     for row in read_csv(root / "financials/observations.csv"):
         fields2 = ["as_of", "period_end", "currency", "revenue", "profit", "revenue_source", "profit_source"]
         if row["revenue"] or row["profit"]:
             annual.setdefault(row["company_id"], []).append({k: row[k] for k in fields2})
+        if row["market_cap"] and row["market_date"] and row["market_source"] and row["currency"] == "USD":
+            caps = ["market_cap", "market_date", "as_of", "currency", "market_source"]
+            market_caps.setdefault(row["company_id"], []).append({k: row[k] for k in caps})
     pe = {}
     for row in read_csv(root / "financials/quarterly/pe-at-dated-closes.csv"):
         if row["status"] == "ttm_known_at_dated_close" and row["pe_ratio"]:
@@ -125,6 +128,7 @@ def main():
         node.update(
             history=sorted(history.get(i, []), key=lambda e: e["date"]),
             annual=sorted(annual.get(i, []), key=lambda e: (e["as_of"], e["period_end"])),
+            market_caps=sorted(market_caps.get(i, []), key=lambda e: (e["market_date"], e["as_of"])),
             pe=sorted(pe.get(i, []), key=lambda e: e["date"]),
             earnings=sorted(earnings.get(i, [])),
         )

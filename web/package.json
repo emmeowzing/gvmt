@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/export_concentration.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/export_concentration.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",

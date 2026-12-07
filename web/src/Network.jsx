@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from "react";
+import React,{useEffect,useMemo,useRef,useState} from "react";
 import {financial,valuation} from "./model.mjs";
 import {RING_METRICS,ringMaximum,ringRadius} from "./rings.mjs";
 
@@ -6,6 +6,8 @@ import PlotIcon from "./PlotIcon.jsx";
 import {followNetwork} from "./playback-camera.mjs";
 import {attachPlotPinch} from "./plot-pinch.mjs";
 import {distinctNodeNames,positionNetworkLabels,suppressHoveredLabel} from "./network-labels.mjs";
+
+import {CONCENTRATION_METRICS,concentrationAt,gaussianShapes} from "./concentration.mjs";
 
 let plotly;
 function loadPlotly(){return plotly ??= import("plotly.js-basic-dist-min").then(mod=>mod.default);}
@@ -19,6 +21,11 @@ function chartColors(el){
 const esc=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 export default function Network({data,view,day,selected,onSelect,showNames,ringScale="sqrt",onPlotScale,follow=false}){
   const host=useRef(null),select=useRef(onSelect),ready=useRef(null),[error,setError]=useState(null);
+  const [concentrationVisible,setConcentrationVisible]=useState(true),[rotation,setRotation]=useState(0);
+  const [concentrationMetric,setConcentrationMetric]=useState("revenue");
+  const snapshot=concentrationAt(data.concentration?.[concentrationMetric],day), concentration=snapshot?.fit;
+  const concentrationLayer=useMemo(()=>concentrationVisible?gaussianShapes(concentration,rotation):[],
+    [concentrationVisible,concentration,rotation]);
   select.current=onSelect;
   const reportScale=useRef(onPlotScale),hovered=useRef(null);
   reportScale.current=onPlotScale;
@@ -101,15 +108,32 @@ export default function Network({data,view,day,selected,onSelect,showNames,ringS
         matchMedia("(prefers-reduced-motion: reduce)").matches):{};
       return P.react(el,traces,{uirevision:"fixed-lineage-layout",showlegend:false,dragmode:"pan",hovermode:"closest",
         paper_bgcolor:color.paper,plot_bgcolor:color.paper,margin:{l:4,r:4,t:28,b:0},
-        xaxis:{visible:false,range:xr,...camera.xaxis},yaxis:{visible:false,range:yr,scaleanchor:"x",scaleratio:1,...camera.yaxis},shapes:shape,
+        xaxis:{visible:false,range:xr,...camera.xaxis},yaxis:{visible:false,range:yr,scaleanchor:"x",scaleratio:1,...camera.yaxis},shapes:[...concentrationLayer,...shape],
         annotations:view.nodes.length?[]:[{xref:"paper",yref:"paper",x:.5,y:.5,text:"No matching named records at this date",showarrow:false,font:{color:color.muted,size:16}}]},
         {responsive:true,scrollZoom:true,displaylogo:false,modeBarButtonsToRemove:["select2d","lasso2d","zoomIn2d","zoomOut2d","toImage","autoScale2d"]}).then(()=>requestAnimationFrame(()=>{if(alive)positionNetworkLabels(el,hovered.current);}));
     }).catch(e=>alive&&setError(e.message));
     return()=>{alive=false;};
-  },[data,view,day,selected,showNames,ringScale,follow]);
+  },[data,view,day,selected,showNames,ringScale,follow,concentrationLayer]);
   function fit(){loadPlotly().then(P=>host.current&&P.relayout(host.current,{"xaxis.autorange":true,"yaxis.autorange":true})).catch(e=>setError(e.message));}
   return <div className="plot-shell">
     <div className="plot-tools"><PlotIcon name="fit" label="Fit graph" onClick={fit}/><span>Drag to pan · Scroll or pinch to zoom</span></div>
+    <details className="concentration-controls">
+      <summary>{CONCENTRATION_METRICS[concentrationMetric]} concentration{snapshot?` · ${snapshot.count} of ${snapshot.total} companies`:""}</summary>
+      <label>Fit metric <select value={concentrationMetric} onChange={e=>setConcentrationMetric(e.target.value)}>
+        {Object.entries(CONCENTRATION_METRICS).map(([key,name])=><option key={key} value={key}>{name}</option>)}
+      </select></label>
+      <p className="hint">{concentration
+        ? "Fits the full graph for the selected date. Shading describes the layout, not geography or economy-wide concentration."
+        : concentrationMetric==="marketCap"?"Not enough verified market-cap observations at this date. No other metric is substituted."
+        :"Not enough comparable records at this date to fit an ellipse."}
+        {concentrationMetric==="profit"&&" Positive profits only; losses are not weights."}</p>
+      <label><input type="checkbox" checked={concentrationVisible} onChange={e=>setConcentrationVisible(e.target.checked)}/> Show shading</label>
+      {" · "}
+      <label>Display rotation <input type="range" min="-90" max="90" step="1" value={rotation}
+        disabled={!concentration||!concentrationVisible} onChange={e=>setRotation(Number(e.target.value))}/> {rotation}°</label>
+      {" "}<button type="button" className="text-button" disabled={!rotation} onClick={()=>setRotation(0)}>Reset to fitted angle</button>
+      {rotation!==0&&<p className="hint">Rotated for display. Reset to see the fitted orientation.</p>}
+    </details>
     {error&&<p role="status">The plot could not load. Use the enterprise directory to read the same records.</p>}
     <div ref={host} className="plot" data-testid="network-plot" aria-label="Interactive enterprise relationship graph. The directory provides equivalent selection."/>
   </div>;

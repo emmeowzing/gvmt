@@ -7,3 +7,9 @@
 .gallery-grid .plot-screen .native-plot:not(.native-plot-square),.gallery-grid .plot-screen .plot{min-height:clamp(23rem,48vh,36rem)}
 .plot-screen .native-plot.native-plot-square{max-width:62rem}
 .share-status{font-size:.9rem;color:var(--muted)}
+
+.concentration-controls{margin:.5rem .55rem 0;color:var(--muted);font-size:.82rem}
+.concentration-controls summary{width:fit-content;cursor:pointer;margin-bottom:.4rem}
+.concentration-controls label{display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.concentration-controls .hint{margin:.35rem 0}
+.concentration-controls input[type="range"]{width:7rem}

@@ -8,7 +8,7 @@ export const qualifyingNode = (n, day, linked) => {
   const ended=n.history.some(h=>closure(h.event)&&h.date<=day);
   const born=n.history.find(h=>formation(h.event));
   const dated=n.history.some(h=>!closure(h.event)&&h.date<=day);
-  return !ended&&(!born||born.date<=day)&&(dated||linked.has(n.id)||!!financial(n,day)||!!valuation(n,day));
+  return !ended&&(!born||born.date<=day)&&(dated||linked.has(n.id)||!!financial(n,day)||!!valuation(n,day)||!!marketCapitalization(n,day));
 };
 export function financial(n, day){
   const past=n.annual.filter(r=>r.as_of<=day && (utc(day)-utc(r.period_end))/DAY<=550);
@@ -17,6 +17,9 @@ export function financial(n, day){
 export function valuation(n, day){
   return n.pe.filter(p=>p.date<=day && p.date.slice(0,7)===day.slice(0,7)
       && !n.earnings.some(e=>e>p.date && e<=day)).at(-1);
+}
+export function marketCapitalization(n,day){
+  return n.market_caps?.filter(r=>r.as_of<=day&&r.market_date<=day&&r.market_date.slice(0,7)===day.slice(0,7)).at(-1);
 }
 export function observed(archive,day,{query="",selected="",scope="all"}={}){
   const edges=archive.edges.filter(e=>e.date<=day);

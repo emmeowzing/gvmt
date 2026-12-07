@@ -187,7 +187,9 @@ export default function App(){
   useEffect(()=>{
     if(!needsArchive||dataset)return;
     let active=true;
-    Promise.all([loadAtlasJSON("data/archive.json"),loadAtlasJSON("data/enterprise-population.json")]).then(([archive,population])=>{
+    Promise.all([loadAtlasJSON("data/archive.json"),loadAtlasJSON("data/enterprise-population.json"),
+      loadAtlasJSON("data/concentration.json").catch(()=>null)]).then(([archive,population,concentration])=>{
+      if(concentration?.revision===archive.revision&&concentration.schema===1)archive.concentration=concentration.metrics;
       if(archive.schema!==1||!Array.isArray(archive.nodes)||!Array.isArray(archive.edges)||!population.first_observations_per_day){
         throw new Error("Unexpected data schema");
       }
