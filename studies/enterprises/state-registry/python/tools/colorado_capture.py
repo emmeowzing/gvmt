@@ -33,7 +33,7 @@ def main(output):
     start_version = version()
     expected = provider_count()
     fields = ",".join(source.fields.values())
-    query = urlencode({"$select": fields, "$order": "entityid", "$limit": expected + 1})
+    query = urlencode({"$select": fields, "$order": "entityid", "$limit": max(3_200_000, expected + 1)})
     url = f"{BASE}.csv?{query}"
     raw = output / "projected.csv"
     request = Request(url, headers={"User-Agent": "Lavenvale public registry research/1.0", "Accept": "text/csv"})
@@ -41,8 +41,12 @@ def main(output):
         shutil.copyfileobj(response, out, length=2**20)
     with raw.open(encoding="utf-8-sig", newline="") as stream:
         actual = sum(1 for _ in csv.DictReader(stream))
-    if expected != actual or expected != provider_count() or version() != start_version:
-        raise ValueError("Published count or source revision changed during capture.")
+    end_count = provider_count()
+    end_version = version()
+    if expected != actual or expected != end_count or end_version != start_version:
+        raise ValueError(
+            f"Colorado export mismatch: projected={actual}, before={expected}, after={end_count}, versions={start_version}/{end_version}."
+        )
     db = output / "colorado.sqlite"
     store = Store.sqlite(db)
     try:
