@@ -1,0 +1,13 @@
+{
+  "paper_doi": "https://doi.org/10.1007/s10887-020-09180-9",
+  "author_replication_index": "https://sites.google.com/site/sfulford/research",
+  "replication_zip_url": "https://drive.google.com/file/d/1hVtPex3hVQWjWD_RzQW8Xk0zMV-7QmYK/view?usp=sharing",
+  "replication_zip_sha256": "28e0bf2bb05a6a55c56bd34217c5dc3e2a89c56bc8cfbb992996e19010c6a62e",
+  "stata_member": "Replication/AV_GDP_panel.dta",
+  "stata_member_sha256": "b56b60a52f2117615c820ccaac3b44352db08a6e3c9bf8af7c029dbc8e79de7f",
+  "historical_representation_source_csv_sha256": "cfd795b34a915e1c8077e232a2bc777d433797188dc383e0d0bef374b398da01",
+  "frozen_source_panel_sha256": "f730f916b5b43218bf259ec3266d8a20793321ef2e2f7610abbda5462330d2c1",
+  "frozen_seats_sha256": "a5c17069bd30f9ce827965df66069f644ba236ddf8d10260afd72bdf17c31a23",
+  "downloaded": "2026-12-07",
+  "not_an_official_GDP_vintage": true
+}

@@ -7,6 +7,8 @@ This is a companion to the [cross-state representation matrix](../representation
 
 ![Representation and GDP, 2025](representation-gdp-2025.png)
 
+Earlier modeled data: [1850–1950 research reconstruction](research-1850-1950/README.md), in separate decadal frames with explicit GDP and seat coverage. It is not spliced into the BEA vintages.
+
 ## Reading the charts
 
 - **Four state comparisons.** The horizontal axis is current-dollar state GDP per resident. The vertical axis is the reciprocal of the matrix's resident-base measure, scaled by a million: more seats per resident plots higher. The U.S. Senate panel is the inverse of the *full state* constituent base per senator, not two disjoint districts. Positive correlations mean states with higher output per resident tend to have more representation per resident by this definition. Axes are fixed across time; the vertical axes are log-scaled. Correlations use the original, unlogged values and report Pearson `r`, Spearman `ρ` and sample size. No rank is interpreted as political influence or actual district population.
