@@ -1,0 +1,6 @@
+{
+  "national_temporal_pearson_r": -0.20639887049206782,
+  "national_temporal_n_years": 34,
+  "national_temporal_definition": "Real GDI % growth vs year-to-year pp change in House seat/GDP share gap, SIC only.",
+  "state_historical_input_sha256": "579629aa3e444478d71588316695742076ebdd3a97b952dab5b3f8ba65c64a00"
+}

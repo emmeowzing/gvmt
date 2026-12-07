@@ -1,0 +1,39 @@
+{
+  "method": "Normalize only total GDP, Census resident population as republished by BEA, authorized seats, and annual U.S. GDP.",
+  "retrieved": "2026-12-07",
+  "range": [
+    1997,
+    2025
+  ],
+  "sources": {
+    "gdp": {
+      "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+      "sha256": "3d3c5bc7bd243138cd4ec07d6f5e862bdb533683a538c3a6db61aa2fbc7085ef",
+      "bytes": 10381511
+    },
+    "population": {
+      "url": "https://apps.bea.gov/regional/zip/SAINC.zip",
+      "sha256": "cb28a9a200c71b48e283c4e4e6ef1b18524cb6c1edc31d7b768862c766ff770f",
+      "bytes": 17620171
+    },
+    "national_nominal": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPA",
+      "sha256": "bfab3d233f383e8fa2e52eff0e3cc4e699c288326427ce851ad20abc99977a60",
+      "bytes": 1938
+    },
+    "national_real": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPCA",
+      "sha256": "0dfa25e80bdd90dbb0457d409f8789ffd75f0c4cf0a386dbe5020233c763c92b",
+      "bytes": 1996
+    }
+  },
+  "regional_members": {
+    "gdp": "SAGDP1__ALL_AREAS_1997_2025.csv",
+    "population": "SAINC1__ALL_AREAS_1929_2025.csv"
+  },
+  "repository_sources": {
+    "studies/representation/apportionment.csv": "d9be9c833ad936ee309a83fa6428a3ae2f82d5d8e5b2c69c4d6ff1e79ba57fcd",
+    "studies/representation/state_representation.csv": "8d922d25f9dec157b05ae9df057bd7a93d0ea3dd9ec8a4d831c2cf0adfdfba15"
+  },
+  "warning": "Refreshing may obtain revised series. Existing source-panel.csv is the frozen input to rebuild published results."
+}

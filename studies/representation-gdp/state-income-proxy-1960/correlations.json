@@ -1,0 +1,22 @@
+[
+  {
+    "metric": "state_house",
+    "states_with_both_inputs": 46,
+    "pearson_r": -0.03608721
+  },
+  {
+    "metric": "state_upper",
+    "states_with_both_inputs": 47,
+    "pearson_r": -0.21285918
+  },
+  {
+    "metric": "federal_house",
+    "states_with_both_inputs": 48,
+    "pearson_r": -0.25817999
+  },
+  {
+    "metric": "federal_senate",
+    "states_with_both_inputs": 48,
+    "pearson_r": -0.02114008
+  }
+]

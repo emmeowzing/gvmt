@@ -1,0 +1,6 @@
+{
+  "national_temporal_pearson_r": 0.04564853772545699,
+  "national_temporal_n_years": 28,
+  "national_temporal_definition": "Real GDP annual % growth vs year-to-year percentage-point change in House seat/GDP share gap.",
+  "state_historical_input_sha256": "579629aa3e444478d71588316695742076ebdd3a97b952dab5b3f8ba65c64a00"
+}

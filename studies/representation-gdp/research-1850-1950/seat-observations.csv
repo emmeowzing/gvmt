@@ -1,0 +1,409 @@
+date,state,metric,value,source,precision,note
+1787-12-07,DE,admission,1,CRS,day,
+1787-12-12,PA,admission,2,CRS,day,
+1787-12-18,NJ,admission,3,CRS,day,
+1788-01-02,GA,admission,4,CRS,day,
+1788-01-09,CT,admission,5,CRS,day,
+1788-02-06,MA,admission,6,CRS,day,
+1788-04-28,MD,admission,7,CRS,day,
+1788-05-23,SC,admission,8,CRS,day,
+1788-06-21,NH,admission,9,CRS,day,
+1788-06-25,VA,admission,10,CRS,day,
+1788-07-26,NY,admission,11,CRS,day,
+1789-03-04,CT,federal_house,5,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,DE,federal_house,1,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,GA,federal_house,3,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,MD,federal_house,6,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,MA,federal_house,8,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,NH,federal_house,3,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,NJ,federal_house,4,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,NY,federal_house,6,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,PA,federal_house,8,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,SC,federal_house,5,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-03-04,VA,federal_house,10,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1789-11-21,NC,admission,12,CRS,day,
+1789-11-21,NC,federal_house,5,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1790-05-29,RI,admission,13,CRS,day,
+1790-05-29,RI,federal_house,1,HOUSE_APPORTIONMENT,day,Constitutional allocation
+1791-03-04,VT,admission,14,CRS,day,
+1792-06-01,KY,admission,15,CRS,day,
+1793-03-04,CT,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,GA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,KY,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,MD,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,MA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NH,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NJ,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,NC,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,PA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,RI,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,SC,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,VT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1793-03-04,VA,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1790
+1796-06-01,TN,admission,16,CRS,day,
+1803-03-01,OH,admission,17,CRS,day,
+1803-03-04,GA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,KY,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,MD,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,MA,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NH,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NJ,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NY,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,NC,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,PA,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,SC,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,TN,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,VT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1803-03-04,VA,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1800
+1812-04-30,LA,admission,18,CRS,day,
+1813-03-04,DE,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,GA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,KY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,MA,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,NH,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,NY,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,NC,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,OH,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,PA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,SC,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,TN,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,VT,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1813-03-04,VA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1810
+1816-12-11,IN,admission,19,CRS,day,
+1817-12-10,MS,admission,20,CRS,day,
+1818-12-03,IL,admission,21,CRS,day,
+1819-12-14,AL,admission,22,CRS,day,
+1820-03-15,ME,admission,23,CRS,day,
+1820-03-15,ME,federal_house,1,HOUSE_APPORTIONMENT,day,Footnote 6: temporary at-large seat at statehood
+1821-03-04,ME,federal_house,7,HOUSE_APPORTIONMENT,day,Footnote 6: seats reassigned from Massachusetts in 17th Congress
+1821-03-04,MA,federal_house,13,HOUSE_APPORTIONMENT,day,Footnote 6: seats reassigned to Maine in 17th Congress
+1821-08-10,MO,admission,24,CRS,day,
+1823-03-04,AL,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,CT,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,DE,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,GA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,IL,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,IN,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,KY,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,LA,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,ME,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,MA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,MS,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,MO,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,OH,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,PA,federal_house,26,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,TN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,VT,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1823-03-04,VA,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1820
+1833-03-04,AL,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,GA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,IL,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,IN,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,KY,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,ME,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MD,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MS,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,MO,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,NH,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,NY,federal_house,40,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,OH,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,PA,federal_house,28,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,TN,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1833-03-04,VA,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1830
+1836-06-15,AR,admission,25,CRS,day,
+1837-01-26,MI,admission,26,CRS,day,
+1843-03-04,AL,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,AR,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,CT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,GA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,IL,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,IN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,KY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,LA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,ME,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MD,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MI,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MS,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,MO,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NH,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NJ,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,NC,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,OH,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,PA,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,SC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,TN,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,VT,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1843-03-04,VA,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1840
+1845-03-03,FL,admission,27,CRS,day,
+1845-12-29,TX,admission,28,CRS,day,
+1846-12-28,IA,admission,29,CRS,day,
+1848-05-29,WI,admission,30,CRS,day,
+1850-09-09,CA,admission,31,CRS,day,
+1850-09-09,CA,federal_house,2,HOUSE_APPORTIONMENT,day,Footnote 5: Admission Act allocation
+1853-03-04,AR,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,CA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,FL,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,IL,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,IN,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,IA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,ME,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MI,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MS,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,MO,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,NH,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,NY,federal_house,33,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,NC,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,PA,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,SC,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,TN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,TX,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,VT,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,VA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1853-03-04,WI,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1850
+1858-05-11,MN,admission,32,CRS,day,
+1859-02-14,OR,admission,33,CRS,day,
+1861-01-29,KS,admission,34,CRS,day,
+1861-03-04,CA,federal_house,3,HOUSE_APPORTIONMENT,day,Footnote 5: interim third seat in 37th Congress
+1863-03-04,AL,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,AR,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,CA,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,GA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,IL,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,IA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,KS,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,KY,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,LA,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,ME,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MD,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MI,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MN,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,MO,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,NY,federal_house,31,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,NC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,OH,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,OR,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,PA,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,SC,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,TN,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,TX,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,VA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-03-04,WI,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1860
+1863-06-20,WV,admission,35,CRS,day,
+1863-06-20,WV,federal_house,3,HOUSE_APPORTIONMENT,day,Footnote 7: seats assigned at statehood
+1864-10-31,NV,admission,36,CRS,day,
+1867-03-01,NE,admission,37,CRS,day,
+1873-03-04,AL,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,AR,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,CA,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,FL,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,GA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,IL,federal_house,19,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,IN,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,IA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,KS,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,KY,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,LA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MD,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MI,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MN,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MS,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,MO,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NE,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NV,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NJ,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NY,federal_house,33,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,NC,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,OH,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,PA,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,SC,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,TN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,TX,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,VA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,WV,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1873-03-04,WI,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1870
+1876-08-01,CO,admission,38,CRS,day,
+1883-03-04,AR,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,CA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,CO,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,GA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,IL,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,IA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,KS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,KY,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,ME,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MI,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MN,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,MO,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NE,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NH,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NY,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,NC,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,OH,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,PA,federal_house,28,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,SC,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,TX,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,VT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,VA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,WV,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1883-03-04,WI,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1880
+1889-11-02,ND,admission,39,CRS,day,
+1889-11-02,SD,admission,40,CRS,day,
+1889-11-08,MT,admission,41,CRS,day,
+1889-11-11,WA,admission,42,CRS,day,
+1890-07-03,ID,admission,43,CRS,day,
+1890-07-10,WY,admission,44,CRS,day,
+1890-11-12,WY,state_house,33,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1890-11-12,WY,state_upper,16,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1893-03-04,AL,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,AR,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,CA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,CO,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,GA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,ID,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,IL,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,KS,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MA,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MI,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MN,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MO,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,MT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,NE,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,NJ,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,ND,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,OR,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,PA,federal_house,30,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,SD,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,TX,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,WA,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,WI,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1893-03-04,WY,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1890
+1895-01-08,WY,state_house,37,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1895-01-08,WY,state_upper,18,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1896-01-04,UT,admission,45,CRS,day,
+1897-01-12,WY,state_house,38,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1897-01-12,WY,state_upper,19,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-01-13,WY,state_house,50,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-01-13,WY,state_upper,23,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1903-03-04,AR,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,CA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,CO,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,CT,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,FL,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,IL,federal_house,25,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,LA,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MS,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,MO,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,NJ,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,NY,federal_house,37,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,NC,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,ND,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,PA,federal_house,32,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,TX,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,UT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,WA,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,WV,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1903-03-04,WI,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1900
+1907-11-16,OK,admission,46,CRS,day,
+1909-01-12,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1909-01-12,WY,state_upper,27,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1912-01-06,NM,admission,47,CRS,day,
+1912-02-14,AZ,admission,48,CRS,day,
+1913-01-14,WY,state_house,57,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1913-03-04,AL,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,AZ,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,CA,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,CO,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,FL,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,GA,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,ID,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,IL,federal_house,27,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,LA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MA,federal_house,16,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MI,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,MT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,NJ,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,NM,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,NY,federal_house,43,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,ND,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,OH,federal_house,22,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,OK,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,OR,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,PA,federal_house,36,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,RI,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,SD,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,TX,federal_house,18,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,UT,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,WA,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1913-03-04,WV,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1910
+1919-01-14,WY,state_house,54,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1921-01-11,WY,state_upper,25,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1923-01-09,WY,state_house,60,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1925-01-13,WY,state_house,62,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1925-01-13,WY,state_upper,27,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1933-03-04,AL,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,CA,federal_house,20,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,CT,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,FL,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,GA,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,IN,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,IA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,KS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,KY,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,ME,federal_house,3,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MA,federal_house,15,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MI,federal_house,17,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MS,federal_house,7,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,MO,federal_house,13,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NE,federal_house,5,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NJ,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NY,federal_house,45,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,NC,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,ND,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,OH,federal_house,24,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,OK,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,PA,federal_house,34,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,RI,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,SC,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,SD,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,TN,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,TX,federal_house,21,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,VT,federal_house,1,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,VA,federal_house,9,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,WA,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1933-03-04,WI,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1930
+1935-01-08,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1937-01-05,NE,state_upper,43,NEBRASKA_1937,day,43 districts enacted in 1935; first unicameral legislature convened on this date
+1943-01-03,AZ,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,CA,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,FL,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,IL,federal_house,26,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,IN,federal_house,11,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,IA,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,KS,federal_house,6,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,MA,federal_house,14,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,NE,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,NM,federal_house,2,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,NC,federal_house,12,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,OH,federal_house,23,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,OK,federal_house,8,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,OR,federal_house,4,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,PA,federal_house,33,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1943-01-03,TN,federal_house,10,HOUSE_APPORTIONMENT,day,Allocation after 1940
+1945-01-09,WY,state_house,55,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1947-01-14,WY,state_house,56,WY_LEGISLATURE,day,Size documented at first regular session of the legislature
+1959-01-03,AK,admission,49,CRS,day,
+1959-08-21,HI,admission,50,CRS,day,
