@@ -92,6 +92,14 @@ def scalar(value):
     return str(value).strip()
 
 
+def parse_report_date(value):
+    """Accept the export's textual midnight timestamp as a calendar date."""
+    try:
+        return parse_date(value)
+    except ValueError:
+        return datetime.strptime(value, "%m/%d/%Y %I:%M:%S %p").date().isoformat()
+
+
 def project(workbook, output, expected_day=None):
     count = 0
     with output.open("w", newline="", encoding="utf-8") as stream:
@@ -110,7 +118,7 @@ def project(workbook, output, expected_day=None):
                     raise ValueError(f"Missing or invalid business ID or name at worksheet row {i}.")
                 if any(value.startswith("=") for value in clean.values()):
                     raise ValueError(f"Formula in a projected field at worksheet row {i}.")
-                clean["reported_formation_on"] = parse_date(clean["reported_formation_on"])
+                clean["reported_formation_on"] = parse_report_date(clean["reported_formation_on"])
                 if expected_day and clean["reported_formation_on"] != expected_day.isoformat():
                     raise ValueError(f"Record falls outside the diagnostic date at worksheet row {i}.")
                 count += 1
@@ -147,7 +155,9 @@ def apply_formation_date(page, day):
         ),
         timeout=20_000,
     ) as pending:
-        panel.get_by_role("button", name="Filter", exact=True).click(timeout=10_000)
+        button = panel.get_by_role("button", name="Filter", exact=True)
+        button.wait_for(state="visible", timeout=10_000)
+        button.press("Enter", timeout=10_000)
     if not pending.value.ok:
         raise ValueError(f"Formation-date search returned HTTP {pending.value.status}.")
     pager = page.locator("#PublicSearch .k-pager-info")
@@ -183,7 +193,7 @@ def download(workbook, timeout, executable, proxy, day=None):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=executable, proxy={"server": proxy} if proxy else None)
         try:
-            page = browser.new_page(accept_downloads=True)
+            page = browser.new_page(accept_downloads=True, viewport={"width": 1920, "height": 1080})
 
             def record(response):
                 if safe(response.url) and urlsplit(response.url).path.endswith("/ExportPublicSearch"):

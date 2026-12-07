@@ -107,6 +107,12 @@ class MississippiPublicTests(unittest.TestCase):
         self.assertTrue(receipt["cap_reached"])
         self.assertFalse(receipt["full_registry"])
 
+    def test_report_text_dates_preserve_the_source_calendar_day(self):
+        self.assertEqual(public.parse_report_date("12/03/2026 12:00:00 AM"), "2026-12-03")
+        self.assertEqual(public.parse_report_date("12/03/2026"), "2026-12-03")
+        with self.assertRaises(ValueError):
+            public.parse_report_date("12/32/2026 12:00:00 AM")
+
     def test_html_error_is_not_a_workbook(self):
         self.original.write_text("<html><p>Service Unavailable</p></html>")
         with self.assertRaisesRegex(ValueError, "not an HTML/error response"):

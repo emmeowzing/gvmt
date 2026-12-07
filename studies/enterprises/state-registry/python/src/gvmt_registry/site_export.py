@@ -110,10 +110,59 @@ def export_site(study, output, snapshot_date):
                 "date_basis": f"Registry report formation field · {raw['domicile']}",
             }
         )
+    seen_ms = {row["business_id"] for row in projected}
+    public_sources = []
+    public_adapter = adapter.source("public-capped")
+    for workbook_csv in sorted(receipts.glob("MS-public-*.csv")):
+        receipt = json.loads(workbook_csv.with_suffix(".json").read_text())
+        day = receipt["formation_date_filter"]
+        if (
+            workbook_csv.stem != f"MS-public-{day}"
+            or receipt["acquisition"] != "official-public-export"
+            or receipt["source"] != public_adapter.key
+            or receipt["full_registry"]
+            or hashlib.sha256(workbook_csv.read_bytes()).hexdigest() != receipt["site_projection_sha256"]
+        ):
+            raise ValueError("Unverified Mississippi public report receipt.")
+        with workbook_csv.open(newline="", encoding="utf-8") as stream:
+            batch = list(csv.DictReader(stream))
+        if (
+            len(batch) != receipt["normalized_rows"]
+            or len(batch) != receipt["publisher_filtered_count"]
+            or len({row["business_id"] for row in batch}) != len(batch)
+        ):
+            raise ValueError("Mississippi public report row count does not reconcile.")
+        added = 0
+        for raw in batch:
+            if raw["reported_formation_on"] != day:
+                raise ValueError("Mississippi workbook row outside its date filter.")
+            model = adapter.project(public_adapter, raw)
+            if model is None:
+                raise ValueError("Missing Mississippi business identifier.")
+            if model.registry_identifier in seen_ms:
+                continue
+            seen_ms.add(model.registry_identifier)
+            added += 1
+            rows.append(
+                {
+                    "state": model.state,
+                    "source": model.source_key,
+                    "record": model.record_key,
+                    "charter": model.registry_identifier,
+                    "name": model.legal_name,
+                    "type": model.entity_type,
+                    "date": day,
+                    "date_basis": f"Registry report formation field · {model.domicile}",
+                }
+            )
+        public_sources.append((day, added))
     colorado = json.loads((receipts / "CO-entities-verified.json").read_text())
     sources = defaultdict(list)
     sources["CO"].append({"key": colorado["source"], "rows": colorado["normalized_rows"], "status": colorado["status"]})
     sources["MS"].append({"key": source.key, "rows": len(projected), "status": "Partial: verified one-day report"})
+    if public_sources:
+        counts = sum(count for _, count in public_sources)
+        sources["MS"].append({"key": public_adapter.key, "rows": counts, "status": "Partial: verified filtered workbook"})
     for item in core["sources"]:
         sources[item["state"]].append(
             {
