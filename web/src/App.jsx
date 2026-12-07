@@ -3,6 +3,7 @@ import {clampDay,financial,formatDay,hashFromState,iso,moveDate,numLabel,observe
 import {sources,studies,studyLinks} from "./studies.mjs";
 
 const Network=lazy(()=>import("./Network.jsx"));
+const Gallery=lazy(()=>import("./Gallery.jsx"));
 const repo="https://github.com/emmeowzing/gvmt";
 const normal=new Intl.NumberFormat("en-US");
 const cash=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1});
@@ -85,6 +86,7 @@ function Library({archive}){
   ];
   return <section className="library" id="main-content"><p className="eyebrow">Research library</p><h1>Studies and figures</h1>
     <p>Read the associated methods and provenance, or open the original plots. The review links distinguish draft revisions from published material.</p>
+    <Suspense fallback={<p className="hint" role="status">Loading study plots…</p>}><Gallery/></Suspense>
     <div className="study-grid"><article className="study"><h2>Enterprises</h2><p>Historic lineages, formation and closure, corporate reports, and sourced market observations.</p><div className="links">{enterpriseLinks.map(([name,url])=><Link url={url} key={name}>{name}</Link>)}</div></article>
     {studies.map(x=><article className="study" key={x.title}><h2>{x.title}</h2><p>{x.description}</p><div className="links">{studyLinks[x.title]?.map(link=><Link key={link.label} url={link.url}>{link.label}</Link>)}<Link url={x.review}>Research review</Link></div></article>)}</div>
     <p><Link url={repo+"/tree/master/studies"}>Browse the complete study directory</Link></p></section>;

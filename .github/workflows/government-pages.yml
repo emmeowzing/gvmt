@@ -54,6 +54,23 @@ jobs:
           SOURCE_ROOT: ${{ steps.evidence.outputs.root }}
           SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
         run: python3 web/scripts/export.py --study "$SOURCE_ROOT" --revision "$SOURCE_REVISION"
+      - name: Build provenance-linked study media
+        env:
+          SOURCE_REVISION: ${{ steps.evidence.outputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          mapfile -t study_refs < <(python3 -c 'import json; print("\n".join(json.load(open("web/scripts/gallery-sources.json"))["basis"].values()))')
+          study_refs+=("$SOURCE_REVISION")
+          for ref in "${study_refs[@]}"; do
+            [[ "$ref" =~ ^[a-f0-9]{40}$ ]]
+            if ! git cat-file -e "$ref^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$ref"
+            fi
+          done
+          python3 web/scripts/export_gallery.py --repo . --enterprise-ref "$SOURCE_REVISION"
       - run: npm ci --ignore-scripts
         working-directory: web
       - run: npm test

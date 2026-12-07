@@ -65,3 +65,32 @@ test("monthly and yearly change the same date-driven graph; calendar gap stays v
   await expect(page.locator("#date")).toHaveValue(archive.cutoff);
   await expect(page.getByTestId("count-sec")).toHaveText(latestSec);
 });
+
+test("studies load local figures, preserve recorded frames, and expose exact observations",async({page,request})=>{
+  const seen=[];
+  page.on("request",r=>seen.push(r.url()));
+  await page.goto("/#tab=studies");
+  await expect(page.getByRole("heading",{name:"Explore the figures"})).toBeVisible();
+  const gallery=page.getByRole("region",{name:"Explore the figures"});
+  const selector=gallery.getByRole("combobox");
+  await expect(gallery.getByRole("img",{name:/Year and event frames/})).toBeVisible();
+  expect(seen.some(url=>url.endsWith(".mp4"))).toBe(false);
+  await selector.selectOption("enterprises-monthly");
+  const slider=gallery.getByRole("slider",{name:"Select recorded frame"});
+  await expect(slider).toHaveAttribute("aria-valuetext","1776-01-31");
+  await slider.focus();await slider.press("ArrowRight");
+  await expect(slider).toHaveAttribute("aria-valuetext","1776-02-29");
+  await slider.press("End");
+  await expect(slider).toHaveAttribute("aria-valuetext",archive.cutoff);
+  await expect(gallery.locator("video")).toHaveAttribute("src",/\.\/gallery\/media\/enterprises-monthly\.mp4$/);
+  expect((await request.get("/gallery/media/enterprises-monthly.mp4",{headers:{Range:"bytes=0-63"}})).ok()).toBeTruthy();
+  await selector.selectOption("gdp-correlation");
+  await expect(gallery.getByRole("img",{name:/Annual correlation observations/})).toBeVisible();
+  await expect(gallery.getByRole("slider",{name:"Select observed year"})).toBeVisible();
+  await gallery.getByRole("checkbox",{name:"U.S. House seats"}).uncheck();
+  await expect(gallery.locator(".gallery-values").getByText("U.S. House seats")).toHaveCount(0);
+  await selector.selectOption("committees-wy");
+  await expect(gallery.getByRole("img",{name:/WY committee membership/})).toBeVisible();
+  await expect(gallery.getByText("Static figure.",{exact:true})).toBeVisible();
+  await expect(gallery.getByRole("link",{name:"Original source and study evidence"})).toHaveAttribute("href",/^https:\/\/github\.com\/emmeowzing\/gvmt\/blob\/[0-9a-f]{40}\//);
+});

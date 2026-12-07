@@ -8,11 +8,17 @@ The same figure supports monthly and annual playback from January 1776 to the ar
 
 Source coverage dates are exported from the index and price receipts, not inferred from the current wall clock. To extend the latest available date, update the underlying study receipts, rebuild its GraphML and population, and publish a fresh audited checkout. No automatic filing or price downloads take place in the browser. External links load only on selection; there is no analytics or server-side data collection.
 
+
+The Studies tab hosts the measured-sample explorers and archive figure players in the site itself. Select a series, play or pause, scrub to an observed sample or frame, and open its source. Static studies and electoral snapshots remain static; they do not present invented events as historical observations. Source GIFs are converted to locally served, seekable video with validated original frame timing and final holds. The build also supplies static posters and does not autoplay.
+
+
 ## Checks
 
 From the repository root, with the enterprise studies checked out alongside this web directory:
 
     python3 web/scripts/export.py --study studies/enterprises --revision "$(git rev-parse HEAD)"
+    # Fetch any missing commit IDs listed in web/scripts/gallery-sources.json before export.
+    python3 web/scripts/export_gallery.py --repo . --enterprise-ref "$(git rev-parse HEAD)"
     npm ci --prefix web --ignore-scripts
     npm test --prefix web
     npm run build --prefix web
