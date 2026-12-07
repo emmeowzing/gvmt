@@ -1,4 +1,4 @@
-# gvmt · U.S. civic evidence atlas
+# Government · U.S. civic evidence atlas
 
 Reproducible studies of the public record: who held office, what legislatures and courts recorded, and how representation, campaign finance and enterprises changed over time. The project keeps source records and their limits visible alongside each figure.
 
@@ -6,7 +6,7 @@ Reproducible studies of the public record: who held office, what legislatures an
 
 ## Explore the archive
 
-The website is configured for `government.lavenvale.com`. If the Pages release is not yet available, the repository links below contain the charts, sources and build instructions. The atlas uses keyboard-accessible search, shareable views and an evidence panel. In **Enterprises**, select a date, switch between year and month, and select a company to see its recorded relationships and available financial observations. In **Studies**, scrub measured series and historical figure replays, or open a static study and its source.
+The website is available at `government.lavenvale.com`. The repository links below contain the archived charts, evidence and build instructions. The atlas uses keyboard-accessible search, shareable views and an evidence panel. In **Enterprises**, select a date, switch between year and month, and select a company to see its recorded relationships and available financial observations. In **Studies**, scrub measured series and historical figure replays, or open a static study and its source.
 
 | Study | What it shows |
 | --- | --- |
@@ -63,7 +63,7 @@ npm run test:browser --prefix web
 npm run preview --prefix web
 ```
 
-For custom-domain setup, release permissions and HTTPS verification, follow the [Pages instructions](web/README.md#github-pages-and-custom-domain). A readable Git checkout or successful local build does not assert the custom hostname is serving that revision.
+The desired repository homepage and CI gate are recorded in [repository settings](.github/settings.yml), separately from the GitHub Pages custom-domain configuration. For custom-domain setup, release permissions and HTTPS verification, follow the [Pages instructions](web/README.md#github-pages-and-custom-domain). A readable Git checkout or successful local build does not assert the custom hostname is serving that revision.
 
 ## Research frontier and contributions
 
