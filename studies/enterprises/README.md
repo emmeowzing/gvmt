@@ -10,6 +10,7 @@ This is a **sourced pilot, not a census of mergers or a complete corporate regis
 
 ## Filing and print archives
 
+- [Bulk historical prices and provenance](price-history/README.md): a verified 15.39 million WIKI ticker-days, distinct from the Old NYSE monthly archive and limited modern exchange samples.
 - [EDGAR index census](sec-filings/README.md): all 136 publicly reachable quarterly indexes from 1993 Q1 through partial 2026 Q4, 26,823,878 valid index associations. This is an index inventory, not a download of every filing package; the code also supports bounded document retrieval.
 - [Before EDGAR](sec-archives/README.md): SEC creation in 1934, archival paper and microform collections, earlier electronic holdings, and 12 individually labeled examples. Catalog or digest entries are not counted as original filings downloaded.
 - [Newspaper price tables](sec-archives/NEWSPAPERS.md): ten vetted prices from three print-table sessions, linked to the scanned source. Prices alone cannot establish P/E.
