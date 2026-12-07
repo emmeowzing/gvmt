@@ -1,5 +1,7 @@
 # U.S. evidence coverage, 1776–December 7, 2026
 
+[Gap-by-gap source guide](GAPS.md) · [83-row source register](gap-register.csv) · [Plot gallery for every study](PLOTS.md). These document what can be checked next, not proof every lead is already ingested.
+
 ![Coverage bars and dated evidence for 20 gvmt study views](coverage-map.png)
 
 This is an evidence map of the audited baseline ([master commit b0139f8](https://github.com/emmeowzing/gvmt/tree/b0139f88ebb02e0c42cd2a198c3499c77cf11d53)), not a new estimate of earlier years or a claim all underlying studies are extended. Extensions developed separately should be added after their own sources and renderers are verified. The right edge represents the research cutoff, not the date of a latest source observation. An interval means a named input covers that span at its stated granularity, **not** that every person, measure, vote, or case is present. Event markers identify snapshots or small samples. Year-only dates use January 1 solely to locate the year on this plot. The current roster and graphs using it retain their November 13, 2026 snapshot date.
