@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from build import (CMAP, DURATION_MS, LIMIT, NOT_ADMITTED, NOT_APPLICABLE, NO_DATA,
+from build import (CMAP, DURATION_MS, FINAL_DURATION_MS, LIMIT, NOT_ADMITTED, NOT_APPLICABLE, NO_DATA,
                    frames, read_events, state_order)
 import matplotlib
 from matplotlib.patches import Patch
@@ -76,12 +76,13 @@ def main():
     plt.close(f)
     (ROOT/"latest.png").write_bytes(img)
     gif=ROOT/"klarner_chamber_totals.gif"
-    saved[0].save(gif,save_all=True,append_images=saved[1:],duration=DURATION_MS,loop=0,disposal=1)
+    delays = [DURATION_MS] * (len(saved) - 1) + [FINAL_DURATION_MS]
+    saved[0].save(gif,save_all=True,append_images=saved[1:],duration=delays,loop=0,disposal=1)
     with Image.open(gif) as a:
         assert a.n_frames==len(saved)==25 and a.info["loop"]==0
         for i,expected in enumerate(saved):
             a.seek(i)
-            assert a.info["duration"]==DURATION_MS
+            assert a.info["duration"]==delays[i]
             assert a.convert("RGB").tobytes()==expected.convert("RGB").tobytes()
     print(gif)
 

@@ -21,6 +21,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 DURATION_MS = 500
+FINAL_DURATION_MS = 5000
 GIF_WIDTH = 880
 METRICS = (
     ("state_house", "State House / Assembly"),
@@ -175,12 +176,13 @@ def render(events, order, out, frame_dir=None):
     plt.close(fig)
     (out / "latest.png").write_bytes(file)
     gif = out / "cross_state_history.gif"
-    saved[0].save(gif, save_all=True, append_images=saved[1:], duration=DURATION_MS, loop=0, disposal=1)
+    delays = [DURATION_MS] * (len(saved) - 1) + [FINAL_DURATION_MS]
+    saved[0].save(gif, save_all=True, append_images=saved[1:], duration=delays, loop=0, disposal=1)
     with Image.open(gif) as decoded:
         assert decoded.n_frames == len(saved) and decoded.info["loop"] == 0
         for i, expected in enumerate(saved):
             decoded.seek(i)
-            assert decoded.info["duration"] == DURATION_MS
+            assert decoded.info["duration"] == delays[i]
             assert decoded.convert("RGB").tobytes() == expected.convert("RGB").tobytes(), i
     return gif
 

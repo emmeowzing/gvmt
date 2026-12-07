@@ -23,4 +23,4 @@ From the repository root, with Matplotlib, NumPy and Pillow installed:
 python studies/representation/history/klarner-1935-1959/build.py
 ```
 
-The renderer checks the decoded pixels, chronological sequence and 500 ms delay of every frame. Both studies use the same preserved source population and federal allocation history.
+The renderer checks decoded pixels, chronological sequence and timing: 500 ms per frame, with the final frame held for 5 seconds before looping. Both studies use the same preserved source population and federal allocation history.
