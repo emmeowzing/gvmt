@@ -1,7 +1,9 @@
 import "./lavenvale-footer.css";
-import React,{lazy,Suspense,useEffect,useState} from "react";
+import React,{lazy,Suspense,useEffect,useRef,useState} from "react";
 import {usableLink} from "./model.mjs";
-import {enterpriseDestination,civicTab} from "./cutover.mjs";
+import {enterpriseDestination} from "./cutover.mjs";
+import PlotIcon from "./PlotIcon.jsx";
+import {civicState,viewPath} from "./civic-routes.mjs";
 import {studies,studyLinks} from "./studies.mjs";
 
 const Gallery=lazy(()=>import("./Gallery.jsx"));
@@ -10,10 +12,11 @@ function Link({url,children}){
   const link=usableLink(url);
   return link?<a href={link} target="_blank" rel="noopener noreferrer">{children}</a>:null;
 }
-function Library(){
-  return <section className="library" id="main-content"><p className="eyebrow">Civic atlas · United States</p><h1>Studies and figures</h1>
+function Library({state,setRoute,share,shareStatus}){
+  return <section className="library studies-library" id="main-content"><div className="study-copy"><p className="eyebrow">Civic atlas · United States</p><h1>Studies and figures</h1>
     <p>Explore the documented history of Congress, state representation, the economy, and the courts.</p>
-    <Suspense fallback={<p className="hint" role="status">Loading study plots…</p>}><Gallery/></Suspense>
+    <PlotIcon name="share" label="Share" onClick={share}/>{shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}</div>
+    <Suspense fallback={<p className="study-copy hint" role="status">Loading study plots…</p>}><Gallery state={state} setRoute={setRoute}/></Suspense>
   </section>;
 }
 function Provenance(){
@@ -24,12 +27,31 @@ function Provenance(){
   </section>;
 }
 export default function App(){
-  const [tab,setTab]=useState(()=>civicTab(location));
+  const [state,setState]=useState(()=>civicState(location)),[shareStatus,setShareStatus]=useState("");
+  const stateRef=useRef(state);
+  const tab=state.tab;
+  function setRoute(patch,replace=false){
+    const current=stateRef.current;
+    const next={...current,...(typeof patch==="function"?patch(current):patch)};
+    const url=viewPath(next);
+    if(location.pathname+location.search!==url||location.hash)history[replace?"replaceState":"pushState"]({},"",url);
+    stateRef.current=next;setState(next);setShareStatus("");
+  }
+  async function share(){
+    try {
+      const url=new URL(viewPath(stateRef.current),location.origin).href;
+      if(navigator.share) await navigator.share({title:"Lavenvale Government",url});
+      else { await navigator.clipboard.writeText(url);setShareStatus("Link copied"); }
+    }catch(error){
+      if(error.name!=="AbortError")setShareStatus("Could not share this view");
+    }
+  }
   useEffect(()=>{
     const restore=()=>{
+      if(location.hash==="#main-content")return;
       const destination=enterpriseDestination(location);
       if(destination) location.replace(destination);
-      else setTab(civicTab(location));
+      else {const next=civicState(location);stateRef.current=next;setState(next);setShareStatus("");}
     };
     window.addEventListener("hashchange",restore);window.addEventListener("popstate",restore);
     return()=>{window.removeEventListener("hashchange",restore);window.removeEventListener("popstate",restore);};
@@ -39,11 +61,11 @@ export default function App(){
     <header><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p><a className="wordmark" href="/">Government</a></div></div>
       <nav aria-label="Main views">
         <a href="/" aria-current={tab==="studies"?"page":undefined}>Studies</a>
-        <a href="/#tab=sources" aria-current={tab==="sources"?"page":undefined}>Sources</a>
+        <a href="/sources/" aria-current={tab==="sources"?"page":undefined}>Sources</a>
         <a href="https://enterprise.lavenvale.com/">Enterprise ↗</a>
       </nav>
     </header>
-    <main>{tab==="sources"?<Provenance/>:<Library/>}</main>
+    <main>{tab==="sources"?<Provenance/>:<Library state={state} setRoute={setRoute} share={share} shareStatus={shareStatus}/>}</main>
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">
       <div><a className="lavenvale-footer__brand" href="https://lavenvale.com/" aria-label="Lavenvale home"><img src={import.meta.env.BASE_URL+"lavenvale-organization-mark.png"} alt="" width="44" height="44" loading="lazy" decoding="async" />Lavenvale</a><p className="lavenvale-footer__tagline">Independent research and analysis</p></div>
       <div className="lavenvale-footer__properties" role="navigation" aria-label="Lavenvale sites"><strong>Explore Lavenvale</strong><div role="list"><span role="listitem"><a href="https://government.lavenvale.com/" aria-current="page">Government</a></span><span role="listitem"><a href="https://enterprise.lavenvale.com/">Enterprise</a></span><span role="listitem"><a href="https://kinship.lavenvale.com/">Kinship</a></span></div></div>

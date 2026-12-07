@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/cutover.test.mjs tests/gallery.test.mjs",
+    "test": "node --test tests/cutover.test.mjs tests/civic-routes.test.mjs tests/gallery.test.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {
