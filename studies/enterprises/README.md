@@ -8,6 +8,8 @@ This is a **sourced pilot, not a census of mergers or a complete corporate regis
 
 [Internet Archive manufacturing table supplement](counts/manufactures/README.md) · [SEC exchange associations](listings/README.md) · [Year-by-year frame coverage](frame-coverage.csv) · [SEC company and industry K-means](clusters/README.md)
 
+[Backward-lineage research frontier and issuer index](lineage/README.md) · [December 7 exchange/SEC seed and all-sector taxonomy](seed/README.md)
+
 ## Filing and print archives
 
 - [Bulk historical prices and provenance](price-history/README.md): a verified 15.39 million WIKI ticker-days, distinct from the Old NYSE monthly archive and limited modern exchange samples.

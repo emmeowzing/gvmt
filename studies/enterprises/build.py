@@ -48,6 +48,7 @@ TX_STYLES = {
     "merger": ("-", PALETTE["primary"]),
     "acquisition": ("-", PALETTE["edge"]),
     "assets": (":", PALETTE["primary"]),
+    "asset-acquisition": (":", PALETTE["primary"]),
     "reorganization": ("--", PALETTE["primary"]),
     "spin-off": ("--", PALETTE["edge"]),
     "predecessor": ("--", PALETTE["primary"]),
@@ -57,10 +58,13 @@ TX_STYLES = {
     "trust-divestiture": ("--", PALETTE["primary"]),
     "divestiture": ("--", PALETTE["edge"]),
 }
+RING_PE = "#634079"
+RING_REVENUE = "#315D78"
+RING_INCOME = "#49633F"
 RINGS = (
-    ("P/E · dated price ÷ trailing four-quarter diluted EPS", "primary", "-"),
-    ("Revenue · reported USD", "lavender", "-"),
-    ("Net income · USD, dashed for a loss", "sage", "-"),
+    ("P/E · dated price ÷ trailing four-quarter diluted EPS", RING_PE, "-"),
+    ("Revenue · reported USD", RING_REVENUE, "-"),
+    ("Net income · USD, dashed for a loss", RING_INCOME, "-"),
 )
 
 
@@ -85,6 +89,7 @@ def raw_data(root):
         root / "transactions/historical-entities.csv",
         root / "transactions/formation-and-breakups.csv",
         root / "transactions/closure-events.csv",
+        *sorted((root / "transactions/sector").glob("*-entities.csv")),
     ]:
         if not historical_path.exists():
             continue
@@ -96,7 +101,11 @@ def raw_data(root):
                 company = Company(**{k: row[k] for k in ("company_id", "name", "state", "state_basis", "source_url")})
                 companies.setdefault(company.company_id, company)
                 history[company.company_id].append((when, row["event"], row["source_url"]))
-    for additional in [root / "transactions/historical-relationships.csv", root / "transactions/trust-relationships.csv"]:
+    for additional in [
+        root / "transactions/historical-relationships.csv",
+        root / "transactions/trust-relationships.csv",
+        *sorted((root / "transactions/sector").glob("*-events.csv")),
+    ]:
         if additional.exists():
             txs += load_transactions(additional)
     txs.sort(key=lambda v: (v.date, v.source_id, v.target_id, v.kind))
@@ -386,9 +395,9 @@ def draw(
     for name in sorted(active | event_only):
         s, q = (fiscal.get(name), quotes.get(name)) if name in active else (None, None)
         p = pos[name]
-        draw_ring(ax, p, s.profit if s else None, 1e9, scales["profit"], (0.15, 0.24), PALETTE["sage"], signed=True)
-        draw_ring(ax, p, s.revenue if s else None, 1e9, scales["revenue"], (0.26, 0.37), PALETTE["lavender"])
-        draw_ring(ax, p, q.pe_ratio if q else None, 1.0, scales["pe_ratio"], (0.40, RING_MAX), PALETTE["primary"])
+        draw_ring(ax, p, s.profit if s else None, 1e9, scales["profit"], (0.15, 0.24), RING_INCOME, signed=True)
+        draw_ring(ax, p, s.revenue if s else None, 1e9, scales["revenue"], (0.26, 0.37), RING_REVENUE)
+        draw_ring(ax, p, q.pe_ratio if q else None, 1.0, scales["pe_ratio"], (0.40, RING_MAX), RING_PE)
         ax.add_patch(
             Circle(
                 p,
@@ -481,7 +490,7 @@ def draw(
     )
     added.append(
         fig.legend(
-            handles=[Line2D([0], [0], color=PALETTE[color], ls=style, lw=2.4, label=label) for label, color, style in RINGS],
+            handles=[Line2D([0], [0], color=color, ls=style, lw=2.4, label=label) for label, color, style in RINGS],
             bbox_to_anchor=(0.5, 0.146),
             loc="center",
             ncol=3,
@@ -509,7 +518,7 @@ def draw(
     text(
         0.5,
         0.087,
-        f"{q_text}  ·  {len(fiscal)} current-in-window annual filings  ·  Missing values leave their rings absent",
+        f"{q_text}  ·  {len(fiscal)} current-in-window annual filings  ·  Logarithmic radii; missing values leave rings absent",
         ha="center",
         fontsize=13,
         color=PALETTE["muted"],

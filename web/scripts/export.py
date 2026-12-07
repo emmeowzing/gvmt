@@ -5,10 +5,14 @@ import csv
 import json
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
 import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 
-REPO = "https://github.com/emmeowzing/gvmt"
+REPO = "https://github.com/lavenvale/government"
 
 
 def read_csv(file):
@@ -18,6 +22,36 @@ def read_csv(file):
 
 def put(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def export_lineage(study, output):
+    builder = study / "lineage/build_index.py"
+    if not builder.is_file():
+        return
+    dest = output / "lineage"
+    dest.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable, str(builder), "--study", str(study), "--out", tmp], check=True, stdout=subprocess.DEVNULL)
+        raw = json.loads((Path(tmp) / "index.json").read_text())
+    entries = []
+    shards = {}
+    for row in raw["companies"]:
+        key = row["id"]
+        shard = f"records-{zlib.crc32(key.encode()) % 64:02d}"
+        entries.append(
+            {
+                "id": key,
+                "name": row["name"],
+                "cik": row["cik"],
+                "tickers": sorted({ticker for _exchange, ticker in row["tickers"] if ticker}),
+                "reviewed": any(label in row["roles"] for label in ("named lineage", "sector research tranche")),
+                "shard": shard,
+            }
+        )
+        shards.setdefault(shard, {})[key] = row
+    for name, rows in sorted(shards.items()):
+        put(dest / (name + ".json"), rows)
+    put(dest / "directory.json", {"summary": raw["summary"], "entries": entries, "sectors": raw["sectors"]})
 
 
 def main():
@@ -49,8 +83,14 @@ def main():
         f.update(source=edge.attrib["source"], target=edge.attrib["target"])
         edges.append(f)
     history = {}
-    for path in ["historical-entities.csv", "formation-and-breakups.csv", "closure-events.csv"]:
-        for row in read_csv(root / "transactions" / path):
+    transactions = root / "transactions"
+    for path in [
+        transactions / "historical-entities.csv",
+        transactions / "formation-and-breakups.csv",
+        transactions / "closure-events.csv",
+        *sorted((transactions / "sector").glob("*-entities.csv")),
+    ]:
+        for row in read_csv(path):
             history.setdefault(row["company_id"], []).append({k: row[k] for k in ["date", "event", "source_url", "notes"]})
     annual = {}
     for row in read_csv(root / "financials/observations.csv"):
@@ -110,6 +150,7 @@ def main():
         },
     )
     put(args.out / "enterprise-population.json", population)
+    export_lineage(root, args.out)
     fonts = args.out.parent / "fonts"
     fonts.mkdir(exist_ok=True)
     for name in ("EBGaramond.ttf", "OFL.txt"):
