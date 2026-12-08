@@ -21,10 +21,13 @@ async function expectInlineControls(page,route){
   expect(boxes.every(box=>box&&Math.abs(box.y-boxes[0].y)<2&&box.x+box.width<=pageWidth+1)).toBe(true);
   expect(boxes[0].y+boxes[0].height).toBeLessThanOrEqual(plotBox.y);
   expect(filterBox.y+filterBox.height).toBeLessThanOrEqual(plotBox.y);
-  const layout=await plot.evaluate(el=>({paper:el._fullLayout.paper_bgcolor.toLowerCase(),
-    grid:el._fullLayout.xaxis.gridcolor?.toLowerCase(),font:el._fullLayout.font.family}));
-  expect(layout.paper).toBe("#ffffff");
-  expect(layout.grid).toBe("#eee5f6");
+  const layout=await plot.evaluate(el=>{
+    const swatch=document.createElement("span");
+    const rgb=value=>{swatch.style.color="";swatch.style.color=value??"";return swatch.style.color;};
+    return {paper:rgb(el._fullLayout.paper_bgcolor),grid:rgb(el._fullLayout.xaxis.gridcolor),font:el._fullLayout.font.family};
+  });
+  expect(layout.paper).toBe("rgb(255, 255, 255)");
+  expect(layout.grid).toBe("rgb(238, 229, 246)");
   expect(layout.font).toContain("EB Garamond");
   return gallery;
 }
