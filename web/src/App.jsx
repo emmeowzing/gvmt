@@ -12,10 +12,9 @@ function Link({url,children}){
   const link=usableLink(url);
   return link?<a href={link} target="_blank" rel="noopener noreferrer">{children}</a>:null;
 }
-function Library({state,setRoute,share,shareStatus}){
+function Library({state,setRoute}){
   return <section className="library studies-library" id="main-content"><div className="study-copy"><p className="eyebrow">Civic atlas · United States</p><h1>Studies and figures</h1>
-    <p>Explore the documented history of Congress, state representation, the economy, and the courts.</p>
-    <PlotIcon name="share" label="Share" onClick={share}/>{shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}</div>
+    <p>Explore the documented history of Congress, state representation, the economy, and the courts.</p></div>
     <Suspense fallback={<p className="study-copy hint" role="status">Loading study plots…</p>}><Gallery state={state} setRoute={setRoute}/></Suspense>
   </section>;
 }
@@ -62,10 +61,10 @@ export default function App(){
       <nav aria-label="Main views">
         <a href="/" aria-current={tab==="studies"?"page":undefined}>Studies</a>
         <a href="/sources/" aria-current={tab==="sources"?"page":undefined}>Sources</a>
-        <a href="https://enterprise.lavenvale.com/">Enterprise ↗</a>
       </nav>
+      <div className="header-share"><PlotIcon name="share" label="Share" onClick={share}/>{shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}</div>
     </header>
-    <main>{tab==="sources"?<Provenance/>:<Library state={state} setRoute={setRoute} share={share} shareStatus={shareStatus}/>}</main>
+    <main>{tab==="sources"?<Provenance/>:<Library state={state} setRoute={setRoute}/>}</main>
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">
       <div><a className="lavenvale-footer__brand" href="https://lavenvale.com/" aria-label="Lavenvale home"><img src={import.meta.env.BASE_URL+"lavenvale-organization-mark.png"} alt="" width="44" height="44" loading="lazy" decoding="async" />Lavenvale</a><p className="lavenvale-footer__tagline">Independent research and analysis</p></div>
       <div className="lavenvale-footer__properties" role="navigation" aria-label="Lavenvale sites"><strong>Explore Lavenvale</strong><div role="list"><span role="listitem"><a href="https://government.lavenvale.com/" aria-current="page">Government</a></span><span role="listitem"><a href="https://enterprise.lavenvale.com/">Enterprise</a></span><span role="listitem"><a href="https://kinship.lavenvale.com/">Kinship</a></span></div></div>
