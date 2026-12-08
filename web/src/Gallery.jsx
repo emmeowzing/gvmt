@@ -186,14 +186,14 @@ function PlotLink({href,figure,onSwitch}){
     onSwitch(figure.id);
   }}>Open this plot</a>;
 }
-function PlotEntry({figure,onSwitch,view,day,setView,direct,navigation}){
+function PlotEntry({figure,onSwitch,view,day,setView,direct,navigation,plotReset}){
   const {body,error}=useJSON(figure.data?galleryPath(figure.data):null);
   return <article aria-label={figure.title} className="gallery-panel">
     <div className="gallery-card-copy"><p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>{direct&&<PlotLink href={direct} figure={figure} onSwitch={onSwitch}/>}</div>
     {!figure.data?<><p>{figure.caption}</p><p className="hint" role="status">{figure.note}</p>
       {figure.related&&<button onClick={()=>onSwitch(figure.related)}>Open related native observations</button>}</>:
       error?<p role="status">The archived numerical records could not load. No image is substituted.</p>:
-      body?<PlotExplorer key={figure.id} spec={body} figure={figure} view={view} day={day} setView={setView} navigation={navigation}/>:<p className="hint" role="status">Loading native plot data…</p>}
+      body?<PlotExplorer key={figure.id+":"+plotReset} spec={body} figure={figure} view={view} day={day} setView={setView} navigation={navigation}/>:<p className="hint" role="status">Loading native plot data…</p>}
     <p><a href={usableLink(figure.source)} target="_blank" rel="noopener noreferrer">Original study evidence</a></p>
   </article>;
 }
@@ -226,7 +226,7 @@ function GridCard({figure,onSwitch,...props}){
   </div>;
 }
 const groupPrefix="all:";
-export default function Gallery({state,setRoute}){
+export default function Gallery({state,setRoute,plotReset}){
   const {body:manifest,error}=useJSON(galleryPath("index.json"));
   const id=state.figure??DEFAULT_FIGURE;
   const [navigation,setNavigation]=useState(0);
@@ -238,7 +238,7 @@ export default function Gallery({state,setRoute}){
   },[]);
   const setId=value=>setRoute({figure:figurePath(value)});
   const propsFor=figure=>({
-    view:state.plots?.[figure.id]??{},day:state.day,navigation,
+    view:state.plots?.[figure.id]??{},day:state.day,navigation,plotReset,
     setView:(patch,replace=false)=>setRoute(prev=>({plots:{...prev.plots,[figure.id]:{...prev.plots?.[figure.id],...patch}}}),replace),
   });
   if(error||(manifest&&manifest.version!==2))return <p className="hint" role="status">The native study register is unavailable. See Sources for the research links.</p>;
