@@ -7,7 +7,7 @@ const status=["Not yet admitted","Admitted, source data missing","Not applicable
 const palette=["#315d78","#f7f0fa","#763541"];
 const axis=(name)=>name?{title:{text:name,standoff:12}}:{};
 const points=(x,y,text,name,i=0)=>({type:"scatter",mode:"markers",x,y,text:text?.map(label),name:label(name),
-  marker:{color:hues[i%hues.length],size:8,line:{color:"#fff",width:.4}},
+  marker:{color:hues[i%hues.length],size:6,line:{color:"#fff",width:.4}},
   hovertemplate:"%{text}<br>x: %{x}<br>y: %{y}<extra>%{fullData.name}</extra>"});
 const bars=(x,y,name,i=0,extra={})=>({type:"bar",x,y,name:label(name),marker:{color:hues[i%hues.length]},...extra});
 const MAX_CATS=26;

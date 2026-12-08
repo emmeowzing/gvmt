@@ -48,6 +48,20 @@ function matrixLayout(layout,traces){
     xaxis:style(layout?.xaxis,x),
     yaxis:{...style(layout?.yaxis,y),scaleanchor:"x",scaleratio:1}};
 }
+function civicPlotTheme(el,layout){
+  const style=getComputedStyle(el),token=name=>style.getPropertyValue(name).trim();
+  const font={family:"EB Garamond, Georgia, serif",size:13,color:token("--ink")};
+  const paper=token("--chart-paper"),line=token("--line"),grid=token("--lv-purple-100");
+  const axes=Object.fromEntries(Object.entries(layout).filter(([key])=>/^[xy]axis\d*$/.test(key)).map(([key,value])=>[
+    key,{gridcolor:grid,linecolor:line,zerolinecolor:line,...value},
+  ]));
+  return {
+    paper_bgcolor:paper,plot_bgcolor:paper,font,
+    legend:{orientation:"h",x:0,y:-.22,bgcolor:paper,font},
+    hoverlabel:{bgcolor:paper,bordercolor:line,font},
+    ...layout,...axes,
+  };
+}
 function NativePlot({model,title,reset,follow}){
   const slot=useRef(null);
   const [error,setError]=useState(false);
@@ -67,12 +81,11 @@ function NativePlot({model,title,reset,follow}){
         matchMedia("(prefers-reduced-motion: reduce)").matches):{};
       // Plotly relayout may write zoomed axis arrays back into its input.
       // Keep the cached study and frame model immutable across zoom and resets.
-      return p.react(el,structuredClone(traces),structuredClone({
-        margin:{l:57,r:20,t:24,b:57},paper_bgcolor:"#fff",plot_bgcolor:"#fff",
-        font:{family:"EB Garamond, Georgia, serif",size:15,color:"#25172f"},
-        legend:{orientation:"h",y:-.22},hovermode:"closest",barmode:"group",
+      const layout=civicPlotTheme(el,{
+        margin:{l:57,r:20,t:24,b:57},hovermode:"closest",barmode:"group",
         autosize:true,uirevision:reset,...(square?matrixLayout(model.layout,traces):model.layout),...axes,
-      }),{responsive:true,displaylogo:false,scrollZoom:false,
+      });
+      return p.react(el,structuredClone(traces),structuredClone(layout),{responsive:true,displaylogo:false,scrollZoom:false,
         modeBarButtonsToRemove:["toImage","select2d","lasso2d"]});
     }).catch(()=>active&&setError(true));
     return()=>{active=false;};
@@ -113,23 +126,25 @@ function FigureModel({model,title,reset,follow}){
 function Controls({frames,index,jump,play,playing,follow,setFollow,speed,setSpeed}){
   if(frames.length<2)return null;
   const current=frames[index];
-  return <>
-    <div className="gallery-controls" aria-label="Observation playback controls">
+  return <div className="gallery-controls" role="group" aria-label="Observation playback controls">
+    <div className="gallery-transport" role="group" aria-label="Playback buttons">
       <PlotIcon className="action" name={playing?"pause":"play"} label={playing?"Pause":"Play observations"} onClick={play}/>
+      <PlotIcon name="back" label="Previous observation" onClick={()=>jump(index-1)} disabled={index===0}/>
+      <PlotIcon name="forward" label="Next observation" onClick={()=>jump(index+1)} disabled={index===frames.length-1}/>
+    </div>
+    <div className="gallery-observation">
+      <span>Recorded observation <strong>{current}</strong></span>
       <output className="hint" aria-label={`Observation ${index+1} of ${frames.length}`}>{index+1} / {frames.length.toLocaleString("en-US")}</output>
+    </div>
+    <div className="gallery-scrubber">
+      <input type="range" aria-label="Select recorded observation" aria-valuetext={String(current)}
+        min={0} max={frames.length-1} step={1} value={index} onChange={event=>jump(Number(event.target.value),true)}/>
+    </div>
+    <div className="gallery-playback-options">
       <PlaybackSpeed speed={speed} onSpeed={setSpeed}/>
       {setFollow&&<label><input type="checkbox" checked={follow} onChange={e=>setFollow(e.target.checked)}/> Auto-fit during playback</label>}
     </div>
-    <div className="gallery-range">
-      <span>Recorded observation <strong>{current}</strong></span>
-      <div className="gallery-scrubber">
-        <PlotIcon name="back" label="Previous observation" onClick={()=>jump(index-1)} disabled={index===0}/>
-        <input type="range" aria-label="Select recorded observation" aria-valuetext={String(current)}
-          min={0} max={frames.length-1} step={1} value={index} onChange={event=>jump(Number(event.target.value),true)}/>
-        <PlotIcon name="forward" label="Next observation" onClick={()=>jump(index+1)} disabled={index===frames.length-1}/>
-      </div>
-    </div>
-  </>;
+  </div>;
 }
 function PlotExplorer({spec,figure,view,day,setView,navigation}){
   const frames=useMemo(()=>framesOf(spec),[spec]);
@@ -163,7 +178,7 @@ function PlotExplorer({spec,figure,view,day,setView,navigation}){
   const play=()=>{if(!playing&&index===frames.length-1)setIndex(0);setPlaying(!playing);};
   const selectionLabel=spec.kind==="matrix"||spec.kind==="scatterFrame"||spec.kind==="congress"?"Choose chamber / metric":"Series / cohort";
   return <figure className="study-figure">
-    <div className="native-selections">
+    <div className="native-selections" role="group" aria-label="Plot filters">
       {options.length>0&&<label className="figure-selection">{selectionLabel}
         <select value={selected} onChange={e=>setView({option:e.target.value})}>
           {options.map(value=><option key={value} value={value}>{value}</option>)}
