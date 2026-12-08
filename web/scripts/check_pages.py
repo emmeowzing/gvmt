@@ -8,6 +8,8 @@ import unicodedata
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from public_openapi import write_openapi
+
 root = Path(sys.argv[1])
 origin = "https://government.lavenvale.com"
 repo = "https://github.com/lavenvale/government"
@@ -37,6 +39,7 @@ legacy = {
     "/studies/group-enterprises/",
 }
 sitemap_paths = set()
+public_pages: dict[str, tuple[str, str]] = {}
 
 
 def group_slug(label):
@@ -80,6 +83,7 @@ def page(path, heading, summary, content, *, canonical=None, indexable=True, scr
     body = (
         f'<main class="library" id="main-content"><p>{link("/", "Government studies")} · {link("/sources/", "Sources")}</p>'
         f"<h1>{html.escape(heading)}</h1><p>{html.escape(summary)}</p>{content}</main>"
+        + (f"<footer>{link('/openapi.json', 'OpenAPI')}</footer>" if indexable else "")
     )
     page_text = re.sub(
         r'\s*<(?:meta (?:name="(?:robots|description|twitter:card)"|property="og:[^"]+")|link rel="canonical")[^>]*>', "", template
@@ -98,6 +102,7 @@ def page(path, heading, summary, content, *, canonical=None, indexable=True, scr
         assert f'rel="canonical" href="{url}"' in page_text, path
     if indexable and canonical is None:
         sitemap_paths.add(path)
+        public_pages[path] = (heading, summary)
 
 
 figures_by_group = {}
@@ -163,3 +168,5 @@ for path in sorted(sitemap_paths):
 ET.ElementTree(urlset).write(root / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 assert len(sitemap_paths) == 2 + len(groups) + len(gallery["figures"]), "Missing or duplicate sitemap routes"
 print(f"Verified {len(sitemap_paths)} canonical civic pages, {len(legacy)} legacy routes and the noindex 404")
+
+write_openapi(root, origin, public_pages, gallery["figures"])

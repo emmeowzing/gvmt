@@ -24,3 +24,8 @@ The Pages artifact also includes a canonical route sitemap and readable
 study cards without JavaScript. Ordinary search crawlers are welcome; the
 robots directives separately request no AI training or AI use. Legacy
 move links and the real 404 stay out of search.
+
+Published static reads are documented at `/openapi.json`. Start at the study
+catalog and resolve its normalized inputs relative to `/gallery/`. The
+contract's `x-lavenvale-view-state` describes optional browser arguments
+such as frame, chamber and playback speed, not server-side queries.
