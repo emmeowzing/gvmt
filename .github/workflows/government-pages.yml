@@ -49,17 +49,16 @@ jobs:
         working-directory: web
       - name: Verify civic-only Pages artifact
         run: python3 web/scripts/check_pages.py web/dist
-      - name: Configure a browser for verification
+      - name: Install Chrome and Firefox for verification
         working-directory: web
         shell: bash
         run: |
           set -euo pipefail
-          if chrome="$(command -v google-chrome)"; then
-            "$chrome" --version
-            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE=$chrome" >> "$GITHUB_ENV"
-          else
-            npm exec -- playwright install chromium --only-shell
+          if ! command -v google-chrome >/dev/null; then
+            npm exec -- playwright install --with-deps chrome
           fi
+          google-chrome --version
+          npm exec -- playwright install --with-deps firefox
       - run: npm run test:browser
         working-directory: web
       - name: Upload verified artifact
