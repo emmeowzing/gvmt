@@ -77,3 +77,19 @@ test("Congress playback and chamber changes keep both axes fixed",async({page})=
   await page.getByRole("combobox",{name:"Choose chamber / metric"}).selectOption("Senate");
   await expect.poll(ranges).toEqual(initial);
 });
+
+test("the site header has one right-aligned Share action and Enterprise stays in the footer",async({page})=>{
+  await page.goto("/");
+  const header=page.getByRole("banner");
+  const share=header.getByRole("button",{name:"Share",exact:true});
+  await expect(share.locator("svg")).toBeVisible();
+  await expect(page.getByRole("button",{name:"Share",exact:true})).toHaveCount(1);
+  await expect(header.getByRole("link",{name:/Enterprise/})).toHaveCount(0);
+  await expect(page.getByRole("contentinfo").getByRole("link",{name:"Enterprise",exact:true})).toHaveAttribute("href","https://enterprise.lavenvale.com/");
+  const position=await share.boundingBox();
+  const width=await page.evaluate(()=>window.innerWidth);
+  expect(width-position.x-position.width).toBeLessThan(width*.12);
+  await header.getByRole("link",{name:"Sources",exact:true}).click();
+  await expect(header.getByRole("link",{name:"Sources",exact:true})).toHaveAttribute("aria-current","page");
+  await expect(share).toBeVisible();
+});

@@ -104,3 +104,6 @@ button.plot-icon > svg {
 @media (pointer: coarse), (max-width: 680px) {
   :root { --atlas-control-target: 44px; }
 }
+
+.header-share{position:relative;display:flex;flex:none;align-items:center}
+.header-share .share-status{position:absolute;inset-inline-end:0;inset-block-start:100%;z-index:2;white-space:nowrap;padding:.3rem .5rem;border:1px solid var(--line);border-radius:.25rem;background:var(--light)}
