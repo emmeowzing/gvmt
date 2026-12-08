@@ -2,7 +2,6 @@ import {expect,test} from "@playwright/test";
 import {builtInventory} from "./deployed-inventory.mjs";
 
 const inventory=builtInventory();
-const skipMobile=(testInfo)=>test.skip(testInfo.project.name==="mobile","Full inventory runs on desktop Chrome and Firefox; mobile keeps the smoke suite");
 const assertType=(response,type,path)=>{
   expect(response.status(),`${path}: expected the matching built asset, not a fallback`).toBe(200);
   expect(response.headers()["content-type"],`${path}: unexpected response type`).toContain(type);
@@ -11,8 +10,7 @@ const assertType=(response,type,path)=>{
 test.describe("deployed endpoint inventory",()=>{
   test.describe.configure({mode:"parallel"});
   for(const [i,part] of Array.from({length:6},(_,i)=>inventory.routes.filter((_,j)=>j%6===i)).entries()){
-    test(`every manifest plot has a direct route (${i+1}/6)`,async({page},testInfo)=>{
-      skipMobile(testInfo);
+    test(`every manifest plot has a direct route (${i+1}/6)`,async({page})=>{
       test.setTimeout(150000);
       for(const {path,figure} of part)await test.step(path,async()=>{
         const response=await page.goto(path);
@@ -32,8 +30,7 @@ test.describe("deployed endpoint inventory",()=>{
     });
   }
 
-  test("manifest and every declared data endpoint return typed records",async({request},testInfo)=>{
-    skipMobile(testInfo);
+  test("manifest and every declared data endpoint return typed records",async({request})=>{
     test.setTimeout(120000);
     const work=[...inventory.endpoints].entries();
     // Keep browser API requests bounded independently of the Playwright worker count.
@@ -58,8 +55,7 @@ test.describe("deployed endpoint inventory",()=>{
     }));
   });
 
-  test("group routes, directory and source routes render their own content",async({page},testInfo)=>{
-    skipMobile(testInfo);
+  test("group routes, directory and source routes render their own content",async({page})=>{
     test.setTimeout(90000);
     for(const {path,name,members} of inventory.groups)await test.step(path,async()=>{
       assertType(await page.goto(path),"text/html",path);
@@ -77,8 +73,7 @@ test.describe("deployed endpoint inventory",()=>{
     await expect(page.getByRole("region",{name:"Explore the figures"})).toHaveCount(0);
   });
 
-  test("canonical and legacy deep links preserve a real Congress frame and chamber",async({page},testInfo)=>{
-    skipMobile(testInfo);
+  test("canonical and legacy deep links preserve a real Congress frame and chamber",async({page})=>{
     const state={congresses:{frame:"8",option:"Senate",speed:"2"}};
     for(const path of [inventory.pathFor("congresses",state),"/#tab=studies&figure=congresses&frame=8&option=Senate&speed=2"]){
       assertType(await page.goto(path),"text/html",path);
@@ -86,11 +81,18 @@ test.describe("deployed endpoint inventory",()=>{
       await expect(article.getByRole("slider"),path).toHaveAttribute("aria-valuetext","8");
       await expect(article.getByRole("combobox",{name:"Choose chamber / metric"}),path).toHaveValue("Senate");
       await expect(article.getByText("Eligible members",{exact:true}),path).toBeVisible();
+      const chart=article.getByTestId("native-study-plot");
+      await expect(chart.locator(".main-svg").first(),path+": plot did not render").toBeVisible();
+      const [plot,viewport]=await Promise.all([chart.boundingBox(),page.evaluate(()=>({
+        width:window.innerWidth,pageWidth:document.documentElement.scrollWidth,
+      }))]);
+      expect(plot?.width??0,path+": expected a usable plot width").toBeGreaterThan(200);
+      expect(plot?.width??0,path+": plot exceeds viewport").toBeLessThanOrEqual(viewport.width+1);
+      expect(viewport.pageWidth,path+": page overflows viewport horizontally").toBeLessThanOrEqual(viewport.width+1);
     }
   });
 
-  test("all declared legacy redirects preserve their real destination",async({page},testInfo)=>{
-    skipMobile(testInfo);
+  test("all declared legacy redirects preserve their real destination",async({page})=>{
     await page.route("https://enterprise.lavenvale.com/**",route=>route.fulfill({status:200,body:"Enterprise redirect observed"}));
     for(const {path,target} of inventory.redirects){
       await test.step(path,async()=>{
@@ -102,8 +104,7 @@ test.describe("deployed endpoint inventory",()=>{
     }
   });
 
-  test("missing routes and JSON have distinct, non-successful responses",async({page,request},testInfo)=>{
-    skipMobile(testInfo);
+  test("missing routes and JSON have distinct, non-successful responses",async({page,request})=>{
     const pagePath="/studies/not-a-declared-civic-route/";
     const navigation=await page.goto(pagePath);
     expect(navigation.status(),pagePath+": expected real Pages 404, not a 200 SPA fallback").toBe(404);

@@ -16,5 +16,6 @@ The Government Pages workflow verifies PRs and publishes on master. The artifact
 Playwright uses a local static server for `dist/`, with the Pages 404
 fallback rather than Vite's 200 fallback. The endpoint inventory is derived
 from the final gallery manifest, individual Congress term exports, and the
-same route builders used by the app. Desktop Chrome and Firefox visit every
-declared plot and group; mobile Chrome retains the interaction smoke tests.
+same route builders used by the app. Desktop and phone-sized Chrome and Firefox
+visit every declared plot and group. Chrome uses its Pixel 7 touch profile;
+Firefox uses the same phone-sized viewport, not mobile or device emulation.
