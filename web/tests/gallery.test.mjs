@@ -71,3 +71,20 @@ test("all shipped normalized plot models have a valid trace family",()=>{
     }
   }
 });
+
+
+test("Congress data preserve common PC axes across every term and chamber",()=>{
+  const spec=data("congresses");
+  spec.frames.forEach((key,i)=>{
+    const term=data("congress-"+key);
+    for(const chamber of optionsOf(spec,i)){
+      const model=buildPlot(spec,i,chamber,term);
+      for(const [axis,values] of [["x",model.traces.flatMap(t=>t.x)],["y",model.traces.flatMap(t=>t.y)]]){
+        const [min,max]=spec.axes[axis];
+        assert.deepEqual(model.layout[axis+"axis"].range,[min,max]);
+        assert.equal(model.layout[axis+"axis"].autorange,false);
+        assert.ok(values.every(v=>v>min&&v<max));
+      }
+    }
+  });
+});

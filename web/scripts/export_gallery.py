@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import re
 import subprocess
 from collections import defaultdict
@@ -27,6 +28,25 @@ BENCHMARK = {
     "federal_house": "federal_house_residents_per_seat",
     "federal_senate": "federal_senator_constituent_base",
 }
+
+
+
+def congress_axes(terms):
+    """Use one padded view of every archived PC1/PC2 point, for both chambers."""
+    bounds = [[math.inf, -math.inf], [math.inf, -math.inf]]
+    for term in terms:
+        for chamber in term["chambers"].values():
+            for point in chamber["points"]:
+                for extent, value in zip(bounds, point[2:4], strict=True):
+                    if not math.isfinite(value):
+                        raise ValueError("Congress archive contains a non-finite coordinate")
+                    extent[0] = min(extent[0], value)
+                    extent[1] = max(extent[1], value)
+    if any(not math.isfinite(v) for extent in bounds for v in extent):
+        raise ValueError("Congress archive has no points from which to derive its axes")
+    padding = [max(1, (hi - lo) * 0.03) for lo, hi in bounds]
+    return {key: [math.floor(lo - pad), math.ceil(hi + pad)]
+            for key, (lo, hi), pad in zip(("x", "y"), bounds, padding, strict=True)}
 
 
 def dump(path, payload):
@@ -322,7 +342,8 @@ def main():
                     raise ValueError("Congress plotted points differ from the published analysis receipt")
                 for term in congress_bundle["terms"]:
                     dump(data / f"congress-{term['key']}.json", term)
-                spec = {"kind": "congress", "frames": [term["key"] for term in congress_bundle["terms"]]}
+                spec = {"kind": "congress", "frames": [term["key"] for term in congress_bundle["terms"]],
+                        "axes": congress_axes(congress_bundle["terms"])}
             else:
                 raw = acquire(key, plot["path"])
                 if chart in {"snapshot", "sponsorship", "roster"}:
