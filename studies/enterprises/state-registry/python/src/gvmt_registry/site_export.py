@@ -6,10 +6,13 @@ import gzip
 import hashlib
 import json
 import sqlite3
+import tempfile
 from collections import Counter, defaultdict
+from contextlib import closing
 from pathlib import Path
 
 from .api import DATA, STATES
+from .mississippi_aggregate import Aggregator, staged_inputs, verified_database
 from .models import Record, codec
 
 PAGE_ROWS = 200
@@ -72,7 +75,42 @@ def thaw(folder):
     return list(rows)
 
 
-def export_site(study, output, snapshot_date):
+def mississippi_pages(receipts, output, checkpoint, full, capped):
+    # A received full snapshot is authoritative. It must not revive businesses
+    # from older partials when the agency no longer includes their IDs.
+    captures = [verified_database(full, "official-full")] if full else list(staged_inputs(receipts))
+    if capped and not full:
+        captures.append(verified_database(capped, "public-capped"))
+    with tempfile.TemporaryDirectory() as temporary:
+        state_db = checkpoint or Path(temporary) / "mississippi.sqlite"
+        state_db.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(state_db)) as connection:
+            aggregate = Aggregator(connection)
+            for capture in captures:
+                aggregate.add(capture)
+            counts = Counter()
+            pages = defaultdict(list)
+            group = []
+            current = None
+
+            def flush():
+                name = f"ms-{current}-{len(pages['MS:' + current]):03}.json"
+                jsonfile(output / name, group)
+                pages["MS:" + current].append(name)
+                group.clear()
+
+            for row in aggregate.selected(captures):
+                if group and (row["source"] != current or len(group) == PAGE_ROWS):
+                    flush()
+                current = row["source"]
+                counts[current] += 1
+                group.append(row)
+            if group:
+                flush()
+    return dict(pages), counts
+
+
+def export_site(study, output, snapshot_date, *, checkpoint=None, mississippi_full=None, mississippi_capped=None):
     receipts = study / "receipts"
     core = json.loads((receipts / "ingestion-summary.json").read_text())
     ohio = json.loads((receipts / "ohio-monthly.json").read_text())
@@ -83,7 +121,17 @@ def export_site(study, output, snapshot_date):
     expected = Counter({("OH", r["source"]): r["normalized_rows"] for r in ohio["reports"] if r["normalized_rows"]})
     if expected != by_source or len(rows) != ohio["counts"]["registry_record"]:
         raise ValueError("Ohio rows and source receipts do not reconcile.")
+    ms_pages, ms_counts = mississippi_pages(receipts, output, checkpoint, mississippi_full, mississippi_capped)
+    colorado = json.loads((receipts / "CO-entities-verified.json").read_text())
     sources = defaultdict(list)
+    sources["CO"].append({"key": colorado["source"], "rows": colorado["normalized_rows"], "status": colorado["status"]})
+    labels = {
+        "reviewed-day": "Partial: verified one-day report",
+        "public-capped": "Partial: verified public workbook" if mississippi_capped else "Partial: verified filtered workbook",
+        "official-full": "Agency-confirmed full export",
+    }
+    for key, count in ms_counts.items():
+        sources["MS"].append({"key": key, "rows": count, "status": labels[key]})
     for item in core["sources"]:
         sources[item["state"]].append(
             {
@@ -115,7 +163,7 @@ def export_site(study, output, snapshot_date):
                 ],
             }
         )
-    pages = {}
+    pages = ms_pages
     groups = defaultdict(list)
     for row in rows:
         groups[(row["state"], row["source"])].append(row)
@@ -135,7 +183,7 @@ def export_site(study, output, snapshot_date):
             "snapshot_date": snapshot_date,
             "states": states,
             "observed_count": sum(state["count"] for state in states),
-            "browsable_count": len(rows),
+            "browsable_count": len(rows) + sum(ms_counts.values()),
             "pages": pages,
             "claims": len(ledger["claims"]),
             "limitation": "Counts are filing or registry rows recorded in these extracts, not unique businesses or nationwide totals.",
@@ -153,11 +201,24 @@ def main():
     b.add_argument("--study", type=Path, required=True)
     b.add_argument("--output", type=Path, required=True)
     b.add_argument("--snapshot-date", required=True)
+    b.add_argument("--mississippi-checkpoint", type=Path, help="Persistent local SQLite checkpoint; keep outside web assets")
+    inputs = b.add_mutually_exclusive_group()
+    inputs.add_argument("--mississippi-full", type=Path, help="Verified full agency capture directory (replaces partials)")
+    inputs.add_argument("--mississippi-capped", type=Path, help="Verified bounded public-workbook capture directory")
     opts = p.parse_args()
     if opts.action == "freeze":
         freeze(opts.database, opts.snapshot)
     else:
-        export_site(opts.study, opts.output, opts.snapshot_date)
+        if opts.mississippi_checkpoint and opts.mississippi_checkpoint.resolve().is_relative_to(opts.output.resolve()):
+            p.error("Mississippi checkpoints must be stored outside the web output.")
+        export_site(
+            opts.study,
+            opts.output,
+            opts.snapshot_date,
+            checkpoint=opts.mississippi_checkpoint,
+            mississippi_full=opts.mississippi_full,
+            mississippi_capped=opts.mississippi_capped,
+        )
 
 
 if __name__ == "__main__":

@@ -87,3 +87,102 @@ python -m gvmt_registry.site_export site --study "$study" --output web/public/da
 ```
 
 To produce a new frozen pack, first ingest the official monthly files with `tools/ohio_monthly.py`. Then use `python -m gvmt_registry.site_export freeze --database ohio-monthly.sqlite --snapshot <new-directory>` and review the resulting receipts and checksums alongside that snapshot. Vite publishes the generated index and 200-row filing pages; individual pages are fetched on demand. Reviewed SEC ownership claims stay separate from registry filings.
+
+## Mississippi reviewed date cohort
+
+The [Mississippi Secretary of State's public report](https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3)
+returned 80 records for **Formation Date is equal to December 3, 2026**.
+The 80 projected rows reconciled to the agency total across four rendered pages.
+This is a date cohort, not the agency's statewide file. Four rows are labeled
+Foreign, and the source's date is not proof that any of them formed in Mississippi.
+The published Excel control was not available through the browser used here, so
+the receipt fingerprints the manually verified projection, not an agency workbook.
+
+```sh
+gvmt-registry import-csv MS reviewed-day mississippi.sqlite receipts/MS-2026-12-03.csv
+gvmt-registry counts mississippi.sqlite
+```
+
+See the [capture and integrity receipt](receipts/MS-2026-12-03.json). The
+agency's public export limit does not authorize partitioning the full register
+around that limit. Obtain the full file through its official request channel.
+
+### Complete Mississippi file
+
+The report UI caps Excel output at 300,000 results; Mississippi Business
+Services supplies the complete export separately. Before import, obtain the
+agency's exact scope, snapshot date and expected record count. For the CSV route:
+
+```sh
+python tools/mississippi_full.py /path/to/agency.csv mississippi-snapshot \
+  --expected-rows "$AGENCY_ROW_COUNT" \
+  --agency-reference https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3 \
+  --snapshot "$AGENCY_SNAPSHOT_DATE" --scope "$AGENCY_CONFIRMED_SCOPE"
+```
+
+The adapter recognizes documented public-report field labels and the canonical
+projection headers. A new bulk layout must be reviewed before adding mappings.
+The full import requires a fresh ledger, rejects capped or mismatched inputs,
+drops non-business fields and reconciles unique IDs to the agency count. The
+reported formation field does not assert where the entity was formed, especially
+for a foreign qualification. Retain raw exports outside Git, and replace rather
+than add the previously reviewed-day sample when reporting statewide coverage.
+
+### Capped Mississippi public workbook
+
+```sh
+python -m pip install '.[public-report]'
+python -m playwright install chromium
+python tools/mississippi_public.py /path/to/new-private-capture
+```
+
+The tool clicks the state's unfiltered Excel export exactly once. For an
+already acquired official workbook, add `--workbook /path/to/report.xlsx`.
+It accepts XLSX or XLS, rejects HTML error responses, verifies unique business
+IDs, and writes only the six-field SQLite projection and a checksum receipt.
+No raw workbook is retained by the automatic route. The 300,000 ceiling
+applies to the whole run. Even a cap-sized workbook remains partial: count
+new unique IDs against the separately reviewed one-day sample, not both totals.
+If the server fails or a workbook does not reconcile, no snapshot is published.
+
+For a low-volume diagnostic, add `--formation-date YYYY-MM-DD`. The
+adapter uses the report's visible date filter without an extra local row
+cutoff. It validates the returned count against the publisher's filtered total
+and published 300,000-row maximum. The export resets to page 1 independently of the
+grid's row pagination. The diagnostic is not a way to shard the whole state
+around its 300,000-row export limit.
+
+### Resume and aggregate Mississippi intake
+
+For an agency-supplied full file, keep a private staging directory on the
+same filesystem and rerun the same command if interrupted:
+
+```sh
+python tools/mississippi_full.py /path/to/agency.csv /path/to/verified-full \
+  --expected-rows "$AGENCY_ROW_COUNT" \
+  --agency-reference https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3 \
+  --snapshot "$AGENCY_SNAPSHOT_DATE" --scope "$AGENCY_CONFIRMED_SCOPE" \
+  --resume-dir /path/to/private/import-work
+python -m gvmt_registry.site_export site --study "$PWD" \
+  --snapshot-date "$BUILD_DATE" --output /path/to/review-output \
+  --mississippi-full /path/to/verified-full \
+  --mississippi-checkpoint /path/to/private/ms-aggregate.sqlite
+```
+
+Without `--mississippi-full`, the site uses the staged partials. Use
+`--mississippi-capped` to add a validated public workbook to that union.
+The aggregator journals verified batches by file checksum and uses the
+published business ID to choose one observation across sources; an agency
+full snapshot replaces the partial union. The ledger has no ownership
+inferences. An unfinished input cannot become site evidence. If the
+publisher stops during the workbook generation/download, start a new
+official request; the publisher does not document byte-range continuation.
+Keep raw files and checkpoint databases out of Git and the web output.
+
+The collector stops a failed export as soon as Mississippi returns a non-2xx
+response. With `--failure-receipt /path/to/stop.json`, HTTP 429 and 5xx return
+a retryable status and the provider's `Retry-After` time (or one day by default).
+Other HTTP errors return a stop decision, not an empty dataset. No loop
+automatically resubmits the export within the same run. Reuse the same receipt
+path on scheduled runs to prevent requests before the retry time (or after a
+recorded terminal denial).

@@ -454,6 +454,61 @@
           "access": "manual",
           "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
           "coverage": "Interactive formation/status filtering and manual Excel export."
+        },
+        {
+          "key": "reviewed-day",
+          "title": "Mississippi verified date cohort",
+          "access": "csv",
+          "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+          "coverage": "Curated, manually reconciled one-day official report projection, not the agency bulk file. The reported date and domicile are preserved in the receipt CSV; neither a qualification date nor a jurisdiction is inferred.",
+          "fields": {
+            "registry_identifier": "business_id",
+            "legal_name": "legal_name",
+            "entity_type": "entity_type",
+            "status": "status"
+          },
+          "kind": "registration",
+          "order": null,
+          "numeric_key": false,
+          "namespace": "registry"
+        },
+        {
+          "key": "official-full",
+          "title": "Mississippi Secretary of State full export",
+          "access": "csv",
+          "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+          "coverage": "Agency-supplied bulk CSV only, verified against the agency's scope and row count. The bounded public report and this source are distinct.",
+          "fields": {
+            "registry_identifier": "business_id",
+            "legal_name": "legal_name",
+            "entity_type": "entity_type",
+            "status": "status",
+            "domicile": "domicile",
+            "registry_reported_formation_on": "reported_formation_on"
+          },
+          "kind": "registration",
+          "order": null,
+          "numeric_key": false,
+          "namespace": "registry"
+        },
+        {
+          "key": "public-capped",
+          "title": "Mississippi official capped Excel report",
+          "access": "csv",
+          "citation": "https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+          "coverage": "At most 300,000 rows from the unfiltered public report; not evidence of all statewide records or filing history.",
+          "fields": {
+            "registry_identifier": "business_id",
+            "legal_name": "legal_name",
+            "entity_type": "entity_type",
+            "status": "status",
+            "domicile": "domicile",
+            "registry_reported_formation_on": "reported_formation_on"
+          },
+          "kind": "registration",
+          "order": null,
+          "numeric_key": false,
+          "namespace": "registry"
         }
       ]
     },

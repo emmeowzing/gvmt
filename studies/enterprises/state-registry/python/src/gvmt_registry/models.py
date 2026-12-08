@@ -66,6 +66,8 @@ class Record:
     status: str | None = None
     status_recorded_on: date | None = None
     registry_filed_on: date | None = None
+    registry_reported_formation_on: date | None = None
+    domicile: str | None = None
     filing_identifier: str | None = None
     filing_type: str | None = None
     filed_on: date | None = None
