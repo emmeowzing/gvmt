@@ -150,6 +150,12 @@ function PlotExplorer({spec,figure,view,day,setView,navigation}){
   },[delay,extra,finish,index,playing,spec.kind]);
   const computed=useMemo(()=>buildPlot(spec,index,selected,extra,disabled),
     [spec,index,selected,extra,disabled]);
+  // A new Congress fetch must not unmount the current Plotly surface.
+  const [lastModel,setLastModel]=useState(null);
+  useEffect(()=>{
+    if(computed)setLastModel(computed);
+  },[computed]);
+  const shownModel=computed??lastModel;
   const jump=(i,replace=false)=>{setPlaying(false);setIndex(i,replace);};
   const play=()=>{if(!playing&&index===frames.length-1)setIndex(0);setPlaying(!playing);};
   const selectionLabel=spec.kind==="matrix"||spec.kind==="scatterFrame"||spec.kind==="congress"?"Choose chamber / metric":"Series / cohort";
@@ -164,16 +170,25 @@ function PlotExplorer({spec,figure,view,day,setView,navigation}){
           onChange={()=>setView({hidden:(disabled.includes(i)?disabled.filter(k=>k!==i):[...disabled,i]).join(",")})}/>{col}</label>)}</fieldset>}
     </div>
     <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:v=>setView({fit:v?"":"off"})} speed={speed} setSpeed={v=>setView({speed:String(v)})}/>
-    <div className="plot-screen">
-      {error?<p role="status">The selected term could not load.</p>:<FigureModel model={computed} title={figure.title} reset={selected} follow={playing&&follow}/>}
+    <div className="plot-screen" aria-busy={!computed&&!error}>
+      {error&&<p className={lastModel?"plot-update-status":undefined} role="status">The selected term could not load.{lastModel&&" Showing the last loaded term."}</p>}
+      {!computed&&!error&&lastModel&&<p className="plot-update-status" role="status">Loading the selected term. Showing the last loaded term.</p>}
+      {(!error||shownModel)&&<FigureModel model={shownModel} title={figure.title} reset={selected} follow={playing&&follow}/>}
     </div>
     <figcaption>{figure.caption}</figcaption>
   </figure>;
 }
+function PlotLink({href,figure,onSwitch}){
+  return <a href={href} onClick={event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    onSwitch(figure.id);
+  }}>Open this plot</a>;
+}
 function PlotEntry({figure,onSwitch,view,day,setView,direct,navigation}){
   const {body,error}=useJSON(figure.data?galleryPath(figure.data):null);
   return <article aria-label={figure.title} className="gallery-panel">
-    <div className="gallery-card-copy"><p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>{direct&&<a href={direct}>Open this plot</a>}</div>
+    <div className="gallery-card-copy"><p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>{direct&&<PlotLink href={direct} figure={figure} onSwitch={onSwitch}/>}</div>
     {!figure.data?<><p>{figure.caption}</p><p className="hint" role="status">{figure.note}</p>
       {figure.related&&<button onClick={()=>onSwitch(figure.related)}>Open related native observations</button>}</>:
       error?<p role="status">The archived numerical records could not load. No image is substituted.</p>:
@@ -205,7 +220,7 @@ function GridCard({figure,onSwitch,...props}){
     {visible||!figure.data?<PlotEntry figure={figure} onSwitch={onSwitch} {...props}/>:
       <article className="gallery-grid-placeholder" aria-label={figure.title}>
         <p className="eyebrow">{figure.group}</p><h3>{figure.title}</h3>
-        <p className="hint">Plot loads as you scroll.</p><a href={props.direct}>Open this plot</a>
+        <p className="hint">Plot loads as you scroll.</p><PlotLink href={props.direct} figure={figure} onSwitch={onSwitch}/>
       </article>}
   </div>;
 }

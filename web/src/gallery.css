@@ -5,7 +5,7 @@
 .gallery-panel{border:1px solid var(--line);padding:clamp(.65rem,2vw,1.2rem);background:var(--lv-purple-25)}
 .gallery-panel>p:last-child{margin:1rem 0 0}
 .gallery-count{margin:.45rem 0}.study-figure{margin:0}
-.plot-screen{width:100%;min-width:0;background:white;border:1px solid var(--line);padding:.4rem}
+.plot-screen{position:relative;width:100%;min-width:0;background:white;border:1px solid var(--line);padding:.4rem}
 .native-plot{min-height:395px;width:100%}.plot-screen .plot{min-height:26rem}
 .study-figure figcaption{margin:.55rem 0;color:var(--ink)}
 .gallery-controls{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}
@@ -57,3 +57,5 @@
     height: clamp(320px, 85vw, 380px);
   }
 }
+
+.plot-update-status{position:absolute;z-index:2;inset-block-start:.35rem;inset-inline-start:.45rem;max-width:calc(100% - .9rem);margin:0;padding:.15rem .4rem;background:#fff;border:1px solid var(--line);pointer-events:none}
