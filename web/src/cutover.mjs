@@ -1,5 +1,7 @@
 const enterprise="https://enterprise.lavenvale.com";
-const studyIds=new Set(["enterprises-annual","enterprises-monthly","enterprise-firms","enterprise-cluster","group-enterprises"]);
+export const enterpriseStudyIds=["enterprises-annual","enterprises-monthly","enterprise-firms","enterprise-cluster","group-enterprises"];
+export const enterpriseWorkspaces=["network","issuers","registries"];
+const studyIds=new Set(enterpriseStudyIds);
 function read({pathname="/",search="",hash=""}){
   const parts=pathname.split("/").filter(Boolean);
   const legacy=new URLSearchParams(hash.replace(/^#/,""));
@@ -11,7 +13,7 @@ export function enterpriseDestination(location){
   let path;
   if(tab==="enterprises"||tab==="enterprise"){
     const workspace=parts[1]??query.get("workspace");
-    path="/enterprises/"+(["issuers","registries"].includes(workspace)?workspace:"network")+"/";
+    path="/enterprises/"+(enterpriseWorkspaces.includes(workspace)?workspace:"network")+"/";
   }else if(tab==="studies"&&(studyIds.has(figure)||figure==="all:Enterprises")){
     path="/studies/"+(figure==="all:Enterprises"?"group-enterprises":figure)+"/";
   }
