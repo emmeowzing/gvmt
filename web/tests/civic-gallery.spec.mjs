@@ -24,5 +24,40 @@ test("civic groups and their plot links work on a fresh load",async({page,reques
   await expect(page.locator(".gallery-grid article").first().getByRole("link",{name:"Open this plot"})).toBeVisible();
   await page.reload();
   await expect(page.getByRole("region",{name:"All Representation plots",exact:true})).toBeVisible();
+  await page.evaluate(()=>document.body.dataset.studySession="current");
+  await page.getByRole("link",{name:"Open this plot"}).first().click();
+  await expect(page).not.toHaveURL(/group-representation/);
+  await expect(page.locator("body")).toHaveAttribute("data-study-session","current");
   await expect(page.getByRole("button",{name:"Share"}).locator("svg")).toBeAttached();
+});
+
+test("Congress frame links update the same plot without a document navigation",async({page})=>{
+  await page.goto("/studies/congresses/?frame=5");
+  const slider=page.getByRole("slider",{name:"Select recorded observation"});
+  await expect(slider).toHaveAttribute("aria-valuetext","5");
+  const chart=page.getByTestId("native-study-plot");
+  await expect(chart.locator(".main-svg").first()).toBeAttached();
+  await chart.evaluate(node=>node.dataset.plotSession="current");
+  const requests=[];
+  page.on("request",request=>{
+    if(request.isNavigationRequest()&&request.frame()===page.mainFrame())requests.push(request.url());
+  });
+  let release;
+  const wait=new Promise(resolve=>{release=resolve;});
+  await page.route("**/gallery/data/congress-6.json",async route=>{
+    await wait;
+    await route.continue();
+  });
+  try{
+    await page.getByRole("button",{name:"Next observation"}).click();
+    await expect(page).toHaveURL(/frame=6/);
+    await expect(page.locator(".plot-screen")).toHaveAttribute("aria-busy","true");
+    await expect(chart).toHaveAttribute("data-plot-session","current");
+  }finally{release();}
+  await expect(page.locator(".plot-screen")).toHaveAttribute("aria-busy","false");
+  await expect(chart).toHaveAttribute("data-plot-session","current");
+  await page.goBack();
+  await expect(slider).toHaveAttribute("aria-valuetext","5");
+  await expect(chart).toHaveAttribute("data-plot-session","current");
+  expect(requests).toEqual([]);
 });
