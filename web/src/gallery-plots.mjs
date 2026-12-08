@@ -137,7 +137,8 @@ export function buildPlot(s,frame,option,extra,disabled=[]){
       const report=extra.chambers[option||"House"]??Object.values(extra.chambers)[0];
       return {traces:grouped(report.points,r=>r[1]).map(([cluster,values],i)=>points(
         values.map(r=>r[2]),values.map(r=>r[3]),values.map(r=>r[0]),"Cluster "+cluster,i)),
-        layout:{xaxis:axis("PC1 · selected Congress and chamber"),yaxis:axis("PC2 · selected Congress and chamber")},
+        layout:{xaxis:{...axis("PC1 · selected Congress and chamber"),autorange:false,range:s.axes.x},
+          yaxis:{...axis("PC2 · selected Congress and chamber"),autorange:false,range:s.axes.y}},
         exact:[["Eligible members",report.meta.eligible],["Recorded roll calls",report.meta.rollcalls],["Clusters",report.meta.clusters]],
         details:"Principal-component coordinates are recalculated per Congress and chamber; distances are not comparable across terms.",
         events:extra.events};

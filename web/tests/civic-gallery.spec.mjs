@@ -61,3 +61,19 @@ test("Congress frame links update the same plot without a document navigation",a
   await expect(chart).toHaveAttribute("data-plot-session","current");
   expect(requests).toEqual([]);
 });
+
+
+test("Congress playback and chamber changes keep both axes fixed",async({page})=>{
+  await page.goto("/studies/congresses/?frame=8&speed=2");
+  const plot=page.getByTestId("native-study-plot");
+  await expect(plot.locator(".main-svg").first()).toBeAttached();
+  const ranges=()=>plot.evaluate(node=>[node._fullLayout.xaxis.range,node._fullLayout.yaxis.range]);
+  const initial=await ranges();
+  await expect(page.getByRole("checkbox",{name:"Auto-fit during playback"})).toHaveCount(0);
+  await page.getByRole("button",{name:"Play observations"}).click();
+  await expect(page).not.toHaveURL(/frame=8(?:&|$)/);
+  await page.getByRole("button",{name:"Pause",exact:true}).click();
+  await expect.poll(ranges).toEqual(initial);
+  await page.getByRole("combobox",{name:"Choose chamber / metric"}).selectOption("Senate");
+  await expect.poll(ranges).toEqual(initial);
+});

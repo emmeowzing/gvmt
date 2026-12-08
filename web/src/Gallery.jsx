@@ -132,7 +132,8 @@ function Controls({frames,index,jump,play,playing,follow,setFollow,speed,setSpee
 function PlotExplorer({spec,figure,view,day,setView,navigation}){
   const frames=useMemo(()=>framesOf(spec),[spec]);
   const index=recordedFrame(frames,view,day),[playing,setPlaying]=useState(false);
-  const option=view.option??"",follow=view.fit!=="off",speed=playbackRate(view.speed);
+  const option=view.option??"",fixedAxes=spec.kind==="congress"||spec.kind==="matrix";
+  const follow=!fixedAxes&&view.fit!=="off",speed=playbackRate(view.speed);
   const disabled=useMemo(()=>String(view.hidden??"").split(",").filter(value=>/^\d+$/.test(value)).map(Number),[view.hidden]);
   const setIndex=(i,replace=false)=>setView({frame:String(frames[i])},replace);
   useEffect(()=>setPlaying(false),[navigation]);
@@ -169,7 +170,7 @@ function PlotExplorer({spec,figure,view,day,setView,navigation}){
         {spec.columns.map((col,i)=><label key={col}><input type="checkbox" checked={!disabled.includes(i)}
           onChange={()=>setView({hidden:(disabled.includes(i)?disabled.filter(k=>k!==i):[...disabled,i]).join(",")})}/>{col}</label>)}</fieldset>}
     </div>
-    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={spec.kind==="matrix"?null:v=>setView({fit:v?"":"off"})} speed={speed} setSpeed={v=>setView({speed:String(v)})}/>
+    <Controls frames={frames} index={index} jump={jump} play={play} playing={playing} follow={follow} setFollow={fixedAxes?null:v=>setView({fit:v?"":"off"})} speed={speed} setSpeed={v=>setView({speed:String(v)})}/>
     <div className="plot-screen" aria-busy={!computed&&!error}>
       {error&&<p className={lastModel?"plot-update-status":undefined} role="status">The selected term could not load.{lastModel&&" Showing the last loaded term."}</p>}
       {!computed&&!error&&lastModel&&<p className="plot-update-status" role="status">Loading the selected term. Showing the last loaded term.</p>}
