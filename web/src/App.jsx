@@ -12,10 +12,10 @@ function Link({url,children}){
   const link=usableLink(url);
   return link?<a href={link} target="_blank" rel="noopener noreferrer">{children}</a>:null;
 }
-function Library({state,setRoute}){
+function Library({state,setRoute,plotReset}){
   return <section className="library studies-library" id="main-content"><div className="study-copy"><p className="eyebrow">Civic atlas · United States</p><h1>Studies and figures</h1>
     <p>Explore the documented history of Congress, state representation, the economy, and the courts.</p></div>
-    <Suspense fallback={<p className="study-copy hint" role="status">Loading study plots…</p>}><Gallery state={state} setRoute={setRoute}/></Suspense>
+    <Suspense fallback={<p className="study-copy hint" role="status">Loading study plots…</p>}><Gallery state={state} setRoute={setRoute} plotReset={plotReset}/></Suspense>
   </section>;
 }
 function Provenance(){
@@ -28,6 +28,8 @@ function Provenance(){
 export default function App(){
   const [state,setState]=useState(()=>civicState(location)),[shareStatus,setShareStatus]=useState("");
   const stateRef=useRef(state);
+  const initialView=useRef({state,url:location.pathname+location.search+location.hash});
+  const [plotReset,setPlotReset]=useState(0);
   const tab=state.tab;
   function setRoute(patch,replace=false){
     const current=stateRef.current;
@@ -35,6 +37,14 @@ export default function App(){
     const url=viewPath(next);
     if(location.pathname+location.search!==url||location.hash)history[replace?"replaceState":"pushState"]({},"",url);
     stateRef.current=next;setState(next);setShareStatus("");
+  }
+  function resetPlot(){
+    const original=initialView.current;
+    if(location.pathname+location.search+location.hash!==original.url)history.pushState({},"",original.url);
+    stateRef.current=original.state;
+    setState(original.state);
+    setShareStatus("");
+    setPlotReset(version=>version+1);
   }
   async function share(){
     try {
@@ -57,14 +67,14 @@ export default function App(){
   },[]);
   return <>
     <a className="skip" href="#main-content">Skip to content</a>
-    <header><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p><a className="wordmark" href="/">Government</a></div></div>
+    <header><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p>{tab==="studies"?<button type="button" className="wordmark wordmark-reset" title="Reset plot to its starting view" onClick={resetPlot}>Government</button>:<a className="wordmark" href="/">Government</a>}</div></div>
       <nav aria-label="Main views">
         <a href="/" aria-current={tab==="studies"?"page":undefined}>Studies</a>
         <a href="/sources/" aria-current={tab==="sources"?"page":undefined}>Sources</a>
       </nav>
       <div className="header-share"><PlotIcon name="share" label="Share" onClick={share}/>{shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}</div>
     </header>
-    <main>{tab==="sources"?<Provenance/>:<Library state={state} setRoute={setRoute}/>}</main>
+    <main>{tab==="sources"?<Provenance/>:<Library state={state} setRoute={setRoute} plotReset={plotReset}/>}</main>
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">
       <div><a className="lavenvale-footer__brand" href="https://lavenvale.com/" aria-label="Lavenvale home"><img src={import.meta.env.BASE_URL+"lavenvale-organization-mark.png"} alt="" width="44" height="44" loading="lazy" decoding="async" />Lavenvale</a><p className="lavenvale-footer__tagline">Independent research and analysis</p></div>
       <div className="lavenvale-footer__properties" role="navigation" aria-label="Lavenvale sites"><strong>Explore Lavenvale</strong><div role="list"><span role="listitem"><a href="https://government.lavenvale.com/" aria-current="page">Government</a></span><span role="listitem"><a href="https://enterprise.lavenvale.com/">Enterprise</a></span><span role="listitem"><a href="https://kinship.lavenvale.com/">Kinship</a></span></div></div>
