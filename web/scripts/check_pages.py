@@ -62,28 +62,30 @@ def page(path, heading, summary, content, *, canonical=None, indexable=True, scr
     title = html.escape(f"{heading} | Lavenvale Government", quote=True)
     desc = html.escape(summary, quote=True)
     robots = "index, follow" if indexable else "noindex, follow"
-    options = [f'<meta name="robots" content="{robots}, noai, noimageai">',
-               f'<meta name="description" content="{desc}">']
+    options = [f'<meta name="robots" content="{robots}, noai, noimageai">', f'<meta name="description" content="{desc}">']
     if url:
-        options.extend([
-            f'<link rel="canonical" href="{url}">',
-            '<meta property="og:type" content="website">',
-            '<meta property="og:site_name" content="Lavenvale Government">',
-            f'<meta property="og:title" content="{title}">',
-            f'<meta property="og:description" content="{desc}">',
-            f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{origin}/lavenvale-organization-mark.png">',
-            '<meta property="og:image:alt" content="Lavenvale logo">',
-            '<meta name="twitter:card" content="summary">',
-        ])
+        options.extend(
+            [
+                f'<link rel="canonical" href="{url}">',
+                '<meta property="og:type" content="website">',
+                '<meta property="og:site_name" content="Lavenvale Government">',
+                f'<meta property="og:title" content="{title}">',
+                f'<meta property="og:description" content="{desc}">',
+                f'<meta property="og:url" content="{url}">',
+                f'<meta property="og:image" content="{origin}/lavenvale-organization-mark.png">',
+                '<meta property="og:image:alt" content="Lavenvale logo">',
+                '<meta name="twitter:card" content="summary">',
+            ]
+        )
     body = (
         f'<main class="library" id="main-content"><p>{link("/", "Government studies")} · {link("/sources/", "Sources")}</p>'
         f"<h1>{html.escape(heading)}</h1><p>{html.escape(summary)}</p>{content}</main>"
     )
-    page_text = re.sub(r'\s*<(?:meta (?:name="(?:robots|description|twitter:card)"|property="og:[^"]+")|link rel="canonical")[^>]*>',
-                       "", template)
+    page_text = re.sub(
+        r'\s*<(?:meta (?:name="(?:robots|description|twitter:card)"|property="og:[^"]+")|link rel="canonical")[^>]*>', "", template
+    )
     page_text = re.sub(r"<title>.*?</title>", lambda _: "<title>" + title + "</title>\n  " + "\n  ".join(options), page_text, flags=re.S)
-    page_text = re.sub(r'<div id="root">.*?</div>', lambda _: '<div id="root">' + body + '</div>', page_text, count=1, flags=re.S)
+    page_text = re.sub(r'<div id="root">.*?</div>', lambda _: '<div id="root">' + body + "</div>", page_text, count=1, flags=re.S)
     page_text = re.sub(r"<noscript>.*?</noscript>", "", page_text, flags=re.S)
     if not scripts:
         page_text = re.sub(r"\s*<script\b[^>]*>.*?</script>", "", page_text, flags=re.S)
@@ -105,33 +107,51 @@ for figure in gallery["figures"]:
     figures_by_group.setdefault(figure["group"], []).append(figure)
 
 groups = [("/studies/group-" + group_slug(group) + "/", group) for group in figures_by_group]
-intro = "Explore documented U.S. civic history, from congressional roll calls and state representation to public finances and court rulings."
+intro = (
+    "Explore documented U.S. civic history, from congressional roll calls and state representation to public finances and court rulings."
+)
 home_content = "<h2>Study groups</h2>" + listing(groups)
 page("/", "Studies and figures", intro, home_content)
 page("/studies/", "Studies and figures", intro, home_content, canonical="/")
 page(
-    "/sources/", "Sources and boundaries",
+    "/sources/",
+    "Sources and boundaries",
     "Find original evidence for the atlas and the studies it supports. Missing records are not zeroes.",
     "<h2>Original evidence</h2>" + listing([(repo + "/tree/master/studies", "Research and source files")] + groups),
 )
 for path, group in groups:
     entries = figures_by_group[group]
     page(
-        path, group, f"Explore {len(entries)} documented Government studies and source views in {group}.",
+        path,
+        group,
+        f"Explore {len(entries)} documented Government studies and source views in {group}.",
         listing([("/studies/" + entry["id"] + "/", entry["title"]) for entry in entries]),
     )
     for figure in entries:
         note = figure["note"]
         support = f"<p>{html.escape(note)}</p>" if note else ""
         page(
-            "/studies/" + figure["id"] + "/", figure["title"], figure["caption"],
+            "/studies/" + figure["id"] + "/",
+            figure["title"],
+            figure["caption"],
             support + "<h2>Evidence</h2>" + listing([(figure["source"], "Original study evidence"), (path, f"All {group} studies")]),
         )
 for path in legacy:
-    page(path, "Archived location", "This former Government study address is retained for existing bookmarks.",
-         "<p>The interactive atlas forwards compatible selections when JavaScript is available.</p>", indexable=False)
-page("/404.html", "Page not found", "This Government address does not exist.",
-     "<p>Choose a published study from the list below.</p>" + listing(groups), indexable=False, scripts=False)
+    page(
+        path,
+        "Archived location",
+        "This former Government study address is retained for existing bookmarks.",
+        "<p>The interactive atlas forwards compatible selections when JavaScript is available.</p>",
+        indexable=False,
+    )
+page(
+    "/404.html",
+    "Page not found",
+    "This Government address does not exist.",
+    "<p>Choose a published study from the list below.</p>" + listing(groups),
+    indexable=False,
+    scripts=False,
+)
 
 ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("", ns)
