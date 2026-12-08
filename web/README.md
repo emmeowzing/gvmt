@@ -19,3 +19,8 @@ from the final gallery manifest, individual Congress term exports, and the
 same route builders used by the app. Desktop and phone-sized Chrome and Firefox
 visit every declared plot and group. Chrome uses its Pixel 7 touch profile;
 Firefox uses the same phone-sized viewport, not mobile or device emulation.
+
+The Pages artifact also includes a canonical route sitemap and readable
+study cards without JavaScript. Ordinary search crawlers are welcome; the
+robots directives separately request no AI training or AI use. Legacy
+move links and the real 404 stay out of search.

@@ -6,7 +6,7 @@ const root=resolve("dist");
 const port=Number(process.env.GOVERNMENT_TEST_PORT??4173);
 const host="127.0.0.1";
 const mime={".css":"text/css",".html":"text/html",".js":"text/javascript",".json":"application/json",
-  ".png":"image/png",".svg":"image/svg+xml",".txt":"text/plain",".woff2":"font/woff2"};
+  ".png":"image/png",".svg":"image/svg+xml",".txt":"text/plain",".woff2":"font/woff2",".xml":"application/xml"};
 function send(response,path,status){
   response.writeHead(status,{"content-type":mime[extname(path)]??"application/octet-stream"});
   createReadStream(path).pipe(response);
