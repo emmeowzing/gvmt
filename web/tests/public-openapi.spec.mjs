@@ -63,7 +63,8 @@ test("traverses catalog → plotted data → one Congress term and reads the exa
   const termHref=entry.frameInputs["8"];
   expect(termHref).toBe(view["x-lavenvale-frame-inputs"]["8"]);
   const term=await (await request.get(termHref)).json();
-  expect(term.key).toBe(8);
+  expect(term.key).toBe("8");
+  expect(contract.paths[termHref].get.responses["200"].content["application/json"].schema.properties.key.const).toBe(term.key);
   expect(term.chambers.Senate.points.length).toBeGreaterThan(0);
   expect(contract.paths[termHref].get.responses["200"].links.plotMetadata.operationId).toBe(contract.paths[entry.data].get.operationId);
   for(const figure of catalog.figures.filter(figure=>!figure.data))
