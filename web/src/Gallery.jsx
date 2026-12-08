@@ -65,12 +65,14 @@ function NativePlot({model,title,reset,follow}){
       }):model.traces;
       const axes=follow&&!square?followRanges(traces,model.layout??{},el._fullLayout,
         matchMedia("(prefers-reduced-motion: reduce)").matches):{};
-      return p.react(el,traces,{
+      // Plotly relayout may write zoomed axis arrays back into its input.
+      // Keep the cached study and frame model immutable across zoom and resets.
+      return p.react(el,structuredClone(traces),structuredClone({
         margin:{l:57,r:20,t:24,b:57},paper_bgcolor:"#fff",plot_bgcolor:"#fff",
         font:{family:"EB Garamond, Georgia, serif",size:15,color:"#25172f"},
         legend:{orientation:"h",y:-.22},hovermode:"closest",barmode:"group",
         autosize:true,uirevision:reset,...(square?matrixLayout(model.layout,traces):model.layout),...axes,
-      },{responsive:true,displaylogo:false,scrollZoom:false,
+      }),{responsive:true,displaylogo:false,scrollZoom:false,
         modeBarButtonsToRemove:["toImage","select2d","lasso2d"]});
     }).catch(()=>active&&setError(true));
     return()=>{active=false;};
