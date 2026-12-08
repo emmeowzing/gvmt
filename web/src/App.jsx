@@ -67,13 +67,13 @@ export default function App(){
   },[]);
   return <>
     <a className="skip" href="#main-content">Skip to content</a>
-    <header><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p>{tab==="studies"?<button type="button" className="wordmark wordmark-reset" title="Reset plot to its starting view" onClick={resetPlot}>Government</button>:<a className="wordmark" href="/">Government</a>}</div></div>
+    <header className="lavenvale-header"><div className="lavenvale-header__inner"><div className="brand"><span className="brand-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h18L12 3 3 8Zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18M4 18h16"/></svg></span><div><p className="eyebrow">Lavenvale research</p>{tab==="studies"?<button type="button" className="wordmark wordmark-reset" title="Reset plot to its starting view" onClick={resetPlot}>Government</button>:<a className="wordmark" href="/">Government</a>}</div></div>
       <nav aria-label="Main views">
         <a href="/" aria-current={tab==="studies"?"page":undefined}>Studies</a>
         <a href="/sources/" aria-current={tab==="sources"?"page":undefined}>Sources</a>
       </nav>
       <div className="header-share"><PlotIcon name="share" label="Share" onClick={share}/>{shareStatus&&<span role="status" className="share-status">{shareStatus}</span>}</div>
-    </header>
+    </div></header>
     <main>{tab==="sources"?<Provenance/>:<Library state={state} setRoute={setRoute} plotReset={plotReset}/>}</main>
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">
       <div><a className="lavenvale-footer__brand" href="https://lavenvale.com/" aria-label="Lavenvale home"><img src={import.meta.env.BASE_URL+"lavenvale-organization-mark.png"} alt="" width="44" height="44" loading="lazy" decoding="async" />Lavenvale</a><p className="lavenvale-footer__tagline">Independent research and analysis</p></div>
