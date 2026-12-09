@@ -1,0 +1,24 @@
+# Repository Settings App format. This file does not install or run that app.
+# The homepage is repository metadata, not GitHub Pages provisioning.
+# Expected Pages setup: GitHub Actions source, government.lavenvale.com, HTTPS.
+# DNS is external: the canonical organization Pages CNAME target is lavenvale.github.io.
+repository:
+  name: government
+  description: Source-linked U.S. civic and enterprise studies with reproducible plots and interactive history.
+  homepage: https://government.lavenvale.com/
+  default_branch: master
+branches:
+  - name: master
+    protection:
+      required_status_checks:
+        strict: true
+        contexts: [CI gate]
+      required_pull_request_reviews:
+        required_approving_review_count: 0
+        dismiss_stale_reviews: true
+        require_code_owner_reviews: false
+      enforce_admins: true
+      restrictions: null
+      required_conversation_resolution: true
+      allow_force_pushes: false
+      allow_deletions: false
